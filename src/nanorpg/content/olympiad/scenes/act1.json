@@ -1,0 +1,116 @@
+{
+  "a1_truce": {
+    "art": "herald",
+    "text": "At a crossroads shrine you meet them: the spondophoroi, the truce-bearers of Elis, in their grey travelling cloaks with staves wound in soft wool. They have walked the length of Greece proclaiming the ekecheiria, the sacred truce. 'For the holy months,' the eldest calls to the whole road, 'let no spear be lifted, no traveller hindered, no quarrel struck. Pass freely, all of you who go up to Zeus at Olympia.' The travellers around you murmur the old words back, and the road feels suddenly safer beneath your feet.",
+    "choices": [
+      { "label": "Fall in with the others bound west.", "goto": "a1_road" }
+    ]
+  },
+
+  "a1_road": {
+    "art": "road",
+    "text": "By midday the way forks. The coast road runs flat and forgiving along the shore, kind to a traveller's feet. The mountain track climbs hard and stony through the pines -- a punishing shortcut that grey old athletes swear puts iron in a man's legs.",
+    "choices": [
+      {
+        "label": "Take the hard mountain track, and let it hurt.",
+        "goto": "a1_xenia",
+        "effect": { "vars": { "vigor": { "inc": 1 } } }
+      },
+      { "label": "Take the easy coast road and save your strength.", "goto": "a1_xenia" }
+    ]
+  },
+
+  "a1_xenia": {
+    "art": "amphora",
+    "text": "Dusk finds you at a lonely farmstead, and the farmer -- a weathered man named Klereas -- takes you in without a moment's thought, for xenia, guest-friendship, is sacred to Zeus, and no Greek worth the name turns a traveller out into the dark. He sets bread and hard cheese and rough wine before you. He is curious, and starved for news, and his fire is very warm.",
+    "choices": [
+      {
+        "label": "Pour a libation, share your news, and trade stories late into the night.",
+        "goto": "a1_river",
+        "effect": {
+          "vars": { "charis": { "inc": 1 } },
+          "items": { "add": ["letter_intro"] }
+        }
+      },
+      {
+        "label": "Thank him, eat your fill, and keep your own counsel.",
+        "goto": "a1_river",
+        "effect": { "vars": { "arete": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a1_river": {
+    "art": "river",
+    "text": "The river Erymanthos bars the road, cold and quick with the last of the mountain snowmelt. Stepping-stones cross it for those sure enough of foot; a little downstream, a ferryman waits beside his flat boat with his oar and his open hand.",
+    "choices": [
+      {
+        "label": "Ford the icy stones on your own two feet.",
+        "goto": "a1_temptation",
+        "effect": { "vars": { "vigor": { "inc": 1 } } }
+      },
+      {
+        "label": "Pay the ferryman his obol and cross dry.",
+        "goto": "a1_temptation",
+        "if": { "vars": { "silver": { "gte": 1 } } },
+        "effect": { "vars": { "silver": { "inc": -1 } } },
+        "locked": "Pay the ferryman -- but you have no coin to spare."
+      }
+    ]
+  },
+
+  "a1_temptation": {
+    "text": "At a roadside well a big youth in the colours of a rival city plants himself at the dipper and looks you up and down with a slow sneer. 'Another mountain goatherd come to lose at Olympia?' he says, loud, for the benefit of his friends. 'Go home, little runner, before you embarrass your village.' Your face goes hot. But the truce of Zeus lies on every road this month, and to break it is no small thing.",
+    "choices": [
+      {
+        "label": "Smile, take your water, and let the insult slide off you.",
+        "goto": "a1_shrine",
+        "effect": { "vars": { "charis": { "inc": 1 } } }
+      },
+      {
+        "label": "Put him on his back in the dust where he belongs.",
+        "goto": "a1_shrine",
+        "effect": { "flags": { "broke_truce": true } }
+      }
+    ]
+  },
+
+  "a1_shrine": {
+    "art": "shrine",
+    "text": "Where the road crests a hill stands a weathered herm and a little shrine to Herakles -- who, the priests will tell you, founded the Games himself, and who once cleansed your own Stymphalian lake of its bronze-feathered birds. Pilgrims have left their offerings at the hero's feet: a barley cake, a scatter of coins, a twist of dyed wool. The blank stone eyes watch the road west.",
+    "choices": [
+      {
+        "label": "Lay a coin and a prayer before the founder of the Games.",
+        "goto": "a1_bandits",
+        "if": { "vars": { "silver": { "gte": 1 } } },
+        "effect": { "vars": { "silver": { "inc": -1 }, "charis": { "inc": 1 } } },
+        "locked": "Leave an offering -- but your purse is empty."
+      },
+      { "label": "Bow your head in respect, and walk on.", "goto": "a1_bandits" }
+    ]
+  },
+
+  "a1_bandits": {
+    "text": "In the deep pinewoods the light goes green and close, and three rough men step into the road ahead -- the sort who, in any other month, would have your purse and likely your teeth. But one of them sees the sprig of olive you wear, the traveller's token of the truce, and mutters to the others. After a long, weighing moment the biggest spreads his empty hands and stands aside.",
+    "choices": [
+      {
+        "label": "Spread your own hands in turn, and trust the peace of Zeus.",
+        "goto": "a1_elis_gate",
+        "effect": { "vars": { "charis": { "inc": 1 } } }
+      },
+      {
+        "label": "Snatch up a fallen branch and ready yourself anyway.",
+        "goto": "a1_elis_gate",
+        "effect": { "flags": { "broke_truce": true } }
+      }
+    ]
+  },
+
+  "a1_elis_gate": {
+    "art": "column",
+    "text": "On the sixth day the road comes down out of the hills into the wide green valley of Elis, and there is the city itself -- pale colonnades shimmering in the sun, and everywhere athletes, trainers, grooms, horses, and the gold dust of a thousand arrivals. Here, in the month before the Games, every man who would compete must train under the hard eyes of the judges. You have reached Elis. Now the real trial begins.",
+    "choices": [
+      { "label": "Pass through the gates and find the gymnasion.", "goto": "a2_gymnasion" }
+    ]
+  }
+}

@@ -1,0 +1,123 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nanorpg"
+version = "1.0.0"
+description = "A lean, terminal-based engine for choose-your-own-adventure games with small ASCII-art vignettes."
+readme = "README.md"
+requires-python = ">=3.11"
+# PEP 639 SPDX expression + the licence file itself. Needs setuptools>=77
+# (see [build-system]); the classifier form is deprecated and must not be used
+# alongside this, so there is deliberately no "License ::" classifier below.
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Thomas Whitaker", email = "thomas@thomasw.cool" }]
+keywords = [
+    "cli",
+    "game",
+    "text-adventure",
+    "interactive-fiction",
+    "ascii-art",
+    "terminal",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Topic :: Games/Entertainment :: Role-Playing",
+    "Operating System :: OS Independent",
+    "Typing :: Typed",
+]
+# No runtime dependencies — the engine is stdlib-only by design.
+dependencies = []
+
+[project.urls]
+Homepage = "https://thomasw.cool"
+Repository = "https://github.com/thomas-whitaker1/nanorpg"
+
+[project.optional-dependencies]
+# The MCP authoring server (src/nanorpg_mcp). Opt-in and never imported at play
+# time: the engine's zero-dependency promise is about `import nanorpg`, which
+# tests/test_imports.py still enforces over src/nanorpg alone.
+mcp = [
+    "mcp>=2,<3",
+]
+dev = [
+    "ruff>=0.6",
+    "mypy>=1.10",
+    "pytest>=8.0",
+    "coverage>=7.0",
+    # The server is held to the same lint/typecheck/100%-coverage bar as the
+    # engine, so the dev environment needs the SDK it imports.
+    "mcp>=2,<3",
+]
+
+[project.scripts]
+nanorpg = "nanorpg.cli:main"
+nanorpg-mcp = "nanorpg_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+# Ship the bundled demo story and the typing marker with the install.
+nanorpg = [
+    "py.typed",
+    "content/**/*.json",
+    "content/**/*.txt",
+]
+nanorpg_mcp = ["py.typed"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+    "C4",   # flake8-comprehensions
+    "RUF",  # ruff-specific
+]
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src"]
+strict = true
+warn_unreachable = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+# Stdlib faulthandler (no new dependency): if a test ever spins past a minute,
+# dump its traceback so a hang names itself instead of being a silent -q run.
+faulthandler_timeout = 60
+
+[tool.coverage.run]
+source = ["src/nanorpg", "src/nanorpg_mcp"]
+# Line coverage alone proves a line ran, not that both sides of a condition did.
+# With branch on, the 100% gate below also fails on a half-taken if/while/match
+# arm. Note the limit: coverage measures arcs between statements, so a
+# conditional *expression* (`a if cond else b`) is still invisible to it -- those
+# need a test that asserts the rendered text, not a metric.
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 100

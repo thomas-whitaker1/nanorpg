@@ -1,0 +1,215 @@
+{
+  "a1_arrival": {
+    "art": "street",
+    "text": "Philadelphia, the second week of May, 1787. You came down the Bristol road on a hired horse, a letter of introduction folded against your heart, and the largest city in America opened around you -- brick and bustle, church bells, gulls off the Delaware, the reek of tar and river mud. Yet for all its size the city sits oddly slack. The Convention was called for the fourteenth; here it is near a week later and scarcely a delegate has come. Only one is here, they say -- a small Virginian who arrived ten whole days early, and who has put out word that he wants a clerk. You mean to be that clerk. Whether you can hold the place is another question.",
+    "choices": [
+      {
+        "label": "Go straight to Mrs. House's boarding house and present yourself.",
+        "goto": "a1_madison",
+        "effect": { "vars": { "standing": { "inc": 1 } }, "items": { "add": ["letter_of_introduction"] } }
+      },
+      {
+        "label": "First climb Chestnut Street to see the hall itself, before you see any man.",
+        "goto": "a1_statehouse_early",
+        "effect": { "vars": { "insight": { "inc": 1 } }, "items": { "add": ["letter_of_introduction"] } }
+      }
+    ]
+  },
+
+  "a1_statehouse_early": {
+    "art": "statehouse",
+    "text": "The State House stands on Chestnut Street, red brick and white trim, its tower throwing a long morning shadow -- the very hall where the Declaration was signed eleven years gone. It is not yet in session, and workmen are still busy about it. You notice a curious thing: the street before the doors has been spread thick with fresh gravel and earth, to hush the grind of passing carriage-wheels, so the men inside may hear one another think. A doorkeeper, glad of an audience, tells you the great ones are only now trickling in: Dr. Franklin is home and ailing; and General Washington himself rode in three days past to a thirteen-gun salute and every church bell in the city, and lodges not among the common delegates but in the financier Robert Morris's fine house, just yonder on Market Street. You go on to Mr. Madison a good deal the wiser.",
+    "choices": [
+      { "label": "Now present yourself to Mr. Madison.", "goto": "a1_madison" }
+    ]
+  },
+
+  "a1_madison": {
+    "art": "quill",
+    "text": "Mrs. Mary House keeps a crowded boarding house at Fifth and Market, and it is here, in a low room walled with books, that you meet Mr. James Madison of Virginia. He is a small man -- a few inches over five feet, no more -- dressed all in black, soft of voice, so that you lean in without meaning to. Two great trunks stand open beneath the window, spilling the volumes Mr. Jefferson shipped him from Paris: histories of the old leagues of the Greeks, the Swiss, the Dutch. He has read every one, and made a study of just where each had failed. He sets down his pen, looks you over the way a prudent man weighs a tool he means to use hard, and waits to hear what you are.",
+    "choices": [
+      {
+        "label": "Tell him plainly: you keep a fair hand and a closed mouth, and ask no questions.",
+        "goto": "a1_madison_trust",
+        "effect": { "vars": { "standing": { "inc": 1 } } }
+      },
+      {
+        "label": "Ask him plainly what a Convention of the states can really hope to do.",
+        "goto": "a1_madison_answer",
+        "effect": { "vars": { "insight": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a1_madison_trust": {
+    "art": "quill",
+    "text": "Something in him eases; it is plainly the answer he hoped for. 'A closed mouth,' he says, 'is the whole of it. You will hear things in my company that could set this city -- set the country -- by the ears, and the surest way to sink us is to let them out half-formed.' He tells you, low, what worries him most: not the arguments to come, but that they must be had behind a shut door, for men will say in a closed room what they could never unsay in a newspaper, and will bend where they could never be seen to bend. 'We are going to quarrel,' he says, almost fondly. 'It is vital that no soul beyond these walls ever learns how badly.'",
+    "choices": [
+      { "label": "Give him your word.", "goto": "a1_duties" }
+    ]
+  },
+
+  "a1_madison_answer": {
+    "art": "quill",
+    "text": "He does not smile, but he warms to the question; it is his subject. 'Do?' he says. 'It must save the Union, or own that there is none.' Quietly, precisely, he lays it before you: the Confederation is dying on its feet. Congress cannot lay a tax, cannot make the states honor its treaties, cannot raise a dollar or a soldier but by begging. The states quarrel over their borders and their rivers like so many little foreign powers. Only last winter, farmers in Massachusetts rose in arms -- Shays and his men -- and the government could scarcely rouse itself to put them down. 'We were sent to patch the old frame,' he says. 'Some of us mean to arrive with a new one.'",
+    "choices": [
+      { "label": "So it is to be more than a mending.", "goto": "a1_duties" }
+    ]
+  },
+
+  "a1_duties": {
+    "art": "quill",
+    "text": "Whatever you are to him, he means to use you. Your duties, he says, are three: to fetch and carry and hold your tongue; to run his letters under seal; and, each evening, to help him set down what was said that day. For he means to keep a record no other man in that hall will keep. 'The rest will forget,' he says, 'or they will remember to suit themselves. I intend that there be one true account of this summer, and that it be mine.' He presses a clean copybook into your hands -- stiff, unmarked, smelling of the binder's glue. 'Guard it,' he says, 'as you would your own name.'",
+    "choices": [
+      {
+        "label": "Take the copybook, and begin.",
+        "goto": "a1_first_day",
+        "effect": { "items": { "add": ["copybook"] } }
+      }
+    ]
+  },
+
+  "a1_first_day": {
+    "art": "statehouse",
+    "text": "On the twenty-fifth of May the states at last have their quorum -- seven of them, enough to begin -- and the delegates walk up to the State House through the hushed, gravel-strewn street. The first business is a chair. Mr. Robert Morris of Pennsylvania rises and, for his delegation, names General Washington to preside; Mr. Rutledge of South Carolina seconds it; and no other name is so much as breathed. The vote is silent and unanimous. The tall Virginian is led to a raised seat at the head of the room, and you understand, watching the others watch him, that half the country's willingness to trust this secret gathering rests on the plain fact that he has agreed to sit inside it.",
+    "choices": [
+      { "label": "Follow Mr. Madison to his place near the front.", "goto": "a1_secrecy" }
+    ]
+  },
+
+  "a1_secrecy": {
+    "art": "assembly",
+    "text": "The room is closed. That is the first thing they resolve and the thing they hold to hardest: nothing spoken within these walls is to be printed, published, or breathed to any soul outside. Sentries take the doors. The windows are shut fast against listeners -- and so, through the whole broiling summer to come, the air in here will hang thick as wet wool. Mr. Madison takes a seat at the very front, close beneath the President's chair, where not a word can slip past him; and behind him, on a low stool, is a place for you -- a place, if you are honest, that no mere clerk has the least right to hold. Before he lets you keep it he makes you swear his own plain oath: what you witness here, you carry to no one. You swear it. Carved into the crest of Washington's chair above you, half in shadow, is the gilded disc of a half-risen sun.",
+    "choices": [
+      { "label": "Settle onto the stool. Whatever happens here, you will see it.", "goto": "a1_oath_test" }
+    ]
+  },
+
+  "a1_oath_test": {
+    "art": "tavern",
+    "text": "Your oath is tested the very first night. The Indian Queen on Fourth Street is loud with delegates and the men who feed upon delegates, and one of the latter finds you: a lean, easy fellow named Pryor, who sets type for one of the Market Street sheets and has bought you a Madeira before you can decently refuse it. 'They've shut the doors up tight as a drum,' he says, friendly as you please, 'and a shut door is money to my trade. Only the shape of it, friend -- are they patching the old Articles, or raising something wholly new? One word, and this wine's the least of what I'll stand you.'",
+    "choices": [
+      {
+        "label": "'They meet, they talk. That is the whole of what I know.' Give him nothing.",
+        "goto": "a1_kept",
+        "effect": { "vars": { "standing": { "inc": 1 } } }
+      },
+      {
+        "label": "Say little, and gently turn him -- let Pryor do the talking instead.",
+        "goto": "a1_kept_worked",
+        "effect": { "vars": { "insight": { "inc": 1 } } }
+      },
+      {
+        "label": "Let slip that they mean to begin the whole thing anew. Where's the harm in a shape?",
+        "goto": "a1_slipped",
+        "effect": { "flags": { "broke_oath": true } }
+      }
+    ]
+  },
+
+  "a1_kept": {
+    "art": "tavern",
+    "text": "You keep the door shut as surely as the sentries do, and Pryor, good-natured, shrugs and drifts off to try a softer mark; there are always softer marks. When you tell Mr. Madison of it next morning -- and you do tell him -- something in his careful face eases. 'Good,' is all he says at first. Then: 'Mark his face. He will try you again, and cleverer men than he will try you after. The whole enterprise hangs upon that silence.'",
+    "choices": [
+      {
+        "label": "Return with him to the hall.",
+        "goto": "a1_va_plan",
+        "effect": { "vars": { "standing": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a1_kept_worked": {
+    "art": "tavern",
+    "text": "You give Pryor nothing, but you let him run, and a talking man tells you more than he learns. By the second glass you have the lay of it: the papers know nothing and print it anyway. One sheet has the delegates restoring a monarchy and sending to Europe for a king; another has them carving the country into three. 'Folk believe whatever fills the silence,' Pryor says cheerfully -- and of a sudden you understand exactly why Madison guards that silence as he does. When you tell him of it in the morning, he nods slowly. 'So the lies are already loose,' he says. 'Then we had best be quick, and we had best be right.'",
+    "choices": [
+      {
+        "label": "Return with him to the hall.",
+        "goto": "a1_va_plan",
+        "effect": { "vars": { "insight": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a1_slipped": {
+    "art": "street",
+    "text": "It is such a small thing -- the shape of it only, no names, no words -- and it is out of your mouth before you have quite decided to say it. By week's end a Philadelphia sheet carries a knowing little paragraph: that the grandees shut in the State House mean not to mend the old government but to raise a wholly new one in its place. It names no one. It scarcely matters. But Mr. Madison reads it at breakfast, sets the paper down very quietly, and looks at you a long moment without a word. He does not dismiss you. Somehow that is worse than if he had. 'Now they are watching us,' he says at last. 'See that they learn nothing further.'",
+    "choices": [
+      { "label": "Return to the hall, and be twice as careful now.", "goto": "a1_va_plan" }
+    ]
+  },
+
+  "a1_va_plan": {
+    "art": "assembly",
+    "text": "On the twenty-ninth of May, Governor Edmund Randolph of Virginia rises -- tall, handsome, sure of his fine voice -- and lays fifteen resolutions before the Convention. A national government of three branches. A legislature of two houses, its seats apportioned to the size of each state. A national executive; a national judiciary answerable to no single state. It is nothing less than a new frame of government to stand where the old one stood, and every man present knows it. What no man says aloud is that the plan is not Randolph's at all: it is Mr. Madison's, drawn from those trunks of books and argued into shape across a winter -- and it is the Governor's handsome voice, not its author's soft one, that carries it into the world. As the room takes it in, you have a moment to watch. Where do you look?",
+    "choices": [
+      {
+        "label": "To the men from the small states -- Paterson, Lansing -- as it dawns on them.",
+        "goto": "a1_va_small",
+        "effect": { "vars": { "insight": { "inc": 1 } } }
+      },
+      {
+        "label": "To Randolph himself, speaking another man's revolution in his own mouth.",
+        "goto": "a1_va_randolph",
+        "effect": { "vars": { "insight": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a1_va_small": {
+    "art": "assembly",
+    "text": "You watch the small-state men, and you see the plan land on them like a dropped stone. Seats by size: it means Virginia and Pennsylvania and Massachusetts, the great populous states, may simply outvote all the rest whenever it pleases them. William Paterson of New Jersey -- a short, precise man -- has gone very still, and is already writing something of his own. Mr. Lansing of New York mutters behind his hand to his neighbor. You have just watched, though you cannot yet know it, the fault line along which this whole summer will crack. These men will never swallow this. Not in June, not in July, not ever -- unless they are somehow made to.",
+    "choices": [
+      { "label": "File it away, and follow Madison home to the copying.", "goto": "a1_first_copy" }
+    ]
+  },
+
+  "a1_va_randolph": {
+    "art": "assembly",
+    "text": "You watch Randolph, and there is something in it you cannot quite name. He reads the resolutions grandly, and the room hangs upon him, and yet -- once or twice -- his voice seems to lean back from his own words, the way a man leans back from a fire grown too hot. It is a bold thing he does, and boldly done. But it is not, in the end, his boldness; it is Madison's, borrowed for the hour. You will remember this small unease of his in September, on the last day of all, when the Governor who opened the whole enterprise refuses, at the very last, to set his name to what it has become. For now, he reads on.",
+    "choices": [
+      { "label": "File it away, and follow Madison home to the copying.", "goto": "a1_first_copy" }
+    ]
+  },
+
+  "a1_first_copy": {
+    "art": "candle",
+    "text": "Madison's room is too cramped to hold a second bed, and by one tallow candle it seems smaller still. He works his shorthand into longhand while the day is fresh in him, murmuring the speeches back under his breath as he writes, and you copy fair behind him. When he reaches Randolph's opening he pauses. Where the Governor in plain fact said the old Articles were 'totally inadequate,' Madison's pen sets down that he 'candidly confessed they were not adequate to the exigencies of the crisis.' Gentler. Tidier. Nearer to what a wise man ought to have said than to what this man did say. His eyes flick up and catch you watching his hand upon the page.",
+    "choices": [
+      {
+        "label": "Say nothing. It is his record, and his to keep as he sees fit.",
+        "goto": "a1_copy_silent",
+        "effect": { "vars": { "standing": { "inc": 1 } } }
+      },
+      {
+        "label": "Ask him, quietly, whether that is truly the thing the Governor said.",
+        "goto": "a1_copy_question",
+        "effect": { "vars": { "insight": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a1_copy_silent": {
+    "art": "candle",
+    "text": "He holds your eye a moment, then returns to the page, and the small correction stands. You bend again to your fair copy, and something has quietly shifted in the work: you understand now that the copybook in your hands is not a mirror but a hand -- his hand -- and that every night this summer you will help him decide, sentence by sentence, what the men in that room will be remembered as having meant. It is a strange weight to hold. He does not speak of it, and neither do you. But you both know, now, that you know.",
+    "choices": [
+      { "label": "Close the book on the day.", "goto": "a1_actbreak" }
+    ]
+  },
+
+  "a1_copy_question": {
+    "art": "candle",
+    "text": "He does not take offense; if anything he seems pleased to be asked. 'It is what he meant,' Madison says. 'A record is not a parrot. Set down every stammer and misfire, and posterity reads noise and calls it history. I give them the sense of the man -- the argument he would own in a calmer hour.' He says it gently, reasonably, and it is hard to name where he is wrong. And yet you notice he does not ask himself whose calmer hour, nor who shall judge what a man would own. 'You will help me,' he says, 'to keep it fair.' And you wonder, bending back to the page, what the two of you will do on the day the truth and the fair account turn out not to be the same thing.",
+    "choices": [
+      { "label": "Close the book on the day.", "goto": "a1_actbreak" }
+    ]
+  },
+
+  "a1_actbreak": {
+    "art": "quill",
+    "text": "The candle gutters low. Out in the dark the last delegates are still arriving -- old Franklin borne through the streets in his glass-windowed chair, Colonel Hamilton down from New York, the small-state men gathering their nerve in the taverns. Tomorrow the plan will be taken up and torn at line by line, and the long, hot, secret war over what America is to be will begin in earnest. You close the copybook on the summer's first fair page, and blow out the light.",
+    "choices": [
+      { "label": "Sleep. June, and the fighting, come at dawn.", "goto": "a2_heat" }
+    ]
+  }
+}

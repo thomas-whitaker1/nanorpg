@@ -1,0 +1,13 @@
+{
+  "title": "The Olive Crown",
+  "start": "p00_intro",
+  "addons": [
+    "undo",
+    "locked",
+    {
+      "name": "status",
+      "vars": ["arete", "vigor", "charis", "silver"],
+      "items": true
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "a4_d1": {
+    "text": "The oath sworn, the first day of the festival opens under a blazing sky. This is not yet your day -- the men's events lie ahead -- but the sanctuary is already a sea of noise and colour: heralds crying announcements, vendors hawking under awnings, embassies from distant cities parading their finery, seers bent over steaming entrails at a dozen altars. The five days of the Games have begun.",
+    "choices": [
+      { "label": "Make your way through the crowds.", "goto": "a4_d1_eligibility" }
+    ]
+  },
+
+  "a4_d1_eligibility": {
+    "art": "column",
+    "text": "Before any man competes, the Hellanodikai go through the rolls one final time, sorting men from boys by sight and judgement -- guess wrong, and a beardless youth might find himself flung in among grown men, or a grown man cheated of his proper class. They confirm your name, your city, your event, and your standing. A judge marks you down and waves you on. It is real now. You will compete.",
+    "choices": [
+      { "label": "Move on into the sanctuary.", "goto": "a4_d1_boys" }
+    ]
+  },
+
+  "a4_d1_boys": {
+    "art": "stadion",
+    "text": "The first day of contests belongs to the boys -- the under-eighteens, running and wrestling and boxing before the same vast roaring crowd, watched by their white-knuckled fathers. You find a place along the track and watch a slight boy from Sparta take the boys' stadion by a single stride, then weep openly for joy as the judges call his name. Tomorrow, and the days after, it will be the men. It will be you.",
+    "choices": [
+      { "label": "Slip away to make your offerings before evening.", "goto": "a4_d1_offerings" }
+    ]
+  },
+
+  "a4_d1_offerings": {
+    "art": "altar",
+    "text": "As the boys' contests wind down, the athletes drift to the altars to make their private sacrifices and vows -- a ram, a cockerel, a measure of barley, whatever a man can spare, laid before Zeus or Herakles or Nike for victory in the days to come. The priests move through the rising smoke. Your own purse hangs heavy at your side. How much will you give?",
+    "choices": [
+      {
+        "label": "Offer generously -- spare no expense before the god.",
+        "goto": "a4_d2_dawn",
+        "if": { "vars": { "silver": { "gte": 2 } } },
+        "effect": { "vars": { "silver": { "inc": -2 }, "charis": { "inc": 2 } } },
+        "locked": "Offer generously -- but your purse cannot bear it."
+      },
+      {
+        "label": "Lay a modest barley-cake, a short prayer, and keep your coin.",
+        "goto": "a4_d2_dawn"
+      }
+    ]
+  }
+}

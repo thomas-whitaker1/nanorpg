@@ -1,0 +1,98 @@
+{
+  "a4_d3_dawn": {
+    "text": "The third day is the very heart of the festival, the day of the full moon and the great sacrifice. At dawn a vast procession winds through the Altis -- the Hellanodikai in their purple, the priests, the embassies of a hundred cities, a hundred oxen garlanded and lowing, and behind them all the athletes. The whole Greek world, it seems, has gathered in this one place to honour Zeus. Today, too, the men's foot-races are run.",
+    "choices": [
+      { "label": "Join the great procession.", "goto": "a4_d3_hecatomb" }
+    ]
+  },
+
+  "a4_d3_hecatomb": {
+    "art": "altar",
+    "text": "At the great altar of Zeus -- a vast grey mound raised over centuries from the ash of a thousand thousand sacrifices -- the hecatomb is offered: one hundred oxen slain for the god while all Greece looks on and the smoke climbs straight into the summer sky. The thigh-bones burn for Zeus; the meat will feast the multitude tonight. It is the largest single act of worship in the world, and you stand in the very thick of it.",
+    "choices": [
+      {
+        "label": "Take your place among the worshippers with a full heart.",
+        "goto": "a4_d3_route",
+        "effect": { "vars": { "charis": { "inc": 1 } } }
+      },
+      {
+        "label": "Hang back at the edge, your mind already on the race.",
+        "goto": "a4_d3_route"
+      }
+    ]
+  },
+
+  "a4_d3_route": {
+    "text": "The smoke still rising, the day turns to the running-track and the men's stadion -- the oldest and most glorious contest of the Games, the race that gives each Olympiad its very name. If you are a runner, your hour has come at last.",
+    "choices": [
+      {
+        "label": "Strip and oil for the stadion.",
+        "goto": "a4_sprint_lineup",
+        "if": { "all": ["ev_sprint"] }
+      },
+      {
+        "label": "Take a place along the track to watch the great race.",
+        "goto": "a4_d3_spectate",
+        "if": { "none": ["ev_sprint"] }
+      }
+    ]
+  },
+
+  "a4_d3_spectate": {
+    "art": "stadion",
+    "text": "You find a place on the bank as the runners are called. Among them, unmistakable, is Exainetos of Akragas, the Sicilian -- loose, easy, and quietly certain of himself. The rope drops, the stadium erupts, and in a handful of furious heartbeats it is done: the Sicilian first by a clear stride, to a roar you feel in your own chest. You came to fight a different contest than this one; but you have seen the best in the world run, and you will not soon forget it.",
+    "choices": [
+      { "label": "Carry the day's wonder on into the night.", "goto": "a4_d4_dawn" }
+    ]
+  },
+
+  "a4_sprint_lineup": {
+    "art": "stadion",
+    "text": "They call the men's stadion, and you walk out onto the raked sand of the most famous running-ground on earth. You set your toes in the grooves of the stone sill, the balbis, among the fastest men alive -- and there, two places down, stands Exainetos of Akragas himself. Behind the line the rhabdouchoi, the whip-bearers, pace and watch; a false start earns the lash and worse. Forty thousand throats fall silent. Every nerve in your body is screaming at once.",
+    "choices": [
+      {
+        "label": "Hold, coiled and dead still, and wait for the signal.",
+        "goto": "a4_sprint_race"
+      },
+      {
+        "label": "Lean into it early and try to steal a flyer.",
+        "goto": "a4_sprint_race",
+        "if": { "vars": { "vigor": { "gte": 4 } } },
+        "effect": { "vars": { "arete": { "inc": 1 } } }
+      },
+      {
+        "label": "Lean into it early and try to steal a flyer.",
+        "goto": "end_disqualified",
+        "if": { "vars": { "vigor": { "lt": 4 } } }
+      }
+    ]
+  },
+
+  "a4_sprint_race": {
+    "art": "stadion",
+    "text": "The signal -- and the world narrows to a roaring tunnel of sand and sky. You drive off the line, arms tearing the air, the Sicilian a flicker of motion at the very edge of sight. Two hundred paces. No thought now, no fear, only the line and your screaming legs and the dwindling, unbearable distance to glory.",
+    "choices": [
+      {
+        "label": "Hurl yourself at the line -- and feel the months of iron pay off.",
+        "goto": "a4_d4_dawn",
+        "if": { "vars": { "vigor": { "gte": 5 } } },
+        "effect": {
+          "flags": { "won_event": true },
+          "vars": { "arete": { "inc": 2 } }
+        }
+      },
+      {
+        "label": "Hurl yourself at the line -- and come up a half-stride short of the Sicilian.",
+        "goto": "a4_d4_dawn",
+        "if": { "vars": { "vigor": { "lt": 5 } } },
+        "effect": { "vars": { "arete": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "end_disqualified": {
+    "art": "stadion",
+    "text": "You move a single heartbeat before the signal -- and the whole stadium sees it. The rhabdouchoi are on you at once, and the lash falls hot and humiliating across your shoulders before the howling, jeering crowd, and the judges strike your name from the day. It is a hard lesson, and a public one. But the welts heal, and shame fades, and even as you limp from the sand the road to the next Olympiad opens before you. You will come back. You will hold the line. And next time, you will run your race.",
+    "choices": []
+  }
+}

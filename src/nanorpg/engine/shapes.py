@@ -1,0 +1,157 @@
+"""Shape checks for parsed JSON, with author-facing error messages.
+
+Every layer that reads JSON -- the loader, the model parsers, the bundle
+importer, an addon's options, the save file -- has the same job: confirm a value
+that ``json.loads`` typed as ``Any`` is the shape the format promises, and say
+so in a message the person who wrote the file can act on. Only the exception
+type differs (content is a :class:`~nanorpg.engine.models.ContentError`, a save
+is a :class:`~nanorpg.engine.save.SaveError`), so the checks are gathered here
+once and bound to an exception when a module makes its checker.
+
+A string's *characters* are checked here too, not just its type: every string a
+story file carries is eventually printed, so :meth:`ShapeChecker.check_printable`
+holds principle 2's "printable ASCII only" rule and every ``ensure_str`` runs it.
+
+This is the base of the module stack: it imports only stdlib and knows nothing
+about stories, which is why the exception is injected rather than imported.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass
+from typing import Any, Final
+
+__all__ = ["ShapeChecker"]
+
+#: Anything a story (or save) string may not contain: every character outside
+#: printable ASCII, tab and newline excepted. Tab and newline are how art and
+#: prose lay themselves out; everything else is either a terminal escape or
+#: mojibake on a dumb terminal.
+_NOT_PRINTABLE: Final = re.compile(r"[^\x20-\x7e\t\n]")
+
+
+@dataclass(frozen=True)
+class ShapeChecker:
+    """Type checks for raw JSON that raise ``error`` when a value is wrong.
+
+    Each check takes the value and ``what`` it is -- the name the message leads
+    with, e.g. ``"choice 'label'"`` yields ``choice 'label' must be a string``.
+    Inputs are ``Any`` because that is what ``json.loads`` yields.
+    """
+
+    error: type[Exception]
+
+    def ensure_dict(self, value: Any, what: str) -> dict[str, Any]:
+        if not isinstance(value, dict):
+            raise self.error(f"{what} must be an object")
+        return value
+
+    def ensure_str(self, value: Any, what: str) -> str:
+        if not isinstance(value, str):
+            raise self.error(f"{what} must be a string")
+        self.check_printable(value, what)
+        return value
+
+    def ensure_str_list(self, value: Any, what: str) -> tuple[str, ...]:
+        if not isinstance(value, list) or not all(isinstance(x, str) for x in value):
+            raise self.error(f"{what} must be a list of strings")
+        for item in value:
+            self.check_printable(item, what)
+        return tuple(value)
+
+    def ensure_list(self, value: Any, what: str) -> list[Any]:
+        if not isinstance(value, list):
+            raise self.error(f"{what} must be a list")
+        return value
+
+    def ensure_number(self, value: Any, what: str) -> float:
+        # bool is a subclass of int; reject it so `true` is never read as 1.
+        if isinstance(value, bool) or not isinstance(value, int | float):
+            raise self.error(f"{what} must be a number")
+        return value
+
+    def ensure_bool(self, value: Any, what: str) -> bool:
+        if not isinstance(value, bool):
+            raise self.error(f"{what} must be true or false")
+        return value
+
+    def check_printable(self, text: str, what: str) -> None:
+        """Reject anything outside printable ASCII (tab and newline excepted).
+
+        Content is data from a file the player did not write, and every string
+        in it is eventually printed: an escape sequence smuggled into art or
+        prose could wipe or spoof the terminal, and a non-ASCII character shows
+        up as mojibake on a dumb one. So principle 2's "ASCII-only output" is
+        enforced where the string is parsed rather than trusted to the author.
+
+        The offender is named by code point, never quoted -- reproducing it in
+        the message would print the very character being refused.
+        """
+        match = _NOT_PRINTABLE.search(text)
+        if match is None:
+            return
+        code = ord(match.group())
+        if code < 0x80:
+            kind = f"control character (0x{code:02x})"
+        else:
+            kind = f"non-ASCII character (U+{code:04X})"
+        raise self.error(
+            f"{what} contains a {kind} at position {match.start()}; "
+            f"only printable ASCII, tabs and newlines are allowed"
+        )
+
+    def duplicate_key_hook(
+        self, what: str
+    ) -> Callable[[list[tuple[str, Any]]], dict[str, Any]]:
+        """Build a ``json.loads`` ``object_pairs_hook`` that refuses repeated keys.
+
+        ``json.loads`` keeps the *last* of a repeated key and drops the rest, so
+        a scene defined twice in one file -- or a field written twice in one
+        scene -- silently disappears. That is an author typo, the same category
+        :meth:`check_keys` guards, so it is refused where the file is parsed.
+        ``what`` names the file the message leads with.
+        """
+
+        def hook(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+            result: dict[str, Any] = {}
+            for key, value in pairs:
+                if key in result:
+                    # The key is quoted back below, and repr() escapes control
+                    # characters but not non-ASCII ones -- so check it first,
+                    # exactly as check_keys does with an unknown field name.
+                    self.check_printable(key, "duplicate key name")
+                    raise self.error(f"{what}: duplicate key {key!r}")
+                result[key] = value
+            return result
+
+        return hook
+
+    def check_keys(
+        self,
+        d: Mapping[str, Any],
+        allowed: set[str],
+        what: str = "",
+        *,
+        noun: str = "field",
+    ) -> None:
+        """Reject keys outside ``allowed`` -- the author-typo defense.
+
+        ``what`` names the object being checked; omit it where the caller
+        already supplies that context (an addon reading its options, which the
+        registry prefixes with the addon's name). ``noun`` is what the rejected
+        keys are called: an addon has options, content has fields.
+        """
+        extra = sorted(set(d) - allowed)
+        if not extra:
+            return
+        # The message quotes the offending keys back, so they must be printable
+        # before they are interpolated -- an unknown key is author input too.
+        for key in extra:
+            self.check_printable(key, f"unknown {noun} name")
+        names = ", ".join(repr(k) for k in extra)
+        subject = ""
+        if what:
+            subject = f"{what} has "
+        raise self.error(f"{subject}unknown {noun}(s): {names}")

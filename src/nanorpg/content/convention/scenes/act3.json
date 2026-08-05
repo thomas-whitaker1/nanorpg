@@ -1,0 +1,178 @@
+{
+  "a3_tie": {
+    "art": "assembly",
+    "text": "The second of July, and the thing everyone has dreaded arrives. The question is put straight and unavoidable: shall the states have an equal vote in the second branch -- the Senate -- as the small states demand? Your pen hovers as Major Jackson calls the roll of states. Connecticut, aye. New York, aye. New Jersey, aye. Delaware, aye. Maryland, aye. Five. And against: Massachusetts, no. Pennsylvania, no. Virginia, no. North Carolina, no. South Carolina, no. Five. And then Georgia, the last state -- Georgia divides against herself and cannot vote at all. Five to five. A dead tie. The whole summer's quarrel has come to a wall and cannot pass it. Into the appalled silence a motion rises: let a committee be named, one member from every state, to withdraw and hunt for some middle ground the full house cannot find. It is a confession, really -- that the Convention has argued itself to a standstill. Where do you look as it sinks in?",
+    "choices": [
+      {
+        "label": "To the Georgia bench -- one Georgian broke his own state to make this tie.",
+        "goto": "a3_baldwin",
+        "effect": { "vars": { "insight": { "inc": 1 } } }
+      },
+      {
+        "label": "To Mr. Madison, who wants no committee and no compromise at all.",
+        "goto": "a3_madison_resists",
+        "effect": { "vars": { "insight": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a3_baldwin": {
+    "art": "assembly",
+    "text": "You look to the Georgia bench, and you find the tie was no accident of arithmetic but the deliberate act of one man. Mr. Abraham Baldwin -- Georgia's delegate, though Connecticut-born and Yale-schooled, with friends on both sides of the divide -- has voted against the plain interest of his own great-state-leaning delegation and cast his lot with the small states, splitting Georgia's vote and holding the question to a tie. Had he voted as his colleague did, the small states would have lost the Senate outright this day, and no man can say what they would have done then -- walked out, most likely, and taken the Union with them. Instead one thoughtful man, distrusting a clean victory that would leave half the states embittered, chose deadlock over triumph, and so bought the Convention the one thing it needed: a reason to stop, and find another way. You will remember, all your life, that the Union turned once upon a single quiet vote cast against its own side's advantage.",
+    "choices": [
+      { "label": "The committee withdraws over the recess. Follow the real work.", "goto": "a3_committee" }
+    ]
+  },
+
+  "a3_madison_resists": {
+    "art": "assembly",
+    "text": "You look to Mr. Madison, and for once his careful face has slipped. He is against the committee -- against the whole notion of splitting the difference. To him a committee is where clear principles go to be muddied by tired men in a hurry. He has said it plainly on the floor: representation by numbers is simply just, and to give a tiny state an equal voice in the Senate is to let the few govern the many, the very disease the Confederation is dying of. He would sooner grind on, vote after vote, and make the small states yield than buy their names with a bargain he believes wrong in its bones. Watching him, you feel the first edge of a hard truth: your master may be the most right man in the room, and the most certain, and it may not be enough. Sometimes the room does not want the right answer. It wants an answer everyone can live with.",
+    "choices": [
+      { "label": "The committee withdraws over the recess. Follow the real work.", "goto": "a3_committee" }
+    ]
+  },
+
+  "a3_committee": {
+    "art": "garden",
+    "text": "The committee withdraws over the July recess -- one man from every state, the great and the small mixed on purpose -- and the real work of the summer, as ever, happens away from the floor. Dr. Franklin sits among them, and it is the old conciliator who sketches the shape of the escape. Let there be two houses on two principles, he offers, and let each side hold one: the lower house apportioned by the people's numbers, as the great states demand; the upper house equal by states, as the small states will not live without. And -- a sweetener for great-state pride -- let every bill for raising or spending money begin in the popular house alone, where the many keep the majority. It is not logic. It is a trade. Half a loaf pressed into each side's hands, so that neither goes home with nothing. When the committee carries it back to the full house, you can see at a glance which men it will save and which it will wound.",
+    "choices": [
+      { "label": "Follow Mr. Madison home to the candle, and the reckoning.", "goto": "a3_reckoning" },
+      {
+        "label": "Think of the sealed note, and the door you already knew was there.",
+        "goto": "a3_note_recalled",
+        "if": { "all": ["read_note"] }
+      }
+    ]
+  },
+
+  "a3_note_recalled": {
+    "art": "candle",
+    "text": "You sit with it a moment, because you may be the only man in Philadelphia who is not surprised. The house believes the committee has conjured this bargain out of the July air. You know better. You held the thing in your own hand a fortnight ago, warm from your pocket, in your master's own even script: that the small states' fears were not foolish, that some security for them might in the end have to be found, that he wrote not to win a vote but to keep a good man from despairing of the whole. He had already gone half this road by candlelight, in a sealed note to Mr. Dickinson, before ever he swore on the floor that he would not walk it at all. It is not hypocrisy, quite. It is a man arguing with himself in two hands -- the public one unyielding, the private one already feeling along the wall for the door. And you wonder, gathering the papers, whether what saves this summer will be his logic or his second thoughts, and whether he will ever set down in the copybook which of the two it was.",
+    "choices": [
+      { "label": "Follow him home to the candle, and the reckoning.", "goto": "a3_reckoning" }
+    ]
+  },
+
+  "a3_reckoning": {
+    "art": "candle",
+    "text": "Late that night, by the tallow candle, Mr. Madison rehearses his objections to you as much as to himself, his pen idle for once. The committee's bargain, he says, is a surrender dressed as a settlement. Grant the small states an equal Senate and you enshrine the very injustice you came to cure: a man in Delaware will weigh ten times a man in Virginia, and call it the Constitution. He will fight it on the floor to the last, he says, and Wilson with him, and Morris. And yet -- you have watched the room, and you have watched Bedford's face, and you have felt the stone refusal of the small-state men -- and you are not sure your master is right that the fight can still be won. So you turn it over in the dark. Where, in your own heart, do you come down?",
+    "choices": [
+      {
+        "label": "Mr. Madison is right -- an equal Senate is an injustice, and injustice should not be bought.",
+        "goto": "a3_reckon_madison",
+        "effect": { "vars": { "insight": { "inc": 1 }, "favor_large": { "inc": 1 } } }
+      },
+      {
+        "label": "The compromise is the only road -- an imperfect Union beats a just wreckage.",
+        "goto": "a3_reckon_compromise",
+        "effect": { "vars": { "standing": { "inc": 1 }, "favor_small": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a3_reckon_madison": {
+    "art": "candle",
+    "text": "You come down where your master stands, and the principle is a clean cold thing to hold. A government meant to act upon people, not states, ought to be built upon people; to seat the states as equals in the Senate is to pretend that Delaware and Virginia are the same creature, which they are not, and to let a minority of the nation's people command a majority of its votes. That is not a republic; it is the old Confederation's disease carried into the new frame. Madison sees that you have followed him, and something in him is glad of the company, for he is lonelier in his rightness than he lets the room see. 'They will call it moderation,' he says, low. 'Splitting a difference is not the same as finding the truth. But I begin to fear' -- and here he stops, and does not finish, and bends back to the page. You understand: he knows he may lose, and he means to lose fighting.",
+    "choices": [
+      { "label": "The sixteenth of July comes. The vote that makes or breaks it all.", "goto": "a3_vote" }
+    ]
+  },
+
+  "a3_reckon_compromise": {
+    "art": "candle",
+    "text": "You cannot follow him all the way, and admitting it even in your own mind feels like a small disloyalty. But you have seen what he will not let himself see: that the small states are not bluffing, that they hold the power to refuse, and that a perfect plan no one will sign is worth exactly nothing. Better a Senate unjust in theory than a Union dead in fact. Better each side robbed of half its victory than the whole enterprise broken on the rock of being right. Sherman has known it for weeks; Franklin has known it a lifetime; even Madison, you suspect, knows it in the part of him that reasons past his pride. The genius of the thing is not that it is fair. It is that every man can live with it. And a country, you are beginning to think, is not built of the truest arguments but of the ones men will consent to share a roof beneath.",
+    "choices": [
+      { "label": "The sixteenth of July comes. The vote that makes or breaks it all.", "goto": "a3_vote" }
+    ]
+  },
+
+  "a3_vote": {
+    "art": "assembly",
+    "text": "The sixteenth of July. The committee's whole bargain comes to the floor for the vote that will make or break the Convention, and the shut room is so still you can hear the flies. Major Jackson calls the states, and you write each answer as it falls, your own hand not quite steady. Connecticut, aye. New Jersey, aye. Delaware, aye. Maryland, aye. North Carolina -- aye. Five. And against it, your master's own side: Pennsylvania, no. Virginia -- Madison's Virginia -- no. South Carolina, no. Georgia, no. Four. It stands five to four, one state from carrying, and only Massachusetts left to answer. And Massachusetts... divides. Gerry and Strong aye; King and Gorham no. Two against two. The state cannot vote. Five states to four, and the compromise carries -- and the great states, Madison's states, have lost the Senate they were so sure was theirs. It is done. The Union will live, on terms its ablest architect fought to the very last to prevent.",
+    "choices": [
+      { "label": "Watch what the losing does to the man beside you.", "goto": "a3_defeat" }
+    ]
+  },
+
+  "a3_defeat": {
+    "art": "assembly",
+    "text": "For a moment no one moves. Then the room lets out its breath all at once, and you understand that most of the men in it are not triumphant but merely emptied, the way survivors are. The small-state men do not gloat; they look like people who have been spared. Beside you Mr. Madison sits with his eyes on the middle distance, his pen laid down, his face gone smooth and shut in the way you have learned means he is furthest from calm. His plan -- his winter of books, his proportional principle, the frame he taught Randolph to speak into the world -- has been amended into something he did not want and cannot undo. He gathers himself with an effort you feel more than see. 'Copy the vote exactly,' he says to you, very quietly. 'Every state. I will want to remember precisely how it was lost.' You cannot yet tell whether that is the discipline of a great man, or the grudge of a beaten one, or whether, in him, they are the same thing.",
+    "choices": [
+      { "label": "Next morning, the beaten great-state men gather apart.", "goto": "a3_caucus" }
+    ]
+  },
+
+  "a3_caucus": {
+    "art": "candle",
+    "text": "The next morning, before the house sits, the beaten great-state men gather apart -- in a private room, low-voiced, the way conspirators or mourners gather. You are let in to fetch and carry and hold your tongue, and so you witness the Convention's quietest hour. The question among them is stark: do they accept a compromise they believe is wrong, or refuse it -- resist, obstruct, break up the Convention and try again on better ground? Some of the hotter heads are for defiance. Madison listens more than he speaks. There is no bloc, no plan, no agreement on any course of resistance -- and you begin to grasp that their inability to agree is itself the answer. A defeated majority that cannot decide how to fight has, in fact, already submitted. Where do you stand in that room?",
+    "choices": [
+      {
+        "label": "With the men who would resist -- the principle is worth one more fight.",
+        "goto": "a3_caucus_resist",
+        "effect": { "vars": { "insight": { "inc": 1 }, "favor_large": { "inc": 1 } } }
+      },
+      {
+        "label": "With the sense that it is over -- there is nowhere left for them to go.",
+        "goto": "a3_caucus_accept",
+        "effect": { "vars": { "insight": { "inc": 1 }, "favor_small": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a3_caucus_resist": {
+    "art": "candle",
+    "text": "You side with the defiant, and for an hour it feels the nobler thing. Let them stand on the principle; let them make the small states feel the great ones' anger; let them threaten, as Bedford threatened, to walk. But you watch the argument go around the room and come back with nothing in its hands, and the hollowness of it dawns on you. Resist how? Walk out to where? The great states can no more make a Union without the small than the small can without the great -- that was always the trap, and it runs both ways. To break up the Convention now is to hand the country back to the dying Confederation and the Pryors of the world, the wild rumors, the creeping certainty that the grandees failed. The men who would fight cannot say what victory would even look like. By the time the house is called to order the defiance has leaked away on its own, unspent, and the compromise stands because nothing was done to unseat it.",
+    "choices": [
+      { "label": "That night, the copybook waits -- and the day in it is his defeat.", "goto": "a3_record" }
+    ]
+  },
+
+  "a3_caucus_accept": {
+    "art": "candle",
+    "text": "You feel it before the others will say it: this is over, and the only question left is how they will carry the losing. There is nowhere to walk to. A great-state Union without the small states is no Union, and a second convention would only reconvene the same quarrel with less trust and less time. Madison, when at last he speaks, does not pretend the compromise is good; he says only that they must now make the rest of the government as strong and as sound as this flawed frame will bear -- that a man who has lost the shape of the house may still fight for its foundations. It is not surrender so much as the turning of a defeated army to the defense of what is left. You watch the fight go out of the room and something steadier take its place, and you understand that this, too, is what founding a country looks like: not the winning of the argument, but the swallowing of the loss and the going on.",
+    "choices": [
+      { "label": "That night, the copybook waits -- and the day in it is his defeat.", "goto": "a3_record" }
+    ]
+  },
+
+  "a3_record": {
+    "art": "candle",
+    "text": "That night the copybook waits, and the day in it is your master's defeat. You watch how he sets it down. He records the vote just as he swore he would, every state in its place, the loss entire and unsoftened -- he will not spare himself that. But when he comes to his own speeches of the last fortnight his pen slows, and here and there it improves them: an argument sharpened past what he truly managed in the sweating room, a retort given the point it lacked on the day, the beaten man on the page a shade wiser and cooler than the beaten man you sat beside. It is not falsehood, exactly. It is a man writing the self he would have been. His eyes lift and find you watching, as they did that first night over Randolph's words, and this time neither of you needs to say a thing. Where the truth and the fair account part, you are learning, they part quietly -- one civil sentence at a time.",
+    "choices": [
+      {
+        "label": "Ask him, as you once did, whether that is quite the thing he said.",
+        "goto": "a3_record_ask",
+        "effect": { "vars": { "insight": { "inc": 1 } } }
+      },
+      {
+        "label": "Say nothing, and copy it fair. You are in it with him now.",
+        "goto": "a3_record_silent",
+        "effect": { "vars": { "standing": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a3_record_ask": {
+    "art": "candle",
+    "text": "You ask him -- softly, as you did over Randolph back in May -- whether the argument on the page is quite the one he made on the floor. He does not bridle. 'Nearer to the one I ought to have made,' he says, 'and will make, when this is printed and the others' scribbles are dust.' For he knows what the rest do not trouble to know: that almost no one else keeps a true daily record, that Major Jackson's official journal holds only motions and tallies, that memory is short and men remember themselves kindly. His Notes, he means, shall be the account that survives -- the last full witness left standing when every man in this room is gone, and so the one that later ages are obliged to believe. 'I do not lie,' he says, and plainly means it. 'I complete.' You bend back to your fair copy with a strange new understanding of the book in your hands. It is not the summer's mirror. It is the summer's memory -- and memory belongs to whoever troubles to write it down.",
+    "choices": [
+      { "label": "Close the book on July.", "goto": "a3_actbreak" }
+    ]
+  },
+
+  "a3_record_silent": {
+    "art": "candle",
+    "text": "You say nothing, and you copy it fair, and somewhere in the copying you cross a line you cannot afterward find again. You are not merely watching Mr. Madison shape the record now; your own hand is laying the improved speeches down in a clean fair copy that will read, to any later eye, as simple truth. You are in it with him. The thought ought to trouble you more than it does; what troubles you instead is how reasonable it feels -- how easily a defeat becomes a dignified stand, how gently the man on the page pulls ahead of the man in the chair. You think of all the days still to come this summer, the uglier business the delegates are only now turning to, the things that will be said in this room that no one will afterward wish remembered as they were said. And you wonder, dipping the pen, what you will do on the day the fair account asks you to bury something worse than a wounded pride.",
+    "choices": [
+      { "label": "Close the book on July.", "goto": "a3_actbreak" }
+    ]
+  },
+
+  "a3_actbreak": {
+    "art": "quill",
+    "text": "The compromise holds. In the days that follow the house even settles the last raw detail -- two senators to a state, each free to vote his own mind -- and the thing that nearly broke the Convention in June has become, by late July, simply the way the government is to be built. The great fight is over, and no one quite won it. Now the delegates turn from the shape of the house to its substance: a small committee is named to take the tangle of resolutions and draft them into a true plan on paper, article by article. When they carry it back in August, the Convention will have to look hard at what, exactly, it is making -- including the parts no man in this room of high principle much wishes to say aloud. You close the book on July. The worst heat of the summer is behind you. The worst of its conscience is still to come.",
+    "choices": [
+      { "label": "August. The committee's draft comes back to the floor. Take it up.", "goto": "a4_draft" }
+    ]
+  }
+}

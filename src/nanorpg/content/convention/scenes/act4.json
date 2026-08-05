@@ -1,0 +1,182 @@
+{
+  "a4_draft": {
+    "art": "quill",
+    "text": "On the sixth of August the Convention meets itself on paper for the first time. All summer the resolutions have been a tangle of votes and amendments in the air; now a committee of five -- Mr. Rutledge of South Carolina in the chair, with Wilson, Randolph, Ellsworth, and Gorham -- has spent the recess turning the tangle into a true draft: a Constitution in articles and sections, printed in a small run and laid on every desk. You watch the delegates read themselves into existence. It opens, 'We the People of the States of New-Hampshire, Massachusetts,' and on down the whole roll of them, each state named in its turn. The thing has a body now, and a shape, and clauses that will bind. Some of the clauses are plain as day. Some are written so as not to be read too closely. Where do your eyes go, that first morning, over the printed sheet?",
+    "choices": [
+      {
+        "label": "To the shape of it -- a whole government, ordered and real, on a folded sheet.",
+        "goto": "a4_shape",
+        "effect": { "vars": { "insight": { "inc": 1 } } }
+      },
+      {
+        "label": "To the clauses written so as not to be read too closely.",
+        "goto": "a4_clauses",
+        "effect": { "vars": { "insight": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a4_shape": {
+    "art": "quill",
+    "text": "You let yourself feel the marvel of it. Three months ago there was a quarrelsome meeting under a rule of secrecy; here on the desk is a government -- a Congress of two houses, an executive, a judiciary, the powers of each set down in numbered sections a plain man could read. Rutledge's committee has given the summer a spine. The printed copies are counted out and counted back in, each one numbered, none to leave the room; a delegate who lost his sheet would answer for it. You notice the preamble names the states one by one, a league of thirteen separate peoples entering into a compact -- We the People of the States of New-Hampshire, Massachusetts, and the rest. It reads as what it is: a treaty among states. You do not yet know that a cleverer pen, next month, will quietly cut that whole list to four words -- and change, with them, what the thing means.",
+    "choices": [
+      { "label": "The quiet clauses will not stay quiet for long. Read on.", "goto": "a4_slavetrade" }
+    ]
+  },
+
+  "a4_clauses": {
+    "art": "quill",
+    "text": "You read the way Mr. Madison taught you to read -- slowly -- and the quiet clauses come up to meet you. One forbids the new Congress ever to lay a tax on exports, a shield for the goods the southern states ship out. Another forbids it to touch 'the migration or importation of such persons as the several States shall think proper to admit.' You read it twice. Such persons. Nowhere on the printed sheet is the plainer word set down; the draft has a careful way of walking around it, the way a man steps around a thing on the floor he would rather not name. 'Other persons,' it says elsewhere, counting them by threes and fifths. You begin to see that the document's silences are as deliberate as its speech -- and that some of the hardest bargaining of the summer has already happened inside the choice of a single word.",
+    "choices": [
+      { "label": "The quiet clause will not stay quiet for long. Read on.", "goto": "a4_slavetrade" }
+    ]
+  },
+
+  "a4_slavetrade": {
+    "art": "assembly",
+    "text": "The quiet clause does not stay quiet. Through the sweltering third week of August the trade in men comes onto the floor in the open, and the courtesy that has held the room all summer thins to nothing. The question is whether the new Congress shall have power to end the importation of slaves, or be forbidden ever to touch it. It divides the room not by large and small now but by North and South -- and deeper than that, by those who would see the trade die and those who will join no Union that threatens it. Men who have deferred to one another for three months speak now with the gloves off. You have your pen and your place at the front, and you can attend, this once, to only one half of the room at a time. Which voices do you follow onto the record?",
+    "choices": [
+      {
+        "label": "The men who rise to end the traffic -- Mason of Virginia, Morris of Pennsylvania.",
+        "goto": "a4_mason",
+        "effect": { "vars": { "insight": { "inc": 1 } } }
+      },
+      {
+        "label": "The men who rise to protect it -- Rutledge and the Pinckneys of the far South.",
+        "goto": "a4_deepsouth",
+        "effect": { "vars": { "insight": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a4_mason": {
+    "art": "assembly",
+    "text": "You follow the men who would end it. Gouverneur Morris, who has spoken more than any man this summer, does not reach for his usual wit: he calls the thing 'a nefarious institution,' and 'the curse of heaven on the States where it prevailed,' and lets the words stand naked in the hot air. Then George Mason of Virginia rises -- sixty-one, grave, the author of his own state's Declaration of Rights -- and speaks against what he names 'this infernal traffic.' 'Every master of slaves,' he says, 'is born a petty tyrant. They bring the judgment of heaven on a country.' The room is very still. You write it down word for word. And as you write, you set beside it in your mind the one fact the speech does not mention: that Mr. Mason of Gunston Hall holds some hundreds of the people he is speaking of, and will hold them still when he rides home. You do not know what to make of that. You only know that it is true, and that both things are true at once, and you write on.",
+    "choices": [
+      { "label": "The worst knots of the summer end in a committee and a trade.", "goto": "a4_bargain" }
+    ]
+  },
+
+  "a4_deepsouth": {
+    "art": "assembly",
+    "text": "You follow the men who would keep it, and they do not trouble to dress the thing in conscience. Mr. Rutledge of South Carolina, sharp and cold, brushes the whole moral question off the floor: 'Religion and humanity,' he says, 'have nothing to do with this question. Interest alone is the governing principle with nations.' The true point, he tells them, is whether the southern states are to be members of this Union or not -- and they will not be, if the trade is touched. General Charles Cotesworth Pinckney is blunter still: South Carolina and Georgia cannot do without slaves; the more slaves, the more rice and indigo, the more shipping, the more revenue for the common treasury -- take away the trade and you take away the states. It is not an argument about right. It is a plain accounting of what each side has to sell, laid on the table without shame. You write that down too, exactly as it is said. It costs you something to keep your hand level.",
+    "choices": [
+      { "label": "The worst knots of the summer end in a committee and a trade.", "goto": "a4_bargain" }
+    ]
+  },
+
+  "a4_bargain": {
+    "art": "assembly",
+    "text": "It ends, as the summer's worst knots all end, in a committee and a trade. The bargain, when it comes back, is this: the Congress shall not be permitted to forbid the importation of such persons before the year 1808 -- twenty years and a little more -- and may lay a tax of no more than ten dollars upon each one brought in. In return, the northern states give up their demand that laws touching navigation and commerce pass only by a two-thirds vote of Congress; a plain majority shall do. New England wins the freedom to make the shipping laws its merchants want. The far South wins twenty years of the trade untouched. The one thing is paid for with the other, across the same table, in the same afternoon -- ships for men, men for ships. Mr. Sherman and Mr. Ellsworth of Connecticut, who like the trade no better than Mason does, vote the deal through all the same; better a Union with the stain in it, they judge, than no Union at all. The clause goes into the draft. The room moves on to the next article.",
+    "choices": [
+      { "label": "That night the Indian Queen is loud with the men who made the deal.", "goto": "a4_afterhours" }
+    ]
+  },
+
+  "a4_afterhours": {
+    "art": "tavern",
+    "text": "That night the Indian Queen is loud, and the two halves of the afternoon's bargain drink at separate tables, as they have all summer. The secrecy oath holds their tongues on the particulars, but a clerk with an ear can read the mood of a room, and the mood tonight is the strange ease of men who have made a hard deal and mean not to lose any sleep over it. You have an hour before Mr. Madison wants you at the copying. Where do you spend it?",
+    "choices": [
+      {
+        "label": "Among the New England men, pleased with their navigation win.",
+        "goto": "a4_after_north",
+        "effect": { "vars": { "insight": { "inc": 1 } } }
+      },
+      {
+        "label": "Near the Carolina men, who got exactly what they came for.",
+        "goto": "a4_after_south",
+        "effect": { "vars": { "insight": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a4_after_north": {
+    "art": "tavern",
+    "text": "You drift near the northern tables, where the talk is of shipping and freight and the laws they may now pass by a plain majority. Most are frankly satisfied; a few are quieter. You hear the Connecticut reasoning again, in cups this time -- that slavery is a dying thing that need not be fought, that it will wither of its own weight as the country fills with free hands. 'Let us not intermeddle,' one of them says, near enough to Mr. Ellsworth's very words on the floor; in time, he supposes, the thing will not be a speck upon the country. A Massachusetts man says little, and drinks more than he talks, and at length offers only that a Union had to be had, and this was the price of it, and he would thank you not to ask him to be glad of the price. You mark the difference between the two kinds of quiet -- the man at ease and the man who is not -- and you keep it to yourself.",
+    "choices": [
+      { "label": "Back through the dark streets to Mr. Madison's candle.", "goto": "a4_madison" }
+    ]
+  },
+
+  "a4_after_south": {
+    "art": "tavern",
+    "text": "You settle near the Carolina men, and find them the easiest company in the house tonight, for they got the whole of what they came for and know it. Twenty years of the trade; their property written safe into the very frame of the government; and not a shilling's worth of conscience spent to buy it. One of them, warm with Madeira, is candid in a way the floor never allows: they would have packed their trunks and broken the Convention, he says, sooner than sign a plan that touched their slaves -- and the northern men knew it, and that knowing was worth more than any speech Mason could make. It was never truly in doubt, he tells you, smiling. The far South held the one card the Union could not do without, and it played it. You think of Mason's 'judgment of heaven' and of this man's easy smile in the one same evening, and you carry both back with you through the dark streets to Mr. Madison's candle.",
+    "choices": [
+      { "label": "You have watched the far South and the far North. Now watch your master.", "goto": "a4_madison" }
+    ]
+  },
+
+  "a4_madison": {
+    "art": "assembly",
+    "text": "You have watched the far South and the far North; now you watch your own master. Through the worst of the slave-trade debate Mr. Madison has been, for the summer's great talker of principle, strikingly sparing of words. He does speak: he objects that twenty years is too long a term, that it will produce all the mischief that can be feared from the trade, and is 'more dishonorable to the American character than to say nothing about it in the Constitution.' He objects, too, that it is wrong to admit into the Constitution the very idea that there can be property in men -- and so the plainer word is kept off the page. But he does not make the ending of the trade a condition of his Union, and he votes for the finished plan with the clause inside it. He is a Virginia master who holds the thing an evil and will not break the country to be rid of it. You could ask him how he keeps those two together. Or you could let him be.",
+    "choices": [
+      {
+        "label": "Ask him, at the candle, how he holds the two together.",
+        "goto": "a4_ask_madison",
+        "effect": { "vars": { "insight": { "inc": 1 } } }
+      },
+      {
+        "label": "Let him be. Some questions a clerk has no business putting.",
+        "goto": "a4_watch_madison",
+        "effect": { "vars": { "standing": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a4_ask_madison": {
+    "art": "candle",
+    "text": "You ask him -- carefully -- how a man may call a thing an evil and still write it a twenty-year lease. He is quiet a long moment, and does not pretend the question is unfair. The Union, he says at last, is the one thing that makes any remedy possible at all; break it over this and you free not a single soul, you only loose thirteen quarreling states upon one another, slavery and all, with no common power that could ever reach it. Hold the Union, and time and the spread of free labor may yet do what the Convention dares not. He believes it; you can hear that he believes it. And yet you notice he does not quite meet your eye as he says it, and that he -- who forgets nothing -- does not care to dwell on the arithmetic of twenty years, nor on how many will be carried across the water in them while the wiser times are waited for. 'It is the best that could be had,' he says, 'and it is not good.' Then he takes up his pen, for there is the day to be set down.",
+    "choices": [
+      { "label": "And the day to be set down is the ugliest the copybook has held.", "goto": "a4_record" }
+    ]
+  },
+
+  "a4_watch_madison": {
+    "art": "candle",
+    "text": "You let him be. He is your master and not your penitent, and there are questions a clerk keeps behind his teeth. So you only watch. You watch him vote for the plan with the clause inside it; watch him gather the day's debate into his neat hand each night; watch a man who has written more sharply against the injustice of slavery, in his own private papers, than half the men who spoke today, and who will nonetheless carry his own household of the enslaved back to Montpelier when the summer ends. You draw no conclusion aloud, because it is not your place to, and because you find you have not settled on one yourself. You have only the things you have seen, set side by side, refusing to resolve into a verdict. Perhaps that is the truest record one man can keep of another: not the judgment, but the facts that will not lie down together. You bend to the copying.",
+    "choices": [
+      { "label": "And the day to be set down is the ugliest the copybook has held.", "goto": "a4_record" }
+    ]
+  },
+
+  "a4_record": {
+    "art": "candle",
+    "text": "The day to set down is the ugliest the copybook has yet held, and you watch Mr. Madison decide how it shall be remembered. The Deep South's naked words he takes down faithfully -- Rutledge's 'interest alone' and all; he will not spare those gentlemen the record of what they said. But when he comes to his own part in the day, his pen does what you have watched it do before, only further. On the page his few objections grow into a fuller, firmer stand against the trade than the sparing words he truly spoke in the sweltering room; the Madison of the record rises against the stain more squarely than the Madison who sat, mostly silent, and let the bargain pass. He does not order you to alter your fair copy. He only sets his own version down, and waits -- the way he waited that first night over Randolph's words -- to see what you will write beneath it. This once, what the summer will be remembered as having been is, for a moment, in your hand and not his.",
+    "choices": [
+      {
+        "label": "Keep the record true -- his real silence, and the vote he cast, exactly as they were.",
+        "goto": "a4_record_honest",
+        "effect": { "vars": { "standing": { "inc": 1 } }, "flags": { "honest_record": true } }
+      },
+      {
+        "label": "Copy it as he wishes it -- let the fuller, firmer Madison be the one that lasts.",
+        "goto": "a4_record_soften",
+        "effect": { "vars": { "insight": { "inc": 1 } }, "flags": { "softened_record": true } }
+      }
+    ]
+  },
+
+  "a4_record_honest": {
+    "art": "candle",
+    "text": "You keep it true. In your fair copy you set down what was actually said and done: the objections Mr. Madison did make, no larger than he made them, and then the plain fact of the vote -- that the men who called the trade a curse and an infernal traffic, Mason and Morris and your master among them, spoke their piece and then voted the Union through with the clause inside it. You do not sharpen it and you do not soften it. When Madison reads your page against his own he is silent a while. Then: 'You have made me smaller than I wrote myself.' 'I have made you as you were, sir,' you answer, before you can weigh whether you dare. He looks at you a long moment -- and does not tell you to change it. Whatever else is true of him, he lets the truer page stand. You do not know if it will ever be read. But it is there, in a plain hand, waiting: what the great men did on the day they chose the Union over the thing they knew was wrong.",
+    "choices": [
+      { "label": "Close the book on the worst day of the summer.", "goto": "a4_actbreak" }
+    ]
+  },
+
+  "a4_record_soften": {
+    "art": "candle",
+    "text": "You copy it as he wishes it. Beneath his improved speeches you lay your clean fair hand, and the Madison who rises from the finished page is the one he means posterity to meet: clear-eyed, firm against the traffic, a conscience in a room of interest -- rather than the tired, careful man who said his little and let the bargain pass. It is not a lie, quite. Every word on the page was, in some softened sense, his. It is only that the page is kinder to him than the afternoon was, and that yours is the hand that made it so. He reads it, and something in his face eases, and he says, 'Good' -- the same word he gave you for a kept oath, a lifetime ago in May. You understand the whole of your trade now. It is not the keeping of what happened. It is the keeping of what will be believed. You close the copybook on the worst day of the summer, and the account that will outlive every man in that room is the one the two of you have agreed to tell.",
+    "choices": [
+      { "label": "Close the book on the worst day of the summer.", "goto": "a4_actbreak" }
+    ]
+  },
+
+  "a4_actbreak": {
+    "art": "quill",
+    "text": "August wears itself out. The draft thickens with detail -- the courts, the money, the long puzzle of how to choose a president that no one can seem to solve -- and the delegates, browned and thinned by the long summer, begin at last to feel the end of it within reach. The great fights are behind them now: the shape settled in July, the stain written into the frame in August, the words all there in Rutledge's plain draft, waiting only to be polished. In September a committee of style will take the whole and make it read as one voice; and then there will be nothing left but to sign it, or to refuse. You close the book on August. Whatever this thing is that they have made -- and you have watched every day of its making, and you are less sure than ever what to call it -- it is very nearly made.",
+    "choices": [
+      { "label": "September. The committee of style takes up the whole. See it through.", "goto": "a5_style" }
+    ]
+  }
+}

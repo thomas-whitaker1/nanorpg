@@ -1,0 +1,120 @@
+{
+  "a2_rivals": {
+    "text": "",
+    "choices": [
+      {
+        "label": "One name galls more than the rest -- go and take the measure of the Tegean who keeps sneering at your little city.",
+        "goto": "rival_meet_elis"
+      }
+    ]
+  },
+
+  "rival_meet_elis": {
+    "art": "palaistra",
+    "text": "His name is Theron, out of Tegea -- and a Tegean, by his own reckoning, has small use for a goatherd from Stymphalos by its bird-haunted lake. He is good, though; you grant him that the moment you see him move, quick and clean and entered, as you are, for your very own contest. The trainers pair the two of you in the day's drill, and from the first grip he works it rough and sly, fouling where the judges' eyes are turned and grinning all the while. 'Run home, little Stymphalian,' he murmurs under his breath, 'before Tegea has to teach you manners.' Two Arcadians on the same patch of Eleian sand -- and already he has made of it a war.",
+    "choices": [
+      {
+        "label": "Answer foul play with clean skill -- drill him fairly into the dust, day after day, until the sneer dies on his face.",
+        "goto": "a2_train_hub",
+        "effect": {
+          "flags": { "rival_respect": true },
+          "vars": { "charis": { "inc": 1 } }
+        }
+      },
+      {
+        "label": "Match his contempt with your own -- best him hard, shame him before the whole ground, and be glad to have made a true enemy.",
+        "goto": "a2_train_hub",
+        "effect": {
+          "flags": { "rival_feud": true },
+          "vars": { "arete": { "inc": 1 } }
+        }
+      }
+    ]
+  },
+
+  "a3_procession": {
+    "text": "",
+    "choices": [
+      {
+        "label": "On the long road south, Theron of Tegea falls into step at your shoulder.",
+        "goto": "rival_road",
+        "if": { "any": ["rival_respect", "rival_feud"] }
+      }
+    ]
+  },
+
+  "rival_road": {
+    "art": "road",
+    "text": "The Sacred Way unrolls for two days between Elis and the sanctuary, thirty-six miles of dust and hymn-singing under a wide white sky, and somewhere in that slow river of pilgrims you and the Tegean come abreast. There is no whip-bearer here now, no trainer, no roaring crowd -- only the road, and the god waiting at the end of it, and the truce of Zeus lying heavy upon every quarrel a man carries toward his holy ground.",
+    "choices": [
+      {
+        "label": "Walk a while in easy talk -- two Arcadians a long way from home -- and wish him well at the line.",
+        "goto": "a3_piera",
+        "if": { "all": ["rival_respect"] },
+        "effect": { "vars": { "charis": { "inc": 1 } } }
+      },
+      {
+        "label": "Let your tongue run ahead of you: swear the crown is yours already, and watch his face close like a shut door.",
+        "goto": "a3_piera",
+        "if": { "all": ["rival_respect"] },
+        "effect": {
+          "flags": { "rival_respect": false, "rival_feud": true },
+          "vars": { "arete": { "inc": 1 } }
+        }
+      },
+      {
+        "label": "Trade a few cold words and let the grudge harden -- you will settle this on the sand, not on the road.",
+        "goto": "a3_piera",
+        "if": { "all": ["rival_feud"] },
+        "effect": { "vars": { "arete": { "inc": 1 } } }
+      },
+      {
+        "label": "Hold out your hand before you reach the god's ground -- no man should carry hate across the truce of Zeus.",
+        "goto": "a3_piera",
+        "if": { "all": ["rival_feud"] },
+        "effect": {
+          "flags": { "rival_feud": false, "rival_respect": true },
+          "vars": { "charis": { "inc": 1 } }
+        }
+      }
+    ]
+  },
+
+  "a4_d5_crowning": {
+    "text": "",
+    "choices": [
+      {
+        "label": "Before the herald draws breath, your eyes find Theron of Tegea across the press of athletes.",
+        "goto": "rival_crowning",
+        "if": { "any": ["rival_respect", "rival_feud"] }
+      }
+    ]
+  },
+
+  "rival_crowning": {
+    "art": "wreath",
+    "text": "The victors of every contest are drawn up before the great temple, and the whole of Greece leans in to hear the names. Across the crush of oiled shoulders you find the Tegean, and he finds you, and for one moment in all that roaring multitude there is no one else in the world -- only the two of you, and everything that has passed between you since the sands of Elis.",
+    "choices": [
+      {
+        "label": "He lifts his hand to you in salute, one Arcadian to another, as the herald draws breath to cry a Stymphalian's name at last.",
+        "goto": "a4_crown_victor",
+        "if": { "all": ["rival_respect", "won_event"] }
+      },
+      {
+        "label": "He shoulders through the press to grip your forearm hard, the grudge long forgotten, honouring the fight you gave whether or not the olive came to you.",
+        "goto": "a4_crown_watch",
+        "if": { "all": ["rival_respect"], "none": ["won_event"] }
+      },
+      {
+        "label": "His face curdles as your name rings out over the Altis; he spits in the dust and turns his back -- and you find you have never in your life so enjoyed a man's hatred.",
+        "goto": "a4_crown_victor",
+        "if": { "all": ["rival_feud", "won_event"] }
+      },
+      {
+        "label": "He bares his teeth in a slow, savage grin at your empty hands, and mouths across all that distance the single word: goatherd.",
+        "goto": "a4_crown_watch",
+        "if": { "all": ["rival_feud"], "none": ["won_event"] }
+      }
+    ]
+  }
+}

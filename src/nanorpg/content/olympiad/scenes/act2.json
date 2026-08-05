@@ -1,0 +1,190 @@
+{
+  "a2_gymnasion": {
+    "art": "palaistra",
+    "text": "The gymnasion of Elis is a riot of oiled limbs and flying sand. Hundreds of athletes from every corner of the Greek world stretch, spar, and sprint beneath the long colonnades, while trainers prowl among them barking corrections. The air is thick with dust, sweat, and the green smell of olive oil. For one month, before any man may so much as set foot in Olympia, this is home.",
+    "choices": [
+      {
+        "label": "Seek out Klereas's cousin among the trainers and present the letter.",
+        "goto": "a2_gymnasion",
+        "if": { "items": ["letter_intro"] },
+        "effect": {
+          "items": { "remove": ["letter_intro"] },
+          "vars": { "charis": { "inc": 1 } }
+        },
+        "once": true
+      },
+      { "label": "Report to the judges for your inspection.", "goto": "a2_judges" }
+    ]
+  },
+
+  "a2_judges": {
+    "art": "column",
+    "text": "Ten judges in robes of deep sea-purple -- the Hellanodikai, the judges of the Greeks -- sit in solemn rank. One by one they question each man: your name, your father's name, your city. They will admit no slave, no foreigner, no man not of pure Greek blood. 'Stymphalos, in Arcadia,' you say, and give your father's name, and the scribe's stylus scratches it into the rolls. You are entered. Now you must prove worthy of the entry.",
+    "choices": [
+      { "label": "Find a patch of sand and begin.", "goto": "a2_mentor" }
+    ]
+  },
+
+  "a2_mentor": {
+    "art": "strigil",
+    "text": "An old man has been watching you from the shade -- bald, bow-legged, with a nose that was broken long ago and a wreath-shaped pallor worn into his white hair. 'You carry yourself well,' he says, 'but you train like a boy who has never lost. I wore the olive once, on this very ground, before your father was born. I could spare you a great deal of pain -- if that pride of yours will let me.'",
+    "choices": [
+      {
+        "label": "'Teach me, old man. I'll listen.'",
+        "goto": "a2_rivals",
+        "effect": { "flags": { "befriended_mentor": true } }
+      },
+      {
+        "label": "'My thanks, but my legs already know their work.'",
+        "goto": "a2_rivals",
+        "effect": { "vars": { "arete": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a2_rivals": {
+    "text": "You take the measure of your rivals over the days that follow, and they are formidable: broad men from Kroton, lean runners out of Sparta, sons of rich houses trailing their own trainers and physicians. And one name is on every tongue -- Exainetos of Akragas, the Sicilian, said to be the swiftest thing on two legs in all the world. Whatever your event, the standard here is merciless. There is nothing for it but to train, and train, and train.",
+    "choices": [
+      { "label": "Throw yourself into the work.", "goto": "a2_train_hub" }
+    ]
+  },
+
+  "a2_train_hub": {
+    "art": "palaistra",
+    "text": "A month is not long. Each dawn the trainers divide the athletes by their events and drive them off to their separate grounds. You go to yours.",
+    "choices": [
+      {
+        "label": "To the running track.",
+        "goto": "a2_train_sprint",
+        "if": { "all": ["ev_sprint"] }
+      },
+      {
+        "label": "To the wrestling-ground.",
+        "goto": "a2_train_combat",
+        "if": { "all": ["ev_combat"] }
+      },
+      {
+        "label": "To the pentathlon pits.",
+        "goto": "a2_train_pentath",
+        "if": { "all": ["ev_pentath"] }
+      }
+    ]
+  },
+
+  "a2_train_sprint": {
+    "art": "stadion",
+    "text": "Day after day you run: short violent bursts off the line until the start lives in your bones, then longer repeats until your legs turn to water and your chest is a single sheet of fire. The sand learns your feet. Your feet learn the sand.",
+    "choices": [
+      {
+        "label": "Run under the old champion's hard, knowing eye.",
+        "goto": "a2_diet",
+        "if": { "all": ["befriended_mentor"] },
+        "effect": { "vars": { "vigor": { "inc": 3 } } }
+      },
+      {
+        "label": "Run alone, and trust your own judgement.",
+        "goto": "a2_diet",
+        "if": { "none": ["befriended_mentor"] },
+        "effect": { "vars": { "vigor": { "inc": 2 } } }
+      }
+    ]
+  },
+
+  "a2_train_combat": {
+    "art": "wrestlers",
+    "text": "Day after day you wrestle: grips and throws and the slow, patient grind of body against body, until your hands are raw and every muscle sings its complaint. You learn that strength is only the beginning, and that the patient man is the dangerous one.",
+    "choices": [
+      {
+        "label": "Drill the holds the old champion drums into you.",
+        "goto": "a2_diet",
+        "if": { "all": ["befriended_mentor"] },
+        "effect": { "vars": { "vigor": { "inc": 3 } } }
+      },
+      {
+        "label": "Take on every comer and learn by your bruises.",
+        "goto": "a2_diet",
+        "if": { "none": ["befriended_mentor"] },
+        "effect": { "vars": { "vigor": { "inc": 2 } } }
+      }
+    ]
+  },
+
+  "a2_train_pentath": {
+    "art": "discus",
+    "text": "Day after day you cycle through all five: the weighted jump, the discus, the javelin, the sprint, the wrestle -- never quite mastering one before the next is upon you. It is the cruelest schooling on the ground, and the most complete.",
+    "choices": [
+      {
+        "label": "Let the old champion shape each of the five.",
+        "goto": "a2_diet",
+        "if": { "all": ["befriended_mentor"] },
+        "effect": { "vars": { "vigor": { "inc": 3 } } }
+      },
+      {
+        "label": "Hammer at all five on your own, from dawn to dusk.",
+        "goto": "a2_diet",
+        "if": { "none": ["befriended_mentor"] },
+        "effect": { "vars": { "vigor": { "inc": 2 } } }
+      }
+    ]
+  },
+
+  "a2_diet": {
+    "art": "amphora",
+    "text": "In the evenings the question is the body's fuel. The great wrestlers eat like Milo of Kroton, who they say once carried a full-grown bull around the stadium and devoured it before nightfall -- meat and barley and clean water, joylessly, by the trainer's rule. But the taverns of Elis are loud and warm, and your purse is your own to spend.",
+    "choices": [
+      {
+        "label": "Keep the athlete's hard diet: meat, barley, water.",
+        "goto": "a2_bribe",
+        "effect": { "vars": { "vigor": { "inc": 1 }, "charis": { "inc": 1 } } }
+      },
+      {
+        "label": "Eat cheap and easy, and pocket the difference.",
+        "goto": "a2_bribe",
+        "effect": { "vars": { "silver": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a2_bribe": {
+    "text": "On the last night before the final trials a smooth man finds you alone in the colonnade, all warm smiles and lowered voice. 'A pity,' he murmurs, 'to leave a crown to mere chance. A little silver in the right palm -- a judge, a rival's cup of wine -- and your road runs very smooth indeed. No one need ever know. Even Zeus, perhaps, looks away for a clever man.'",
+    "choices": [
+      {
+        "label": "'Take your filth elsewhere. I run clean before Zeus.'",
+        "goto": "a2_trial",
+        "effect": { "vars": { "charis": { "inc": 1 } } }
+      },
+      {
+        "label": "Glance about you, and press the silver into his palm.",
+        "goto": "a2_trial",
+        "if": { "vars": { "silver": { "gte": 2 } } },
+        "effect": {
+          "vars": { "silver": { "inc": -2 }, "arete": { "inc": 1 } },
+          "flags": { "took_bribe": true }
+        },
+        "locked": "Take the fixer's offer -- but you haven't the silver to tempt him."
+      }
+    ]
+  },
+
+  "a2_trial": {
+    "art": "column",
+    "text": "At the month's end the Hellanodikai hold their final reckoning. They have watched every athlete sweat through the long weeks, and they will send home any man who would shame the Games with weakness or sloth -- better a small disappointment now than a disgrace before all of Greece. They call your name. You step out onto the sand beneath their cold, measuring stares.",
+    "choices": [
+      {
+        "label": "Stand tall -- the month has made you hard.",
+        "goto": "a3_procession",
+        "if": { "vars": { "vigor": { "gte": 3 } } }
+      },
+      {
+        "label": "Stand, and pray they cannot see how little you have left.",
+        "goto": "end_sent_home",
+        "if": { "vars": { "vigor": { "lt": 3 } } }
+      }
+    ]
+  },
+
+  "end_sent_home": {
+    "art": "road",
+    "text": "The eldest judge is not unkind about it. 'You have the heart, boy,' he says, and there is even warmth in it, 'but not yet the legs. The Games are no place for a man half-ready.' And that is that. You walk the long road home to Stymphalos under a wide and patient sky. The lake is unchanged when you reach it, and the reeds are unchanged; only you are different now -- harder, hungrier, and certain at last of what the crown truly costs. There is another Olympiad in four years. Next time, you will be ready."
+  }
+}

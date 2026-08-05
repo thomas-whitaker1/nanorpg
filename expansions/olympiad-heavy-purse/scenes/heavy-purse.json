@@ -1,0 +1,90 @@
+{
+  "a2_diet": {
+    "text": "",
+    "choices": [
+      {
+        "label": "There is a Corinthian who keeps a livelier table than the trainers allow -- all rings and easy laughter. He has been watching you for days. Go and hear him out.",
+        "goto": "purse_corinth"
+      }
+    ]
+  },
+
+  "purse_corinth": {
+    "art": "amphora",
+    "text": "His name is Diphilos, and he is a Corinthian to the bone -- soft hands, good sandals, and a smell of money on him in a town where money is supposed not to matter. 'They sell you a pretty story here,' he says, pouring you wine you did not ask for. 'Run for the love of Zeus, run for a handful of leaves. But you and I know better. At the Isthmos they pay a man in silver; at Athens, in oil by the cartload; a champion can grow rich going games to games and never lift a plough again. Only at Olympia do they ask you to bleed for nothing. So.' He spreads his ringed hands. 'Let me make your nothing pay. A clever man does not leave Elis poorer than he came.'",
+    "choices": [
+      {
+        "label": "Take his retainer -- let him stand behind you, his silver in your purse and his name on your tongue.",
+        "goto": "a2_bribe",
+        "effect": {
+          "vars": { "silver": { "inc": 2 } },
+          "flags": { "fixer_debt": true }
+        }
+      },
+      {
+        "label": "Sit down to the bones with him and let the dice decide.",
+        "goto": "purse_dice",
+        "if": { "vars": { "silver": { "gte": 1 } } },
+        "locked": "Sit down to his dice -- but you have not a single piece of silver to stake."
+      },
+      {
+        "label": "Drink his wine, laugh at his jokes, and owe him nothing -- the olive is the only purse you came for.",
+        "goto": "a2_bribe",
+        "effect": { "vars": { "charis": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "purse_dice": {
+    "art": "amphora",
+    "text": "The knucklebones come out, and a little ring of Diphilos's friends with them, all of them merry and none of them losing. You watch the throws a while before you stake your own, and the truth of it settles cold in your stomach: the table is crooked, the bones are shaved, and the only men who walk away from a Corinthian's dice with a heavier purse are the ones who brought the crookedness with them.",
+    "choices": [
+      {
+        "label": "Throw fair against shaved bones, and lose your stake as every honest outsider does.",
+        "goto": "a2_bribe",
+        "effect": { "vars": { "silver": { "inc": -1 } } }
+      },
+      {
+        "label": "Palm a weighted die of your own and beat the cheat at his cheating -- and pocket the winnings, conscience and all.",
+        "goto": "a2_bribe",
+        "effect": {
+          "vars": { "silver": { "inc": 1 } },
+          "flags": { "fixer_debt": true }
+        }
+      },
+      {
+        "label": "Take back your stake untouched and leave the table -- you have seen enough crooked games for one night.",
+        "goto": "a2_bribe",
+        "effect": { "vars": { "charis": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a4_d1_offerings": {
+    "text": "",
+    "choices": [
+      {
+        "label": "Heap the Corinthian's silver high upon the altar -- buy the god's favour as you have bought everything else.",
+        "goto": "a4_d2_dawn",
+        "if": { "all": ["fixer_debt"], "vars": { "silver": { "gte": 2 } } },
+        "effect": { "vars": { "silver": { "inc": -2 } } }
+      }
+    ]
+  },
+
+  "a5_win_branch": {
+    "text": "",
+    "choices": [
+      {
+        "label": "Stand among them -- and feel the bought crown sit strange and heavy on your brow.",
+        "goto": "end_bought_crown",
+        "if": { "all": ["took_bribe"] }
+      }
+    ]
+  },
+
+  "end_bought_crown": {
+    "art": "wreath",
+    "text": "You wear the olive crown of Olympia, and your little city roars itself hoarse around you, and not one of them knows. You swore the great oath before Zeus of the Oaths, whose image holds a thunderbolt in either hand for liars, and you swore it false; somewhere a judge or a beaten man holds your silver and his silence both. You were not caught. But you know what the Eleians do to the ones they catch -- a heavy fine, and a bronze Zeus raised on it at the very mouth of the stadium, a Zane, with the cheat's name and city cut into the base for every athlete who comes after to read on his way to the line. You walked past where such statues stand. You will walk past them in your sleep for the rest of your life. The crown is real. The cheering is real. And the crown is ash in your hands, and you would give it all back, every leaf, to be able to swear that oath again and mean it. Farewell, olympionikes. You alone will always know what it cost."
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "a5_home": {
+    "art": "road",
+    "text": "And then, the long road home. Six days back through the oak and the pine, the kotinos -- or only the memory of it -- carried carefully against your heart. The mountains of Arcadia rise again on the horizon at last, and beyond them the grey gleam of the Stymphalian lake. You are nearly home.",
+    "choices": [
+      {
+        "label": "Come down at last toward Stymphalos.",
+        "goto": "end_truce_breaker",
+        "if": { "all": ["broke_truce"] }
+      },
+      {
+        "label": "Come down at last toward Stymphalos.",
+        "goto": "a5_gate",
+        "if": { "none": ["broke_truce"] }
+      }
+    ]
+  },
+
+  "a5_gate": {
+    "art": "walls",
+    "text": "Word has run ahead of you, as word always does. As you come down the final hill, you see that the whole of Stymphalos has poured out along the road, craning and calling to one another. They have heard. They know already. And now they will see for themselves what their runner has carried home from Olympia.",
+    "choices": [
+      {
+        "label": "Walk the last stretch into their waiting arms.",
+        "goto": "a5_win_branch",
+        "if": { "all": ["won_event"] }
+      },
+      {
+        "label": "Walk the last stretch into their waiting arms.",
+        "goto": "a5_lose_branch",
+        "if": { "none": ["won_event"] }
+      }
+    ]
+  },
+
+  "a5_win_branch": {
+    "text": "You wear the olive crown of Olympia -- an olympionikes, the highest thing a Greek can be in this life. Your little city has never produced one, not in all the long years of its history, and the sight of you stops them where they stand. Then the cheering breaks over you like a storm off the mountains.",
+    "choices": [
+      {
+        "label": "Let them carry you home.",
+        "goto": "end_pious",
+        "if": { "vars": { "charis": { "gte": 5 } } }
+      },
+      {
+        "label": "Let them carry you home.",
+        "goto": "end_triumphant",
+        "if": { "vars": { "charis": { "lt": 5 } } }
+      }
+    ]
+  },
+
+  "a5_lose_branch": {
+    "text": "You carry home no crown -- but you carry yourself differently than the boy who left this road in the dark. You went up to Olympia, swore the great oath before Zeus, and fought your contest among the finest men in the world. Your people read all of it in your face before you say a single word, and their welcome, when it comes, is no less warm for the lack of olive.",
+    "choices": [
+      {
+        "label": "Come home.",
+        "goto": "end_mentor_heir",
+        "if": { "all": ["befriended_mentor"] }
+      },
+      {
+        "label": "Come home.",
+        "goto": "end_honorable",
+        "if": { "none": ["befriended_mentor"] }
+      }
+    ]
+  },
+
+  "end_truce_breaker": {
+    "art": "shrine",
+    "text": "You broke the peace of Zeus upon the sacred road -- a small thing, perhaps, in the heat of a moment, but the god does not count it small. Whatever you carried home from Olympia sits uneasy now. The old priest at the lake shrine will not quite meet your eye; your own sleep runs thin. In time you will make the offerings, and pour the libations, and the unease will fade. But you have learned, the hard way, what the truce-bearers meant when they said the holy months belong to the god. You will never break that peace again."
+  },
+
+  "end_pious": {
+    "art": "wreath",
+    "text": "You hang the kotinos in the little lakeside shrine where Herakles is honoured, giving back to the gods the glory they only lent you. The people of Stymphalos will tell the story for a hundred years: how their runner went up to Olympia, kept faith with Zeus through every step of it, and came home crowned and humble both. In time they raise a statue, and carve your name, and beneath it the words: HE GAVE THE GLORY BACK. Of all the ways a man may be remembered, it is the finest of them. Farewell, olympionikes."
+  },
+
+  "end_triumphant": {
+    "art": "walls",
+    "text": "They will not let you walk in through the gate like an ordinary man. An olympionikes enters his city through the wall itself -- and so they breach the old stones of Stymphalos and bring you through the gap, for a city that breeds such men, the saying goes, has no need of walls. They feast you for days. Free meals at the public table are yours for life, the best seat at every festival, and a glory that will outlast you by centuries. You went up an unknown boy from a small place. You have come home immortal. Farewell, olympionikes."
+  },
+
+  "end_mentor_heir": {
+    "art": "strigil",
+    "text": "You came home without a crown -- but not without a gift. The old champion saw something in you on the sands of Elis, and before you parted he laid a charge upon you: to teach, as he taught you, and to send the next boy up to Olympia readier than ever you were. You take up the work. In the years that follow, the lean youths of Arcadia come to you to learn the start, the grip, the long patience of it, and one day -- you are certain of this -- one of them will stand in the Altis and be crowned. The olive may yet come to Stymphalos. You will be the one who sent it there. Farewell, trainer."
+  },
+
+  "end_honorable": {
+    "art": "home",
+    "text": "You came home without a crown, and the village's welcome is warm, and then, as such things are, ordinary again. The lake is the same lake. The reeds whisper as they have always whispered. But you are not the same: you walked the Sacred Way, you knelt before the Zeus of Pheidias, you swore the great oath and you kept it, and you matched yourself against the best in the world and did not look away. Not every prize is made of olive. Some are made of the road itself, and the man it makes of you. You are home, and you are content. Farewell, traveller."
+  }
+}

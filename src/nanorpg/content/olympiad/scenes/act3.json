@@ -1,0 +1,105 @@
+{
+  "a3_procession": {
+    "art": "road",
+    "text": "The judges have passed you. At dawn the whole company -- athletes, trainers, judges, and a great tail of pilgrims -- sets out from Elis along the Sacred Way, a winding river of people and banners and gold dust bound for Olympia, thirty-six miles to the south. You walk through the long heat of the day and on into the cool of the night, one day and one night without true rest, as the faithful have walked this road for centuries. Somewhere ahead in the dark waits the sanctuary of Zeus.",
+    "choices": [
+      { "label": "Walk on with the throng.", "goto": "a3_piera" }
+    ]
+  },
+
+  "a3_piera": {
+    "art": "altar",
+    "text": "At the spring of Piera, on the very border of the sacred land, the procession halts. Here the Hellanodikai purify themselves, and the athletes with them, sacrificing a pig and washing in the cold spring water before any soul may cross into the ground of the god. A priest holds out a bowl of clear water and a sprig of grey laurel, and waits for you.",
+    "choices": [
+      {
+        "label": "Cleanse yourself with full and solemn care.",
+        "goto": "a3_camp",
+        "effect": { "vars": { "charis": { "inc": 1 } } }
+      },
+      {
+        "label": "Splash through it quickly -- your feet are aching to arrive.",
+        "goto": "a3_camp"
+      }
+    ]
+  },
+
+  "a3_camp": {
+    "text": "Past the spring, the company makes a brief camp in the dark to gather itself before the dawn arrival. Cook-fires bloom one by one across the hillside. Nerves and excitement crackle in the cool night air, and you know already that few here will truly sleep.",
+    "choices": [
+      {
+        "label": "Sit up late with the old champion as he talks of his own crowning, and presses a worn token into your hand for Pelops.",
+        "goto": "a3_altis",
+        "if": { "all": ["befriended_mentor"] },
+        "effect": {
+          "items": { "add": ["offering_pelops"] },
+          "vars": { "charis": { "inc": 1 } }
+        }
+      },
+      {
+        "label": "Lie back, steady your breathing, and steal what rest you can.",
+        "goto": "a3_altis",
+        "if": { "none": ["befriended_mentor"] },
+        "effect": { "vars": { "vigor": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a3_altis": {
+    "art": "temple_zeus",
+    "text": "Dawn. The Sacred Way crests a low rise, and there, in the cradle of two rivers beneath the pine-dark hill of Kronos, lies the Altis -- the sacred grove of Zeus. Temples, treasuries, and a whole forest of bronze statues gleam in the first light, and over them all rises the great Temple of Zeus, vast and serene. A held breath runs through the entire exhausted, footsore crowd. You have arrived at Olympia.",
+    "choices": [
+      { "label": "Walk down into the sanctuary.", "goto": "a3_temple" }
+    ]
+  },
+
+  "a3_temple": {
+    "art": "zeus",
+    "text": "Within the great temple waits the god himself: the Zeus of Pheidias, enthroned and seven times the height of a man, gold and ivory glowing in the dim. A winged Victory stands in one outstretched hand; a sceptre crowned with an eagle rises from the other. They say a troubled man comes in heavy and walks out light. The vast, calm face looks down upon you, and the whole world seems to go quiet.",
+    "choices": [
+      {
+        "label": "Sink to your knees and pray with your whole heart.",
+        "goto": "a3_pelopion",
+        "effect": { "vars": { "charis": { "inc": 1 } } }
+      },
+      {
+        "label": "Stand and stare, drinking in the sheer wonder of it.",
+        "goto": "a3_pelopion",
+        "effect": { "vars": { "arete": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a3_pelopion": {
+    "text": "Near the heart of the Altis rises the Pelopion -- the walled grove and tomb-mound of Pelops, the hero whose own chariot victory, the old stories say, first founded these Games, and to whom every athlete pays his respects before he dares compete. A black ram has been offered at the mound this morning; no ground in the sanctuary is more sacred to a hero than this.",
+    "choices": [
+      {
+        "label": "Lay the old champion's token upon the hero's mound.",
+        "goto": "a3_oath",
+        "if": { "items": ["offering_pelops"] },
+        "effect": {
+          "items": { "remove": ["offering_pelops"] },
+          "vars": { "charis": { "inc": 1 } }
+        }
+      },
+      { "label": "Bow to the founder of the Games, and pass on.", "goto": "a3_oath" }
+    ]
+  },
+
+  "a3_oath": {
+    "art": "column",
+    "text": "At last, before the Bouleuterion, you come to the altar of Zeus Horkios -- Zeus of the Oaths -- whose image is said to hold a thunderbolt in either hand to terrify the false. A boar has been slain upon the stone. Each athlete, with his father and brothers and trainer beside him, lays a hand upon the bloody flesh and swears the ancient oath: that he is a freeborn Greek, that he has trained the full ten months, and that he will do nothing by stealth or fraud to shame the Games.",
+    "choices": [
+      {
+        "label": "Lay your hand on the boar and swear, clean and unafraid before the god.",
+        "goto": "a4_d1",
+        "if": { "none": ["took_bribe"] },
+        "effect": { "vars": { "charis": { "inc": 1 } } }
+      },
+      {
+        "label": "Lay your hand on the boar and swear, the lie sitting cold in your belly.",
+        "goto": "a4_d1",
+        "if": { "all": ["took_bribe"] }
+      }
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "a4_d1": {
+    "text": "",
+    "choices": [
+      {
+        "label": "Before the rolls are called, lose yourself a while in the throng.",
+        "goto": "side_hub"
+      }
+    ]
+  },
+
+  "side_hub": {
+    "text": "The crowds of the first day close over you like warm water. There is no shade anywhere in the Altis, and the noise is a wall: heralds bawling the names of cities and victors, embassies parading their gold and purple, hawkers thrusting barley-cakes and watered wine into your hands. The boys' contests will not be called for an hour yet -- time enough to see one wonder of this place before you go and stand among the men. Where do your feet carry you?",
+    "choices": [
+      {
+        "label": "Behind the great temple, to the sacred olive the crowns are cut from.",
+        "goto": "side_olive"
+      },
+      {
+        "label": "To the terrace of treasuries, and the new gilded Victory raised there.",
+        "goto": "side_nike"
+      },
+      {
+        "label": "To the shaded colonnade, where the wise men hold forth.",
+        "goto": "side_stoa"
+      },
+      {
+        "label": "Into the great fair, among the embassies and traders of the whole world.",
+        "goto": "side_market"
+      },
+      {
+        "label": "Enough -- save your wonder for the contest. Find the judges.",
+        "goto": "a4_d1_eligibility"
+      }
+    ]
+  },
+
+  "side_olive": {
+    "art": "olive",
+    "text": "Behind the great temple, in a quiet angle of the wall, grows a wild olive -- gnarled, grey, unremarkable, and the most important tree in the Greek world. This is the Kallistephanos, the olive of the beautiful crown, that men say Herakles himself carried down from the land of the Hyperboreans and planted here. From its branches, and from no other tree on earth, the victors' wreaths are cut: a boy whose mother and father are both still living shears the sprigs with a golden sickle, and those few grey leaves are the whole of the prize -- no silver, no land, only the leaves and the glory that outlasts both. You stand before the plain old tree a long while. Somewhere in those branches, perhaps, are the very leaves they will set on a runner's head in five days' time. You mean for that runner to be you.",
+    "choices": [
+      {
+        "label": "Touch one leaf, lightly, and turn away.",
+        "goto": "a4_d1_eligibility",
+        "effect": { "vars": { "arete": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "side_nike": {
+    "art": "temple_zeus",
+    "text": "Below the dark shoulder of the hill of Kronos runs the terrace of treasuries -- a row of little marble temples, one raised by each proud city to house its dedications: Sikyon, Selinous, Byzantion, Cyrene, Megara, a dozen more, their painted gables crowded with figures. But every eye in the press is dragged upward to the newest wonder among them. On a tall three-cornered pillar before the great temple a gilded Victory comes down out of the sky: Nike, the work of Paionios of Mende, her cloak streaming, one foot already on the empty air, raised by the men of Messene and Naupaktos from the spoils of their enemies only a few summers past. She seems to be alighting upon the whole sanctuary at once. You stand in the hard blue light and watch her hang there, and you want, with your whole body, to become a man over whom such a thing comes down.",
+    "choices": [
+      {
+        "label": "Lower your eyes from the goddess at last.",
+        "goto": "a4_d1_eligibility",
+        "effect": { "vars": { "arete": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "side_stoa": {
+    "art": "column",
+    "text": "In the long colonnade the sophists have pitched themselves, and the shade is thick with argument. The densest knot of listeners surrounds Hippias of Elis, the marvel of the host city, who boasts that everything upon him -- ring, oil-flask, the very sandals on his feet -- he made with his own two hands, and who will answer, he says, any question any man alive can put to him. It was Hippias who first set the roll of Olympic victors in order, year by year, so that a champion's name might outlast the walls of his city. Further along, a Sikeliot named Gorgias cries in his strange ringing way that the Greeks should turn their iron upon the barbarian and never upon one another. You follow perhaps half of it. But you grasp this much: men come to Olympia to be remembered, and the remembering is itself a contest. You mean to win yours.",
+    "choices": [
+      {
+        "label": "Carry the thought back out into the sun.",
+        "goto": "a4_d1_eligibility",
+        "effect": { "vars": { "arete": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "side_market": {
+    "art": "amphora",
+    "text": "You let the river of the crowd carry you through the great fair that springs up around every Games. Half the world is here under the Sacred Truce, the ekecheiria, whose heralds have walked to every city to swear the holy months free of war: men of Sicily with their broad vowels, Cyreneans smelling of silphium, traders down from the colonies of the Black Sea, islanders, mountain Arcadians like yourself. Enemies who will be at one another's throats by autumn stand peaceably shoulder to shoulder, for to break the peace of Olympia is to offend Zeus to his face. The heat is a hammer; the water is warm and foul; the flies rise off the altars so thick that the Eleians, alone among the Greeks, sacrifice to Zeus Apomyios, the Averter of Flies, before each festival. And through all of it runs one understanding, in every dialect at once: that the men who win here will be remembered when their cities are dust. You square your shoulders and turn back toward the Altis.",
+    "choices": [
+      {
+        "label": "Push on through the crowd.",
+        "goto": "a4_d1_eligibility",
+        "effect": { "vars": { "arete": { "inc": 1 } } }
+      }
+    ]
+  }
+}

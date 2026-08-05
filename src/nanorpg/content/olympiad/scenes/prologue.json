@@ -1,0 +1,104 @@
+{
+  "p00_intro": {
+    "art": "home",
+    "text": "Stymphalos wakes in the grey before dawn -- the lake mist low on the reeds, the mountains of Arcadia black against a paling sky. You are young, you are fast, and your valley knows it; and word has come down the mountain roads that the sacred year has turned at last. The Games are called at Olympia. For ten long months you have trained for this single morning. Your bundle is packed by the door. The road west is waiting.",
+    "choices": [
+      { "label": "Look back once at the grey lake, then go.", "goto": "p01_dream" },
+      { "label": "Don't look back. Stride west into the dark.", "goto": "p01_dream" }
+    ]
+  },
+
+  "p01_dream": {
+    "art": "olive",
+    "text": "You slept little, and what sleep came carried a dream. A great eagle stooped from the shoulder of Mount Kyllene, circled you three slow times, and let fall a sprig of grey-green olive at your feet. You woke with your heart going like a drum. The old folk of Stymphalos would have a great deal to say about a sign like that -- if you let them. But the road will not wait for omen-readers.",
+    "choices": [
+      {
+        "label": "The eagle is the bird of Zeus. Bow your head in thanks.",
+        "goto": "p02_choose_event",
+        "effect": { "vars": { "charis": { "inc": 1 } } }
+      },
+      {
+        "label": "Three circles, then a crown of olive. Glory is coming -- grin.",
+        "goto": "p02_choose_event",
+        "effect": { "vars": { "arete": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "p02_choose_event": {
+    "art": "strigil",
+    "text": "By the lake shrine waits old Pheidon, who trained your father and your father's father before him. He spits on his palms and looks you over the way a man weighs a young colt. 'Ten months I have watched you sweat,' he says. 'Now is the time you tell me, and tell Zeus: which contest is yours?'",
+    "choices": [
+      {
+        "label": "'The stadion. I was born to run.'",
+        "goto": "p03a_sprint",
+        "effect": { "flags": { "ev_sprint": true } }
+      },
+      {
+        "label": "'The heavy events. Let them feel my grip.'",
+        "goto": "p03b_combat",
+        "effect": { "flags": { "ev_combat": true } }
+      },
+      {
+        "label": "'The pentathlon. Five contests, one man.'",
+        "goto": "p03c_pentath",
+        "effect": { "flags": { "ev_pentath": true }, "items": { "add": ["halteres"] } }
+      }
+    ]
+  },
+
+  "p03a_sprint": {
+    "art": "stadion",
+    "text": "A runner, then. The stadion is a single furious dash the length of the running-ground -- some two hundred paces of raked sand, gone in one held breath. No heats to recover in, no place to hide a weakness. Only you, the line, and the fastest men in the Greek world. Pheidon nods slowly. 'Light feet,' he says. 'Lighter than you have ever been in your life. Go light, boy.'",
+    "choices": [
+      { "label": "Shoulder your bundle and take the road west.", "goto": "p04_farewell" }
+    ]
+  },
+
+  "p03b_combat": {
+    "art": "wrestlers",
+    "text": "The heavy events, then -- wrestling, boxing, and the all-in pankration. Here the big men gather, scarred and unhurried, and a single contest can grind on until the sun hangs low. Pheidon takes your forearm in his grip and does not let go for a long moment. 'Strength you were given,' he says. 'Cunning you must earn. Earn it on the road, and earn it at Elis.'",
+    "choices": [
+      { "label": "Shoulder your bundle and take the road west.", "goto": "p04_farewell" }
+    ]
+  },
+
+  "p03c_pentath": {
+    "art": "discus",
+    "text": "The pentathlon, then -- the contest of the complete man: the running long jump swung from weights, the discus, the javelin, the stadion sprint, and wrestling to settle it all. You sling the leather bag of halteres, the smooth jump-weights, across your shoulder; they will be your constant companions now. Pheidon almost smiles. 'Five skills,' he says. 'Master none and you lose. Master all, and Greece remembers your name.'",
+    "choices": [
+      { "label": "Shoulder your bundle and take the road west.", "goto": "p04_farewell" }
+    ]
+  },
+
+  "p04_farewell": {
+    "art": "home",
+    "text": "At the edge of the village your family waits in the half-light. Your mother's eyes are over-bright; your father stands very straight, the way he stands when he will not let himself weep. There is a moment, long and full, and then the moment has to end. What do you carry away from Stymphalos?",
+    "choices": [
+      {
+        "label": "Kneel for your mother's blessing and the kiss she lays on your brow.",
+        "goto": "p05_depart",
+        "effect": {
+          "vars": { "charis": { "inc": 1 } },
+          "items": { "add": ["token_home"] }
+        }
+      },
+      {
+        "label": "Clasp your father's arm and take the worn purse he presses on you.",
+        "goto": "p05_depart",
+        "effect": {
+          "vars": { "silver": { "inc": 2 } },
+          "items": { "add": ["token_home"] }
+        }
+      }
+    ]
+  },
+
+  "p05_depart": {
+    "art": "road",
+    "text": "And then the road. The lake falls behind you, and the reeds, and the only mountains you have ever known. Westward the cart-track climbs through oak and pine toward Olympia -- six days off, and a whole world away. As your mother slipped you a lake-smooth pebble for luck, warm from her palm, you feel its weight now in your fist. Your sandals find their rhythm. Stymphalos is behind you. The Games lie ahead.",
+    "choices": [
+      { "label": "Walk on, toward Olympia.", "goto": "a1_truce" }
+    ]
+  }
+}

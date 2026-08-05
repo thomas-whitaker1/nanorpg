@@ -1,0 +1,83 @@
+{
+  "a4_d5_crowning": {
+    "text": "The fifth and final day. In the clear morning light the victors of every contest gather before the Temple of Zeus, where a boy whose mother and father both yet live cuts sprays from the sacred wild olive with a golden sickle, and the Hellanodikai weave them into crowns. The herald will call each victor's name, and his father's name, and his city, before all the assembled Greeks. The whole sanctuary holds its breath for the naming of the crowned.",
+    "choices": [
+      {
+        "label": "Step forward -- the herald is calling your name.",
+        "goto": "a4_crown_victor",
+        "if": { "all": ["won_event"] }
+      },
+      {
+        "label": "Stand in the crowd, and watch the crowning of better men.",
+        "goto": "a4_crown_watch",
+        "if": { "none": ["won_event"] }
+      }
+    ]
+  },
+
+  "a4_crown_victor": {
+    "art": "wreath",
+    "text": "Your name rings out across the Altis -- your name, your father's name, Stymphalos in Arcadia -- and the sound of forty thousand Greeks roaring it back breaks over you like a wave on rock. A Hellanodikes sets the kotinos, the crown of grey-green olive, upon your brow, and binds the woollen ribbons, the tainiai, about your arms and head. You are an olympionikes. For as long as men keep memory, you will be one of the crowned. What fills your heart in this, the greatest moment of your life?",
+    "choices": [
+      {
+        "label": "Lift the crown toward Zeus -- his was the gift, and you give the glory back.",
+        "goto": "a4_prytaneion",
+        "effect": {
+          "vars": { "charis": { "inc": 2 } },
+          "items": { "add": ["kotinos", "tainiai"] }
+        }
+      },
+      {
+        "label": "Raise your fists to the roaring crowd, and let the glory be yours.",
+        "goto": "a4_prytaneion",
+        "effect": {
+          "vars": { "arete": { "inc": 2 } },
+          "items": { "add": ["kotinos", "tainiai"] }
+        }
+      }
+    ]
+  },
+
+  "a4_crown_watch": {
+    "text": "You did not win your crown this time -- and so you stand among the great crowd and watch as other men are named and wreathed, their faces shining, their countrymen weeping for joy. It stings, of course it stings. But there is a strange sweetness folded into it as well: you came to the holiest ground in the world, you swore the oath, you fought your contest with honour, and you stood shoulder to shoulder with the finest men alive. Not every prize worth having is made of olive.",
+    "choices": [
+      {
+        "label": "Join the great feast as the sun goes down.",
+        "goto": "a4_prytaneion",
+        "effect": { "vars": { "charis": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a4_prytaneion": {
+    "art": "lyre",
+    "text": "As night falls the victors are feasted in the Prytaneion, in the warm light of Hestia's undying flame, on the rich meat of the great sacrifice. There is wine, and there is song, and a poet is already spinning bright verses for the new champions. The Games are over. Tomorrow the long road home begins -- but tonight you belong to Olympia, and Olympia belongs to you.",
+    "choices": [
+      {
+        "label": "Raise a cup with the old champion, who weeps unashamed into his wine.",
+        "goto": "a5_home",
+        "if": { "all": ["befriended_mentor"] },
+        "effect": { "vars": { "charis": { "inc": 1 } } }
+      },
+      {
+        "label": "Let the feast and the firelight carry you into the warm night.",
+        "goto": "a5_home"
+      },
+      {
+        "label": "Slip out from the singing, and weigh what the Athenian's offer is really worth.",
+        "goto": "a4_alcibiades_weighed",
+        "if": { "all": ["met_alcibiades"] }
+      }
+    ]
+  },
+
+  "a4_alcibiades_weighed": {
+    "text": "You slip out past the singing, into the cool dark beyond the Prytaneion, and think about the Athenian properly for the first time since he took your hand. A place at his table. Doors opened in a world you cannot yet dream of. It is not nothing -- men have built whole lives on less. And he meant it, you think, in the way such men mean things: entirely, and for exactly as long as it suits them. You have watched what he does with a crowd, and with seven chariots, and with his own city's love. A man like that does not gather friends. He gathers uses for people, pays them handsomely, and spends them when the price is right. Somewhere off in the dark a nightjar churrs, and behind you the singing goes on without you in it. You are a goatherd's son out of Stymphalos, and tomorrow you go home. Whatever the promise is worth, it will be worth it there, or it will not be worth anything at all.",
+    "choices": [
+      {
+        "label": "Go back to the fire. Let tomorrow's road be tomorrow's.",
+        "goto": "a5_home"
+      }
+    ]
+  }
+}

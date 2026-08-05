@@ -1,0 +1,126 @@
+{
+  "a4_d4_dawn": {
+    "text": "The fourth day belongs to the heavy events -- wrestling, boxing, and the savage all-in pankration -- and to the hoplitodromos, the race run in bronze helmet and greaves with a shield strapped to the arm. These are the contests that draw the loudest roar and spill the most blood. If the heavy events are yours, this is the day you crossed the world to fight.",
+    "choices": [
+      { "label": "Make for the wrestling-ground.", "goto": "a4_d4_route" }
+    ]
+  },
+
+  "a4_d4_route": {
+    "text": "The crowd packs in tight around the skamma, the dug and watered pit where the heavy events are fought, the sand churned dark and waiting.",
+    "choices": [
+      {
+        "label": "Strip, oil up, and dust your hands -- you are here to fight.",
+        "goto": "a4_combat_choose",
+        "if": { "all": ["ev_combat"] }
+      },
+      {
+        "label": "Find a place in the press to watch the fighting and the armoured race.",
+        "goto": "a4_d4_spectate",
+        "if": { "none": ["ev_combat"] }
+      }
+    ]
+  },
+
+  "a4_d4_spectate": {
+    "text": "You watch the heavy events from the crush of the crowd -- wrestlers locked like rutting stags, boxers trading blows with ox-hide thongs bound round their fists, the pankratiasts going at it with everything short of biting and gouging. Then the hoplitodromos: a line of men in bronze, shields flashing, pounding down the track with a sound like a rockfall. By dusk you have seen courage and folly enough for a lifetime, and the crowning lies but a day away.",
+    "choices": [
+      { "label": "Turn your thoughts to the final day.", "goto": "a4_d5_crowning" }
+    ]
+  },
+
+  "a4_combat_choose": {
+    "art": "wrestlers",
+    "text": "The herald calls the heavy events, and the choice is yours -- for the contest you trained for is upon you at last. Which will it be?",
+    "choices": [
+      {
+        "label": "Wrestling -- throw your man three times to the sand.",
+        "goto": "a4_wrestle"
+      },
+      {
+        "label": "Boxing -- stand and trade until one man yields.",
+        "goto": "a4_box"
+      },
+      {
+        "label": "The pankration -- everything, until a raised finger ends it.",
+        "goto": "a4_pankration"
+      }
+    ]
+  },
+
+  "a4_wrestle": {
+    "art": "wrestlers",
+    "text": "Wrestling: three clean falls to win, no blows permitted, only strength and craft and leverage. Your opponent is a mountain of a man out of Aigina, slow but immovable as a temple foundation. You lock up, and the long grinding war of grips begins. This is the very thing you bled for through the long month at Elis.",
+    "choices": [
+      {
+        "label": "Turn his own weight against him and put him down -- thrice.",
+        "goto": "a4_combat_result",
+        "if": { "vars": { "vigor": { "gte": 5 } } },
+        "effect": {
+          "flags": { "won_event": true },
+          "vars": { "arete": { "inc": 2 } }
+        }
+      },
+      {
+        "label": "Grapple with all you have -- but the giant slowly grinds you down.",
+        "goto": "a4_combat_result",
+        "if": { "vars": { "vigor": { "lt": 5 } } },
+        "effect": { "vars": { "arete": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a4_box": {
+    "text": "Boxing: no rounds, no rest, no ring to speak of -- only two men with ox-hide thongs wound round their fists, trading blows until one is felled or lifts a finger in surrender. Your opponent is a scarred Rhodian with a flattened nose and patient, cruel eyes. Blood will flow today. The only question is whose.",
+    "choices": [
+      {
+        "label": "Box clean and clever, and wear the Rhodian down.",
+        "goto": "a4_combat_result",
+        "if": { "vars": { "vigor": { "gte": 5 } } },
+        "effect": {
+          "flags": { "won_event": true },
+          "vars": { "arete": { "inc": 2 } }
+        }
+      },
+      {
+        "label": "Gouge his eye when the judges' line of sight is blocked.",
+        "goto": "end_disqualified"
+      },
+      {
+        "label": "Stand and trade, and go down with your head held high.",
+        "goto": "a4_combat_result",
+        "if": { "vars": { "vigor": { "lt": 5 } } },
+        "effect": { "vars": { "arete": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a4_pankration": {
+    "art": "wrestlers",
+    "text": "The pankration: the fiercest contest of all, all-in, blows and holds and throws and chokes together, with only biting and eye-gouging barred. It ends when a man taps out or lifts a single finger to the sky. Your opponent comes in low and snarling, and the crowd, scenting the most brutal bout of the whole Games, leans in as one great beast.",
+    "choices": [
+      {
+        "label": "Master him with the craft the old champion ground into you, and force the finger up.",
+        "goto": "a4_combat_result",
+        "if": { "vars": { "vigor": { "gte": 5 } } },
+        "effect": {
+          "flags": { "won_event": true },
+          "vars": { "arete": { "inc": 2 } }
+        }
+      },
+      {
+        "label": "Fight like a cornered animal -- but be forced in the end to yield.",
+        "goto": "a4_combat_result",
+        "if": { "vars": { "vigor": { "lt": 5 } } },
+        "effect": { "vars": { "arete": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a4_combat_result": {
+    "text": "It is over. Bruised, bleeding, your chest heaving like a bellows, you are hauled to your feet -- victor or vanquished -- and the judges mark the result. Whatever the outcome, you fought the contest you came across the world to fight, and you did not flinch from it. The heavy events are done. Only the crowning remains now.",
+    "choices": [
+      { "label": "Rest your battered body, and wait for the final day.", "goto": "a4_d5_crowning" }
+    ]
+  }
+}

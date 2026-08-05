@@ -1,0 +1,110 @@
+{
+  "a4_d2_dawn": {
+    "text": "The second day dawns over the hippodrome, the long racing-track beyond the Altis where the equestrian events are run -- the sport of the very rich, for only a wealthy house can keep a racing team. A haze of dust already hangs over the turning-posts, and a crowd numbering in the tens of thousands packs the earthen banks. Today the horses run. And for the pentathletes, today is the day of the great five-fold contest.",
+    "choices": [
+      { "label": "Go down to the hippodrome.", "goto": "a4_d2_hippodrome" }
+    ]
+  },
+
+  "a4_d2_hippodrome": {
+    "art": "chariot",
+    "text": "The tethrippon, the four-horse chariot race, is all chaos and glory -- twelve thundering circuits of wrecks and dust and screaming hooves. And one man has stunned the whole of Greece: Alkibiades of Athens, beautiful and infamous, has entered seven full teams of his own, and as you watch, his chariots take first, second, and fourth. No private man in living memory has done such a thing. The Athenian stands garlanded in the victor's enclosure, drinking in a roar that shakes the hills, ringed by hangers-on.",
+    "choices": [
+      {
+        "label": "Push through the crowd for a closer look at the great man.",
+        "goto": "a4_d2_alcibiades"
+      },
+      {
+        "label": "Watch from afar, and keep your mind on your own contest.",
+        "goto": "a4_d2_route"
+      }
+    ]
+  },
+
+  "a4_d2_alcibiades": {
+    "art": "chariot",
+    "text": "Up close, Alkibiades is dazzling -- and dangerous, the way a banked fire is dangerous. He marks you out, an unknown with the lean, hungry look of a real competitor, and grins. 'A fighting man, unless I miss my guess. Athens loves a winner, friend. Stick close to me, and when you have your crown there will be a place at my table and doors opened in this world you cannot yet dream of.' His eyes are warm, and entirely calculating.",
+    "choices": [
+      {
+        "label": "Clasp his hand -- a patron like this comes once in a lifetime.",
+        "goto": "a4_d2_route",
+        "effect": {
+          "flags": { "met_alcibiades": true },
+          "vars": { "arete": { "inc": 2 } }
+        }
+      },
+      {
+        "label": "Bow, thank him, and say your fortune rests with the god, not with great men.",
+        "goto": "a4_d2_route",
+        "effect": {
+          "flags": { "met_alcibiades": true },
+          "vars": { "charis": { "inc": 1 } }
+        }
+      }
+    ]
+  },
+
+  "a4_d2_route": {
+    "text": "The chariots are done, the dust settling. Now the day turns to the men on foot -- and to your own fate, if the pentathlon is the contest you came to fight.",
+    "choices": [
+      {
+        "label": "Take your place for the pentathlon.",
+        "goto": "a4_pent_throws",
+        "if": { "all": ["ev_pentath"] }
+      },
+      {
+        "label": "Find a place on the bank to watch the pentathletes.",
+        "goto": "a4_d2_spectate",
+        "if": { "none": ["ev_pentath"] }
+      }
+    ]
+  },
+
+  "a4_d2_spectate": {
+    "text": "Not your day -- not yet. You watch the pentathletes labour through their five events as the sun wheels overhead, and you take the measure of the men who will be your neighbours in glory or in defeat. By dusk the crowd streams back toward the Altis, and you carry your restless, gathering nerves into another near-sleepless night.",
+    "choices": [
+      { "label": "Let the long day end.", "goto": "a4_d3_dawn" }
+    ]
+  },
+
+  "a4_pent_throws": {
+    "art": "discus",
+    "text": "The pentathlon begins. First the discus: you take up the heavy bronze disc, wind into the throw exactly as the old champion drilled into you, and send it sailing out over the sacred ground toward a judge's distant flag. Then the javelin, looped with its throwing-thong, away and down the field in a long clean arc. The crowd murmurs its verdict. You have not disgraced yourself here -- far from it.",
+    "choices": [
+      {
+        "label": "On to the jump.",
+        "goto": "a4_pent_jump",
+        "effect": { "vars": { "arete": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a4_pent_jump": {
+    "text": "Now the running long jump, the strangest of the five. You take up the halteres, the carved stone weights, one gripped in each hand, and at the piper's tune you sprint and leap -- swinging the weights forward and then sharply back to fling yourself further through the air. You land clean in the raked sand, and the judges pace out the mark with grave nods. Two events down. It comes now, as it always comes, to the last.",
+    "choices": [
+      { "label": "On to the deciding wrestle.", "goto": "a4_pent_wrestle" }
+    ]
+  },
+
+  "a4_pent_wrestle": {
+    "art": "wrestlers",
+    "text": "The pentathlon is settled, as it nearly always is, on the wrestling -- the final event, the leaders drawn against one another, the whole contest balanced on it. Your opponent is a thick-set Theban with sand already crusted on his shoulders. You circle; you close; you grip; the great crowd draws one held breath. Everything you bled for at Elis comes down to the next few heartbeats.",
+    "choices": [
+      {
+        "label": "Drive in -- your body is iron, and it answers.",
+        "goto": "a4_d3_dawn",
+        "if": { "vars": { "vigor": { "gte": 5 } } },
+        "effect": {
+          "flags": { "won_event": true },
+          "vars": { "arete": { "inc": 2 } }
+        }
+      },
+      {
+        "label": "Drive in -- but the long month was not quite enough.",
+        "goto": "a4_d3_dawn",
+        "if": { "vars": { "vigor": { "lt": 5 } } },
+        "effect": { "vars": { "arete": { "inc": 1 } } }
+      }
+    ]
+  }
+}

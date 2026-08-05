@@ -1,0 +1,69 @@
+{
+  "dusk_path": {
+    "art": "cottage",
+    "text": "The day's road has worn you thin, traveler, and the Hollow is going blue with dusk. Then -- a light! A little thatched cottage sits among the birches, its windows glowing honey-gold, and a row of cakes is cooling on the sill. Woodsmoke and warm butter ride the evening air.",
+    "choices": [
+      {
+        "label": "Take a honey cake cooling on the sill.",
+        "goto": "dusk_path",
+        "effect": { "items": { "add": ["honey cake"] } },
+        "once": true
+      },
+      {
+        "label": "Knock politely at the round green door.",
+        "goto": "cottage_hearth"
+      },
+      {
+        "label": "Smile to yourself, and wander on down the moonlit road.",
+        "goto": "ending_road"
+      }
+    ]
+  },
+
+  "cottage_hearth": {
+    "art": "hearth",
+    "text": "The door swings open before your knuckles land. \"Well met, well met! Come in out of the dark.\" Mother Rowan is round and silver-haired, with flour on her nose and a kettle already singing. A cat-shaped lantern hangs by the cellar stair, and from somewhere below drifts a faint, friendly humming.",
+    "choices": [
+      {
+        "label": "Offer Mother Rowan the honey cake.",
+        "goto": "cottage_hearth",
+        "if": { "items": ["honey cake"] },
+        "effect": {
+          "items": { "remove": ["honey cake"] },
+          "flags": { "befriended": true }
+        },
+        "once": true
+      },
+      {
+        "label": "Lift the little lantern down from its hook.",
+        "goto": "cottage_hearth",
+        "effect": { "items": { "add": ["lantern"] } },
+        "once": true
+      },
+      {
+        "label": "Follow the humming down to the root cellar.",
+        "goto": "cellar",
+        "if": { "items": ["lantern"], "all": ["befriended"] }
+      },
+      {
+        "label": "Sink into the big chair by the fire.",
+        "goto": "ending_hearth"
+      }
+    ]
+  },
+
+  "cellar": {
+    "art": "cellar",
+    "text": "Down worn wooden steps the lantern throws a warm circle. The humming is the cellar itself -- shelves of jam that glow like sunset, a crock of bottled dusk, and a fat ginger cat asleep on a sack of barley. Mother Rowan tucks a quilt about your shoulders. \"Stay as long as you like, dear. The jam keeps, and so does kindness.\" You have found the coziest corner in all the Hollow."
+  },
+
+  "ending_road": {
+    "art": "road",
+    "text": "You leave the little light behind, but somehow it comes along -- a warmth under your ribs, the memory of butter and woodsmoke. The moon lays a silver road before your boots, and the night feels less like an ending than a long, gentle walk home. Safe travels, traveler."
+  },
+
+  "ending_hearth": {
+    "art": "teacup",
+    "text": "You sink into the chair, and it hugs you right back. Mother Rowan presses a cup of chamomile into your hands and hums an old tune while the fire ticks and settles. Somewhere a clock forgets to chime. You are warm, you are welcome, and for one whole evening there is nowhere in the world you would rather be."
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "a5_style": {
+    "art": "quill",
+    "text": "In the second week of September the whole tangled draft goes to a Committee of Style -- five men, to make the thing read as one voice instead of four months of amendments. Dr. Johnson chairs it in name; Hamilton and King and Mr. Madison sit on it; but the pen, everyone knows, belongs to Gouverneur Morris of Pennsylvania -- the peg-legged wit who has spoken more than any man all summer, and who now, in a few days, writes nearly the entire Constitution into the shape it will keep forever. You are lent to the committee to fetch and copy, and so you watch the language itself get made. When Morris hands back the polished text, you turn at once to the preamble, and stop. The long roll of states is gone. Where the draft read 'We the People of the States of New-Hampshire, Massachusetts,' and on and on, Morris has set down four words: We the People of the United States.",
+    "choices": [
+      {
+        "label": "Watch Morris himself -- the rake with the wooden leg who is writing a nation's voice.",
+        "goto": "a5_style_morris",
+        "effect": { "vars": { "insight": { "inc": 1 } } }
+      },
+      {
+        "label": "Sit with the four words, and grasp what they quietly change.",
+        "goto": "a5_style_words",
+        "effect": { "vars": { "insight": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a5_style_morris": {
+    "art": "quill",
+    "text": "You watch the man work, and it is a wonder how little he seems to labor at it. Gouverneur Morris -- worldly, aristocratic, a leg lost years ago to a carriage and a scandal or two lost to discretion -- lounges over the pages and trims a clause here, turns a phrase there, and a summer of quarrel comes out reading like a single calm intelligence. He is no friend to the common man's politics; he has argued all season for property and order against too much democracy. And yet it is his hand that writes the government's authority as flowing from the people, his ear that hears how the thing should sound to the ages. He is not solemn about it. He makes a joke as he strikes out a whole line. You understand, watching, that the words a nation will revere as scripture were set down by a witty, limping, unsentimental man in a hurry to be done -- and that this does not make them any less fine.",
+    "choices": [
+      { "label": "Turn to the great fight the polished draft has left for last.", "goto": "a5_mason_motion" }
+    ]
+  },
+
+  "a5_style_words": {
+    "art": "quill",
+    "text": "You sit with the four words, and the more you look the larger they grow. We the People of the United States. The draft named the states one by one, a treaty among thirteen separate peoples, each entering the compact in its own right -- which is what half the men in that room believed they were making, and what the small states fought all summer to protect. Morris has quietly swept the list away. Not the People of the States: the People of the United States, one people, entire, as though the thing were already true. It is done as a matter of style -- the state-by-state list was clumsy, and no one could be sure at drafting which states would even ratify -- and so it draws no debate at all. But you have kept this record long enough to know a thing when you see it slipped past on the strength of good prose. A whole argument about what America is has just been won, silently, in the choosing of a phrase. You wonder if even Morris knows how much he has just done.",
+    "choices": [
+      { "label": "Turn to the great fight the polished draft has left for last.", "goto": "a5_mason_motion" }
+    ]
+  },
+
+  "a5_mason_motion": {
+    "art": "assembly",
+    "text": "There is one great thing still missing, and on the twelfth of September George Mason rises to name it. The Constitution has no bill of rights -- no plain guarantee of the liberties men bled for a decade ago: no free press, no jury written in, no bar against a government reaching for a man's conscience or his door. It could be prefaced with one in a few hours, Mason says; he would set his hand to that. Mr. Gerry of Massachusetts moves it with him. And the tired room, so near the end, so weary of reopening anything, will not have it. Roger Sherman answers plainly that the state declarations of rights already stand and are not repealed by this government, and so a federal one is needless. The question is put -- and not a single state votes aye. It is refused, whole and unanimous. You watch it fail, and you feel the ground of the last days shift: two of the ablest men in the room have just been given their reason to refuse their names.",
+    "choices": [
+      {
+        "label": "Watch Mason, who has just decided he will not sign.",
+        "goto": "a5_mason_dismay",
+        "effect": { "vars": { "insight": { "inc": 1 } } }
+      },
+      {
+        "label": "Watch the weary practical men who waved it away.",
+        "goto": "a5_sherman_practical",
+        "effect": { "vars": { "insight": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a5_mason_dismay": {
+    "art": "assembly",
+    "text": "You watch George Mason, and you see a man make up his mind to lose everything he worked for rather than bend. He is sixty-one, the author of Virginia's Declaration of Rights -- the very model half the states copied -- and to him a frame of government that will not name the people's liberties is a frame with a door left open for tyranny to walk back in. He has swallowed much this summer; he swallowed the slave-trade bargain with a scorching speech and a heavy heart. This he will not swallow. You can see the decision settle into his grave face like a stone into still water: he will not sign. He would sooner go home to Gunston Hall and fight the whole Constitution in the open than put his name to it lacking this. Whatever you think of the man and his contradictions -- and you have thought a good deal -- there is no mistaking that this, for him, is conscience and not pique. He means it.",
+    "choices": [
+      { "label": "The seventeenth of September. The last day. Take your place.", "goto": "a5_signing_day" }
+    ]
+  },
+
+  "a5_sherman_practical": {
+    "art": "assembly",
+    "text": "You watch the men who put the motion down, and there is no villainy in it, only fatigue and a hard practicality worn smooth by a long summer. Sherman's argument is not that rights do not matter but that the states already guard them, and that to open the door now to a whole new catalogue of clauses -- each to be argued, amended, fought over -- is to risk the entire fragile compromise unravelling this near the end, for a thing they believe already secured. They are so close. Every man in the room can feel the door of it swinging shut at last, and almost none has the stomach to prop it open again for any cause, however good. So the great guarantee is set aside for the sake of finishing -- and you sense, even as it happens, that this weary shortcut will not stay buried, that a country told it has no written rights will one day insist upon them. But that is a fight for other rooms and later years. This room wants only to be done.",
+    "choices": [
+      { "label": "The seventeenth of September. The last day. Take your place.", "goto": "a5_signing_day" }
+    ]
+  },
+
+  "a5_signing_day": {
+    "art": "assembly",
+    "text": "The seventeenth of September, and the last day has the strange hush of a thing already passing into memory even as it happens. The engrossed Constitution lies on the table, four sheets of parchment in a fair clerk's hand. Before the signing there is one last small change, and it brings the summer's quietest voice to the fore: the ratio of the people's house is eased from one member for each forty thousand souls to one for thirty thousand, that the government might sit a little nearer the governed -- and General Washington, silent in the chair for near four months, speaks for it. It is the only substantive word he has offered the whole Convention, and, coming from him, it carries without a struggle. Then Dr. Franklin asks to be heard a final time. He is too frail to deliver his own words; he has written them out, and Mr. Wilson stands to read them for him to the hushed room. Where do you turn as the end comes on?",
+    "choices": [
+      {
+        "label": "To Franklin's last plea, read out in Wilson's voice.",
+        "goto": "a5_franklin_plea",
+        "effect": { "vars": { "insight": { "inc": 1 } } }
+      },
+      {
+        "label": "To the three men that plea will not move.",
+        "goto": "a5_refusers",
+        "effect": { "vars": { "insight": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a5_franklin_plea": {
+    "art": "assembly",
+    "text": "Wilson reads, and it is the old man's whole summer distilled into a plea for humility. 'I confess,' the words run, 'that there are several parts of this constitution which I do not at present approve, but I am not sure I shall never approve them. The older I grow, the more apt I am to doubt my own judgment, and to pay more respect to the judgment of others.' He asks every man who still harbors an objection to doubt, for one moment, his own infallibility -- and, doubting it, to sign. 'Thus I consent, Sir, to this Constitution,' Wilson reads on, 'because I expect no better, and because I am not sure that it is not the best.' It is not a boast for the thing they have made. It is barely even a defense of it. It is only an old man who has watched sure men be wrong all his long life, asking a room full of exhausted, disappointed, half-satisfied men to mistrust their own certainty just enough to put their names to an imperfect hope. You have heard this creed before, in a garden under a mulberry tree. Here at the end, it is the nearest thing to wisdom the whole summer has produced.",
+    "choices": [
+      { "label": "And now the pen goes round the table.", "goto": "a5_sign" }
+    ]
+  },
+
+  "a5_refusers": {
+    "art": "assembly",
+    "text": "You turn to the three the plea will not reach, for their refusal tells as much as any signature. Edmund Randolph of Virginia -- who rose in May to lay Madison's whole plan before the house, the man who opened the enterprise -- will not close it; he wants the states to have another convention, a second look, and cannot bring himself to sign a thing gone so far past its errand. George Mason sits stony beside his want of a bill of rights. And Elbridge Gerry of Massachusetts, anxious to the last, fears the consolidated power the frame creates. Three men who were here every hard day, who built as much of this as any -- and who will let the pen pass them by. You think of Randolph most: of that flicker of unease you marked in his fine voice back in May, reading words that were not his own. You have watched, across a whole summer, a man lean slowly away from the fire he himself lit. Franklin's plea for unanimity will fall, this day, three names short.",
+    "choices": [
+      { "label": "And now the pen goes round the table.", "goto": "a5_sign" }
+    ]
+  },
+
+  "a5_sign": {
+    "art": "assembly",
+    "text": "They sign by states, north to south, and the pen goes round the table while you watch from your low stool with a full heart and a fuller copybook. Washington first, then the rest, thirty-nine names in all -- some bold, some crabbed, some the hands of men who signed disliking half of what they signed, trusting the Doctor's plea that no better was to be had. Randolph, Mason, and Gerry keep their seats and their silence. And as the last few men bend to the parchment, old Franklin looks up toward the President's empty chair, toward the gilded half-sun carved into its crest that you have stared at through four months of heat and quarrel, and says the thing that will outlast every argument of the summer. He had often, through the long session, looked at that sun behind the President, he says, and been unable to tell whether it was rising or setting. 'But now at length I have the happiness to know that it is a rising and not a setting sun.' The room lets out its breath. It is done. Whatever it is, it is done.",
+    "choices": [
+      { "label": "Outside, the sentries stand down. Four months of secrecy end.", "goto": "a5_secrecy_lifts" }
+    ]
+  },
+
+  "a5_secrecy_lifts": {
+    "art": "statehouse",
+    "text": "The doors of the Assembly Room open, and the closed summer spills out into the September light. The sentries stand easy at last; the windows that held four months of secret quarrel can be thrown wide. By tomorrow the printers will have the Constitution entire, and every argument that raged behind that shut door -- the deadlock, the threats, the bargains, the stain -- will pass out of the keeping of the men who made it and into the keeping of a whole country, to be fought over anew in every statehouse from Georgia to New Hampshire. The thing is no longer a secret. It is a proposal now, and a question put to the people. You stand a moment on the gravel-strewn street where it began for you in May, the copybook heavy under your arm, and take the measure of what you carried through it.",
+    "choices": [
+      {
+        "label": "You kept the trust to the very last -- the word you never once let slip.",
+        "goto": "a5_kept_faith",
+        "if": { "none": ["broke_oath"] }
+      },
+      {
+        "label": "You think, in spite of yourself, of the one word you let slip back in May.",
+        "goto": "a5_slip_recalled",
+        "if": { "all": ["broke_oath"] }
+      }
+    ]
+  },
+
+  "a5_kept_faith": {
+    "art": "street",
+    "text": "You kept it whole. From Pryor and his Madeira on the first night to this last open morning, you never once let the shape of the thing slip past your teeth, and the silence you swore to Mr. Madison in that shut room you carried unbroken to the end. It is a small thing, perhaps, set beside the great matters you witnessed -- but you find you are prouder of it than of anything else this summer asked of you. The lies got loose anyway, as lies do; the papers printed their kings and their carvings-up of the country. But not one of them got loose through you. When the true account is read at last, whenever that may be, no line of it will have leaked early into the world by your hand. You kept faith with the closed room. Now the room is open, and the faith is discharged, and what you know is yours to carry as you please.",
+    "choices": [
+      { "label": "So what do you carry away from it all?", "goto": "a5_leaving" }
+    ]
+  },
+
+  "a5_slip_recalled": {
+    "art": "street",
+    "text": "You think of it still -- the one small word, the shape of the thing let fall to Pryor over a wine you should have refused, and the knowing little paragraph that followed in the Market Street sheet. Mr. Madison never dismissed you for it; he only looked at you that long quiet morning and said to see they learned nothing further, and you did not, not once, not through the whole hard summer after. You made yourself worthy of the stool again by never faltering twice. But you know, as no one else quite does, that the record of your keeping is not spotless -- that there was a night, near the start, when the trust ran out through you like water, and the newspapers drank it. The Constitution will survive your slip; it was only ever the shape, never the substance. Still, you carry the memory of it into the open street, a small private ballast against thinking too well of yourself. Perhaps that is no bad thing to carry.",
+    "choices": [
+      { "label": "So what do you carry away from it all?", "goto": "a5_leaving" }
+    ]
+  },
+
+  "a5_leaving": {
+    "art": "street",
+    "text": "There is a story going round the streets already -- you will hear it more than once in the days to come, and never from anyone who was quite there to hear it. They say a lady of the city stopped old Dr. Franklin as he was carried from the hall and asked him what, after all their secrecy, the great men had made: a republic, or a monarchy? And that Franklin answered, 'A republic -- if you can keep it.' Perhaps he said it. Perhaps he never did; the tale comes to you thirdhand and thin, and the lady, they say, does not herself recall it. But true or not, it lands in you like truth, for it is the one honest thing anyone has said about the summer: that they did not make a finished country in that room. They made a chance at one, and handed it out the opening doors, and the keeping of it is now everyone's and no one's. You shoulder the copybook. Whatever else this summer made of you, it made you a witness. What do you carry away?",
+    "choices": [
+      {
+        "label": "That flawed as it is, it is the best these men could make -- and you believe in it.",
+        "goto": "end_faith_true",
+        "if": { "all": ["honest_record"] }
+      },
+      {
+        "label": "That flawed as it is, it is the best these men could make -- and you believe in it.",
+        "goto": "end_faith_myth",
+        "if": { "all": ["softened_record"] }
+      },
+      {
+        "label": "That you saw too much of the making to call it clean, and cannot yet judge it.",
+        "goto": "end_witness_true",
+        "if": { "all": ["honest_record"] }
+      },
+      {
+        "label": "That you saw too much of the making to call it clean, and cannot yet judge it.",
+        "goto": "end_witness_myth",
+        "if": { "all": ["softened_record"] }
+      },
+      {
+        "label": "That the stubborn small states were right, and their realism saved the whole.",
+        "goto": "end_small",
+        "if": { "vars": { "favor_small": { "gte": 3 } } }
+      },
+      {
+        "label": "That the truest republic lost in July, and the country will carry the wound.",
+        "goto": "end_large",
+        "if": { "vars": { "favor_large": { "gte": 3 } } }
+      }
+    ]
+  },
+
+  "end_faith_true": {
+    "art": "assembly",
+    "text": "You leave believing, and your belief has clear eyes. You are not one of those who will call these men demigods and this room a kind of temple; you sat too close for that. You watched Madison lose the Senate he was sure of, watched the trade in men written into the frame by tired good men who knew better, watched three able delegates refuse the pen. You know exactly what it cost and exactly what it lacks. And you trust it anyway -- because of all that, not in spite of it. A thing this flawed, made by men this ordinary and this afraid, and got finished all the same: that is a firmer ground for hope than any perfect scheme dreamed by demigods, for it is the only kind of thing that real men can actually keep. In your satchel is a true account of how it was made -- unsharpened, unsoftened, the losses and the shabbiness set down beside the glory. Someday someone will read it and see the summer whole. You go home a believer, and an honest one, which is the rarer thing.\n\n[ A note on history: the clerk is invented -- no amanuensis sat in that closed room; only the delegates and their secretary, Major Jackson, were there, and we hear the debates through Madison's own later-revised Notes. The delegates' quoted words are drawn from the record; 'a republic, if you can keep it' rests on a single secondhand source and may be legend. Where drama bent the truth, the tale tried to tell you so. ]"
+  },
+
+  "end_faith_myth": {
+    "art": "assembly",
+    "text": "You leave believing, and belief, you are learning, is a warm and comfortable place to stand. The Constitution will hold, you are sure of it; these were great men and this is a great thing, and the summer, looking back, arranges itself in your memory into a season of hard-won wisdom. What you do not quite let yourself dwell on is how much of that memory you helped to make. In your satchel is an account a little kinder than the truth -- a Madison a shade nobler than the tired man in the chair, a summer a shade cleaner than the summer. You wrote it that way, at his asking and by your own hand, and now, curiously, you half-believe the softened version yourself. This is how it will go, you begin to see: the flattering account will be the one that lasts, and men will love the country the more for it, and who is to say the love is wrong even if the record is generous? You go home a believer. You will never be entirely sure how much of what you believe you invented.\n\n[ A note on history: the clerk is invented -- no amanuensis sat in that closed room; only the delegates and their secretary, Major Jackson, were there, and we hear the debates through Madison's own later-revised Notes. The delegates' quoted words are drawn from the record; 'a republic, if you can keep it' rests on a single secondhand source and may be legend. Where drama bent the truth, the tale tried to tell you so. ]"
+  },
+
+  "end_witness_true": {
+    "art": "assembly",
+    "text": "You leave unsure, and you have earned your uncertainty honestly. You cannot join the celebration, because you saw the price tags. You know the Senate was a surrender, the trade in men a bargain struck across a table, the great guarantee of rights waved off for weariness, three good men left unsigned. You do not know if the thing will hold, or whether the country will keep the republic Franklin may or may not have warned them to keep. But you know one thing for certain, and it is a heavy, quiet comfort: the account in your satchel is true. You set down what happened as it happened -- the losses beside the glory, the silences where men fell short, the whole unlovely making of it -- and you let no one, not even the great man you served, tidy it into legend. Whatever golden story the country tells itself in the years to come, there will exist, in a plain fair hand, one record that does not lie. You kept it. That will have to be enough, and on your steadier days you think that it is.\n\n[ A note on history: the clerk is invented -- no amanuensis sat in that closed room; only the delegates and their secretary, Major Jackson, were there, and we hear the debates through Madison's own later-revised Notes. The delegates' quoted words are drawn from the record; 'a republic, if you can keep it' rests on a single secondhand source and may be legend. Where drama bent the truth, the tale tried to tell you so. ]"
+  },
+
+  "end_witness_myth": {
+    "art": "candle",
+    "text": "You leave unsure -- and you leave, if you are honest, a little ashamed, for you doubt the thing and you helped gild it both at once. You saw too much of the making to trust it whole: the surrenders, the bargains, the men who would not sign. And yet when the great man asked you to write him braver than he was, to smooth the summer into something nobler than the thing you watched, you took up the pen and did it. So you carry away the worst of both burdens. You believe in the Constitution least of all the men who made it -- and the account in your satchel, the one the future will trust, is the one you know to be kindest to the truth. Someday men will read your fair clean hand and feel certain they are seeing the summer as it was. Only you will know they are seeing the summer as it was wished. You go home carrying that knowledge like a stone you cannot set down: that the record the country will believe is the one its own author no longer does.\n\n[ A note on history: the clerk is invented -- no amanuensis sat in that closed room; only the delegates and their secretary, Major Jackson, were there, and we hear the debates through Madison's own later-revised Notes. The delegates' quoted words are drawn from the record; 'a republic, if you can keep it' rests on a single secondhand source and may be legend. Where drama bent the truth, the tale tried to tell you so. ]"
+  },
+
+  "end_small": {
+    "art": "assembly",
+    "text": "You go home a convert, though you would never say so to Mr. Madison's face. You came to Philadelphia half in love with his clean proportional logic -- a government of people, counted fairly, the many never again outvoted by the few. And you leave persuaded that his logic, for all its beauty, would have wrecked the very thing it meant to build. It was Sherman's plain stubbornness that saved them, and Bedford's ugly honest threat, and Baldwin's quiet tie, and the small states' flat refusal to be counted into nothing: men who cared less for the truest argument than for a Union that every state could actually live inside. The equal Senate is not just, and it was the price of a real country, and you have come to think the price was rightly paid. Your master lost that fight, and you have quietly, privately, sided against him -- not against the man, whom you revere, but against his certainty. The republic will be kept, if it is kept at all, by exactly the kind of grudging compromise he could never love. You carry that lesson home, and the full copybook with it.\n\n[ A note on history: the clerk is invented -- no amanuensis sat in that closed room; only the delegates and their secretary, Major Jackson, were there, and we hear the debates through Madison's own later-revised Notes. The delegates' quoted words are drawn from the record; 'a republic, if you can keep it' rests on a single secondhand source and may be legend. Where drama bent the truth, the tale tried to tell you so. ]"
+  },
+
+  "end_large": {
+    "art": "candle",
+    "text": "You go home loyal to a defeated dream. You stood with Mr. Madison through the whole long fight and you stand with him still: that a government meant to act upon a people ought to be built upon that people, counted honestly, and that the summer's great compromise -- an equal Senate, a Delaware weighed against a Virginia -- was not a wise middle course but a wound, taken in July, that the country will carry in its side for as long as it lasts. You watched the truest version of the republic lose by a single divided state, and you watched the man who designed it fold his defeat into his neat hand each night and go on serving the lesser thing they made instead, because it was that or nothing. That is the shape of it, you think, shouldering the copybook into the September street: the best plan lost, the men who saw furthest were overruled, and the country will spend its whole future reckoning with the difference. You do not leave bitter. You leave clear -- which is harder, and truer, and the thing your master taught you above all else.\n\n[ A note on history: the clerk is invented -- no amanuensis sat in that closed room; only the delegates and their secretary, Major Jackson, were there, and we hear the debates through Madison's own later-revised Notes. The delegates' quoted words are drawn from the record; 'a republic, if you can keep it' rests on a single secondhand source and may be legend. Where drama bent the truth, the tale tried to tell you so. ]"
+  }
+}

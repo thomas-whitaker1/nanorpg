@@ -1,0 +1,190 @@
+{
+  "a2_heat": {
+    "art": "assembly",
+    "text": "June comes down on the city like a lid on a pot. The windows stay shut against listeners, and by noon the closed room is an oven -- coats soaked through, flies drifting in from the stable-yards, three dozen men breathing the same wrung-out air. Day after day the house sits as a Committee of the Whole and takes the plan apart clause by clause, and always the quarrel circles back to the one wound that will not close: how shall the states be counted? Mr. Madison and the great populous states want the seats given out by numbers of people -- proportional. The small states want what they have always had under the Articles: one state, one vote, equal. It is not a point of theory. It is whether Delaware shall weigh the same as Virginia, or a tenth of her. Everything else waits on it.",
+    "choices": [
+      {
+        "label": "Follow Mr. Madison's argument for counting by people.",
+        "goto": "a2_proportion",
+        "effect": { "vars": { "insight": { "inc": 1 }, "favor_large": { "inc": 1 } } }
+      },
+      {
+        "label": "Watch the small-state men, and understand what they stand to lose.",
+        "goto": "a2_equal",
+        "effect": { "vars": { "insight": { "inc": 1 }, "favor_small": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a2_proportion": {
+    "art": "assembly",
+    "text": "You bend your ear to the nationalists, and the logic is clean as glass. Mr. Wilson of Pennsylvania puts it best: a government that means to act upon the people, and not merely upon the states, must be drawn from the people in proportion to their numbers -- else a handful of men in a small state outvote a multitude in a large one, and call it fair. Mr. Madison presses the same point in his quiet, remorseless way, and you copy it all down. But you have already seen the price they must pay to make the sum work. Back on the eleventh, settling how the people should be counted, the house agreed to reckon each state's free inhabitants -- and three-fifths of what the resolution primly calls 'all other persons.' Slaves. Only New Jersey and Delaware said no. You write the phrase in your fair hand and it sits there on the page -- three-fifths of a person -- and you do not yet know how much of the summer will be built upon that arithmetic.",
+    "choices": [
+      { "label": "File it away, and follow the fight to the next day.", "goto": "a2_njplan" }
+    ]
+  },
+
+  "a2_equal": {
+    "art": "assembly",
+    "text": "You watch the men from the little states, and you stop seeing stubbornness and start seeing fear. To them, counting by people is not justice; it is a rope. Let Virginia and Pennsylvania and Massachusetts vote their multitudes, and the great states will simply have the government, now and forever, and the small ones may as well not have come. Mr. Read and Mr. Bedford of Delaware are the plainest of all: they are under written instruction from their own legislature, they say -- forbidden to agree to any change in the equal vote -- and would leave the Convention before they would yield it. And old Roger Sherman of Connecticut, a onetime cobbler with a plain flat voice, keeps rising to say the obvious thing the clever men keep talking past: that the small states will never sign what strips them, and a plan they will not sign is no plan at all. You begin to see that Mr. Madison's clean logic has run up against something logic does not move.",
+    "choices": [
+      { "label": "File it away, and follow the fight to the next day.", "goto": "a2_njplan" }
+    ]
+  },
+
+  "a2_njplan": {
+    "art": "assembly",
+    "text": "On the fifteenth of June the small states stop merely resisting and strike back with a plan of their own. Mr. William Paterson of New Jersey -- a short, exact man who wastes no words -- lays it before the house: keep the single Congress of the Articles, one state and one vote, and merely lend it a few new powers to tax and to govern trade. No two houses; no counting by numbers; no swallowing of the small by the great. It is the whole argument turned to a wall. For days the house sets Paterson's plan against Randolph's, head to head, and you fill page after page. In the end the Convention lays the New Jersey plan aside -- seven states to three -- and keeps the Virginia frame as the thing to be worked upon. But the vote settles nothing. The small states have lost the motion and given up not one inch of the principle. The deadlock only draws tighter.",
+    "choices": [
+      { "label": "On to the eighteenth, and Colonel Hamilton.", "goto": "a2_hamilton" }
+    ]
+  },
+
+  "a2_hamilton": {
+    "art": "assembly",
+    "text": "Then, on the eighteenth, Colonel Hamilton of New York rises -- and does not sit down for the better part of six hours. He has said little till now, boxed in by his own state's other two delegates, who outvote him at every turn. Today he empties himself. The British constitution, he declares, is the best government the world has yet produced; America should come as near it as a republic can bear. Let the executive serve during good behavior -- for life, if he behaves -- and the senate likewise; let the national power all but swallow the states. It is brilliant. It is tireless. And it lands in the hot room with a kind of stunned silence, for he has just described, in the plainest terms any man has dared, something very like a king. Mr. Madison writes on beside you without a flicker, taking down his ally's every word. What, you wonder, is passing behind that quiet face?",
+    "choices": [
+      {
+        "label": "That this speech is a gift -- it makes Mr. Madison's plan look moderate.",
+        "goto": "a2_ham_gift",
+        "effect": { "vars": { "insight": { "inc": 1 } } }
+      },
+      {
+        "label": "That this speech is a danger -- the plan's enemies will wave it like a flag.",
+        "goto": "a2_ham_danger",
+        "effect": { "vars": { "standing": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a2_ham_gift": {
+    "art": "assembly",
+    "text": "You are not wrong. In the days after, you watch the shape of the room shift a little. Set beside Hamilton's near-monarchy, the Virginia Plan -- which only a month ago struck half the delegates as a dangerous leap -- begins to look like the sober middle course: the reasonable ground between a feeble old Confederation and an American crown. No one planned it so, but Hamilton has moved the whole field, and Madison stands nearer its center for it. And the Colonel's own power? Slight. His two fellow New Yorkers, Yates and Lansing, are small-state men to the bone; they outvote him whenever they please, so that New York's voice on the floor runs clean against her most famous son. Before long the two of them will pack up and ride home, and leave New York with no vote at all. A man may speak for six hours, you learn, and carry no one but himself.",
+    "choices": [
+      { "label": "The fighting does not stay on the floor. Carry on.", "goto": "a2_errand_setup" }
+    ]
+  },
+
+  "a2_ham_danger": {
+    "art": "assembly",
+    "text": "You are not wrong. A speech like that cannot be unsaid, and though the doors are shut and the oath is sworn, you have already learned how little the silence can be trusted to hold. Let one whisper escape -- that a delegate stood in this room and argued for an executive for life, a senate for life, a government to swallow the states -- and every enemy of the whole enterprise from Boston to Richmond will wave it as proof of what they have cried all along: that the grandees mean to hand America a king by the back door. You think of Pryor and his Madeira and his easy questions, and of the paragraphs already loose in the sheets. Mr. Madison, you begin to grasp, does not guard the secrecy out of mere caution. A day like this one is exactly what the closed door is for. What is only argued in here can be walked back; what is printed out there never can.",
+    "choices": [
+      { "label": "The fighting does not stay on the floor. Carry on.", "goto": "a2_errand_setup" }
+    ]
+  },
+
+  "a2_errand_setup": {
+    "art": "street",
+    "text": "The fighting does not stay on the floor. Because no delegate dares talk politics openly in the taverns or the street, the real persuading moves by hand -- in sealed notes carried by trusted men. And you, it seems, are now a trusted man. One evening Mr. Madison folds a paper, seals it with a drop of wax, and bids you carry it quietly and alone to the lodgings of Mr. John Dickinson of Delaware: a small-state man, but an old moderate who once wrote half the Revolution's pamphlets and might yet be reached. 'Into his hand,' Madison says, 'and no other. Wait for no answer.' The note lies warm in your pocket as you walk the dark streets. You could deliver it sealed, as an honest man does. Or you could learn, tonight, what your master says when he believes no clerk is listening.",
+    "choices": [
+      {
+        "label": "Deliver it sealed. His trust is the whole of your place.",
+        "goto": "a2_note_faithful",
+        "effect": { "vars": { "standing": { "inc": 1 } } }
+      },
+      {
+        "label": "Ease the wax by a candle, read it, and reseal it. You must know.",
+        "goto": "a2_note_read",
+        "effect": { "vars": { "insight": { "inc": 1 } }, "flags": { "read_note": true } }
+      }
+    ]
+  },
+
+  "a2_note_faithful": {
+    "art": "candle",
+    "text": "You carry it sealed, as you were bidden. Mr. Dickinson receives you himself at the door of his lodgings -- an old man now, thin and grave, wrapped against a chill you cannot feel in the June night. He takes the note, breaks Madison's wax, and reads it twice by the candle in the hall while you stand waiting on nothing. Whatever it asks of him, it moves him; you watch it cross his tired face. 'Tell Mr. Madison,' he begins -- then stops himself, and almost smiles. 'No. He said wait for no answer. He is careful, your master. Tell him nothing, then; but say -- no. Nothing.' He shuts the door softly. Walking back, you find you are glad you never learned what it said; the trust is a clean thing, and clean things are rare this summer. In the morning Mr. Madison reads your face, sees the errand kept whole, and says only, 'Good.' It is enough.",
+    "choices": [
+      { "label": "On to a rare free evening, and Dr. Franklin's garden.", "goto": "a2_garden" }
+    ]
+  },
+
+  "a2_note_read": {
+    "art": "candle",
+    "text": "You ease the wax from the fold with a warmed knife, and read your master by his own hand. It is no dark secret -- and that is the revelation. Madison is not threatening, not scheming; he is reasoning, patiently and privately, with a man he cannot move in public. He grants Mr. Dickinson, on paper, more than he will ever grant on the floor: that the small states' fears are not foolish, that some security for them may in the end have to be found, that he writes not to win a vote but to keep a good man from despairing of the whole. The unbending logician of the hall is, in a sealed note by candlelight, already half-feeling his way toward a bargain he has not yet admitted aloud. You reseal it as neatly as you can and deliver it, and Mr. Dickinson never knows. But you know something the whole shut room does not: the deadlock is not so total as it looks. Somewhere behind the wax, men are already reaching for a door out.",
+    "choices": [
+      { "label": "On to a rare free evening, and Dr. Franklin's garden.", "goto": "a2_garden" }
+    ]
+  },
+
+  "a2_garden": {
+    "art": "garden",
+    "text": "On a rare free evening Mr. Madison takes you to Dr. Franklin's court, a few squares off, where the oldest and most famous man in America holds a gentle sway a world away from the shut and sweating room. Franklin is eighty-one, gout-ridden, borne the short way from the State House in a curtained glass sedan chair carried by four convicts from the Walnut Street jail -- there being no kinder conveyance in the city for so brittle a passenger. Here in his garden, under the spreading mulberry tree, he sits down together men who spent the afternoon at each other's throats, pours out Madeira, tells his slow funny stories, and lets the heat go out of them. It is the one ground in Philadelphia where a large-state man and a small-state man will share a bottle. You have an hour of it. How do you spend it?",
+    "choices": [
+      {
+        "label": "Sit near the Doctor, and take the measure of his gospel of compromise.",
+        "goto": "a2_garden_franklin",
+        "effect": { "vars": { "insight": { "inc": 1 } } }
+      },
+      {
+        "label": "Watch which enemies unbend over the wine that never would on the floor.",
+        "goto": "a2_garden_watch",
+        "effect": { "vars": { "insight": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a2_garden_franklin": {
+    "art": "garden",
+    "text": "You keep near his chair, and find the old man's whole creed is patience. He has spent a long life, he says, watching sure men be wrong; the older he grows, the readier he is to doubt his own judgment and hear another's. He mistrusts every delegate -- himself first of all -- who is too certain he is right, for it is certainty, not disagreement, that breaks a room like theirs. Better a plan no one loves entire than no plan at all; better each man give up a little than all of them lose everything. He says it lightly, between stories, refilling your glass with his own unsteady hand as though a clerk were as fine company as a governor. You do not know it yet, but you are hearing, in the mulberry shade, the very argument he will make twice more before the summer ends -- once, soon, when he tries to call the quarreling room to prayer, and once at the very last, too weak to stand, pleading with them all to doubt themselves just enough to sign.",
+    "choices": [
+      { "label": "The hour ends. Back to the raw edge of June.", "goto": "a2_prayer" }
+    ]
+  },
+
+  "a2_garden_watch": {
+    "art": "garden",
+    "text": "You watch the garden instead of the great man, and the garden tells you more than the floor ever does. There, on a bench, is blunt Roger Sherman of Connecticut with his head bent to a Virginian's, the two of them murmuring low -- small state and large, the very enemies of the day's debate, feeling for some seam between their positions that neither will name aloud in the hall. There, a Delaware man laughs at a Pennsylvanian's joke against his own better judgment. The wine and the mulberry shade do what the shut room cannot: they let a man be reasonable without being seen to give ground. You begin to understand that the Convention has two chambers -- the loud one on Chestnut Street, where positions are struck, and this quiet green one, where they are quietly, deniably moved. The bargain that saves the summer, if one comes, will be born in a place like this before ever it is spoken on the floor.",
+    "choices": [
+      { "label": "The hour ends. Back to the raw edge of June.", "goto": "a2_prayer" }
+    ]
+  },
+
+  "a2_prayer": {
+    "art": "assembly",
+    "text": "By the end of June the room has worn through to the raw. Six weeks of heat and deadlock, and no man will yield the point that blocks all the others. On the twenty-eighth, into a silence gone brittle with temper, old Dr. Franklin asks to be heard, and has his written words carried up the floor. 'The longer I live,' they run, 'the more convincing proofs I see of this truth -- that God governs in the affairs of men. And if a sparrow cannot fall to the ground without his notice, is it probable that an empire can rise without his aid?' He moves that each morning hereafter be opened with prayers imploring the help of Heaven. Mr. Sherman seconds him. And then -- nothing. The motion is not carried; it is not so much as brought to a vote. One delegate observes, dryly, that the Convention has laid by no funds to pay a chaplain. Others fear that to send suddenly for clergymen, after six weeks without, would tell the watching city plainly that the great men are frightened and near breaking. The idea is let quietly fall. No prayers are held. Franklin, folding his paper away, notes upon it that the Convention, save three or four persons, thought prayers unnecessary.",
+    "choices": [
+      { "label": "Two days later, the room comes nearer to breaking than ever.", "goto": "a2_bedford" }
+    ]
+  },
+
+  "a2_bedford": {
+    "art": "assembly",
+    "text": "On the thirtieth the room comes nearer to breaking than it ever will again. The representation vote looms, and it will be close, and the small states can feel the great ones massing to outvote them at last. Into that dread rises Gunning Bedford of Delaware -- big, hot-tempered, past all courtesy now -- and says the thing that has sat unspoken beneath the whole quarrel. The large states, he throws at them, dare not dissolve the Union; they need it far too badly. 'And if they do' -- here the room goes utterly still -- 'the small ones will find some foreign ally of more honor and good faith, who will take them by the hand and do them justice.' A foreign ally. He has said, on the floor, before God and the sentries, that sooner than be swallowed the small states would treat with Britain or France. Men are on their feet. You have stopped writing. Beside you Mr. Madison sits very white and very still. Which is it, you think -- the truth spoken at last, or a threat that has just doomed the thing it meant to save?",
+    "choices": [
+      {
+        "label": "He means it. The small states will walk, and there will be no Union at all.",
+        "goto": "a2_close_small",
+        "effect": { "vars": { "insight": { "inc": 1 }, "favor_small": { "inc": 1 } } }
+      },
+      {
+        "label": "It is fear talking, not policy -- a bluff flung down by a frightened man.",
+        "goto": "a2_close_large",
+        "effect": { "vars": { "insight": { "inc": 1 }, "favor_large": { "inc": 1 } } }
+      }
+    ]
+  },
+
+  "a2_close_small": {
+    "art": "assembly",
+    "text": "You believe him, and believing him is a cold thing. Strip away the heat and Bedford has only said what Sherman has said all along in plainer dress: the small states will not be swallowed, and they hold the power to refuse, for a Union without them is no Union and every man in the room knows it. The great states may win the vote and still lose the country. You watch the same arithmetic reach the nationalists' faces -- Madison's among them, the logician made to see that logic was never going to be enough -- and you understand that the deadlock has at last squeezed hard enough to force a bargain, because the only thing past the bargain is nothing. The threat, ugly as it was, may have done what six weeks of reason could not: made both sides afraid of the same emptiness.",
+    "choices": [
+      { "label": "Close the book on June.", "goto": "a2_actbreak" }
+    ]
+  },
+
+  "a2_close_large": {
+    "art": "assembly",
+    "text": "You take it for a bluff -- and you may be half right, for no delegate truly wants the foreign king Bedford dangles, and cooler men on his own side wince at the words. But you learn, in the days that follow, that a bluff can be true in its bones and false only in its dress. Bedford went too far; he all but says as much when tempers cool. Yet beneath the wild talk of foreign allies sits the one hard fact the great states cannot bluff away: the small ones would sooner wreck the Convention than be counted into nothing, and they have the votes to wreck it. Madison and his allies may hold the better argument and still be beaten by men who simply will not lose. You watch it settle over the nationalists like the heat itself -- that they must deal, or ride home with nothing at all.",
+    "choices": [
+      { "label": "Close the book on June.", "goto": "a2_actbreak" }
+    ]
+  },
+
+  "a2_actbreak": {
+    "art": "quill",
+    "text": "That night the copybook fills slower than usual; you keep stopping to listen to the city, half-fearing to hear it already coming apart. It is the last day of June. Six weeks of argument have brought the Convention to a knife's edge and no further -- proportional against equal, great against small, neither able to win and neither willing to walk away. Tomorrow, or the day after, they will do the only thing left to desperate reasonable men: name a committee, one delegate from every state, and shut it in a room to find a door the whole Convention could not. Upon its work the Union now hangs. You trim the wick, and set down the last line of June.",
+    "choices": [
+      { "label": "July. Sleep, if you can; the committee meets over the recess.", "goto": "a3_tie" }
+    ]
+  }
+}

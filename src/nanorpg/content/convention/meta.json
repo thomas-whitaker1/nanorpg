@@ -1,0 +1,13 @@
+{
+  "title": "The Closed Room",
+  "start": "a1_arrival",
+  "addons": [
+    "undo",
+    "locked",
+    {
+      "name": "status",
+      "vars": ["insight", "standing"],
+      "items": true
+    }
+  ]
+}
