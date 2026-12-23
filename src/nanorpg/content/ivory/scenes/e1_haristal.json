@@ -1,0 +1,149 @@
+{
+  "e1_haristal": {
+    "text": "The king is before Pavane, and Queen Hiltrude keeps his chair. Each week his chaplain reads his letter at table: the walls hold; keep my hall in peace.\n\nTonight Adalric finishes his story -- something about a miller's son who swore his oath in the wrong Latin -- and the high table laughs, and then he turns on the bench and sees you, and smiles as if he had arranged it.\n\n'Hollin,' he says. 'A mill, I am told. How delightful. Does it go round?' He lifts his cup. 'Blunt swords, tomorrow, the whole court watching. What could be friendlier?'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_excuse"
+          ]
+        },
+        "text": "'They say your father paid his debts in excuses,' he adds, to the table. 'I hope you pay yours in something better.'"
+      }
+    ],
+    "art": "em_ada",
+    "choices": [
+      {
+        "label": "'Tomorrow, then. Bring a better story.'",
+        "goto": "e1_haristal_bout"
+      },
+      {
+        "label": "Stand up, and draw your own sword now.",
+        "goto": "e1_haristal_steel"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_mf3"
+      ],
+      "reads": {
+        "vars": [
+          "arms"
+        ]
+      }
+    }
+  },
+  "e1_haristal_bout": {
+    "text": "They clear the floor of the hall and spread sawdust. Queen Hiltrude watches from her chair beside the king's empty one, her hands folded. The ladies watch from the gallery. Everyone watches Adalric, who is eighteen and golden and fights like a dancer, all wrists and footwork, smiling the whole time.\n\nHe is fast. He is also showing off, and you begin to see it: before every cut, his left shoulder drops, just a little, as if he were bowing to the gallery.\n\n'Come along, Hollin,' he says, circling. 'Your father's sword is not going to swing itself. Or does it, at Hollin? Like the mill?'",
+    "choices": [
+      {
+        "label": "Wait for the shoulder, and put him on the floor.",
+        "goto": "e1_haristal_win",
+        "if": {
+          "vars": {
+            "arms": {
+              "gte": 1
+            }
+          }
+        },
+        "locked": "Beat Adalric -- but you have never held a sword in earnest."
+      },
+      {
+        "label": "Fight your best, lose, and laugh about it.",
+        "goto": "e1_mf3",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let him win, and watch how he does it.",
+        "goto": "e1_haristal_learn"
+      },
+      {
+        "label": "Throw down the blunt sword and draw your own.",
+        "goto": "e1_haristal_steel"
+      }
+    ]
+  },
+  "e1_haristal_win": {
+    "text": "His shoulder drops. You are already moving. Your blunt blade takes his wrist, his sword goes ringing across the floor, and he sits down in the sawdust with a look of genuine astonishment, which is the first honest thing you have seen on his face.\n\nThe hall roars. Even the queen laughs, behind her hand, and calls for a clerk to put it in her next letter to Pavane. Adalric gets up, brushes the sawdust off his knees, and bows to you very low.\n\n'You beat me,' he says, smiling, for your ears only. 'Remember that I let you remember it.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_warband"
+          ]
+        },
+        "text": "In the count's warband they would have called it a cheap win. In the count's warband nobody fought for a gallery."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Bow back, exactly as low, and go out.",
+        "goto": "e1_mf3",
+        "effect": {
+          "flags": {
+            "ada_foe": true
+          },
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_haristal_learn": {
+    "text": "You give him a good fight, long enough that nobody can say you threw it, and then you let him have you: a touch on the ribs, a show for the gallery. He is delighted. He is gracious. He helps you up.\n\nBut you have watched him the whole time. The shoulder. The way he always circles to his right. The glance at the gallery before he commits. The way he cannot bear a long silence and will fill it, with a cut or a joke.\n\nHe thinks he has learned you. He has not even begun.",
+    "choices": [
+      {
+        "label": "Congratulate him warmly, and remember everything.",
+        "goto": "e1_mf3",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_haristal_steel": {
+    "text": "The sound of a real blade coming out of its scabbard in the king's hall stops everything: the music, the talk, the dogs. Adalric goes white, then smiles wider than ever, because he understands before you do what you have just done.\n\nThe queen's guards are between you in a breath. Queen Hiltrude does not get up. She does not need to. 'Read the end of the king's letter again,' she tells the chaplain, and he reads it into the silence, in the words Carlomar gave him: 'Keep my hall in peace. Steel is drawn in it for me, or not at all.'\n\nYou put it away. Nobody speaks to you for the rest of the night, and in the morning the whole court knows it was you, not Adalric, who could not keep his temper.",
+    "choices": [
+      {
+        "label": "Sheathe it, and walk out through the silence.",
+        "goto": "e1_mf3",
+        "effect": {
+          "flags": {
+            "e1_cloud": true,
+            "ada_foe": true
+          },
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  }
+}

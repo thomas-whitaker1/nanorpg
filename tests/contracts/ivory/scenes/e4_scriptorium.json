@@ -1,0 +1,56 @@
+{
+  "e4_scriptorium": {
+    "text": "[STUB] e4_scriptorium: a scriptorium at Hollin with Ennard the Small; a gospel book.",
+    "art": "pl_school",
+    "choices": [
+      {
+        "label": "Copy the gospel book with your own hand.",
+        "goto": "e4_winter_y1",
+        "effect": {
+          "items": {
+            "add": [
+              "gospel book"
+            ]
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Pay the finest scribes for the gospel book.",
+        "goto": "e4_winter_y1",
+        "effect": {
+          "items": {
+            "add": [
+              "gospel book"
+            ]
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Give the scriptorium to the abbey.",
+        "goto": "e4_winter_y1",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_winter_y1"
+      ]
+    }
+  }
+}

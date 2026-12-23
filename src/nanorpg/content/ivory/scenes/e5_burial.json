@@ -1,0 +1,158 @@
+{
+  "e5_burial": {
+    "text": "Bahlul lay down on the road home from the coast, at Lippeham, and did not get up. Now he lies in the long barn they built for him, under a sailcloth, and the ground outside is frozen a foot deep.\n\nIt takes forty men two days with picks and fires to dig the grave, in the meadow that slopes to the Lupia where he used to bathe. The whole village comes to watch, and nobody laughs. Children bring apples and leave them in a row along the edge of the pit.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "o_keeper"
+          ]
+        },
+        "text": "You were Keeper of the Elephant. You are still, the clerks say, until somebody thinks to take the office away; there is no elephant to keep."
+      }
+    ],
+    "art": "ob_elephant",
+    "choices": [
+      {
+        "label": "Write down where he came from.",
+        "goto": "e5_burial_record",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Have the priests bless the grave.",
+        "goto": "e5_burial_bless",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bury him with Ezra, who walked him home.",
+        "goto": "e5_burial_ezra",
+        "when": {
+          "all": [
+            "ezr_east"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go in to Hassan, in the barn.",
+        "goto": "e5_burial_hassan"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf3"
+      ],
+      "reads": {
+        "flags": [
+          "ezr_east"
+        ]
+      }
+    }
+  },
+  "e5_burial_record": {
+    "text": "That night, by the brazier in the empty barn, you write down where he came from: the Caliph's stables in the Round City, the long road west, Ifrana, the sea, the mountains in winter, Aquenna, Lippeham. His age, as near as Hassan can guess. What he ate. That he liked the sound of one man's voice better than any other's.\n\nSomebody should know. In a hundred years nobody will believe there was ever an elephant in Westria, and you would like there to be one page that says so.",
+    "choices": [
+      {
+        "label": "Put the page with your own papers.",
+        "goto": "e5_mf3"
+      }
+    ]
+  },
+  "e5_burial_bless": {
+    "text": "The priest at Lippeham is very young and very frightened. Nobody has told him whether one may bless the grave of an animal, and he does not want to be the first to get it wrong. In the end he says the prayers for a field, and for the beasts of the field, and for all creatures that God has made, which seems to cover it.\n\nHassan stands at the graveside in the snow and says his own prayer afterward, quietly, in Arabic, and the priest waits for him to finish before he says Amen.",
+    "choices": [
+      {
+        "label": "Leave the grave under the snow.",
+        "goto": "e5_mf3"
+      }
+    ]
+  },
+  "e5_burial_ezra": {
+    "text": "Ezra comes from Aquenna in a cart, wrapped in furs, very old now. You traveled with Ezra to the Round City. He walked every mile of the road home at this animal's trunk, and nothing would keep him from the grave.\n\nHe stands at the grave a long time, leaning on his son Yosef's arm. He does not say the prayer he said for the envoys on the road; that one, he says, is for men. He says a psalm instead, the one with all the beasts in it, and adds something in Arabic for Hassan's sake. 'He was a long way from home,' Ezra says. 'So am I. So are you, my friend, from your mill.'",
+    "choices": [
+      {
+        "label": "Take his arm, and walk him back to the cart.",
+        "goto": "e5_mf3"
+      }
+    ]
+  },
+  "e5_burial_hassan": {
+    "text": "Hassan has not left him since the road. He sits in the straw against the great gray flank with his knees drawn up, and his hand on the ear, the way he sat on the night of the march.\n\n'Thirty years,' he says. 'From the Caliph's stable. Over the sea. Over the mountains, in the snow; I thought we would both die then. We did not.' He looks up at you. 'Nobody here knows how to bury him. In the Round City we would know. Tell me what your people do, Keeper, and I will do it.'",
+    "choices": [
+      {
+        "label": "Write down where he came from.",
+        "goto": "e5_burial_record",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Have the priests bless the grave.",
+        "goto": "e5_burial_bless",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bury him with Ezra, who walked him home.",
+        "goto": "e5_burial_ezra",
+        "when": {
+          "all": [
+            "ezr_east"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  }
+}

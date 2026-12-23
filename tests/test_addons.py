@@ -80,6 +80,25 @@ def test_build_addons_rejects_options_on_an_optionless_addon() -> None:
         build_addons([AddonSpec("undo", {"depth": 3})])
 
 
+def test_build_addons_rejects_a_non_ascii_option_name() -> None:
+    # The name would be quoted back in the message; it must not reach output.
+    with pytest.raises(ContentError, match=r"addon option name contains a non-ASCII"):
+        build_addons([AddonSpec("undo", {"été": 1})])
+
+
+@pytest.mark.parametrize("name", ["undo", "locked", "status"])
+def test_build_addons_rejects_a_name_declared_twice(name: str) -> None:
+    # Two undos would both claim `back` and crash at launch; two status bars
+    # would draw the HUD twice. Refused at load, where --validate sees it.
+    with pytest.raises(ContentError, match=f"declares addon '{name}' more than once"):
+        build_addons([AddonSpec(name), AddonSpec(name)])
+
+
+def test_a_bare_addon_name_is_vetted_as_content() -> None:
+    with pytest.raises(ContentError, match=r"addon name contains a non-ASCII"):
+        AddonSpec.from_dict("undé")
+
+
 def test_default_addons_are_fresh_independent_instances() -> None:
     first, second = default_addons()[0], default_addons()[0]
     assert isinstance(first, UndoAddon)

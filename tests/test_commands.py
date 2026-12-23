@@ -9,6 +9,7 @@ import pytest
 from nanorpg.engine.extensions import (
     DEFAULT_COMMANDS,
     HELP,
+    INVENTORY,
     RESET,
     Command,
     CommandContext,
@@ -53,6 +54,25 @@ def test_reset_starts_over_with_fresh_state() -> None:
     assert ctx.notice == "You start over from the beginning."
 
 
+def test_inventory_lists_held_items_in_pickup_order() -> None:
+    ctx = make_context(state=GameState(scene="start", inventory=["rope", "lamp"]))
+    INVENTORY.run(ctx)
+    assert ctx.notice == "You are carrying: rope, lamp."
+    assert ctx.state.inventory == ["rope", "lamp"]
+
+
+def test_inventory_says_so_when_nothing_is_held() -> None:
+    ctx = make_context()
+    INVENTORY.run(ctx)
+    assert ctx.notice == "You are not carrying anything."
+
+
+def test_inventory_answers_to_inv() -> None:
+    registry = build_registry(_ALL_COMMANDS)
+    assert registry["inventory"] is INVENTORY
+    assert registry["inv"] is INVENTORY
+
+
 def test_help_command_renders_the_generated_listing() -> None:
     ctx = make_context()
     HELP.run(ctx)
@@ -63,7 +83,7 @@ def test_help_text_is_generated_from_enabled_commands() -> None:
     # Base commands lead, addon-contributed `back` trails, then the core quit.
     assert help_text(_ALL_COMMANDS) == (
         "Commands: a number to pick a choice, or "
-        "reset / save / load / help / back / quit."
+        "reset / save / load / inventory / help / back / quit."
     )
     # A trimmed set drops its words but always keeps the core quit.
     assert help_text((RESET,)) == (

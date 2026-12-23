@@ -6,7 +6,7 @@ import pytest
 
 from nanorpg.engine.models import CONTENT_SHAPE, ContentError
 from nanorpg.engine.save import SaveError
-from nanorpg.engine.shapes import ShapeChecker
+from nanorpg.engine.shapes import ShapeChecker, shown
 
 
 def test_the_checker_raises_the_exception_it_was_bound_to() -> None:
@@ -36,7 +36,16 @@ def test_accepted_values_are_returned_unchanged() -> None:
         ("ensure_str_list", ["a", 7], "x must be a list of strings"),
         ("ensure_list", {}, "x must be a list"),
         ("ensure_number", "3", "x must be a number"),
+        ("ensure_number", float("nan"), "x must be a finite number"),
+        ("ensure_number", float("inf"), "x must be a finite number"),
+        ("ensure_number", -float("inf"), "x must be a finite number"),
+        # json.loads happily yields a 400-digit int; a float cannot hold it.
+        ("ensure_number", int("9" * 400), "x must be a finite number"),
         ("ensure_bool", 1, "x must be true or false"),
+        # Content numbers stop at 2**52, where floats stop adding exactly.
+        ("ensure_number", 2**52, "x is 4503599627370496, too large"),
+        ("ensure_number", -(2.0**52), "between -4503599627370496 and"),
+        ("ensure_number", 1e17, "too large"),
     ],
 )
 def test_rejected_values_name_what_was_wrong(
@@ -126,3 +135,42 @@ def test_printability_raises_the_exception_the_checker_was_bound_to() -> None:
     saves = ShapeChecker(SaveError)
     with pytest.raises(SaveError, match="a save field contains a control character"):
         saves.ensure_str("\033[2J", "a save field")
+
+
+@pytest.mark.parametrize(
+    ("value", "named"),
+    [
+        (None, "null"),
+        (True, "true"),
+        (False, "false"),
+        ([1], "a list"),
+        ({"a": 1}, "an object"),
+        (5, "5"),
+        (2.5, "2.5"),
+        ("yes", "'yes'"),
+        ("caf\u00e9", r"'caf\xe9'"),
+        ("x" * 40, "'" + "x" * 23 + "..."),
+    ],
+)
+def test_a_found_value_is_named_briefly_and_in_ascii(value: object, named: str) -> None:
+    assert shown(value) == named
+
+
+def test_a_type_error_says_what_it_found() -> None:
+    with pytest.raises(ContentError, match=r"x must be true or false \(got 'yes'\)"):
+        CONTENT_SHAPE.ensure_bool("yes", "x")
+    with pytest.raises(ContentError, match=r"list of strings \(got 7 in it\)"):
+        CONTENT_SHAPE.ensure_str_list(["a", 7], "x")
+
+
+def test_an_unknown_key_suggests_the_field_it_was_probably_meant_to_be() -> None:
+    with pytest.raises(ContentError) as excinfo:
+        CONTENT_SHAPE.check_keys({"txt": 1, "zzz": 2}, {"text", "art"}, "scene 'a'")
+    assert str(excinfo.value) == (
+        "scene 'a' has unknown field(s): 'txt' (did you mean 'text'?), 'zzz'"
+    )
+
+
+def test_a_number_just_inside_the_limit_is_accepted() -> None:
+    assert CONTENT_SHAPE.ensure_number(2**52 - 1, "x") == 2**52 - 1
+    assert CONTENT_SHAPE.ensure_number(-(2**52 - 1), "x") == -(2**52 - 1)

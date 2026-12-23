@@ -1,0 +1,65 @@
+{
+  "end_e5_saltsea": {
+    "text": "Taken by the Sea\n\nYou go over the rail first, as a lord should, and the deck is wet and moving and never where your feet expect it. Somebody behind you shouts your name. A Dene boy no older than you were at your oath swings an oar like a scythe, and then there is only the cold.\n\nThe sea in summer is still the northern sea. Your mail takes you down quickly, as it was made to. The last thing you see is the light on the surface going green and then gray, and the keel of the ship above you, long and black and very beautiful, like the rib of some great animal.\n\nThey do not find you. The tide along that coast takes what it takes and gives back what it likes, weeks later and miles off, or never. At Hollin, Reginar has a stone cut with your name and nothing else, and sets it on the rise above the ford beside your father's, over no one.\n\nThe emperor, when they tell him, says nothing for a long time. Then he says, 'He always went over the side first,' and goes back to his map.",
+    "paragraphs": [
+      {
+        "if": {
+          "any": [
+            "sp_imma",
+            "sp_hrod",
+            "sp_des"
+          ]
+        },
+        "text": "{wife} goes down to the coast in the autumn and stands on the dunes a whole day, looking at the water. Then she goes home and keeps Hollin, and says to nobody that it is what you would have wanted."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_ber"
+          ]
+        },
+        "text": "Berthild hears it at Aquenna from a servant who cannot think why the princess has to sit down so suddenly, in the middle of the garden, on the cold path."
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "At Hollin they say a mass for you in the chapel where you read the gospel, and the tenants say afterward that it was strange, hearing it in another man's voice."
+      }
+    ],
+    "art": "pl_fris"
+  },
+  "end_e5_jarl": {
+    "text": "Jarl of the Danwall\n\nYou take the ring. It is plain gold, heavy, warm from his arm, and when you push it onto your own the Dene in the hall bang their cups on the boards until the dust comes down out of the rafters.\n\nYou do not go home. There is a farm on the Sli with a long hall and a view of the water, and Gudfrith gives it to you with forty men and a seat at his right hand, because a man who knows how the Westrians think is worth more to him than forty ships. You teach his sons to read Latin. They teach you to sail. You learn the Dene words for rain, and for tomorrow, and for I was wrong, and use the last one least.\n\nIn Aquenna your name is read out once, at a Mayfield, and then never again. The emperor gives Hollin to a cousin of Adalric's.\n\nWhen Gudfrith's own men kill him, four years on, you are not in his hall. You are on your farm mending a net, and the news comes up from the shore with a boy on a pony, and you finish mending the net before you decide what to do. Below the hall the tide comes in over the mud, and goes out again, and belongs to no one.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "sp_hrod"
+          ]
+        },
+        "text": "Hrodwyn comes north to you in the spring with her people's horses, and says that the Dene are only Sahren who have learned to swim."
+      },
+      {
+        "if": {
+          "any": [
+            "sp_imma",
+            "sp_des"
+          ]
+        },
+        "text": "{wife} does not come. She sends one letter, short and very well written, which you keep in a box with the ring and do not read again."
+      },
+      {
+        "if": {
+          "any": [
+            "sp_ber",
+            "ber_lover"
+          ]
+        },
+        "text": "Berthild does not write. Once, years later, a Golden silk merchant brings you a lily pressed in a book of Virgil, with no name in it."
+      }
+    ]
+  }
+}

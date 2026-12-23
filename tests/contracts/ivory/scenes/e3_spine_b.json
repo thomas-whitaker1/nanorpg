@@ -1,0 +1,961 @@
+{
+  "e3_mf3": {
+    "text": "The twenty-first year, at Angelsheim. Duke Tassilan of Baiaria has been summoned to answer for oaths he swore and broke, and has come, which surprises everyone. On the same day a rider comes up from the south: Golden sails off the Longbeard coast, and Adalgar the pretender aboard them.",
+    "choices": [
+      {
+        "label": "Ask a seat on Tassilan's jury.",
+        "goto": "e3_summer_y3",
+        "effect": {
+          "flags": {
+            "e3_mf3_jury": true
+          }
+        }
+      },
+      {
+        "label": "Ask leave to ride for the coast.",
+        "goto": "e3_summer_y3",
+        "effect": {
+          "flags": {
+            "e3_mf3_coast": true
+          }
+        }
+      },
+      {
+        "label": "Keep your counsel.",
+        "goto": "e3_summer_y3"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_summer_y3"
+      ]
+    }
+  },
+  "e3_mf4": {
+    "text": "The twenty-fifth year. War on the Avri: the Ring, their great earthwork treasury on the Plain, two centuries of tribute behind its ramparts. The host goes east down the river. The court will winter at Reginsburg, in Baiaria, and Prince Hunald goes with it.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e3_cloud"
+          ]
+        },
+        "text": "You are still under a cloud. Before anything else this spring, there is the matter of the emperor's pardon."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Kneel and ask the emperor's pardon.",
+        "goto": "e3_summer_y4",
+        "when": {
+          "all": [
+            "e3_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e3_cloud": false
+          }
+        }
+      },
+      {
+        "label": "Stand on your pride, and say nothing.",
+        "goto": "e3_summer_y4",
+        "when": {
+          "all": [
+            "e3_cloud"
+          ]
+        }
+      },
+      {
+        "label": "Take a command against the Ring.",
+        "goto": "e3_summer_y4",
+        "when": {
+          "none": [
+            "e3_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e3_mf4_ring": true
+          }
+        }
+      },
+      {
+        "label": "Winter with the court at Reginsburg.",
+        "goto": "e3_summer_y4",
+        "when": {
+          "none": [
+            "e3_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e3_mf4_court": true
+          }
+        }
+      },
+      {
+        "label": "Keep your counsel.",
+        "goto": "e3_summer_y4",
+        "when": {
+          "none": [
+            "e3_cloud"
+          ]
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_summer_y4"
+      ],
+      "reads": {
+        "flags": [
+          "e3_cloud"
+        ]
+      }
+    }
+  },
+  "e3_summer_y3": {
+    "text": "Summer of the twenty-first year. Tassilan waits for his verdict at Angelsheim, still dressed like a duke. On the Longbeard coast the Golden ships ride at anchor, and the beaches are watched day and night.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e3_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Sit through Duke Tassilan's trial.",
+        "goto": "e3_tassilan",
+        "when": {
+          "none": [
+            "e3_mf3_coast"
+          ]
+        }
+      },
+      {
+        "label": "Ride to the coast against Adalgar's landing.",
+        "goto": "e3_adalgar",
+        "when": {
+          "none": [
+            "e3_mf3_jury"
+          ]
+        }
+      },
+      {
+        "label": "Ride to Rothar's camp; he is bored.",
+        "goto": "e3_camp_mend",
+        "when": {
+          "all": [
+            "e3_rot_cool",
+            "rot_debt"
+          ],
+          "none": [
+            "e3_rot_shut"
+          ]
+        }
+      },
+      {
+        "label": "Ride to Rothar's camp; he is bored.",
+        "goto": "e3_camp_b0",
+        "when": {
+          "all": [
+            "rot_debt"
+          ],
+          "none": [
+            "e3_rot_cool",
+            "e3_rot_shut"
+          ],
+          "vars": {
+            "b_rot": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Rothar's camp; he is bored.",
+        "goto": "e3_camp_b1",
+        "when": {
+          "all": [
+            "rot_debt"
+          ],
+          "none": [
+            "e3_rot_cool",
+            "e3_rot_shut"
+          ],
+          "vars": {
+            "b_rot": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Rothar's camp; he is bored.",
+        "goto": "e3_camp_peak",
+        "when": {
+          "all": [
+            "rot_debt"
+          ],
+          "none": [
+            "e3_rot_cool",
+            "e3_rot_shut",
+            "e3_rot_peaked"
+          ],
+          "vars": {
+            "b_rot": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Rothar's camp; he is bored.",
+        "goto": "e3_camp_y3",
+        "when": {
+          "all": [
+            "e3_rot_peaked",
+            "rot_debt"
+          ],
+          "none": [
+            "e3_rot_shut"
+          ]
+        }
+      },
+      {
+        "label": "Ride south to the young king in Aquilon.",
+        "goto": "e3_aquilon_mend",
+        "when": {
+          "all": [
+            "e3_lud_cool"
+          ],
+          "none": [
+            "e3_lud_shut"
+          ]
+        }
+      },
+      {
+        "label": "Ride south to the young king in Aquilon.",
+        "goto": "e3_aquilon_b0",
+        "when": {
+          "none": [
+            "e3_lud_cool",
+            "e3_lud_shut"
+          ],
+          "vars": {
+            "b_lud": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride south to the young king in Aquilon.",
+        "goto": "e3_aquilon_b1",
+        "when": {
+          "none": [
+            "e3_lud_cool",
+            "e3_lud_shut"
+          ],
+          "vars": {
+            "b_lud": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride south to the young king in Aquilon.",
+        "goto": "e3_aquilon_b2",
+        "when": {
+          "none": [
+            "e3_lud_cool",
+            "e3_lud_shut"
+          ],
+          "vars": {
+            "b_lud": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Go home to Hollin for the summer.",
+        "goto": "e3_hollin"
+      }
+    ]
+  },
+  "e3_winter_y3": {
+    "text": "Master Aelfwin is going home -- not to Eborac but to Turonne, to the abbey of Saint Mardo, to die quietly, he says, though he looks well enough. The school will need a master. The court is talking about who.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e3_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      },
+      {
+        "if": {
+          "vars": {
+            "b_alf": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "It is talking about you. Aelfwin has said nothing, which the court takes as an answer."
+      },
+      {
+        "if": {
+          "all": [
+            "ber_east"
+          ]
+        },
+        "text": "Berthild's garden is shut up for the winter. She is on the road to Theopolis, a Golden bride, and her lilies die under the snow without her."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Walk in Berthild's garden.",
+        "goto": "e3_garden_mend",
+        "when": {
+          "all": [
+            "e3_ber_cool"
+          ],
+          "none": [
+            "e3_ber_shut",
+            "ber_east"
+          ]
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden.",
+        "goto": "e3_garden_b0",
+        "when": {
+          "none": [
+            "e3_ber_cool",
+            "e3_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden.",
+        "goto": "e3_garden_b1",
+        "when": {
+          "none": [
+            "e3_ber_cool",
+            "e3_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden.",
+        "goto": "e3_garden_b2",
+        "when": {
+          "none": [
+            "e3_ber_cool",
+            "e3_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden.",
+        "goto": "e3_garden_peak",
+        "when": {
+          "none": [
+            "e3_ber_cool",
+            "e3_ber_shut",
+            "e3_ber_peaked",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden.",
+        "goto": "e3_garden_y3",
+        "when": {
+          "all": [
+            "e3_ber_peaked"
+          ],
+          "none": [
+            "e3_ber_shut",
+            "ber_east"
+          ]
+        }
+      },
+      {
+        "label": "Call at Ezra's; the charter waits.",
+        "goto": "e3_counting_mend",
+        "when": {
+          "all": [
+            "e3_ezr_cool"
+          ],
+          "none": [
+            "e3_ezr_shut"
+          ]
+        }
+      },
+      {
+        "label": "Call at Ezra's; the charter waits.",
+        "goto": "e3_counting_b0",
+        "when": {
+          "none": [
+            "e3_ezr_cool",
+            "e3_ezr_shut"
+          ],
+          "vars": {
+            "b_ezr": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Call at Ezra's; the charter waits.",
+        "goto": "e3_counting_b1",
+        "when": {
+          "none": [
+            "e3_ezr_cool",
+            "e3_ezr_shut"
+          ],
+          "vars": {
+            "b_ezr": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Call at Ezra's; the charter waits.",
+        "goto": "e3_counting_b2",
+        "when": {
+          "none": [
+            "e3_ezr_cool",
+            "e3_ezr_shut"
+          ],
+          "vars": {
+            "b_ezr": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Call at Ezra's; the charter waits.",
+        "goto": "e3_counting_peak",
+        "when": {
+          "none": [
+            "e3_ezr_cool",
+            "e3_ezr_shut",
+            "e3_ezr_peaked"
+          ],
+          "vars": {
+            "b_ezr": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Call at Ezra's; the charter waits.",
+        "goto": "e3_counting_y3",
+        "when": {
+          "all": [
+            "e3_ezr_peaked"
+          ],
+          "none": [
+            "e3_ezr_shut"
+          ]
+        }
+      },
+      {
+        "label": "Answer the queen's summons again.",
+        "goto": "e3_chamber_mend",
+        "when": {
+          "all": [
+            "e3_fas_cool"
+          ],
+          "none": [
+            "e3_fas_shut"
+          ]
+        }
+      },
+      {
+        "label": "Answer the queen's summons again.",
+        "goto": "e3_chamber_b0",
+        "when": {
+          "none": [
+            "e3_fas_cool",
+            "e3_fas_shut"
+          ],
+          "vars": {
+            "e3_fas": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Answer the queen's summons again.",
+        "goto": "e3_chamber_b1",
+        "when": {
+          "none": [
+            "e3_fas_cool",
+            "e3_fas_shut"
+          ],
+          "vars": {
+            "e3_fas": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bid Master Aelfwin farewell.",
+        "goto": "e3_farewell"
+      },
+      {
+        "label": "Ride out to see land for an abbey.",
+        "goto": "e3_abbey"
+      },
+      {
+        "label": "Winter at Hollin, by the new hearth.",
+        "goto": "e3_hearth"
+      }
+    ]
+  },
+  "e3_summer_y4": {
+    "text": "The host goes east down the river toward the Plain, with the Duke of the Friule in the van and wagons empty for the treasure. Behind it the counties are left to the missi, two by two.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e3_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride east against the Ring of the Avri.",
+        "goto": "e3_ring",
+        "when": {
+          "none": [
+            "e3_mf4_court"
+          ]
+        }
+      },
+      {
+        "label": "Ride the counties as the emperor's missus.",
+        "goto": "e3_missus"
+      },
+      {
+        "label": "Ride south to Aquilon; Ludwin is fourteen.",
+        "goto": "e3_aquilon_mend",
+        "when": {
+          "all": [
+            "e3_lud_cool"
+          ],
+          "none": [
+            "e3_lud_shut"
+          ]
+        }
+      },
+      {
+        "label": "Ride south to Aquilon; Ludwin is fourteen.",
+        "goto": "e3_aquilon_b0",
+        "when": {
+          "none": [
+            "e3_lud_cool",
+            "e3_lud_shut"
+          ],
+          "vars": {
+            "b_lud": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride south to Aquilon; Ludwin is fourteen.",
+        "goto": "e3_aquilon_b1",
+        "when": {
+          "none": [
+            "e3_lud_cool",
+            "e3_lud_shut"
+          ],
+          "vars": {
+            "b_lud": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride south to Aquilon; Ludwin is fourteen.",
+        "goto": "e3_aquilon_peak",
+        "when": {
+          "none": [
+            "e3_lud_cool",
+            "e3_lud_shut",
+            "e3_lud_peaked"
+          ],
+          "vars": {
+            "b_lud": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Go home to Hollin while the host goes east.",
+        "goto": "e3_hollin"
+      }
+    ]
+  },
+  "e3_winter_y4": {
+    "text": "Winter at Reginsburg, on the Danuvius. The palace is cold and the court is bored, and Hunald, who is never bored, has been seen talking late with men who have no reason to be in Baiaria.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e3_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      },
+      {
+        "if": {
+          "all": [
+            "ber_east"
+          ]
+        },
+        "text": "Berthild's garden is shut up for the winter. She is on the road to Theopolis, a Golden bride, and her lilies die under the snow without her."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Go to Hunald's rooms when he sends for you.",
+        "goto": "e3_plot"
+      },
+      {
+        "label": "Walk with Berthild along the river wall.",
+        "goto": "e3_garden_mend",
+        "when": {
+          "all": [
+            "e3_ber_cool"
+          ],
+          "none": [
+            "e3_ber_shut",
+            "ber_east"
+          ]
+        }
+      },
+      {
+        "label": "Walk with Berthild along the river wall.",
+        "goto": "e3_garden_b0",
+        "when": {
+          "none": [
+            "e3_ber_cool",
+            "e3_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk with Berthild along the river wall.",
+        "goto": "e3_garden_b1",
+        "when": {
+          "none": [
+            "e3_ber_cool",
+            "e3_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk with Berthild along the river wall.",
+        "goto": "e3_garden_peak",
+        "when": {
+          "none": [
+            "e3_ber_cool",
+            "e3_ber_shut",
+            "e3_ber_peaked",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk with Berthild along the river wall.",
+        "goto": "e3_garden_y4",
+        "when": {
+          "all": [
+            "e3_ber_peaked"
+          ],
+          "none": [
+            "e3_ber_shut",
+            "ber_east"
+          ]
+        }
+      },
+      {
+        "label": "Find Ezra's agent at Reginsburg.",
+        "goto": "e3_counting_mend",
+        "when": {
+          "all": [
+            "e3_ezr_cool"
+          ],
+          "none": [
+            "e3_ezr_shut"
+          ]
+        }
+      },
+      {
+        "label": "Find Ezra's agent at Reginsburg.",
+        "goto": "e3_counting_b0",
+        "when": {
+          "none": [
+            "e3_ezr_cool",
+            "e3_ezr_shut"
+          ],
+          "vars": {
+            "b_ezr": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Find Ezra's agent at Reginsburg.",
+        "goto": "e3_counting_b1",
+        "when": {
+          "none": [
+            "e3_ezr_cool",
+            "e3_ezr_shut"
+          ],
+          "vars": {
+            "b_ezr": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Find Ezra's agent at Reginsburg.",
+        "goto": "e3_counting_peak",
+        "when": {
+          "none": [
+            "e3_ezr_cool",
+            "e3_ezr_shut",
+            "e3_ezr_peaked"
+          ],
+          "vars": {
+            "b_ezr": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Find Ezra's agent at Reginsburg.",
+        "goto": "e3_counting_y4",
+        "when": {
+          "all": [
+            "e3_ezr_peaked"
+          ],
+          "none": [
+            "e3_ezr_shut"
+          ]
+        }
+      },
+      {
+        "label": "Go to the queen's warm room at Reginsburg.",
+        "goto": "e3_chamber_mend",
+        "when": {
+          "all": [
+            "e3_fas_cool"
+          ],
+          "none": [
+            "e3_fas_shut"
+          ]
+        }
+      },
+      {
+        "label": "Go to the queen's warm room at Reginsburg.",
+        "goto": "e3_chamber_b0",
+        "when": {
+          "none": [
+            "e3_fas_cool",
+            "e3_fas_shut"
+          ],
+          "vars": {
+            "e3_fas": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Go to the queen's warm room at Reginsburg.",
+        "goto": "e3_chamber_peak",
+        "when": {
+          "none": [
+            "e3_fas_cool",
+            "e3_fas_shut",
+            "e3_fas_peaked"
+          ],
+          "vars": {
+            "e3_fas": {
+              "gte": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride home to Hollin, away from Reginsburg.",
+        "goto": "e3_hearth"
+      }
+    ]
+  },
+  "e3_exit": {
+    "text": "The twenty-fifth year ends at Reginsburg in snow and silence. Whatever was done this winter is done. In the spring the emperor will hold his reckoning at Aquenna, and the names of the faithful will be read.",
+    "choices": [
+      {
+        "label": "Ride home to Aquenna to hear the names read.",
+        "goto": "sk_rk3",
+        "when": {
+          "none": [
+            "e3_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e3_alf_cool": false,
+            "e3_alf_peaked": false,
+            "e3_alf_shut": false,
+            "e3_ber_cool": false,
+            "e3_ber_peaked": false,
+            "e3_ber_shut": false,
+            "e3_cloud": false,
+            "e3_ezr_cool": false,
+            "e3_ezr_peaked": false,
+            "e3_ezr_shut": false,
+            "e3_fas_cool": false,
+            "e3_fas_peaked": false,
+            "e3_fas_shut": false,
+            "e3_hearth_paid": false,
+            "e3_hollin_paid": false,
+            "e3_hun_cool": false,
+            "e3_hun_peaked": false,
+            "e3_hun_shut": false,
+            "e3_lud_cool": false,
+            "e3_lud_peaked": false,
+            "e3_lud_shut": false,
+            "e3_mf1_hard": false,
+            "e3_mf1_plea": false,
+            "e3_mf2_hostage": false,
+            "e3_mf2_surety": false,
+            "e3_mf3_coast": false,
+            "e3_mf3_jury": false,
+            "e3_mf4_court": false,
+            "e3_mf4_ring": false,
+            "e3_rot_cool": false,
+            "e3_rot_peaked": false,
+            "e3_rot_shut": false
+          }
+        }
+      },
+      {
+        "label": "Ride home to Aquenna to hear the names read.",
+        "goto": "sk_rk_passed",
+        "when": {
+          "all": [
+            "e3_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e3_alf_cool": false,
+            "e3_alf_peaked": false,
+            "e3_alf_shut": false,
+            "e3_ber_cool": false,
+            "e3_ber_peaked": false,
+            "e3_ber_shut": false,
+            "e3_cloud": false,
+            "e3_ezr_cool": false,
+            "e3_ezr_peaked": false,
+            "e3_ezr_shut": false,
+            "e3_fas_cool": false,
+            "e3_fas_peaked": false,
+            "e3_fas_shut": false,
+            "e3_hearth_paid": false,
+            "e3_hollin_paid": false,
+            "e3_hun_cool": false,
+            "e3_hun_peaked": false,
+            "e3_hun_shut": false,
+            "e3_lud_cool": false,
+            "e3_lud_peaked": false,
+            "e3_lud_shut": false,
+            "e3_mf1_hard": false,
+            "e3_mf1_plea": false,
+            "e3_mf2_hostage": false,
+            "e3_mf2_surety": false,
+            "e3_mf3_coast": false,
+            "e3_mf3_jury": false,
+            "e3_mf4_court": false,
+            "e3_mf4_ring": false,
+            "e3_rot_cool": false,
+            "e3_rot_peaked": false,
+            "e3_rot_shut": false
+          }
+        }
+      }
+    ]
+  }
+}

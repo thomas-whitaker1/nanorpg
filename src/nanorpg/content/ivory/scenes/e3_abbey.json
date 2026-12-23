@@ -1,0 +1,300 @@
+{
+  "e3_abbey": {
+    "text": "The king has a wooded valley in the Ardenna, two days above Hollin, that he means to give to God, and three lords have asked to be the ones who give it for him. You are one. You ride up in the first snow to see it: a narrow cut in the hills with a fast stream, beech woods going up on both sides, a spring that steams in the cold, and a hermit's cell of stacked stone with nobody in it.\n\nThe wind comes down the valley like something that has been waiting a long time to be let in.",
+    "choices": [
+      {
+        "label": "Walk the valley from the spring to the river.",
+        "goto": "e3_abbey_valley"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf4",
+        "sk_rite_orders"
+      ],
+      "reads": {
+        "flags": [
+          "p_cleric",
+          "sp_ber",
+          "sp_des",
+          "sp_hrod",
+          "sp_imma"
+        ],
+        "items": [
+          "cloak thread",
+          "saints bones"
+        ],
+        "vars": [
+          "faith",
+          "wealth"
+        ]
+      }
+    }
+  },
+  "e3_abbey_vows": {
+    "text": "Abbot. The word fits like a new boot: it pinches, and it will be yours. You go up the valley in the spring in a plain habit with your sword left at Hollin, and Brother Hatto meets you at the spring with the eleven monks behind him and a key on a cord.\n\n'Father Abbot,' he says, and kneels in the mud, and grins up at you, because it is the first time and he wants to see your face.",
+    "choices": [
+      {
+        "label": "Raise him up, and go in to your abbey.",
+        "goto": "e3_mf4",
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_abbey_valley": {
+    "text": "You walk it with an old monk from Prumia called Brother Hatto, who has founded two houses and buried the founders of both. He paces out a church in the snow by the spring, and a cloister, and a mill on the stream -- 'always the mill first,' he says, 'monks are only men who pray on full stomachs' -- and shows you where the hermit is buried, under a cairn, with no name on it.\n\n'A house needs three things,' Hatto says. 'A founder who means it, money to feed it, and a reason for pilgrims to climb the hill. Two will do. One will not.'",
+    "choices": [
+      {
+        "label": "Ride down to the bishop with Hatto's plan.",
+        "goto": "e3_abbey_bishop"
+      }
+    ]
+  },
+  "e3_abbey_bishop": {
+    "text": "The bishop of Leodium is a cautious man who has been told you are rich, and he receives you in his hall with the charter already drawn and the founder's name left blank. He reads you Hatto's three things back as if he had thought of them himself. Then he waits, with his pen.\n\n'A founder,' he says, 'is remembered in every mass the house will ever say. A founder is also blamed for every roof that leaks. Well, {lord}? On what foundation will you build?'",
+    "paragraphs": [
+      {
+        "if": {
+          "items": [
+            "cloak thread"
+          ]
+        },
+        "text": "You carry a thread of Saint Corvin's cloak, in a fold of silk against your chest. The bishop's eyes keep coming back to it."
+      },
+      {
+        "if": {
+          "items": [
+            "saints bones"
+          ]
+        },
+        "text": "You own martyr bones of doubtful origin, in a box. Hatto has heard. He raises an eyebrow at you across the hall and says nothing."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Found it for the love of God, and pray it up.",
+        "goto": "e3_abbey_founded",
+        "if": {
+          "vars": {
+            "faith": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "o_abbey": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Found an abbey -- but no bishop would bless it."
+      },
+      {
+        "label": "Found it, and endow it with the rents of Hollin.",
+        "goto": "e3_abbey_founded",
+        "if": {
+          "vars": {
+            "wealth": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "o_abbey": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Found an abbey -- but you cannot endow it."
+      },
+      {
+        "label": "Found it around your relic, for the pilgrims.",
+        "goto": "e3_abbey_relic",
+        "when": {
+          "count": {
+            "items": [
+              "cloak thread",
+              "saints bones"
+            ],
+            "gte": 1
+          }
+        }
+      },
+      {
+        "label": "Found it, and take its abbacy yourself.",
+        "goto": "e3_abbey_cowl",
+        "if": {
+          "vars": {
+            "faith": {
+              "gte": 3
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "locked": "Take the abbacy -- but you are no churchman."
+      },
+      {
+        "label": "Draw up the charter for another lord instead.",
+        "goto": "e3_abbey_charter"
+      },
+      {
+        "label": "Give the valley to the monks of Saint Mardo.",
+        "goto": "e3_abbey_gift"
+      }
+    ]
+  },
+  "e3_abbey_relic": {
+    "text": "Hatto carries it up the valley himself, in his two hands, through the snow, and the masons who have come up to look at the site take their caps off as it passes. You set it in a niche of the hermit's old cell, which will be the crypt, with a lamp before it that is never to go out.\n\nThe bishop writes the relic into the charter with a flourish. A house with a reason for pilgrims to climb the hill, Hatto says, will never starve, whatever else it does.",
+    "paragraphs": [
+      {
+        "if": {
+          "items": [
+            "cloak thread"
+          ]
+        },
+        "text": "It is your thread of Saint Corvin's cloak, carried for years in a fold of silk. It looks very small in the niche."
+      },
+      {
+        "if": {
+          "items": [
+            "saints bones"
+          ],
+          "count": {
+            "items": [
+              "cloak thread"
+            ],
+            "lt": 1
+          }
+        },
+        "text": "It is your box of martyr bones, of doubtful origin. Hatto looks at the bones a long time, and then says a prayer over them anyway. 'God knows whose they are,' he says. 'That is enough.'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "Kneel before the lamp, and sign the charter.",
+        "goto": "e3_abbey_founded",
+        "effect": {
+          "flags": {
+            "o_abbey": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_abbey_cowl": {
+    "text": "The bishop puts down his pen. 'Abbot of your own house,' he says. 'It has been done. It is not often done well.' He looks at you a long time. 'You would take orders first, from my hand, and put off your sword, and never marry. You would answer to the Rule before you answered to your lord, or your land, or yourself.'\n\nBrother Hatto, behind him, says nothing. He has buried two founders. He is looking at you to see whether you will be the third.",
+    "choices": [
+      {
+        "label": "'I mean it. Ordain me, and give me the house.'",
+        "goto": "sk_rite_orders",
+        "when": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "o_abbey": true
+          },
+          "vars": {
+            "sk_ret": {
+              "set": 5
+            }
+          }
+        }
+      },
+      {
+        "label": "'Not that. Not yet.' Turn back to the charter.",
+        "goto": "e3_abbey_bishop"
+      }
+    ]
+  },
+  "e3_abbey_charter": {
+    "text": "Another lord wants the valley more than you do -- old Count Wido, who has buried three sons and would like the monks to pray for them forever. He cannot read the charter the bishop has drawn, and the bishop has drawn it, you notice, very much in the bishop's favor.\n\nYou sit down with Wido and the parchment for two days and redraw it, clause by clause, so that the house is his and the mill is the monks' and the bishop gets the blessing and nothing else. Wido signs with a cross and weeps.",
+    "choices": [
+      {
+        "label": "Witness his cross, and ride home before the snow.",
+        "goto": "e3_mf4",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_abbey_gift": {
+    "text": "You write to the abbot of Saint Mardo at Turonne that the valley is his, if his monks will come and build on it, and you ask nothing for it: no name in the masses, no founder's tomb, no say in who is abbot.\n\nThe bishop of Leodium is scandalized; he had hoped for a founder he could manage. The monks come up in the spring, twelve of them in a line with a cart, singing. Brother Hatto goes with them. He sends you a letter at Easter: the mill is built first, as it should be.",
+    "choices": [
+      {
+        "label": "Ride down out of the valley with empty hands.",
+        "goto": "e3_mf4",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_abbey_founded": {
+    "text": "The bishop fills in the blank with your name. In the spring the first monks come up the valley, and the masons after them, and by midsummer there is a wooden church by the spring and a mill on the stream, and bells.\n\nIt will take forty years to build in stone. You will not see it finished. But every day, from now until the valley falls into the sea, someone will say your name at the altar.",
+    "art": "pl_abbey",
+    "choices": [
+      {
+        "label": "Ride home to Hollin to see to the rents.",
+        "goto": "e3_mf4"
+      }
+    ]
+  }
+}

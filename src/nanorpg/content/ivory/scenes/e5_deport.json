@@ -1,0 +1,472 @@
+{
+  "e5_deport": {
+    "text": "The column forms in a river meadow beyond the Wisura in the gray before dawn: carts, oxen, a priest with a book, forty soldiers, and the families of three valleys standing with what they could carry. The edict says they are to be moved west and settled among Westrians, so that Sahrland will never rise again.\n\nNobody is fighting. That is the worst of it. They stand in the wet grass in their best clothes, as if for a feast, and wait to be told which cart.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "w_vardun_mercy"
+          ]
+        },
+        "text": "Some of the old men in the carts were prisoners at Vardun, once. The prisoners at Vardun were spared; these men lived, and went home, and raised sons, and now they are being carried west with the sons."
+      },
+      {
+        "if": {
+          "all": [
+            "wid_dead"
+          ]
+        },
+        "text": "Widrun died on the bank at Attiny, beside the font he had walked to. In the carts they still sing about him at night, very low, so the soldiers will not hear his name."
+      },
+      {
+        "if": {
+          "all": [
+            "o_settler"
+          ]
+        },
+        "text": "You hold a clearing on the Sahren frontier, two days east of here. Some of these faces you have seen at its market."
+      },
+      {
+        "if": {
+          "all": [
+            "ebb_known"
+          ]
+        },
+        "text": "You were with the Ebbings at Padrabrunn, the day of the font. Folcmar stands by the ninth cart, white-haired now, and you know the burned hand before you know the face. He knows yours, and does not look away. His younger daughter, Hadwig, is a grown woman beside him, holding the little white horse against her chest as her grandmother did. They went down to the water when they were told. The edict does not ask who was baptized."
+      }
+    ],
+    "art": "hr_sahren",
+    "choices": [
+      {
+        "label": "Ride to the officer at the head of the column.",
+        "goto": "e5_deport_officer"
+      },
+      {
+        "label": "Walk down the line of carts.",
+        "goto": "e5_deport_carts"
+      },
+      {
+        "label": "Ride ahead tonight, to warn the villages on the list.",
+        "goto": "e5_deport_warn",
+        "when": {
+          "all": [
+            "e5_mf1_plea"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_winter_y1",
+        "e5_winter_y2"
+      ],
+      "reads": {
+        "flags": [
+          "e5_mf1_deport",
+          "e5_mf1_plea",
+          "o_settler",
+          "wid_godson"
+        ],
+        "vars": [
+          "e5_yr"
+        ]
+      }
+    }
+  },
+  "e5_deport_comply": {
+    "text": "You do as the edict says. You ride at the head of the column and look at the road. Behind you the carts creak and the oxen blow, and sometimes a child cries and sometimes a soldier shouts, and you do not turn around, because if you turn around you will have to see them.\n\nIt takes eleven days to reach the Rhenus. On the far bank the families are counted off by the officer's list and shared out among Westrian villages that did not ask for them, twenty here and thirty there, so that no two from the same valley are left together. You sign the list at the bottom. It is very neatly kept.",
+    "choices": [
+      {
+        "label": "Ride home, and do not think about it.",
+        "goto": "e5_winter_y1",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_deport_seen": true
+          }
+        }
+      },
+      {
+        "label": "Ride home, and do not think about it.",
+        "goto": "e5_winter_y2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_deport_seen": true
+          }
+        }
+      }
+    ]
+  },
+  "e5_deport_protect": {
+    "text": "You asked to oversee this, and so it is yours: every cart, every mile, every soldier's hand. You cannot stop it. You can make it slow.\n\nYou halt the column at noon so the old can rest. You send riders ahead for bread and pay for it yourself. You hang a soldier's whip on a tree at the first camp and leave it there, and the soldiers understand. At the Rhenus you make the officer settle whole villages together, kin with kin, and when he says the edict forbids it you tell him to write to the emperor. It is still a deportation. It is the only one in Sahrland that summer where nobody died on the road.",
+    "choices": [
+      {
+        "label": "Ride home, and pray for them.",
+        "goto": "e5_winter_y1",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_deport_seen": true
+          }
+        }
+      },
+      {
+        "label": "Ride home, and pray for them.",
+        "goto": "e5_winter_y2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_deport_seen": true
+          }
+        }
+      }
+    ]
+  },
+  "e5_deport_warn": {
+    "text": "You spoke against the edict at Theodonvil, and it did no good. This may.\n\nYou ride ahead of the column alone, at night, to the villages on tomorrow's list. You find the headmen and tell them, plainly, in what Sahren you have: the soldiers come at dawn, with carts. They look at you a long time. Then they go out into the dark, and by morning half the valley has gone into the forest with its cattle, and the officer finds empty houses and cold hearths and a list he cannot fill. He looks at you. He cannot prove anything. He writes your name down anyway.",
+    "choices": [
+      {
+        "label": "Ride home by the forest road.",
+        "goto": "e5_winter_y1",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_deport_seen": true
+          }
+        }
+      },
+      {
+        "label": "Ride home by the forest road.",
+        "goto": "e5_winter_y2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_deport_seen": true
+          }
+        }
+      }
+    ]
+  },
+  "e5_deport_walk": {
+    "text": "You get down off your horse and walk west beside the Hessings' cart, and after a while old Gerswid stops refusing to ride in it, because you are holding the side and she can hold your arm.\n\nEleven days to the Rhenus. You learn that Ricburg's husband died in the hay harvest, that Wigo wants to be a smith and Abbo wants to be nothing at all, that Gerswid saw the Irmin-post standing, when she was a girl. At the river the officer puts them in a village called Hoven, among strangers, with a field nobody else wanted. Ricburg thanks you for walking with them. You cannot think of a single thing to say back.",
+    "choices": [
+      {
+        "label": "Ride home, with their names.",
+        "goto": "e5_winter_y1",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_deport_seen": true
+          }
+        }
+      },
+      {
+        "label": "Ride home, with their names.",
+        "goto": "e5_winter_y2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_deport_seen": true
+          }
+        }
+      }
+    ]
+  },
+  "e5_deport_settle": {
+    "text": "You hold a clearing on the Sahren frontier, half empty these twenty years. You offer it, out loud, in front of the officer: land for the Hessings and a dozen families of their valley, free tenants, rent-free for seven years, their own hearths and their own headman, a day's ride from where they were born instead of eleven.\n\nThe officer says the edict means west. You say the clearing is west of where they started. He looks at his list a long time and decides that is true. By the autumn there are fields at the clearing again, and a smoke-hole in every roof, and Gerswid sits at her own door and does not thank you, which is right.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "sp_hrod"
+          ]
+        },
+        "text": "Hrodwyn rides out to meet them on the bounds, and speaks to the old women in their own tongue, and they weep, and then they argue with her about horses."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride home past the new fields.",
+        "goto": "e5_winter_y1",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_deport_seen": true
+          }
+        }
+      },
+      {
+        "label": "Ride home past the new fields.",
+        "goto": "e5_winter_y2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_deport_seen": true
+          }
+        }
+      }
+    ]
+  },
+  "e5_deport_godson": {
+    "text": "The old woman says your name -- not your title, your name -- and the whole line of carts goes quiet. Then the crowd parts, and a tall old man comes through it in a Westrian cloak with a cross on his breast: Widrun, your godson, white-haired now and straight as a spear.\n\n'My people are being carried west in carts,' he says. 'You stood at my font. Stand here.' He looks at the officer. 'They ask for you by name. I told them you would come. Do not make me a liar to my own grandchildren.'\n\nSo you stand there, at the head of his people, and the officer has to deal with you instead of them, and somehow all of Widrun's valley is settled together, at one place on the Rhenus, under one headman.",
+    "choices": [
+      {
+        "label": "Ride home, and write to your godson.",
+        "goto": "e5_winter_y1",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_deport_seen": true
+          }
+        }
+      },
+      {
+        "label": "Ride home, and write to your godson.",
+        "goto": "e5_winter_y2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_deport_seen": true
+          }
+        }
+      }
+    ]
+  },
+  "e5_deport_carts": {
+    "text": "Forty carts, two families to a cart, and everything they own tied on behind. At the fifth cart a woman called Ricburg Hessing is trying to lift her husband's mother into the back, and the old woman will not go. Gerswid is her name. She is standing in the road in her best cloak with her hands folded, and the soldiers are beginning to look at her.\n\n'I was born in this valley,' Gerswid says to nobody. 'I will be buried in this valley.' Her two grandsons stand by the oxen and look at the ground.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "wid_godson"
+          ]
+        },
+        "text": "Down the line someone is saying a name over and over, and it takes you a moment to understand that it is yours."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Walk west beside the Hessings' cart.",
+        "goto": "e5_deport_walk",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Offer them land on your own clearing instead.",
+        "goto": "e5_deport_settle",
+        "when": {
+          "all": [
+            "o_settler"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Turn when the old woman says your name.",
+        "goto": "e5_deport_godson",
+        "when": {
+          "all": [
+            "wid_godson"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go back to the officer at the head of the column.",
+        "goto": "e5_deport_officer"
+      }
+    ]
+  },
+  "e5_deport_officer": {
+    "text": "The officer is a count's man called Ratold, and he has the list: three hundred names, valley by valley, written very small. He is not cruel. He is in a hurry. 'The edict says west, {lord},' he says. 'Beyond the Rhenus, settled among good Christians, by force where needed. Where needed is mostly.' He rolls the list up. 'We leave at first light. The sooner they are gone, the less they will mind.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e5_mf1_plea"
+          ]
+        },
+        "text": "He knows who you are. You spoke against the edict at Theodonvil. He calls you {lord} very carefully, the way you would hold a dog you do not trust."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Do as the edict says, and do not look at the faces.",
+        "goto": "e5_deport_comply"
+      },
+      {
+        "label": "Take the column into your own keeping, as you asked.",
+        "goto": "e5_deport_protect",
+        "when": {
+          "all": [
+            "e5_mf1_deport"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go down the line of carts.",
+        "goto": "e5_deport_carts"
+      },
+      {
+        "label": "Take the families for your own land, on your terms.",
+        "goto": "e5_deport_kept",
+        "when": {
+          "all": [
+            "e5_mf1_deport"
+          ]
+        }
+      }
+    ]
+  },
+  "e5_deport_kept": {
+    "text": "The edict says west, and Hollin is west: the mill, the ford, the three hamlets, and the waste above the river your father never had the hands to clear. Ratold is glad to strike a whole valley off his list.\n\nTwenty-six households go onto your land, on your own terms: a share of every harvest, your steward for their headman, and each household put where the land wants clearing, not where its kin are. Nobody is sold. Nobody is chained. They are tenants. It is still a deportation, and now it is yours.\n\nAt Martinmas Reginar gives you the tallies from the notches under his thumb, and does not turn his face to you. The waste is clearing slowly; men do not plow hard for a lord who did this to them. A man called Esiko asks if his brother's household may come to his hamlet. You tell him the ground above the mill will not clear itself.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "sp_hrod"
+          ]
+        },
+        "text": "Hrodwyn does not ride out to meet them. She says one thing to you about it, in her own tongue, and does not offer to put it into Westrian."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Leave them to your steward, and ride for court.",
+        "goto": "e5_winter_y1",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_deport_seen": true
+          }
+        }
+      },
+      {
+        "label": "Leave them to your steward, and ride for court.",
+        "goto": "e5_winter_y2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_deport_seen": true
+          }
+        }
+      }
+    ]
+  }
+}

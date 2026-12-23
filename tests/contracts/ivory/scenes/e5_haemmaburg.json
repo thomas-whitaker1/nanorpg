@@ -1,0 +1,330 @@
+{
+  "e5_haemmaburg": {
+    "text": "The Alba is wide and brown and slow, and on the far side of it the emperor's law stops. Here, where a stream comes down to it through a meadow, there is a gravel rise above the floods, and an old Sahren ditch half filled with nettles, and men with axes waiting to be told where to cut.\n\nThe emperor wants a fort on the Alba to watch the Dene. He has said, in front of the whole Mayfield, that whoever raises it may hold it.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "It is three summers since the emperor first asked. The ditch is still full of nettles. Nobody else has wanted the trouble."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_hrod"
+          ]
+        },
+        "text": "Hrodwyn rides beside you, your wife these thirty years, and the Sahren on the far bank know her horse before they know her face."
+      }
+    ],
+    "art": "pl_haemmaburg",
+    "choices": [
+      {
+        "label": "Walk the rise where the walls would go.",
+        "goto": "e5_haemmaburg_ground"
+      },
+      {
+        "label": "Ride down to the ford, where the smoke is.",
+        "goto": "e5_haemmaburg_ford"
+      },
+      {
+        "label": "Sell them the timber from the hill, at a fair price.",
+        "goto": "e5_haemmaburg_sold",
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_winter_y2",
+        "e5_winter_y3"
+      ],
+      "reads": {
+        "flags": [
+          "o_settler"
+        ],
+        "items": [
+          "avri gold"
+        ],
+        "vars": [
+          "e5_yr",
+          "wealth"
+        ]
+      }
+    }
+  },
+  "e5_haemmaburg_walls": {
+    "text": "You build it the old way, which is the only way anyone knows: a ring of earth, a ditch, a palisade of split oak, a gate tower, a church inside with a bell. It takes the whole summer and every man in three hamlets.\n\nOn the last day the bishop of Bremun comes up the river to bless the gate, and asks what it is called. Nobody has thought of a name. 'Haemmaburg,' you say, after the meadow, and it is written down, and so it is. Below the walls a ferry begins to run across the Alba, and the first market comes in on it, three women with eggs.",
+    "choices": [
+      {
+        "label": "Leave a garrison at the gate, and ride south.",
+        "goto": "e5_winter_y2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_haemmaburg_seen": true
+          }
+        }
+      },
+      {
+        "label": "Leave a garrison at the gate, and ride south.",
+        "goto": "e5_winter_y3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_haemmaburg_seen": true
+          }
+        }
+      }
+    ]
+  },
+  "e5_haemmaburg_gold": {
+    "text": "The Avri gold has been in a chest at Hollin for twenty years, under Reginar's bed, doing nothing. Now it builds walls. A wagon-share of the Ring's treasure turns out to be a great many walls: stone at the gate instead of timber, a church with glass in it, a tower you can see from the Dene shore.\n\nThe emperor hears, of course. Everyone hears. Some say you are giving back what you stole; some say you are buying a county with it. The emperor says, 'At last somebody has done something useful with that gold,' and that is what the court repeats.",
+    "choices": [
+      {
+        "label": "Ride south, lighter by one chest.",
+        "goto": "e5_winter_y2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_haemmaburg_seen": true
+          }
+        }
+      },
+      {
+        "label": "Ride south, lighter by one chest.",
+        "goto": "e5_winter_y3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_haemmaburg_seen": true
+          }
+        }
+      }
+    ]
+  },
+  "e5_haemmaburg_hold": {
+    "text": "They come across the ice-cold Alba at dawn, Hrodwyn's people from the far bank, with Dene raiders a day behind them: two hundred souls, cattle, carts, a priest and a singer of the old songs in the same boat. You hold the landing with forty men and a bank of earth while the ferry goes back and forth, back and forth.\n\nThe Dene come at noon, look at your spears, and think better of it. By evening every one of Hrodwyn's people is on the near bank, and their headman, her nephew Bernhold, gives you a gold ring off his own arm, which you give back, and which he makes you take.",
+    "choices": [
+      {
+        "label": "Ride south with Bernhold's ring.",
+        "goto": "e5_winter_y2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_haemmaburg_seen": true
+          }
+        }
+      },
+      {
+        "label": "Ride south with Bernhold's ring.",
+        "goto": "e5_winter_y3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_haemmaburg_seen": true
+          }
+        }
+      }
+    ]
+  },
+  "e5_haemmaburg_sold": {
+    "text": "Every fort on the Alba needs oak, and you have the only good oak this side of the river, on the hill above the meadow. You sell it at a fair price, honestly measured, to whoever is building, and let someone else take the title and the trouble.\n\nThe trees come down all summer with a sound like thunder far away. In the autumn you ride past the half-built walls on your way south, and the builders wave to you, and you think it is the best bargain you have ever made: they have a fort, you have the silver, and the hill will grow back.",
+    "choices": [
+      {
+        "label": "Ride south with the silver.",
+        "goto": "e5_winter_y2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_haemmaburg_seen": true
+          }
+        }
+      },
+      {
+        "label": "Ride south with the silver.",
+        "goto": "e5_winter_y3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_haemmaburg_seen": true
+          }
+        }
+      }
+    ]
+  },
+  "e5_haemmaburg_ground": {
+    "text": "You pace it out with a rope and stakes: a ring a hundred paces across on the gravel rise above the meadow, a ditch here, the gate there, facing the ford. It is a good place. Whoever builds here holds the Alba, and whoever holds the Alba is the first thing the Dene will see.\n\nThe emperor has said he will give the fort to whoever raises it. Nobody has said who will pay for the walls.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "o_settler"
+          ]
+        },
+        "text": "You hold a clearing on the Sahren frontier, a day upriver. Your tenants there could have walls up by harvest, if you asked them."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Raise the fort beside your old clearing.",
+        "goto": "e5_haemmaburg_walls",
+        "when": {
+          "all": [
+            "o_settler"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "o_haemmaburg": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Raise the fort, and pay for it yourself.",
+        "goto": "e5_haemmaburg_walls",
+        "if": {
+          "vars": {
+            "wealth": {
+              "gte": 4
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "o_settler"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "o_haemmaburg": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Raise a fort -- but you cannot pay for the walls."
+      },
+      {
+        "label": "Raise the walls with Avri gold.",
+        "goto": "e5_haemmaburg_gold",
+        "when": {
+          "items": [
+            "avri gold"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "o_haemmaburg": true
+          },
+          "items": {
+            "remove": [
+              "avri gold"
+            ]
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Pull up the stakes, and sell them the timber.",
+        "goto": "e5_haemmaburg_sold",
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_haemmaburg_ford": {
+    "text": "Downriver, at the ford, there is smoke on the far bank. A rider comes across with the water to his horse's chest: Hrodwyn's people are coming over from the east, the whole clan, with Dene raiders behind them, and there is no one on this bank to hold the landing.\n\nYou have forty men and no walls. The ferryman has already cut his rope and gone inland, and taken the ferry with him.",
+    "paragraphs": [],
+    "choices": [
+      {
+        "label": "Hold the river crossing for Hrodwyn's people.",
+        "goto": "e5_haemmaburg_hold",
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go back to the rise, and the walls.",
+        "goto": "e5_haemmaburg_ground"
+      }
+    ]
+  }
+}

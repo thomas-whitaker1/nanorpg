@@ -3,7 +3,8 @@
 Guidance for working in **nanorpg** -- a lean, terminal-based
 choose-your-own-adventure engine. It records the constraints that are not
 obvious from the code alone. The full content-authoring schema lives in
-[README.md](README.md); keep that authoritative for the JSON format.
+[docs/STORY_FORMAT.md](docs/STORY_FORMAT.md); keep that authoritative for the
+JSON format. The README is for players: keep reference material out of it.
 
 ## The three principles (these outrank convenience)
 
@@ -64,13 +65,21 @@ Layering in `src/nanorpg/engine/`:
 - **`game.py`** -- the loop; natively handles only choice numbers and quit.
 - **`cli.py`** -- the composition root: story resolution, `--with` overlays
   merged *before* validation, addons resolved from `meta.json`.
-- **`src/nanorpg_mcp/`** -- opt-in MCP authoring server; a second composition
-  root over the same functions the CLI composes. Tool/resource functions are
-  plain Python with no SDK import (`server.py` is the only module importing
-  `mcp`). No resource is a hand-written copy: the schema reference is a slice
-  of the README read from installed metadata, the starter story is
-  `scaffold.SCAFFOLD_FILES`, the addon list is `ADDON_REGISTRY`. Engine error
-  messages are returned verbatim; only `scaffold_story` writes to disk.
+- **`src/nanorpg_mcp/`** -- opt-in MCP authoring server, designed for small
+  models; a second composition root over the same functions the CLI composes.
+  `server.py` is the only module importing `mcp`; tools are plain functions in
+  `tools.py` whose pydantic `Field` descriptions, `Literal` enums and
+  `inputs.py` TypedDicts (mirroring the scene JSON, `"if"` included) *are* the
+  schema a model reads -- every parameter must be described (tested). Every
+  tool answers the one shape in `results.py`: `ok`, `problems` (severity,
+  stable `code`, scene/choice, the engine message verbatim, a `fix` keyed off
+  the code) and `next_steps` naming the tool to call. `reading.py` reads a
+  story mid-draft and even unparsed (raw scene JSON); `writing.py` parses
+  before writing, writes atomically, and answers only about what was written;
+  `playtest.py` replays authored indices statelessly. No resource is a
+  hand-written copy: format topics slice `docs/STORY_FORMAT.md` and craft
+  topics slice `docs/AUTHORING.md` (both copied into the wheel at build time
+  by `_build_hooks.py` via `setup.py`; an editable install reads `docs/`).
 
 ## Key design decisions (don't re-litigate these)
 
@@ -105,7 +114,12 @@ Layering in `src/nanorpg/engine/`:
 - Tests use small inline fixtures with injected I/O, not the bundled stories.
   Shipped content is guarded once by `tests/test_shipped_content.py`, which
   discovers stories and expansions from the filesystem -- never pin a scene
-  count, title, or start id in a test.
+  count, title, or start id in a test. A `"check": "regions"` story's witness
+  routes live beside it in `witnesses.json` (package data, so a plain
+  `--check` is quick for everyone) and its frozen contract in
+  `tests/contracts/<story>/`, found by directory name; the test needs
+  zero findings, every region proven, every target confirmed, and the
+  contract matched.
 - **100% line and branch coverage is enforced.** Don't paper over unreachable
   code with `# pragma: no cover` -- if it can't run, delete it. Conditional
   *expressions* are invisible to branch coverage; those need a test asserting
@@ -139,14 +153,32 @@ must keep working; the bundled demo must remain playable to its three endings.
 
 - Content ships as package data (`content/**/*.json|txt`). After adding
   content files, verify a built wheel includes them (`pip wheel . --no-deps`).
+- Oath and Ivory (`content/ivory`, ~930 scenes): check it with `--check
+  --against tests/contracts/ivory`. After editing its scenes, keep
+  `content/ivory/witnesses.json` complete (`--witness-out`, or the MCP witness
+  tools), or `--check` searches for the missing routes itself, slowly. Edits
+  that change a region's outcomes are contract changes: refresh the file under
+  `tests/contracts/ivory/` on purpose and log it in
+  `docs/kingdom/SKELETON_NOTES.md`. Its design notes live in `docs/kingdom/`,
+  never beside the content, and stay out of the public copy (`export-ignore`).
 - A test that drives `Game.run` must be able to quit: the loop re-prompts at
   an ending, so bound every scripted reader (`next(feed, "quit")`).
 - `.gitattributes` normalizes line endings to LF; don't fight it.
+- A renamed heading in `docs/STORY_FORMAT.md` or `docs/AUTHORING.md` breaks
+  `get_reference` topics loudly (tested).
+- `docs/design/` is public: write how things work, with no names, dates, issue
+  numbers or accounts of particular runs. Those go in `docs/internal/`, which
+  stays out of the public copy (`export-ignore`), as `docs/kingdom/` does.
+- `setup.py` and `_build_hooks.py` exist only to copy those two documents into
+  the wheel; all metadata stays in `pyproject.toml`.
+- Changing what an MCP tool returns? Dogfood it with small models: they find
+  blocking problems no unit test does -- e.g. that a story which does not
+  parse could not be read at all.
 
 ## If asked to extend
 
 - New scene/condition/effect features: update `models.from_dict`, `state`,
-  `validator`, the README schema, and add tests -- keep coverage at 100%.
+  `validator`, `docs/STORY_FORMAT.md`, and add tests -- keep coverage at 100%.
 - New player commands: add an `extensions/<name>.py` exporting a `Command`,
   add it to `DEFAULT_COMMANDS`, add a unit test. No edits to `input`/`game`.
 - New stateful features: subclass `Addon`, register it in `ADDON_REGISTRY` so

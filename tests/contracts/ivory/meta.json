@@ -1,0 +1,348 @@
+{
+  "title": "Oath and Ivory",
+  "start": "p_hollin",
+  "order": 1,
+  "addons": [
+    "undo",
+    "locked",
+    {
+      "name": "status",
+      "vars": {
+        "arms": "Arms",
+        "court": "Court",
+        "faith": "Faith",
+        "lore": "Lore",
+        "wealth": "Gold",
+        "guile": "Guile"
+      },
+      "flags": {
+        "t_vassal": "Vassal",
+        "t_castellan": "Castellan",
+        "t_steward": "Steward",
+        "t_notary": "Notary",
+        "t_advocate": "Advocate",
+        "t_reeve": "Reeve",
+        "t_deacon": "Deacon",
+        "t_count": "Count",
+        "t_abbot": "Abbot",
+        "t_margrave": "Margrave",
+        "t_palatine": "Palatine",
+        "t_chamberlain": "Chamberlain",
+        "t_bishop": "Bishop",
+        "t_prefect": "Prefect",
+        "t_chancellor": "Chancellor",
+        "t_archbishop": "Archbishop"
+      },
+      "items": false
+    }
+  ],
+  "initial": {
+    "flags": [
+      "t_vassal"
+    ],
+    "items": [
+      "seal of hollin"
+    ]
+  },
+  "terms": {
+    "title": {
+      "cases": [
+        {
+          "if": {
+            "all": [
+              "t_castellan"
+            ]
+          },
+          "text": "Castellan"
+        },
+        {
+          "if": {
+            "all": [
+              "t_steward"
+            ]
+          },
+          "text": "Steward"
+        },
+        {
+          "if": {
+            "all": [
+              "t_notary"
+            ]
+          },
+          "text": "Notary"
+        },
+        {
+          "if": {
+            "all": [
+              "t_advocate"
+            ]
+          },
+          "text": "Advocate"
+        },
+        {
+          "if": {
+            "all": [
+              "t_reeve"
+            ]
+          },
+          "text": "Reeve"
+        },
+        {
+          "if": {
+            "all": [
+              "t_deacon"
+            ]
+          },
+          "text": "Deacon"
+        },
+        {
+          "if": {
+            "all": [
+              "t_count"
+            ]
+          },
+          "text": "Count"
+        },
+        {
+          "if": {
+            "all": [
+              "t_abbot"
+            ]
+          },
+          "text": "Abbot"
+        },
+        {
+          "if": {
+            "all": [
+              "t_margrave"
+            ]
+          },
+          "text": "Margrave"
+        },
+        {
+          "if": {
+            "all": [
+              "t_palatine"
+            ]
+          },
+          "text": "Count Palatine"
+        },
+        {
+          "if": {
+            "all": [
+              "t_chamberlain"
+            ]
+          },
+          "text": "Chamberlain"
+        },
+        {
+          "if": {
+            "all": [
+              "t_bishop"
+            ]
+          },
+          "text": "Bishop"
+        },
+        {
+          "if": {
+            "all": [
+              "t_prefect"
+            ]
+          },
+          "text": "Prefect"
+        },
+        {
+          "if": {
+            "all": [
+              "t_chancellor"
+            ]
+          },
+          "text": "Chancellor"
+        },
+        {
+          "if": {
+            "all": [
+              "t_archbishop"
+            ]
+          },
+          "text": "Archbishop"
+        }
+      ],
+      "else": "Hollin"
+    },
+    "lord": {
+      "cases": [
+        {
+          "if": {
+            "any": [
+              "t_bishop",
+              "t_archbishop"
+            ]
+          },
+          "text": "Your Grace"
+        },
+        {
+          "if": {
+            "all": [
+              "t_abbot"
+            ]
+          },
+          "text": "Father"
+        }
+      ],
+      "else": "my lord"
+    },
+    "Lord": {
+      "cases": [
+        {
+          "if": {
+            "any": [
+              "t_bishop",
+              "t_archbishop"
+            ]
+          },
+          "text": "Your Grace"
+        },
+        {
+          "if": {
+            "all": [
+              "t_abbot"
+            ]
+          },
+          "text": "Father"
+        }
+      ],
+      "else": "My lord"
+    },
+    "wife": {
+      "cases": [
+        {
+          "if": {
+            "all": [
+              "sp_imma"
+            ]
+          },
+          "text": "Imma"
+        },
+        {
+          "if": {
+            "all": [
+              "sp_hrod"
+            ]
+          },
+          "text": "Hrodwyn"
+        },
+        {
+          "if": {
+            "all": [
+              "sp_des"
+            ]
+          },
+          "text": "Desira"
+        },
+        {
+          "if": {
+            "all": [
+              "sp_ber"
+            ]
+          },
+          "text": "Berthild"
+        }
+      ],
+      "else": "your household"
+    }
+  },
+  "groups": {
+    "background": {
+      "flags": [
+        "bg_cloister",
+        "bg_warband",
+        "bg_market",
+        "bg_court"
+      ]
+    },
+    "title": {
+      "flags": [
+        "t_vassal",
+        "t_castellan",
+        "t_steward",
+        "t_notary",
+        "t_advocate",
+        "t_reeve",
+        "t_deacon",
+        "t_count",
+        "t_abbot",
+        "t_margrave",
+        "t_palatine",
+        "t_chamberlain",
+        "t_bishop",
+        "t_prefect",
+        "t_chancellor",
+        "t_archbishop"
+      ],
+      "exactly_one": true
+    },
+    "spouse": {
+      "flags": [
+        "p_cleric",
+        "sp_imma",
+        "sp_hrod",
+        "sp_des",
+        "sp_ber"
+      ]
+    },
+    "desira": {
+      "flags": [
+        "des_free",
+        "des_shamed"
+      ]
+    },
+    "widrun": {
+      "flags": [
+        "wid_godson",
+        "wid_dead"
+      ]
+    },
+    "envoy": {
+      "flags": [
+        "kal_asset",
+        "kal_owner"
+      ]
+    },
+    "hunald": {
+      "flags": [
+        "hun_informed",
+        "hun_spared"
+      ]
+    },
+    "berthild": {
+      "flags": [
+        "ber_east",
+        "ber_lover"
+      ]
+    },
+    "e2_march": {
+      "flags": [
+        "e2_mf2_rear",
+        "e2_mf2_main",
+        "e2_mf2_stay"
+      ]
+    }
+  },
+  "check": "regions",
+  "refrains": [
+    "The king in the center cannot move far",
+    "A man who calls for help is a man who needed it",
+    "Speak under the branch, Westrian. Under the branch even liars are men.",
+    "You are still under a cloud. Before anything else this spring, there is the matter of the emperor's pardon.",
+    "You are still under a cloud. Before anything else this spring, there is the matter of the king's pardon.",
+    "Faith is a matter of the will, not of the water",
+    "Rothar lived through the Thornpass, and owes you his life",
+    "You once told the emperor a truth he did not want to hear",
+    "You once told the king a truth he did not want to hear",
+    "Widrun died on the bank at Attiny, beside the font he had walked to",
+    "You carried Desira's letter to the chamberlain instead of to her father",
+    "You have spent a season at Ludwin's side",
+    "You wrote the Song of the Thornpass yourself, and took the lies out of it"
+  ]
+}

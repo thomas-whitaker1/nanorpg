@@ -1,0 +1,1024 @@
+{
+  "e1_school_mend": {
+    "text": "Aelfwin does not look up when you come in. He goes on correcting a psalter with tremendous concentration, and when you sit down at your old bench he says, to the psalter, 'Ah. A visitor. We are honored.'\n\nThe other pupils find urgent reasons to be at the far end of the room. Berthild stays exactly where she is, because she would not miss this for a kingdom.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "You have ridden two days from Haristal in the sleet for this, and your cloak steams by the brazier."
+      },
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "The new books from the Old City are stacked along the wall in their traveling boxes, and Aelfwin keeps touching them as he passes."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'I was wrong to go, Master. Let me copy the psalm.'",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_alf_cool": false
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'I was wrong to go, Master. Let me copy the psalm.'",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_alf_cool": false
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make your peace where the chaplains can see it.",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true,
+            "e1_alf_cool": false
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make your peace where the chaplains can see it.",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true,
+            "e1_alf_cool": false
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Get up and go. You will not be sulked at.",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_alf_shut": true
+          },
+          "vars": {
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Get up and go. You will not be sulked at.",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_alf_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_mf3",
+        "e1_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e1_yr"
+        ]
+      },
+      "row": "e1_school_b0",
+      "assume": {
+        "all": [
+          "e1_alf_cool"
+        ],
+        "none": [
+          "e1_alf_shut"
+        ]
+      }
+    }
+  },
+  "e1_school_b0": {
+    "text": "The Palace School is a long room over the colonnade with a brazier at each end and a window that does not shut. Twenty pupils sit on benches with wax slates: clerks' sons, counts' sons, two of the king's daughters, and a hound.\n\nMaster Aelfwin walks between the benches with his hands behind his back. He stops at yours. 'Ah,' he says. 'The new Hollin. Sit. Festina lente -- hurry slowly -- which you will not.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "You have ridden two days from Haristal in the sleet for this, and your cloak steams by the brazier."
+      },
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "The new books from the Old City are stacked along the wall in their traveling boxes, and Aelfwin keeps touching them as he passes."
+      }
+    ],
+    "art": "em_alf",
+    "choices": [
+      {
+        "label": "Take up the stylus, and try.",
+        "goto": "e1_school_slate"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_mf2",
+        "e1_mf3",
+        "e1_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e1_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e1_alf_cool",
+          "e1_alf_shut"
+        ],
+        "vars": {
+          "b_alf": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e1_school_b1": {
+    "text": "Aelfwin keeps you after the lesson, which the others say is either a great honor or a punishment, and with Aelfwin nobody can tell.\n\nIt is an honor. He has a psalter from Saint Dunis so full of copyists' errors that he holds it at arm's length like a dead rat, and he wants a second pair of eyes. 'A small clean hand, Tobias,' he says, setting a candle between you. 'Every letter separate. Like honest men.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "You have ridden two days from Haristal in the sleet for this, and your cloak steams by the brazier."
+      },
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "The new books from the Old City are stacked along the wall in their traveling boxes, and Aelfwin keeps touching them as he passes."
+      },
+      {
+        "if": {
+          "vars": {
+            "b_rot": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "He sniffs. 'You smell of horse. Sit further off.'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "Pull the candle closer, and begin.",
+        "goto": "e1_school_night"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_mf2",
+        "e1_mf3",
+        "e1_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e1_yr"
+        ]
+      },
+      "row": "e1_school_b0",
+      "assume": {
+        "none": [
+          "e1_alf_cool",
+          "e1_alf_shut"
+        ],
+        "vars": {
+          "b_alf": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e1_school_b2": {
+    "text": "Aelfwin is in a sulk. He has been sulking, the pupils tell you, since the first snow: because the king has gone to Haristal, and half the school with him, and you with them.\n\n'Ah,' he says, when he sees you. 'Tobias. Come back from the great world to visit the poor schoolmaster.' He turns a page he is not reading. 'You were missed. Not by me, you understand. By the hound.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "You have ridden two days from Haristal in the sleet for this, and your cloak steams by the brazier."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ask him to walk with you in the snow.",
+        "goto": "e1_school_snow"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_mf3"
+      ],
+      "row": "e1_school_b0",
+      "assume": {
+        "none": [
+          "e1_alf_cool",
+          "e1_alf_shut"
+        ],
+        "vars": {
+          "b_alf": {
+            "eq": 2
+          }
+        }
+      }
+    }
+  },
+  "e1_school_peak": {
+    "text": "On the last day before Christmas Aelfwin opens the school book, where every pupil's name is written, and dips his pen. Across the room the princess Berthild has written a question on her slate, and waits, chin up, for you to see it.\n\n'Every pupil gets a name in this book,' he says. 'Berthild is Lucia. The hound is Cerberus. I have called you Tobias since the first day, and now the book will.' He writes. 'The boy who traveled with an angel, and did not notice. Do not ask me who the angel is. You will not like the answer.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "The new books from the Old City are stacked along the wall in their traveling boxes, and Aelfwin keeps touching them as he passes."
+      }
+    ],
+    "art": "em_alf",
+    "choices": [
+      {
+        "label": "Take the name, and thank him for it.",
+        "goto": "e1_exit",
+        "effect": {
+          "flags": {
+            "e1_alf_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Turn, and answer Berthild's challenge at the slate.",
+        "goto": "e1_school_truce"
+      },
+      {
+        "label": "Ask him to present you for holy orders.",
+        "goto": "sk_rite_orders",
+        "when": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e1_alf_peaked": true
+          },
+          "vars": {
+            "sk_ret": {
+              "set": 2
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_exit",
+        "sk_rite_orders"
+      ],
+      "reads": {
+        "flags": [
+          "p_cleric",
+          "sp_ber",
+          "sp_des",
+          "sp_hrod",
+          "sp_imma"
+        ]
+      },
+      "row": "e1_school_b0",
+      "assume": {
+        "none": [
+          "e1_alf_cool",
+          "e1_alf_shut",
+          "e1_alf_peaked"
+        ],
+        "vars": {
+          "b_alf": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e1_school_vows": {
+    "text": "You come out of the Octagon at dawn with the stole across your shoulder and Aelfwin waiting on the steps in the snow, blowing on his fingers. He looks you up and down.\n\n'A deacon,' he says. 'Well. You may now read the gospel at mass and be sent anywhere a bishop likes. I hope you will be sent to my benches. The school needs a man who can teach and the Church needs one who can spell.'\n\nHe does not say what else you could do. He does not need to. Saint Mardo's at Turonne takes men who want to leave the world, and some days he envies them.",
+    "choices": [
+      {
+        "label": "Go back to the school, a deacon, and teach.",
+        "goto": "e1_exit",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave the world, and go to Saint Mardo's for good.",
+        "goto": "end_e1_cloister"
+      }
+    ]
+  },
+  "e1_school_slate": {
+    "text": "The morning is disputation: two pupils, one question, the master as judge. Your question is whether the soul is in the head or the heart. Your opponent is the Princess Berthild, who is fourteen and has the bench by the window, and she takes you apart in Latin while the others watch the way men watch a bear-baiting.\n\nAt the end she leans across. 'You spelled \"Ecclesiastes\" with a K,' she says. 'I am not going to tell Aelfwin. I am going to tell everyone else.'\n\nAelfwin, passing, looks at your slate and does not smile, quite.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_cloister"
+          ]
+        },
+        "text": "The monks of Stavel taught you your letters, but not to argue with them. That, it seems, is what this room is for."
+      },
+      {
+        "if": {
+          "all": [
+            "bg_court"
+          ]
+        },
+        "text": "You knew Berthild by sight from the pages' benches, years ago. She does not appear to remember you. She remembers everyone."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Stay when the others go, and copy the psalm again.",
+        "goto": "e1_school_slate_again",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stay when the others go, and copy the psalm again.",
+        "goto": "e1_school_slate_again",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stay when the others go, and copy the psalm again.",
+        "goto": "e1_school_slate_again",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him to show your slate at the king's table.",
+        "goto": "e1_mf2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him to show your slate at the king's table.",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him to show your slate at the king's table.",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave the slates for the chapel. God spells worse.",
+        "goto": "e1_mf2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave the slates for the chapel. God spells worse.",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave the slates for the chapel. God spells worse.",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_school_night": {
+    "text": "You work until the bells for matins. He reads aloud and you mark, and when you find a mistake he says 'Ha!' as if he had caught a thief. He finds forty-one. You find three, and he is so pleased with the third that he writes your name beside it in the margin, very small.\n\n'I do not sleep,' he says, when you ask. 'I correct psalters. It amounts to the same thing.'\n\nIn the morning the king will want to know what his schoolmaster did all night. Aelfwin will not tell him. You could.",
+    "choices": [
+      {
+        "label": "Come back tomorrow night. Say nothing to anyone.",
+        "goto": "e1_mf2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Come back tomorrow night. Say nothing to anyone.",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Come back tomorrow night. Say nothing to anyone.",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the king hear whose eyes found the errors.",
+        "goto": "e1_mf2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the king hear whose eyes found the errors.",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the king hear whose eyes found the errors.",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Plead tiredness, and spend the next nights at prayer.",
+        "goto": "e1_mf2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Plead tiredness, and spend the next nights at prayer.",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Plead tiredness, and spend the next nights at prayer.",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_school_snow": {
+    "text": "He walks fast, with his hands in his sleeves, along the colonnade where the snow has blown in. After a while he begins to talk about Eborac: the minster, the library his master built, the cold sea. He has not been home in six years.\n\n'Everyone I teach goes away,' he says. 'To wars, to bishoprics, to wives. That is the purpose of teaching them. I find I do not like the purpose very much.' He stops. 'That was self-pity. Forget it, Tobias. Northerners are prone to it in winter.'",
+    "choices": [
+      {
+        "label": "'I will not go away. Not this winter.'",
+        "goto": "e1_school_snow_stay",
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him for a letter to the king's chaplains.",
+        "goto": "e1_mf3",
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let him walk on alone. You have no comfort to give.",
+        "goto": "e1_mf3",
+        "effect": {
+          "flags": {
+            "e1_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_school_truce": {
+    "text": "Berthild has been waiting for this all winter: a last disputation, on whether a king should be loved or feared. She takes loved. You take feared, and argue it so well you frighten yourself.\n\nAelfwin calls it even. Nobody has ever drawn with Berthild. She looks at you for a long moment with her chin up, and then she laughs.\n\n'Read Virgil,' she says. 'Then come back and lose to me properly.' And later, at the door, more quietly: 'You may call it friendship. I call it a truce.'",
+    "choices": [
+      {
+        "label": "Accept the truce, on her terms.",
+        "goto": "e1_exit",
+        "effect": {
+          "flags": {
+            "e1_alf_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_school_slate_again": {
+    "text": "The room empties. The brazier ticks. You copy the psalm again, and then again, with Ecclesiastes spelled right in the margin for penance. Aelfwin reads the first copy and hands it back covered in red. He reads the second and sighs. He reads the third for a long time, with his pen lifted over it, and then lays the pen down and puts the copy on the pile of finished work without a word.\n\nOn the stairs you understand that this was praise. From Aelfwin there is no higher kind.",
+    "choices": [
+      {
+        "label": "Go down the stairs into the cold.",
+        "goto": "e1_mf2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go down the stairs into the cold.",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go down the stairs into the cold.",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_school_snow_stay": {
+    "text": "Aelfwin looks at you for a long moment with snow on his eyebrows. Then he says something in Latin, under his breath, and walks on.\n\n'Amicus certus in re incerta cernitur,' he says over his shoulder, when you catch him up. 'A sure friend is seen in an unsure time. It is not mine. Nothing good in Latin is mine.' He does not slow down. But all that winter you have the stool at his elbow, and he reads you the copyists' worst mistakes aloud, and laughs at them, and once or twice at himself.",
+    "choices": [
+      {
+        "label": "Ride for the Mayfield when the snow goes.",
+        "goto": "e1_mf3"
+      }
+    ]
+  }
+}

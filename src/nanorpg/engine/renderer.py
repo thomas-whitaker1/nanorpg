@@ -32,6 +32,9 @@ _CLEAR = "\033[2J\033[H"  # clear screen + cursor home
 _MARGIN = "  "
 _CHOICE_MARGIN = "    "
 _DEFAULT_WIDTH = 70
+#: Columns of text after the margin at the default width: what scene text wraps
+#: at, and what a contributed header line must fit in.
+TEXT_WIDTH = _DEFAULT_WIDTH - len(_MARGIN)
 
 
 def _safe_isatty(stream: TextIO) -> bool:
@@ -106,7 +109,7 @@ class Renderer:
 
         ``header_lines`` are addon-contributed lines (e.g. a status bar) drawn
         verbatim under the title rule; they are not wrapped, so a contributor is
-        responsible for keeping each within the width budget. ``command_hint``
+        responsible for keeping each within :data:`TEXT_WIDTH`. ``command_hint``
         names how to reach meta-commands (e.g. ``"'help' for commands"``); when
         empty -- a game with no commands -- the prompt advertises none.
         """
@@ -127,8 +130,7 @@ class Renderer:
 
         if choices:
             for number, (_index, choice) in enumerate(choices, start=1):
-                marker = self._style(f"{number})", _BOLD, _FG_CHOICE)
-                out.append(f"{_CHOICE_MARGIN}{marker} {choice.label}")
+                self._append_choice(out, number, choice.label)
             self._append_locked(out, locked)
             out.append("")
             choice_hint = (
@@ -174,8 +176,7 @@ class Renderer:
             "",
         ]
         for number, label in enumerate(options, start=1):
-            marker = self._style(f"{number})", _BOLD, _FG_CHOICE)
-            out.append(f"{_CHOICE_MARGIN}{marker} {label}")
+            self._append_choice(out, number, label)
         out.append("")
         out.append(self._style(f"{_MARGIN}{hint}", _DIM))
         if notice:
@@ -183,10 +184,27 @@ class Renderer:
             out.append(self._style(f"{_MARGIN}{notice}", _FG_NOTICE))
         self._write("\n".join(out) + "\n\n")
 
+    def _append_choice(self, out: list[str], number: int, label: str) -> None:
+        """Append a numbered option, long labels wrapped under their first word."""
+        marker = f"{number})"
+        first, *rest = self._hang(f"{marker} ", label)
+        styled = self._style(marker, _BOLD, _FG_CHOICE)
+        out.extend([first.replace(marker, styled, 1), *rest])
+
     def _append_locked(self, out: list[str], locked: Sequence[str]) -> None:
         """Append dimmed, unselectable hint lines for currently barred choices."""
         for text in locked:
-            out.append(self._style(f"{_CHOICE_MARGIN}- {text}", _DIM))
+            out.extend(self._style(line, _DIM) for line in self._hang("- ", text))
+
+    def _hang(self, marker: str, text: str) -> list[str]:
+        """``text`` after ``marker``, wrapped with a hanging indent."""
+        lead = f"{_CHOICE_MARGIN}{marker}"
+        return textwrap.wrap(
+            text,
+            width=self.width,
+            initial_indent=lead,
+            subsequent_indent=" " * len(lead),
+        ) or [lead]
 
     def _wrap(self, text: str) -> list[str]:
         lines: list[str] = []

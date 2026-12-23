@@ -1,0 +1,372 @@
+{
+  "e3_ring": {
+    "text": "The host goes down the Danuvius in the green of the year: barges for the bread and the iron, the horse on the bank, and behind them a train of wagons riding high and empty, their axles singing. Everyone knows what the wagons are for. The king's orders were short, and Duke Heric of the Forjul has them by heart: 'Go to the Ring. Bring back the gold and nothing else.'\n\nHeric has the van. He is a lean, sunburned man who has fought the Avri on his own border for ten years. For two hundred years, he says, the Golden emperors have paid the khagans to stay on the Plain, and every coin of it is inside those walls.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e3_mf4_ring"
+          ]
+        },
+        "text": "You asked for this command at the Mayfield. Heric has heard so, and has put your banner second in the line of march, which is either an honor or a test."
+      },
+      {
+        "if": {
+          "all": [
+            "rot_debt"
+          ]
+        },
+        "text": "A letter from Rothar finds you at the first camp, dictated to a priest who has spelled every boast correctly. He has had enough of the Teeth March, its rocks and its poets both. 'Bring me something from the Ring,' it ends. 'Something big.'"
+      },
+      {
+        "if": {
+          "none": [
+            "rot_debt"
+          ]
+        },
+        "text": "At the first camp a harper sings the Song of the Thornpass, and Heric's Forjul men, who have never heard it, go quiet when the horn comes too late."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride in the van with Duke Heric.",
+        "goto": "e3_ring_van"
+      },
+      {
+        "label": "Ride with the wagons and the king's clerks.",
+        "goto": "e3_ring_carts"
+      },
+      {
+        "label": "Ride out ahead with the scouts.",
+        "goto": "e3_ring_scouts"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_winter_y4",
+        "end_e3_ringgold"
+      ],
+      "reads": {
+        "flags": [
+          "e3_mf4_ring"
+        ],
+        "vars": [
+          "arms"
+        ]
+      }
+    }
+  },
+  "e3_ring_van": {
+    "text": "Heric rides as if the saddle were a chair in his own hall, and talks the whole first day: of the Avri, who came out of the east on horses that never tire, and of the khagan, who lives in the innermost ring and has never been seen by a Westrian. 'Nine rings,' he says. 'Earth and oak, one inside the other. That is the story.' He spits. 'I have seen the outer one. It is enough.'\n\nHe asks what you would do: storm it, or sit outside and let it starve. Before you can answer he answers himself. 'Storm it. The Plain is no place to sit.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "arms": {
+              "gte": 4
+            }
+          }
+        },
+        "text": "He has heard of you. When you ride up he looks at your sword hand before he looks at your face."
+      },
+      {
+        "if": {
+          "vars": {
+            "arms": {
+              "lt": 4
+            }
+          }
+        },
+        "text": "He looks you over the way a horse-dealer looks at a horse he has already decided not to buy, and is polite about it."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride on with him, over the river and onto the Plain.",
+        "goto": "e3_ring_plain"
+      }
+    ]
+  },
+  "e3_ring_carts": {
+    "text": "The wagons belong to the crown, and the crown's clerks ride on them with tally sticks, scales, sealed boxes of wax and an argument about the weight of a Golden pound that has lasted since Reginsburg. The chief clerk is an old Forjul notary called Paulin, who has counted three kings' treasuries and approved of none of them.\n\nOn the third day a new clerk joins the train with a letter of appointment from Adalric, the king's cousin, who is not coming himself. The young man is courteous and well dressed and very interested in the wagons' springs.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ada_foe"
+          ]
+        },
+        "text": "Paulin knows whose enemy you are; the whole court does. He gives you the seat beside him on the lead wagon, where Adalric's young man cannot sit, and talks to you all day about weights."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Roll on with the wagons onto the Plain.",
+        "goto": "e3_ring_plain"
+      }
+    ]
+  },
+  "e3_ring_scouts": {
+    "text": "The scouts are Baiarian horse-boys and one Avri, a grave, broad-faced man named Ilkan, who came over to Heric in the spring with his family and forty horses. The khagan is dead, he says -- killed by his own lords in a quarrel over the tribute -- and the lords are killing each other now. Nobody is coming to save the Ring.\n\nHe says it without pleasure, the way a man reports that his father's house has burned. At night he sits apart from the fires and plays a two-stringed fiddle, very quietly, to his horses.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "wid_godson"
+          ]
+        },
+        "text": "A dozen Sahren horsemen ride with the scouts, baptized men, Widrun's people. One of them knows you: he stood in the crowd at the font when you stood godfather to Widrun. He tells Ilkan who you are, and Ilkan nods, as if that settled something."
+      },
+      {
+        "if": {
+          "all": [
+            "w_vardun_mercy"
+          ]
+        },
+        "text": "Ilkan has heard of Vardun, where the Sahren prisoners were spared. 'Your king let them go,' he says. 'Will he let us go, after?' You find you do not know."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride on with Ilkan into the grass.",
+        "goto": "e3_ring_plain"
+      }
+    ]
+  },
+  "e3_ring_plain": {
+    "text": "The Plain begins where the hills give up. Grass to the edge of the world, higher than a horse's knee, silver when the wind turns it; larks; a sky so large it makes the host look like a line of ants crossing a floor. There are no roads, only the long pale tracks of herds.\n\nAvri riders watch from the skyline every day, never more than a dozen, never near. They do not attack. On the ninth day the riders are gone, and toward evening there is a dark line across the grass ahead, too straight and too long to be anything God made.",
+    "choices": [
+      {
+        "label": "Ride up to the dark line before the light goes.",
+        "goto": "e3_ring_sight"
+      }
+    ]
+  },
+  "e3_ring_sight": {
+    "text": "You see it whole in the last of the sun. A rampart of earth wide enough to drive two wagons on, faced with oak and topped with a palisade, curving away out of sight on either hand. Beyond it another, and another, and far in the middle a smudge of smoke over roofs.\n\nThe gates are shut. Behind the palisade there are men -- not many. Heric rides the length of the ditch and back, looking at the places where the earth has slumped.",
+    "art": "ev_ring",
+    "choices": [
+      {
+        "label": "Make camp in the shadow of the rampart.",
+        "goto": "e3_ring_eve"
+      }
+    ]
+  },
+  "e3_ring_eve": {
+    "text": "That night the host lies around the outer ditch in a ring of its own, a thousand fires answering the few on the wall. Priests go from fire to fire hearing confessions. Somewhere on the rampart a man is singing in a language nobody in the host speaks, and nobody tells him to stop.\n\nHeric calls his captains to his tent and draws the rampart in the dirt with a knife. 'The oak has rotted on the north side,' he says. 'One breach, and they will open the gates to us themselves. Who goes up first?'",
+    "paragraphs": [
+      {
+        "if": {
+          "items": [
+            "the oliphant"
+          ]
+        },
+        "text": "His eye falls on the ivory horn at your belt. 'Rothar's horn,' he says. 'Blow it when we go up. Let them hear what came over the Teeth.' You do not answer him. It was not made to call men up a wall."
+      },
+      {
+        "if": {
+          "all": [
+            "e3_mf4_ring"
+          ]
+        },
+        "text": "Every captain in the tent looks at you. You asked for this at the Mayfield, in front of the king."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Stand up in the tent: 'I will go up first.'",
+        "goto": "e3_ring_breach",
+        "if": {
+          "vars": {
+            "arms": {
+              "gte": 4
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "e3_mf4_ring"
+          ]
+        },
+        "locked": "Go up first -- but no one would follow you in."
+      },
+      {
+        "label": "Stand up in the tent: 'I will go up first.'",
+        "goto": "e3_ring_breach",
+        "when": {
+          "all": [
+            "e3_mf4_ring"
+          ]
+        }
+      },
+      {
+        "label": "Keep your men back for the gate, when it opens.",
+        "goto": "e3_ring_gate"
+      }
+    ]
+  },
+  "e3_ring_breach": {
+    "text": "You go up in the gray before dawn, on the north side, where the oak facing has rotted away and the earth behind it has slumped into a slope a man can climb. Arrows come down out of the dark, not many, and then stones, and then there is nothing in front of you but the palisade and the men behind it.\n\nIt is short and ugly at the top. A boy with a spear meets you in the gap, younger than your own squire, and does not run until you beat the spear out of his hands. Then he runs, and you let him. The gap is yours, and the Forjul men pour past you onto the rampart, roaring your name because Heric told them to.",
+    "choices": [
+      {
+        "label": "Go down into the rings, sword still out.",
+        "goto": "e3_ring_inner"
+      }
+    ]
+  },
+  "e3_ring_inner": {
+    "text": "Inside, the rings are not walls but a country: fields, orchards, villages of felt and timber, one inside the next. The defenders melt away before you into the grass. By noon the innermost gate stands open, and you ride in at Heric's side to the khagan's hall.\n\nIt is a long house of carved and painted wood, and it is full. Gold cups stacked like crockery. Chests of coin stamped with Golden emperors dead two hundred years. A saddle worked all over in gold. Heric's herald climbs on a chest and cries that the breach was yours, and the first share is yours by right.",
+    "choices": [
+      {
+        "label": "Take the breach-taker's share, in front of the host.",
+        "goto": "e3_ring_west",
+        "effect": {
+          "items": {
+            "add": [
+              "avri gold"
+            ]
+          },
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Give your share to the clerks, to count for the crown.",
+        "goto": "e3_ring_count"
+      },
+      {
+        "label": "Walk out past the wagons, and look east.",
+        "goto": "e3_ring_east"
+      }
+    ]
+  },
+  "e3_ring_gate": {
+    "text": "You hold your men at the gate in the gray dawn and listen to the north side: shouting, a horn, then a great roar. The breach is made. Within the hour the gate swings open from inside and the defenders stream away into the grass, and the host goes in after the treasure like water through a sluice.\n\nYou ride in through ring after ring -- fields, orchards, villages of felt and timber -- to the khagan's hall at the center, and find that half the host has got there first.",
+    "choices": [
+      {
+        "label": "Push through the crowd into the hall.",
+        "goto": "e3_ring_hall"
+      }
+    ]
+  },
+  "e3_ring_hall": {
+    "text": "By the time you reach the khagan's hall through the gate, men are already walking out of it with their arms full: cups and bridles and brass lamps, a bolt of red silk trailing in the mud, coin in chests stamped with the faces of long-dead emperors. A Forjul man sits in the doorway, weeping and laughing over a silver dish.\n\nHeric's clerks are trying to make a list. The captains are making their own. Paulin the notary sees you over the heads of the crowd and holds up a tally stick like a drowning man holding up his hand.",
+    "choices": [
+      {
+        "label": "Take your share, as the others are taking theirs.",
+        "goto": "e3_ring_west",
+        "effect": {
+          "items": {
+            "add": [
+              "avri gold"
+            ]
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Help Paulin count it, every cup, for the crown.",
+        "goto": "e3_ring_count"
+      },
+      {
+        "label": "Walk out past the wagons, and look east.",
+        "goto": "e3_ring_east"
+      }
+    ]
+  },
+  "e3_ring_count": {
+    "text": "It takes nine days to count the Ring. Paulin reads the weights; you write them down in the small clean hand, cup by cup and coin by coin, until you dream in pounds. Fifteen wagons, four oxen to each. More gold than Westria has seen since the old emperors left.\n\nOn the ninth night Adalric's young clerk comes to your tent with a cup of wine and a suggestion. The count for the sixth wagon, he thinks, is a little high. A careful man might write it lower, and find the difference waiting for him at Aquenna. 'My master says the gold is so heavy,' he says, 'some of it is bound to fall off the wagons.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ada_foe"
+          ]
+        },
+        "text": "Either nobody has told him whose enemy you are, or they have, and Adalric is enjoying himself."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Write the true count, sign it, and send him away.",
+        "goto": "e3_ring_west",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Write the sixth wagon lower, and take the difference.",
+        "goto": "e3_ring_west",
+        "effect": {
+          "items": {
+            "add": [
+              "avri gold"
+            ]
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_ring_east": {
+    "text": "Beyond the last ditch the Plain runs east under the evening, empty to the rim of the sky. The wagons stand in a line, loaded and roped, the oxen grazing in their traces. Nobody is watching this end of the line. Nobody is watching anything; the host is drunk on the khagan's wine.\n\nIlkan, the Avri who came over to Heric in the spring, is sitting on the tongue of the last wagon, looking east too. 'Ten days that way,' he says, 'there are lords who would make a man with this wagon a lord. Twenty days, and nobody has heard of your king at all.' He says it the way a man says where a river goes.",
+    "choices": [
+      {
+        "label": "Take the wagon and drive east. Never come back.",
+        "goto": "end_e3_ringgold"
+      },
+      {
+        "label": "Go back to the hall, and help Paulin count.",
+        "goto": "e3_ring_count"
+      }
+    ]
+  },
+  "e3_ring_west": {
+    "text": "The wagons go west in a line a mile long, and the host walks beside them like mourners beside a bier. Behind you the Ring burns; Heric has ordered it, so that no khagan will ever sit there again. The smoke stands over the Plain for three days.\n\nAt Reginsburg the king comes down to the river to see the wagons in. He lifts the lid of one chest and looks for a long moment, and closes it. 'Two hundred years,' he says, to nobody. Then he goes back up to the palace to decide how much of it to give away.",
+    "paragraphs": [
+      {
+        "if": {
+          "items": [
+            "avri gold"
+          ]
+        },
+        "text": "One wagon-share of it is yours, under your seal: more gold than Hollin has seen since the mill was built. Reginar will want it counted twice."
+      },
+      {
+        "if": {
+          "count": {
+            "items": [
+              "avri gold"
+            ],
+            "lt": 1
+          }
+        },
+        "text": "You come home with nothing in your saddlebags but your name on the clerks' list. Paulin shakes your hand at the river and says it is the first honest list he has ever signed."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Go up to the palace with the king.",
+        "goto": "e3_winter_y4"
+      }
+    ]
+  }
+}

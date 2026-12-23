@@ -9,18 +9,29 @@ other content problems are reported and exit non-zero before any gameplay begins
 from __future__ import annotations
 
 import argparse
+import re
 import sys
+import time
 from collections.abc import Callable, Sized
+from dataclasses import replace
+from decimal import Decimal
 from pathlib import Path
+from typing import TextIO
 
 from nanorpg import __version__
 from nanorpg.engine.analysis import (
     DEFAULT_MAX_STATES,
+    WalkProgress,
     analyze_story,
     format_findings,
     format_report,
     lint_story,
 )
+from nanorpg.engine.analysis.contracts import as_contract
+from nanorpg.engine.analysis.cover import cover
+from nanorpg.engine.analysis.regions import declared_regions, region_scenes
+from nanorpg.engine.analysis.repair import needs_repair, repair_route
+from nanorpg.engine.analysis.totality import relying_on_regions
 from nanorpg.engine.bundle import BUNDLE_SOURCE, write_bundle
 from nanorpg.engine.extensions import QUIT_WORDS, build_addons
 from nanorpg.engine.game import Game
@@ -39,7 +50,7 @@ from nanorpg.engine.loader import (
     merge_stories,
     story_title,
 )
-from nanorpg.engine.models import ContentError
+from nanorpg.engine.models import CHECK_MODES, ContentError, Story
 from nanorpg.engine.renderer import Renderer
 from nanorpg.engine.replay import (
     Recorder,
@@ -51,10 +62,74 @@ from nanorpg.engine.replay import (
 from nanorpg.engine.save import DEFAULT_SAVE_FILE
 from nanorpg.engine.scaffold import write_scaffold
 from nanorpg.engine.validator import validate
+from nanorpg.engine.witness import (
+    WitnessError,
+    format_witnesses,
+    read_witnesses,
+    story_witnesses,
+)
 
 # Story formats the CLI accepts: directories and single-file bundles. Bundle is
 # checked first so a `.nanostory` path is read as a file, not mistaken for a dir.
 _SOURCES = (BUNDLE_SOURCE, DIRECTORY_SOURCE)
+
+
+# A state budget: a whole number, optionally scaled by k (thousand) or M
+# (million), either case -- "2000000", "500k", "2M", "1.5m".
+_BUDGET = re.compile(r"(\d+(?:\.\d+)?)([km]?)", re.IGNORECASE)
+_SCALE = {"": 1, "k": 1_000, "m": 1_000_000}
+
+
+def _state_budget(text: str) -> int:
+    """An argparse type for ``--max-states``: a count of at least 1, k/M allowed."""
+    match = _BUDGET.fullmatch(text.strip())
+    if match is None:
+        raise argparse.ArgumentTypeError(
+            f"expected a number of states such as 500000, 500k or 2M (got {text!r})"
+        )
+    number, suffix = match.groups()
+    # Decimal, not float, so "1.1M" is exactly 1100000 and never 1099999.99...
+    value = Decimal(number) * _SCALE[suffix.lower()]
+    if value != value.to_integral_value():
+        raise argparse.ArgumentTypeError(f"{text!r} is not a whole number of states")
+    if value < 1:
+        raise argparse.ArgumentTypeError(f"must be at least 1, got {text!r}")
+    return int(value)
+
+
+#: Seconds between progress lines for a long --check walk; read at each call so
+#: a test can shorten it. The first line waits this long too, so a walk that
+#: finishes quickly prints nothing.
+_PROGRESS_SECONDS = 2.0
+
+
+class _ProgressLine:
+    """Shows a long ``--check`` walk moving: an ASCII line on ``stream`` every
+    :data:`_PROGRESS_SECONDS`, fed by the walk's ``on_progress`` callback.
+
+    Only wired up when stderr is a terminal, so piped or captured output never
+    carries it; the report itself still goes to stdout as before.
+    """
+
+    def __init__(
+        self, stream: TextIO, clock: Callable[[], float] = time.monotonic
+    ) -> None:
+        self._stream = stream
+        self._clock = clock
+        self._start = self._last = clock()
+
+    def __call__(self, progress: WalkProgress) -> None:
+        now = self._clock()
+        if now - self._last < _PROGRESS_SECONDS:
+            return
+        self._last = now
+        print(
+            f"nanorpg: checking... {progress.states} states found, "
+            f"{progress.frontier} still to expand, depth {progress.depth} "
+            f"({now - self._start:.0f}s)",
+            file=self._stream,
+            flush=True,
+        )
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -114,13 +189,56 @@ def _build_parser() -> argparse.ArgumentParser:
         "(reports soft-locks, dead choices, unreachable endings); implies --validate",
     )
     parser.add_argument(
+        "--check-mode",
+        choices=CHECK_MODES,
+        metavar="MODE",
+        help="prove the story 'whole' (walk every reachable state) or by "
+        "'regions', overriding meta.json's \"check\" for this run",
+    )
+    parser.add_argument(
+        "--region",
+        action="append",
+        metavar="ID",
+        help="with --check, prove only this region (named by its entry scene) "
+        "and show its arrival states and size; repeatable. Implies "
+        "--check-mode regions.",
+    )
+    parser.add_argument(
+        "--witness",
+        action="append",
+        type=Path,
+        metavar="PATH",
+        help="with --check on a regions story, a witness file (routes of choice "
+        "indices from the start, or a --record recording) or a directory of "
+        "them, replayed to confirm what they reach; repeatable. Without it, "
+        "the story's own witnesses.json (or witnesses/) is used",
+    )
+    parser.add_argument(
+        "--witness-out",
+        type=Path,
+        metavar="PATH",
+        help="with --check, first search for routes to every scene and choice "
+        "no witness confirms yet (a seeded, repeatable search through the real "
+        "game), add them to the witness file at PATH (kept routes and all), "
+        "then check with it",
+    )
+    parser.add_argument(
+        "--against",
+        type=Path,
+        metavar="PATH",
+        help="with --check on a regions story, compare each region's outcomes "
+        "with the stub of the same id in the skeleton story at PATH: they must "
+        "be equal",
+    )
+    parser.add_argument(
         "--max-states",
-        type=int,
+        type=_state_budget,
         default=DEFAULT_MAX_STATES,
         metavar="N",
         help="ceiling on states explored by --check before it stops and warns of "
-        f"a possibly-incomplete walk (default: {DEFAULT_MAX_STATES}). Raise it for "
-        "a large story; cost grows roughly linearly in time and memory.",
+        f"a possibly-incomplete walk (default: {DEFAULT_MAX_STATES}); k and M "
+        "suffixes work, e.g. 500k or 5M. Raise it for a large story; cost grows "
+        "roughly linearly, about 1.5 s and 100-200 MB per million states.",
     )
     parser.add_argument(
         "--export",
@@ -173,6 +291,45 @@ def _build_parser() -> argparse.ArgumentParser:
 def _plural(items: Sized) -> str:
     """The ``s`` that makes a count of ``items`` read correctly."""
     return "" if len(items) == 1 else "s"
+
+
+def _write_witnesses(
+    story: Story,
+    out: Path,
+    kept: dict[str, tuple[int, ...]],
+    witnesses: list[tuple[str, tuple[int, ...]]],
+) -> list[tuple[str, tuple[int, ...]]]:
+    """Repair the routes in ``out``, search for routes no witness has, and
+    write them all back; every witness now."""
+    repaired = []
+    for label, route in kept.items():
+        if needs_repair(story, route, label):
+            fixed = repair_route(story, route, label)
+            if fixed is not None:
+                kept[label] = tuple(fixed)
+                repaired.append(label)
+    # A route in ``out`` wins over another file's route of the same label.
+    known = [(k, r) for k, r in witnesses if k not in kept] + list(kept.items())
+    found = cover(story, witnesses=known)
+    routes = {**kept, **found.routes}
+    out.write_text(format_witnesses(routes), encoding="utf-8")
+    if repaired:
+        print(
+            f"nanorpg: repaired {len(repaired)} witness route"
+            f"{_plural(repaired)} in {out}: {', '.join(repaired)}."
+        )
+    missing = len(found.missing)
+    still = (
+        f"{missing} scene{_plural(found.missing)} or choices still unconfirmed "
+        "(the check below says which)."
+        if missing
+        else "every scene and choice is confirmed."
+    )
+    print(
+        f"nanorpg: wrote {len(found.routes)} new witness "
+        f"route{_plural(found.routes)} to {out} ({len(routes)} in all); {still}"
+    )
+    return [*known, *found.routes.items()]
 
 
 def _resolve_story(arg: Path) -> Path:
@@ -305,6 +462,9 @@ def main(argv: list[str] | None = None) -> int:
     for warning in warnings:
         print(f"nanorpg: warning: {warning}", file=sys.stderr)
 
+    if args.check_mode is not None:
+        story = replace(story, check=args.check_mode)
+
     if args.export is not None:
         try:
             write_bundle(story, args.export)
@@ -332,7 +492,60 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.check:
-        report = analyze_story(story, max_states=args.max_states)
+        on_progress: _ProgressLine | None = None
+        if sys.stderr.isatty():
+            on_progress = _ProgressLine(sys.stderr)
+        if args.region:
+            story = replace(story, check="regions")
+            declared = declared_regions(story)
+            unknown = [r for r in args.region if r not in declared]
+            if unknown:
+                listed = ", ".join(declared) or "none"
+                print(
+                    f"nanorpg: no region is declared on {', '.join(unknown)} "
+                    f"(regions: {listed})",
+                    file=sys.stderr,
+                )
+                return 2
+        sources = (
+            args.witness if args.witness is not None else story_witnesses(story_path)
+        )
+        out = args.witness_out
+        try:
+            witnesses = [
+                (w.label, w.route) for path in sources for w in read_witnesses(path)
+            ]
+            kept = (
+                {w.label: w.route for w in read_witnesses(out)}
+                if out is not None and out.exists()
+                else {}
+            )
+        except WitnessError as err:
+            print(f"nanorpg: cannot read witnesses:\n{err}", file=sys.stderr)
+            return 2
+        if out is not None:
+            witnesses = _write_witnesses(story, out, kept, witnesses)
+        skeleton = None
+        if args.against is not None:
+            try:
+                skeleton = as_contract(
+                    load_any(_resolve_story(args.against), sources=_SOURCES)
+                )
+                validate(skeleton)
+            except ContentError as err:
+                print(
+                    f"nanorpg: cannot load the skeleton at {args.against}:\n{err}",
+                    file=sys.stderr,
+                )
+                return 2
+        report = analyze_story(
+            story,
+            max_states=args.max_states,
+            on_progress=on_progress,
+            regions=args.region,
+            witnesses=witnesses,
+            against=skeleton,
+        )
         print(format_report(report))
         return 0 if report.ok else 1
 
@@ -343,6 +556,13 @@ def main(argv: list[str] | None = None) -> int:
         block = format_findings(notes)
         if block:
             print(block)
+        if story.check == "regions":
+            waiting = relying_on_regions(story, region_scenes(story))
+            if waiting:
+                print(
+                    "nanorpg: region checks (run --check) must prove "
+                    f"{len(waiting)} scene{_plural(waiting)} not total on their own."
+                )
         print(
             f"nanorpg: {story_path} is valid "
             f"({len(warnings)} warning{_plural(warnings)}, "

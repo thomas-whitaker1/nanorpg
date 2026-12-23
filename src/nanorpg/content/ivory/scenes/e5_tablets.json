@@ -1,0 +1,1522 @@
+{
+  "e5_tablets_mend": {
+    "text": "His body-servant comes for you again, though you sent him away last time. 'He asked for you by name,' the man says, as if apologizing for both of you.\n\nThe emperor does not look up from the brazier. 'You did not come,' he says. 'I noticed. I notice everything; it is the whole of my trade.' He moves his feet in the basin. 'Sit or go. I am too old to be refused twice.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "The fever has come and gone and come again. He is thinner than you have ever seen him, and the stick lies across his knees like a sword."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Pull the stool to the brazier, and stay the night.",
+        "goto": "e5_tablets_night",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_cool": false
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Pull the stool to the brazier, and stay the night.",
+        "goto": "e5_tablets_night",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_cool": false
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stay, and ask him for the keeping of his books.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_used": true,
+            "e5_car_cool": false
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stay, and ask him for the keeping of his books.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_used": true,
+            "e5_car_cool": false
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bow, and go back to your own bed for good.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_shut": true
+          },
+          "vars": {
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bow, and go back to your own bed for good.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf3",
+        "e5_deathbed"
+      ],
+      "reads": {
+        "vars": [
+          "e5_yr"
+        ]
+      },
+      "row": "e5_tablets_b1",
+      "assume": {
+        "all": [
+          "e5_car_cool"
+        ],
+        "none": [
+          "e5_car_shut"
+        ]
+      }
+    }
+  },
+  "e5_tablets_b1": {
+    "text": "His body-servant finds you after compline: the emperor cannot sleep, and has asked for someone who will not talk. He sits by the brazier in a fur with his feet in a basin of water from the springs, and a lamp, and nothing to read by it.\n\n'Sit,' he says. 'Do not talk. Or talk, if you have anything worth it. Nobody else does.' One big hand stays under the fur the whole time you are there, flat on something hidden in his lap.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "text": "He talks about the Division: three sons, three kingdoms, and every one of them, he says, waiting for him to die and ashamed of it."
+      },
+      {
+        "if": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "Pepric is three months dead. He does not say the name. He says 'the boy at Pavane', once, and then nothing for a long time."
+      },
+      {
+        "if": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "The fever has made him thin. He drinks from the basin's cup and calls it the best wine in Westria."
+      }
+    ],
+    "art": "ob_tablets",
+    "choices": [
+      {
+        "label": "Sit with him until the lamp burns out.",
+        "goto": "e5_tablets_lamp",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit with him until the lamp burns out.",
+        "goto": "e5_tablets_lamp",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit with him until the lamp burns out.",
+        "goto": "e5_tablets_lamp",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit with him, and ask at dawn for the keeping of his books.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_used": true
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit with him, and ask at dawn for the keeping of his books.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_used": true
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit with him, and ask at dawn for the keeping of his books.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_used": true
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Tell his servant not to wake you again.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Tell his servant not to wake you again.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Tell his servant not to wake you again.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him what he keeps under the fur.",
+        "goto": "e5_tablets_b1_read"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2",
+        "e5_mf3",
+        "e5_deathbed"
+      ],
+      "reads": {
+        "vars": [
+          "e5_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e5_car_cool",
+          "e5_car_shut"
+        ],
+        "vars": {
+          "b_car": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e5_tablets_b2": {
+    "text": "When you come in he is asleep in the chair, and something has slid off his knees onto the rushes: two leaves of beech in a frame, filled with wax. You pick it up before you know what it is.\n\nLetters, scratched and smoothed and scratched again: C and A and R, over and over, big and crooked, the way a child makes them, with the stylus held like a dagger. You know the name they are trying to begin. When you look up he is awake, and watching you hold it.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "text": "Outside the snow is coming down over the baths. The steam goes up through it, and the night guards stamp their feet."
+      },
+      {
+        "if": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "Outside it is the hardest winter anyone can remember. Even the springs have ice at their edges, and the poor sleep against the bath-house walls for the warmth."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Smooth the wax with your thumb, and say nothing.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Smooth the wax with your thumb, and say nothing.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hand them back, and let him owe you for your silence.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_used": true
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hand them back, and let him owe you for your silence.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_used": true
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hand them back, and leave him to his secret.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hand them back, and leave him to his secret.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hand them back, and wait for him to speak.",
+        "goto": "e5_tablets_b2_speak"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2",
+        "e5_mf3"
+      ],
+      "reads": {
+        "vars": [
+          "e5_yr"
+        ]
+      },
+      "row": "e5_tablets_b1",
+      "assume": {
+        "none": [
+          "e5_car_cool",
+          "e5_car_shut"
+        ],
+        "vars": {
+          "b_car": {
+            "eq": 2
+          }
+        }
+      }
+    }
+  },
+  "e5_tablets_peak": {
+    "text": "Tonight he does not hide them. The tablets lie on the coverlet in plain sight, and the stylus beside them, and when you come in he does not move to cover them.",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "car_letters"
+          ]
+        },
+        "text": "'Thirty years,' he says. 'Every night I can get away with it. Aelfwin tried to teach me, before he went to Turonne to die out of my way. I was too proud to let him. I am not too proud now. I am too old.' He pushes the tablets an inch toward you. 'I would like to write my own name once before they carve it. Will you?'"
+      },
+      {
+        "if": {
+          "all": [
+            "car_letters"
+          ]
+        },
+        "text": "You taught the emperor to write, years ago. He asks for the first letter again, as he always does, and draws it twice before he trusts his hand with the rest. He has forgotten half of what you taught him, and remembers exactly which half. 'Once more,' he says. 'Properly. Before they carve it.'"
+      },
+      {
+        "if": {
+          "all": [
+            "car_used"
+          ]
+        },
+        "text": "You have used Carlomar's friendship to advance yourself. He looks at you over the tablets, and you both remember the favors you asked of him at this bedside. He does not hold it against you. He does not forget it either."
+      }
+    ],
+    "art": "em_car",
+    "choices": [
+      {
+        "label": "Teach him his letters.",
+        "goto": "e5_tablets_teach",
+        "if": {
+          "none": [
+            "car_used"
+          ]
+        },
+        "when": {
+          "none": [
+            "car_letters"
+          ]
+        },
+        "locked": "Teach him his letters -- but you used his favor to rise."
+      },
+      {
+        "label": "Show him the letters again: the big one, the A.",
+        "goto": "e5_tablets_teach",
+        "if": {
+          "none": [
+            "car_used"
+          ]
+        },
+        "when": {
+          "all": [
+            "car_letters"
+          ]
+        },
+        "locked": "Show him the letters again -- but you used his favor to rise."
+      },
+      {
+        "label": "Keep his secret, and nothing more.",
+        "goto": "e5_tablets_secret"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2",
+        "e5_mf3",
+        "e5_deathbed"
+      ],
+      "reads": {
+        "flags": [
+          "car_letters",
+          "car_used"
+        ],
+        "vars": [
+          "e5_yr"
+        ]
+      },
+      "row": "e5_tablets_b1",
+      "assume": {
+        "none": [
+          "e5_car_cool",
+          "e5_car_shut",
+          "e5_car_peaked"
+        ],
+        "vars": {
+          "b_car": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e5_tablets_y2": {
+    "text": "The hardest winter anyone can remember, and the emperor's lamp burns all through it. Pepric is dead in the Longbeard country; Karlo writes from the north and does not come. Most nights he sends for you, and some nights he does not speak, and some nights he makes you smooth the wax for him and watch.\n\nOnce he says, 'Karlo is dead,' and stops, frightened. 'No. Pepric. I am mixing up my sons, {title}. God has a sense of humor.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "car_letters"
+          ]
+        },
+        "text": "He can write his whole name now, if nobody watches: CARLOMAR, with the R backward. He makes you check every letter, and pretends he is not proud."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Sit up with him every night he sends.",
+        "goto": "e5_mf3",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep near him by day, and see to his business.",
+        "goto": "e5_mf3",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf3"
+      ],
+      "row": "e5_tablets_b1",
+      "assume": {
+        "all": [
+          "e5_car_peaked"
+        ],
+        "none": [
+          "e5_car_shut"
+        ]
+      }
+    }
+  },
+  "e5_tablets_y3": {
+    "text": "The last winter. He has come home from the hunt with the fever, and some nights he knows you and some nights he calls you by the names of men thirty years dead. The tablets are always under his pillow. Once, very late, he takes them out and holds them on his chest without opening them, the way a man holds a letter he already knows by heart.\n\n'Ludwin prays well,' he says into the dark. 'Kingdoms are not prayed.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e5_mf3_car"
+          ]
+        },
+        "text": "You stayed by him when the others rode south for Ludwin. He has noticed. He notices everything."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Sit up with him, as you have every winter.",
+        "goto": "e5_deathbed",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stay by him every night, as you chose to in the spring.",
+        "goto": "e5_deathbed",
+        "when": {
+          "all": [
+            "e5_mf3_car"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep near him by day, and leave the nights to the monks.",
+        "goto": "e5_deathbed",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_deathbed"
+      ],
+      "reads": {
+        "flags": [
+          "e5_mf3_car"
+        ]
+      },
+      "row": "e5_tablets_b1",
+      "assume": {
+        "all": [
+          "e5_car_peaked"
+        ],
+        "none": [
+          "e5_car_shut"
+        ]
+      }
+    }
+  },
+  "e5_tablets_b1_read": {
+    "text": "He looks at you a long moment from under his brows. 'Accounts,' he says. Then he pulls a letter from his sleeve instead and holds it out. 'Read me this. The clerks read it to me already. Read it again, slower.'\n\nIt is three lines from the Pontiff about the price of lamp oil in the Old City. You read it. He listens with his eyes shut, his lips moving with the words a beat behind yours, like a man following a tune he half knows. When you finish he says 'Again,' and you read it again, and he nods at every word as if he had caught it.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "car_letters"
+          ]
+        },
+        "text": "You taught the emperor to write. You know what is under his hand, and he knows you know, and neither of you says a word about it."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Read it a third time, and then sit with him in quiet.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Read it a third time, and then sit with him in quiet.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Read it a third time, and then sit with him in quiet.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Read it, and ask him for the keeping of his books.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_used": true
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Read it, and ask him for the keeping of his books.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_used": true
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Read it, and ask him for the keeping of his books.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_used": true
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Read it, and ask not to be woken for letters again.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Read it, and ask not to be woken for letters again.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Read it, and ask not to be woken for letters again.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_tablets_b2_speak": {
+    "text": "He takes the tablets back and turns them over in his hands, the way he turns a sword he is thinking of giving away.\n\n'I made them all learn,' he says. 'I built the schools. I had Aelfwin flog their sons through the psalter. And I sit up at night with a stick and a bit of wax like a boy of seven.' He looks at you, daring you to find it funny. You do not.\n\nAfter a while he puts the tablets under the pillow again, carefully, the way you would put a bird back in a nest.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "car_letters"
+          ]
+        },
+        "text": "You taught the emperor to write. He talks to you now the way he talks to no one else, as if the letters had been a kind of oath."
+      },
+      {
+        "if": {
+          "any": [
+            "alf_heir",
+            "o_master"
+          ]
+        },
+        "text": "'And you keep Aelfwin's school,' he says. 'Do not offer. I know you will offer.'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "Say nothing, and stay until he sleeps.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Say nothing, and stay until he sleeps.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Promise to keep it, and ask a favor in the same breath.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_used": true
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Promise to keep it, and ask a favor in the same breath.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_used": true
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bow yourself out, and keep to your own bed after.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bow yourself out, and keep to your own bed after.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_tablets_teach": {
+    "text": "You sit on the edge of his bed with your hand over his on the stylus and make the first stroke of the C with him: down, and round, and stop. His hand is hot and shakes, and the line goes wandering off like a drunk man going home. 'Again,' he says.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "b_alf": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "It is how Aelfwin once taught you, his hand over yours on the school bench, and you find you still hold the stylus the way he made you hold it."
+      },
+      {
+        "if": {
+          "all": [
+            "car_letters"
+          ]
+        },
+        "text": "You have done this before. He remembers the C. He has forgotten everything after it, and is furious, and then laughs at himself until he has to sit up to cough."
+      },
+      {
+        "if": {},
+        "text": "By the time the lamp is out he has made a C you could show a schoolmaster, and an A that leans, and an R that does not look like anything at all. He falls asleep with the tablets on his chest, still holding the stylus, and you do not take it out of his hand."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Put out the lamp, and leave him sleeping.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_letters": true,
+            "e5_car_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Put out the lamp, and leave him sleeping.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_letters": true,
+            "e5_car_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Put out the lamp, and leave him sleeping.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_letters": true,
+            "e5_car_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_tablets_secret": {
+    "text": "You smooth the wax flat with your thumb, every crooked letter of it, and hand the tablets back, and say nothing at all.\n\nHe understands. He tucks them under his pillow and looks at the ceiling for a while. 'There are men in this palace,' he says, 'who would give a county to know what you know. You could have had a county.' He sounds almost disappointed. Then: 'Good. Keep it. When I am dead they can say I could not write. While I am alive they will say I would not.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "At the door he calls after you. 'Old friend.' When you turn, he has already shut his eyes."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Bow, and go out past the guards.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bow, and go out past the guards.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bow, and go out past the guards.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_tablets_night": {
+    "text": "You pull the stool to the brazier and sit, and he says nothing about it, which is how you know he is glad.\n\nNear midnight he takes his feet out of the basin and holds them to the coals, old white feet with a soldier's scars on them, and tells you about a river crossing in the Sahren war that you were at and he remembers wrong. You do not correct him. Toward dawn he says, 'Do not stay away so long again. I have not the years for it,' and falls asleep in the chair with his mouth open. You put another log on, quietly, so that nobody need be sent for.",
+    "choices": [
+      {
+        "label": "Leave him sleeping in his chair.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him sleeping in his chair.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_tablets_lamp": {
+    "text": "The lamp gutters near the second hour and goes out, and he does not call for another. In the dark, with only the red of the brazier between you, he talks more than he has all night.\n\n'When I was a boy,' he says, 'my father kept a clerk who read to him after supper, and I hated the man, because my father listened to him and never to me.' The water moves in the basin. 'When I was king I sent him to a monastery. I was nineteen. I cannot even remember his name.' A long breath. 'Do not tell anyone I said that. Do not tell anyone I remembered it.'",
+    "choices": [
+      {
+        "label": "Go when he sleeps, and say nothing of it.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go when he sleeps, and say nothing of it.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go when he sleeps, and say nothing of it.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        }
+      }
+    ]
+  }
+}

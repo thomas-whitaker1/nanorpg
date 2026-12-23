@@ -1,0 +1,49 @@
+{
+  "e1_christmas": {
+    "text": "[STUB] e1_christmas: Christmas at Aquenna after Pavane; the Iron Circlet on the table; Hunald at the low end.",
+    "art": "pl_aquenna",
+    "choices": [
+      {
+        "label": "Shine at the high table.",
+        "goto": "e1_exit",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit with Hunald at the low table.",
+        "goto": "e1_exit",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "b_hun": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel to the emperor and say nothing clever.",
+        "goto": "e1_exit",
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_exit"
+      ]
+    }
+  }
+}

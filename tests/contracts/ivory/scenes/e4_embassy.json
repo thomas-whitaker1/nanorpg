@@ -1,0 +1,522 @@
+{
+  "e4_embassy_mend": {
+    "text": "[STUB] e4_embassy_mend: you refused Kallinos last time; a chance to mend it.",
+    "choices": [
+      {
+        "label": "Make it up to Kallinos; ask nothing.",
+        "goto": "e4_winter_y2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_kal_cool": false
+          },
+          "vars": {
+            "e4_kal": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to Kallinos; ask nothing.",
+        "goto": "e4_winter_y3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_kal_cool": false
+          },
+          "vars": {
+            "e4_kal": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to Kallinos, and let it carry you.",
+        "goto": "e4_winter_y2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_kal_used": true,
+            "e4_kal_cool": false
+          },
+          "vars": {
+            "e4_kal": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to Kallinos, and let it carry you.",
+        "goto": "e4_winter_y3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_kal_used": true,
+            "e4_kal_cool": false
+          },
+          "vars": {
+            "e4_kal": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Turn away from Kallinos for good.",
+        "goto": "e4_winter_y2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_kal_shut": true
+          }
+        }
+      },
+      {
+        "label": "Turn away from Kallinos for good.",
+        "goto": "e4_winter_y3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_kal_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_winter_y2",
+        "e4_winter_y3"
+      ],
+      "reads": {
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "row": "e4_embassy_b0",
+      "assume": {
+        "all": [
+          "e4_kal_cool"
+        ],
+        "none": [
+          "e4_kal_shut"
+        ]
+      }
+    }
+  },
+  "e4_embassy_b0": {
+    "text": "[STUB] e4_embassy_b0: Kallinos, rung 0 -- the Golden embassy and its spatharios.",
+    "art": "em_kal",
+    "choices": [
+      {
+        "label": "Dine with Kallinos, and ask nothing.",
+        "goto": "e4_winter_y1",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e4_kal": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Dine with Kallinos, and ask nothing.",
+        "goto": "e4_winter_y2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e4_kal": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Dine with Kallinos, and ask nothing.",
+        "goto": "e4_winter_y3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e4_kal": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see you at his table.",
+        "goto": "e4_winter_y1",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_kal_used": true
+          },
+          "vars": {
+            "e4_kal": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see you at his table.",
+        "goto": "e4_winter_y2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_kal_used": true
+          },
+          "vars": {
+            "e4_kal": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see you at his table.",
+        "goto": "e4_winter_y3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_kal_used": true
+          },
+          "vars": {
+            "e4_kal": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Kallinos at arm's length.",
+        "goto": "e4_winter_y1",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_kal_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Kallinos at arm's length.",
+        "goto": "e4_winter_y2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_kal_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Kallinos at arm's length.",
+        "goto": "e4_winter_y3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_kal_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_winter_y1",
+        "e4_winter_y2",
+        "e4_winter_y3"
+      ],
+      "reads": {
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e4_kal_cool",
+          "e4_kal_shut"
+        ],
+        "vars": {
+          "e4_kal": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e4_embassy_b1": {
+    "text": "[STUB] e4_embassy_b1: Kallinos, rung 1 -- the Golden embassy and its spatharios.",
+    "choices": [
+      {
+        "label": "Dine with Kallinos, and ask nothing.",
+        "goto": "e4_winter_y2",
+        "effect": {
+          "vars": {
+            "e4_kal": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let Kallinos's friendship carry you upward.",
+        "goto": "e4_winter_y2",
+        "effect": {
+          "flags": {
+            "e4_kal_used": true
+          },
+          "vars": {
+            "e4_kal": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Kallinos at arm's length.",
+        "goto": "e4_winter_y2",
+        "effect": {
+          "flags": {
+            "e4_kal_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_winter_y2"
+      ],
+      "row": "e4_embassy_b0",
+      "assume": {
+        "none": [
+          "e4_kal_cool",
+          "e4_kal_shut"
+        ],
+        "vars": {
+          "e4_kal": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e4_embassy_peak": {
+    "text": "[STUB] e4_embassy_peak: the peak with Kallinos -- the Golden embassy and its spatharios.",
+    "art": "em_kal",
+    "choices": [
+      {
+        "label": "Turn him: let him work for you.",
+        "goto": "e4_winter_y3",
+        "effect": {
+          "flags": {
+            "kal_asset": true,
+            "kal_owner": false,
+            "e4_kal_peaked": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        },
+        "if": {
+          "none": [
+            "e4_kal_used"
+          ],
+          "vars": {
+            "guile": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Turn him -- but he would never trust you that far."
+      },
+      {
+        "label": "Take his gold.",
+        "goto": "e4_winter_y3",
+        "effect": {
+          "flags": {
+            "kal_owner": true,
+            "kal_asset": false,
+            "e4_kal_peaked": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Refuse both, politely.",
+        "goto": "e4_winter_y3",
+        "effect": {
+          "flags": {
+            "e4_kal_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_winter_y3"
+      ],
+      "reads": {
+        "flags": [
+          "e4_kal_used"
+        ],
+        "vars": [
+          "guile"
+        ]
+      },
+      "row": "e4_embassy_b0",
+      "assume": {
+        "none": [
+          "e4_kal_cool",
+          "e4_kal_shut",
+          "e4_kal_peaked"
+        ],
+        "vars": {
+          "e4_kal": {
+            "gte": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,918 @@
+{
+  "e3_aquilon_mend": {
+    "text": "You kept him at arm's length last time, and he has not forgotten. Ludwin receives you at Tolosa with the abbot at his elbow and the whole court watching, and is so carefully courteous that it hurts to see. He does not ask a single question. Bennet looks pleased.\n\nAt the end of the audience, as the monks file out, the boy hangs back half a step and looks at you once, quickly, the way a dog looks at a door it has been shut out of.",
+    "choices": [
+      {
+        "label": "Stay behind, and ask him about his hawk.",
+        "goto": "e3_winter_y3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_lud_cool": false,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stay behind, and ask him about his hawk.",
+        "goto": "e3_winter_y4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_lud_cool": false,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stay, and let his court see you are friends again.",
+        "goto": "e3_winter_y3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_used": true,
+            "e3_lud_cool": false,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stay, and let his court see you are friends again.",
+        "goto": "e3_winter_y4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_used": true,
+            "e3_lud_cool": false,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bow, and ride north. He is not your charge.",
+        "goto": "e3_winter_y3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_lud_shut": true,
+            "lud_visited": true
+          }
+        }
+      },
+      {
+        "label": "Bow, and ride north. He is not your charge.",
+        "goto": "e3_winter_y4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_lud_shut": true,
+            "lud_visited": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_winter_y3",
+        "e3_winter_y4"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "row": "e3_aquilon_b0",
+      "assume": {
+        "all": [
+          "e3_lud_cool"
+        ],
+        "none": [
+          "e3_lud_shut"
+        ]
+      }
+    }
+  },
+  "e3_aquilon_b0": {
+    "text": "Aquilon is warm and slow and full of churches, and its king is a grave boy who sits his throne at Tolosa as if it might be taken away for bad posture. Monks stand behind the throne in a row, like a fence. The tallest is Abbot Bennet, who governs the boy's prayers, meals, letters and, as far as you can tell, his breathing.\n\nLudwin looks at you as if you were a horse he had been told was dangerous.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "text": "He is seven, and has been a king since he was three."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "text": "He is ten, and has been a king for seven years without once being allowed to enjoy it."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "text": "He is fourteen, and the cloak fits him now. He still looks at the abbot before he speaks."
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "Bennet sees that you are in holy orders, and his face changes very slightly, from a wall to a door."
+      }
+    ],
+    "art": "em_lud",
+    "choices": [
+      {
+        "label": "Ask the abbot's leave to speak with the king.",
+        "goto": "e3_aquilon_meet"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_winter_y2",
+        "e3_winter_y3",
+        "e3_winter_y4"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e3_lud_cool",
+          "e3_lud_shut"
+        ],
+        "vars": {
+          "b_lud": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e3_aquilon_b1": {
+    "text": "Ludwin remembers you. He comes down the hall at a run, sees Abbot Bennet, and slows to a walk so suddenly it is almost a fall.\n\nThis time he wants to show you things: the psalter he is copying, badly; a hawk someone gave him that the monks will not let him fly; a sword from his father, too heavy to hold out straight. 'I am to carry it at the Mayfield,' he says, trying. 'It is very heavy.' Behind him Bennet says to the air, 'The boy needs discipline, not riding lessons,' though nobody has mentioned riding.",
+    "choices": [
+      {
+        "label": "Take the boy and the hawk out to the meadows.",
+        "goto": "e3_aquilon_hawk"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_winter_y2",
+        "e3_winter_y3",
+        "e3_winter_y4"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "row": "e3_aquilon_b0",
+      "assume": {
+        "none": [
+          "e3_lud_cool",
+          "e3_lud_shut"
+        ],
+        "vars": {
+          "b_lud": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e3_aquilon_b2": {
+    "text": "This summer he is waiting for you on the road a mile out of Tolosa, on a pony, with one monk instead of two and the look of a boy who has won a battle with an abbot. 'I fell off,' he says, before you can ask about the bruise. 'I am not crying. It is the wind.'\n\nThat night in the chapel he asks why God let the Sahren be pagans so long, if He minded. Then, before you can answer: 'Teach me to be merciful. Brother Bennet only teaches me to be right.'",
+    "choices": [
+      {
+        "label": "Sit beside him at his court in the morning.",
+        "goto": "e3_aquilon_court"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_winter_y3"
+      ],
+      "row": "e3_aquilon_b0",
+      "assume": {
+        "none": [
+          "e3_lud_cool",
+          "e3_lud_shut"
+        ],
+        "vars": {
+          "b_lud": {
+            "eq": 2
+          }
+        }
+      }
+    }
+  },
+  "e3_aquilon_peak": {
+    "text": "Ludwin is fourteen, and the cloak fits him now. He meets you in the yard at Tolosa with two horses saddled and no monks at all, and a set to his jaw you have seen before, on his father.\n\n'Abbot Bennet is at prayer,' he says. 'He will be at prayer for an hour. I have counted.' He looks at the horses, and at the chapel, and at you. 'I want to learn something today that no one will let me learn. You choose what.'",
+    "art": "em_lud",
+    "choices": [
+      {
+        "label": "Teach him to ride hard, and what mercy costs.",
+        "goto": "e3_aquilon_ride"
+      },
+      {
+        "label": "Take him back into the chapel, and pray with him.",
+        "goto": "e3_aquilon_pray"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_winter_y4"
+      ],
+      "row": "e3_aquilon_b0",
+      "assume": {
+        "none": [
+          "e3_lud_cool",
+          "e3_lud_shut",
+          "e3_lud_peaked"
+        ],
+        "vars": {
+          "b_lud": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e3_aquilon_meet": {
+    "text": "Bennet gives you an hour in the cloister, with two monks walking ten paces behind. Ludwin asks questions the way other boys throw stones, hard and all at once. Is it true his father swims in winter? Is it true the Sahren pray to trees? Brother Bennet says horses are vanity -- is that true, Hollin?\n\nHe listens to every answer with his whole face. When the bell goes for Sext he stops in the middle of a word and turns toward the chapel, and you watch him put himself away like a book on a shelf.",
+    "choices": [
+      {
+        "label": "Stay the season, and answer every question.",
+        "goto": "e3_aquilon_questions",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stay the season, and answer every question.",
+        "goto": "e3_aquilon_questions",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stay the season, and answer every question.",
+        "goto": "e3_aquilon_questions",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make sure his whole court knows you came.",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_used": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make sure his whole court knows you came.",
+        "goto": "e3_winter_y3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_used": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make sure his whole court knows you came.",
+        "goto": "e3_winter_y4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_used": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to his monks, and keep their hours.",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_lud_cool": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to his monks, and keep their hours.",
+        "goto": "e3_winter_y3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_lud_cool": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to his monks, and keep their hours.",
+        "goto": "e3_winter_y4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_lud_cool": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_aquilon_hawk": {
+    "text": "Two monks wade behind you through the water-meadows in their sandals. Ludwin holds his arm too high and the bird bates, and he nearly cries, and does not, and tries again. The third time the hawk goes up into the hot white sky and comes down to the lure, and he looks at you with such naked joy that one of the monks crosses himself.\n\nOn the way back he says, very low, 'I said my prayers twice today. Is that enough? It never feels like enough.'",
+    "choices": [
+      {
+        "label": "'It is enough. Fly the hawk again tomorrow.'",
+        "goto": "e3_aquilon_hawk_again",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'It is enough. Fly the hawk again tomorrow.'",
+        "goto": "e3_aquilon_hawk_again",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'It is enough. Fly the hawk again tomorrow.'",
+        "goto": "e3_aquilon_hawk_again",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the young king's favor carry you at his court.",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_used": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the young king's favor carry you at his court.",
+        "goto": "e3_winter_y3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_used": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the young king's favor carry you at his court.",
+        "goto": "e3_winter_y4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_used": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Ask your abbot that, not me.'",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_lud_cool": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Ask your abbot that, not me.'",
+        "goto": "e3_winter_y3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_lud_cool": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Ask your abbot that, not me.'",
+        "goto": "e3_winter_y4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_lud_cool": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_aquilon_court": {
+    "text": "In the morning they bring a man before the boy-king: a shepherd who killed a royal deer in the hungry spring and fed his children on it. The law is clear. Bennet reads it aloud, twice, in Latin and then in the city tongue, in case the king missed it.\n\nLudwin sits very straight. His feet still do not quite reach the floor. He looks at the shepherd, and at the abbot, and then, as if he cannot help it, at you.",
+    "choices": [
+      {
+        "label": "Tell him what you would do, and let him choose.",
+        "goto": "e3_aquilon_choice",
+        "effect": {
+          "flags": {
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Judge it for him, loudly, so his court remembers you.",
+        "goto": "e3_winter_y3",
+        "effect": {
+          "flags": {
+            "lud_used": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Look away. Let him do as the abbot says.",
+        "goto": "e3_winter_y3",
+        "effect": {
+          "flags": {
+            "e3_lud_cool": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_aquilon_ride": {
+    "text": "You take him out past the vineyards and let the horses go. He rides badly and bravely, falls once, and gets up laughing. In a village by the river a reeve has a boy in the stocks for stealing bread, and Ludwin reins in and asks you what his father would do.\n\n'Hang him or hear him,' you say, 'depending on the day. What would you do?' He thinks for longer than you expect. Then he gets down from his horse and asks the boy his name.",
+    "choices": [
+      {
+        "label": "Ride back with him at a walk, talking.",
+        "goto": "e3_winter_y4",
+        "effect": {
+          "flags": {
+            "lud_tutor": true,
+            "e3_lud_peaked": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_aquilon_pray": {
+    "text": "You kneel beside him among the monks, and Abbot Bennet, finding you there, says nothing at all, which from him is a blessing. Ludwin prays the way he does everything, with his whole body: lips moving, knuckles white.\n\nAfterward, in the cloister, he says, 'Nobody prays with me. They pray near me. It is not the same.' He does not look at you. 'When I am king -- I am king -- when I am a real king, you will come?'",
+    "choices": [
+      {
+        "label": "'I will come.'",
+        "goto": "e3_winter_y4",
+        "effect": {
+          "flags": {
+            "lud_tutor": true,
+            "e3_lud_peaked": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_aquilon_questions": {
+    "text": "You stay. He finds you every afternoon while the monks sleep, and the questions keep coming.\n\nWhy does the sea not run out? Because God keeps filling it, you say, which is not an answer, and he knows it is not. Does his father pray? Every day, you tell him, and mostly for patience. Will his father love him if he is no good with a sword? You do not know. You tell him so.\n\nHe thinks about the last one for a whole day. Then he comes back to say that it was a fair answer, and that he will practice anyway.",
+    "choices": [
+      {
+        "label": "Ride north at the season's end.",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride north at the season's end.",
+        "goto": "e3_winter_y3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride north at the season's end.",
+        "goto": "e3_winter_y4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_aquilon_hawk_again": {
+    "text": "In the morning he is at your door before Prime, the hawk hooded on his fist and the glove on the wrong hand. You change it. The monks come wading after you again, grumbling, and this time the bird goes up on the first cast and takes a heron over the river, and Ludwin forgets to be a king and runs.\n\nAt the water's edge he remembers. He walks back to you slowly, a gray feather in his hand, and gives it to you as if it were a charter. 'For today,' he says. 'So that it is written down somewhere.'",
+    "choices": [
+      {
+        "label": "Ride north at the season's end.",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride north at the season's end.",
+        "goto": "e3_winter_y3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride north at the season's end.",
+        "goto": "e3_winter_y4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_aquilon_choice": {
+    "text": "You tell him behind your hand what you would do: let the man work off the deer, and let the court see a king who can count. Then you sit back and keep your face still.\n\nLudwin is quiet so long that the shepherd begins to pray aloud. Then he says, in his high careful voice, that the deer was the king's, so the shepherd shall keep the king's deer for a year, without pay; and that his children shall eat at the abbey gate until the harvest, at the abbot's charge. Bennet opens his mouth, and shuts it again.\n\nIt is not what you said. It is better, and the boy knows it.",
+    "choices": [
+      {
+        "label": "Ride north for the winter.",
+        "goto": "e3_winter_y3"
+      }
+    ]
+  }
+}

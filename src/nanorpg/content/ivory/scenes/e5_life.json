@@ -1,0 +1,104 @@
+{
+  "e5_life": {
+    "text": "Ennard the Small has the cold room over the school, three candles, a pile of wax tablets and a copy of Suetonius with the corners worn soft. He is a tiny, cheerful man who has outlived everyone who laughed at his height, and he has decided to write the emperor's Life, the way the historians of the old empire wrote the lives of its emperors.\n\n'Somebody must,' he says, 'before the monks do. The monks will make him a saint, and he would hate it. I need a second pen. You will do, {lord}. You write like a soldier, which is what the Life needs.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "o_master"
+          ]
+        },
+        "text": "You are master of the Palace School; this is your building, and he is asking your leave as much as your help. He asks it very nicely."
+      }
+    ],
+    "art": "pl_school",
+    "choices": [
+      {
+        "label": "Begin the emperor's Life with him.",
+        "goto": "e5_life_begin",
+        "effect": {
+          "flags": {
+            "o_chronicler": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Take his first chapter, and read it to the emperor.",
+        "goto": "e5_life_read",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him the pen, and pray for the emperor instead.",
+        "goto": "e5_life_pray",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_deathbed"
+      ]
+    }
+  },
+  "e5_life_begin": {
+    "text": "So you begin it, at Ennard's elbow, in the cold room over the school: the Life of Carlomar, emperor of the West. Not the battles; everyone knows the battles. The man. How he swam. How he ate. That he could not sleep. That he loved his daughters too much to let them marry. That he laughed with his whole chest.\n\nEnnard reads your first page and says it is excellent, if nobody reads it aloud. You write until the candle goes, and the next night, and the next.",
+    "paragraphs": [
+      {
+        "if": {
+          "items": [
+            "gospel book"
+          ]
+        },
+        "text": "You have your scriptorium's masterpiece on the desk beside you, open at the great initial, to remind your hand what a page can be."
+      },
+      {
+        "if": {
+          "all": [
+            "car_letters"
+          ]
+        },
+        "text": "You taught the emperor to write. You put it in the Life, in one plain sentence. Ennard looks at it a long time, and leaves it in."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Write until the bell.",
+        "goto": "e5_deathbed"
+      }
+    ]
+  },
+  "e5_life_read": {
+    "text": "You read him the first chapter at night, by the brazier. Ennard's Latin, your voice: his father, his grandfather, his first wars. He listens with his eyes shut, and stops you twice -- once to say a horse was gray, not bay, and once to say a man you have called brave was a fool.\n\nAt the end he is quiet so long that you think he is asleep. Then he says, 'Leave out the part about the horse. Nobody will believe I remembered.' He does not ask you to read the second chapter. He asks you to come back tomorrow.",
+    "choices": [
+      {
+        "label": "Come back tomorrow, and the night after.",
+        "goto": "e5_deathbed"
+      }
+    ]
+  },
+  "e5_life_pray": {
+    "text": "You leave Ennard with the pen and go down to the Octagon instead, and kneel on the cold floor under the dome, and pray for the emperor: not for his soul, which is God's business, but for his sleep, which nobody seems to be seeing to.\n\nEvery night that winter you go, and every night there are a few more old men kneeling there when you come in, and nobody says a word to anybody.",
+    "choices": [
+      {
+        "label": "Go back every night until the end.",
+        "goto": "e5_deathbed"
+      }
+    ]
+  }
+}

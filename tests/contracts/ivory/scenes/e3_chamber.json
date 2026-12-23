@@ -1,0 +1,517 @@
+{
+  "e3_chamber_mend": {
+    "text": "[STUB] e3_chamber_mend: you refused Fastrine last time; a chance to mend it.",
+    "choices": [
+      {
+        "label": "Serve her again; the door reopens.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_fas_cool": false
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_fas": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Serve her again; the door reopens.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_fas_cool": false
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_fas": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Turn away for good.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_fas_shut": true
+          },
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Turn away for good.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_fas_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf4",
+        "e3_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "row": "e3_chamber_b0",
+      "assume": {
+        "all": [
+          "e3_fas_cool"
+        ],
+        "none": [
+          "e3_fas_shut"
+        ]
+      }
+    }
+  },
+  "e3_chamber_b0": {
+    "text": "[STUB] e3_chamber_b0: Fastrine, rung 0 -- Queen Fastrine's chamber; her gifts are tests.",
+    "art": "em_fas",
+    "choices": [
+      {
+        "label": "Serve her, and ask nothing.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_fas": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Serve her, and ask nothing.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_fas": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Serve her, and ask nothing.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_fas": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Lay the bolt of silk on her table.",
+        "goto": "e3_mf3",
+        "when": {
+          "items": [
+            "silk bolt"
+          ],
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "items": {
+            "remove": [
+              "silk bolt"
+            ]
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_fas": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Lay the bolt of silk on her table.",
+        "goto": "e3_mf4",
+        "when": {
+          "items": [
+            "silk bolt"
+          ],
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "items": {
+            "remove": [
+              "silk bolt"
+            ]
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_fas": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Lay the bolt of silk on her table.",
+        "goto": "e3_exit",
+        "when": {
+          "items": [
+            "silk bolt"
+          ],
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "items": {
+            "remove": [
+              "silk bolt"
+            ]
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_fas": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Refuse her, as courteously as you dare.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_fas_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Refuse her, as courteously as you dare.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_fas_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Refuse her, as courteously as you dare.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_fas_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf3",
+        "e3_mf4",
+        "e3_exit"
+      ],
+      "reads": {
+        "items": [
+          "silk bolt"
+        ],
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e3_fas_cool",
+          "e3_fas_shut"
+        ],
+        "vars": {
+          "e3_fas": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e3_chamber_b1": {
+    "text": "[STUB] e3_chamber_b1: Fastrine, rung 1 -- Queen Fastrine's chamber; her gifts are tests.",
+    "choices": [
+      {
+        "label": "Serve her, and ask nothing.",
+        "goto": "e3_mf4",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_fas": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Refuse her, as courteously as you dare.",
+        "goto": "e3_mf4",
+        "effect": {
+          "flags": {
+            "e3_fas_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf4"
+      ],
+      "row": "e3_chamber_b0",
+      "assume": {
+        "none": [
+          "e3_fas_cool",
+          "e3_fas_shut"
+        ],
+        "vars": {
+          "e3_fas": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e3_chamber_peak": {
+    "text": "[STUB] e3_chamber_peak: the peak with Fastrine -- Queen Fastrine's chamber; her gifts are tests.",
+    "art": "ob_cup",
+    "choices": [
+      {
+        "label": "Carry her sealed letter, and ask nothing.",
+        "goto": "e3_exit",
+        "effect": {
+          "flags": {
+            "fas_agent": true,
+            "e3_fas_peaked": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Refuse her at the last, with no one to shield you.",
+        "goto": "end_e3_cup",
+        "when": {
+          "vars": {
+            "b_car": {
+              "lt": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_fas_peaked": true
+          }
+        }
+      },
+      {
+        "label": "Refuse her at the last; the emperor will shield you.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_cloud": true,
+            "e3_fas_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_exit",
+        "end_e3_cup"
+      ],
+      "reads": {
+        "vars": [
+          "b_car"
+        ]
+      },
+      "row": "e3_chamber_b0",
+      "assume": {
+        "none": [
+          "e3_fas_cool",
+          "e3_fas_shut",
+          "e3_fas_peaked"
+        ],
+        "vars": {
+          "e3_fas": {
+            "gte": 1
+          }
+        }
+      }
+    }
+  }
+}

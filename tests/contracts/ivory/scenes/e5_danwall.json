@@ -1,0 +1,53 @@
+{
+  "e5_danwall": {
+    "text": "[STUB] e5_danwall: the Danwall; King Gudfrith's earthwork across the neck of Danmark; an offer.",
+    "art": "ev_danwall",
+    "choices": [
+      {
+        "label": "Count his ships and his men.",
+        "goto": "e5_winter_y1",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Carry the emperor's words to Gudfrith.",
+        "goto": "e5_winter_y1",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Accept Gudfrith's ring.",
+        "goto": "end_e5_jarl",
+        "if": {
+          "vars": {
+            "guile": {
+              "gte": 5
+            }
+          }
+        },
+        "locked": "Accept Gudfrith's ring -- but he would see you coming."
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_winter_y1",
+        "end_e5_jarl"
+      ],
+      "reads": {
+        "vars": [
+          "guile"
+        ]
+      }
+    }
+  }
+}

@@ -34,6 +34,18 @@ __all__ = [
 SAVE_VERSION = 2
 DEFAULT_SAVE_FILE = "nanorpg.nanosave"
 
+#: Every field a save may carry; anything else is refused like content's typos.
+_SAVE_KEYS: Final = {
+    "version",
+    "title",
+    "saved_at",
+    "scene",
+    "flags",
+    "inventory",
+    "vars",
+    "consumed",
+}
+
 
 class SaveError(Exception):
     """A save file could not be written or could not be read back as a game."""
@@ -76,7 +88,16 @@ def save_game(state: GameState, path: Path, *, title: str | None = None) -> None
         "consumed": sorted(state.consumed),
     }
     try:
-        path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        # A var can still overflow to infinity in play (repeated huge ``inc``s);
+        # json would write that as a bare ``Infinity`` this module then refuses
+        # to read back, so it is refused on the way out instead.
+        text = json.dumps(data, indent=2, allow_nan=False) + "\n"
+    except ValueError as err:
+        raise SaveError(
+            "could not save: a var has overflowed past any finite number"
+        ) from err
+    try:
+        path.write_text(text, encoding="utf-8")
     except OSError as err:
         raise SaveError(f"could not write {path}: {err}") from err
 
@@ -102,16 +123,16 @@ def load_game(path: Path) -> SavedGame:
         raise SaveError(f"save file is not valid JSON ({err})") from err
     data = _SAVE_SHAPE.ensure_dict(data, "save file")
 
-    version = data.get("version")
-    if version != SAVE_VERSION:
-        raise SaveError(
-            f"unsupported save version {version!r} (expected {SAVE_VERSION})"
-        )
+    # Version first: a newer save's new fields are a version problem.
+    _SAVE_SHAPE.ensure_version(data.get("version"), SAVE_VERSION, "save")
+    _SAVE_SHAPE.check_keys(data, _SAVE_KEYS, "save file")
 
     state = GameState(
         scene=_SAVE_SHAPE.ensure_str(data.get("scene"), _field("scene")),
         flags=set(_str_list(data, "flags")),
-        inventory=list(_str_list(data, "inventory")),
+        # Inventory holds distinct items; a hand-edited duplicate is collapsed
+        # rather than restored as a state play itself could never produce.
+        inventory=list(dict.fromkeys(_str_list(data, "inventory"))),
         vars=_vars(data.get("vars", {})),
         consumed=set(_str_list(data, "consumed")),
     )

@@ -1,0 +1,240 @@
+{
+  "e3_missus": {
+    "text": "The missi ride in pairs, with the king's capitulary in a box and his banner on a lance. Your partner this summer is Theodric of Andalor, bishop of Aurelia and a poet, small, sunburned and delighted with everything.\n\n'Two missi, one horse each,' he says, as you ride out of Aquenna, 'and a hundred counts who all keep perfect accounts. Miraculous.' He has written a poem about it already. It rhymes 'capitulary' with something you hope the king never hears.",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "p_cleric"
+          ]
+        },
+        "text": "A pair is meant to be a lord and a churchman. Theodric is the churchman, and he lets you carry the banner."
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "A pair is meant to be a lord and a churchman, and this year the king has sent out two clerics. Theodric pretends to mind. 'Who will do the shouting?' he asks the road. 'I was promised a layman.'"
+      }
+    ],
+    "art": "hr_banner",
+    "choices": [
+      {
+        "label": "Ride out to the counties with him.",
+        "goto": "e3_missus_road"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_winter_y4"
+      ],
+      "reads": {
+        "flags": [
+          "ada_foe"
+        ],
+        "vars": [
+          "court",
+          "faith",
+          "lore"
+        ]
+      }
+    }
+  },
+  "e3_missus_road": {
+    "text": "All summer you ride the counties of the Mosella and the Saravus, a week in each. You sit in a count's hall while his people line up in the yard, and you hear them: a widow whose field has been moved into the count's, stone by boundary stone; free men pressed to work the count's vines as if they were his serfs; a priest who has not been paid in two years. Then you hear the count, who is always surprised.\n\nTheodric writes everything down in a hand so small it looks like ants. At night he reads you what he has written, and laughs, and then does not.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "o_master"
+          ]
+        },
+        "text": "In every hall the count's son reads you a psalm, badly, to prove the county keeps a school. You hear Aelfwin's voice in your head correcting each one."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride on to Count Bero's hall at Mettis.",
+        "goto": "e3_missus_county"
+      }
+    ]
+  },
+  "e3_missus_county": {
+    "text": "Count Bero of Mettis is the worst of them, and the friendliest. He has a new hall and a new mill and a yard full of complaints, and he meets you at the gate with wine and a list of his own: his neighbors, his bishop, his idle tenants. His accounts are perfect. Theodric says so, admiringly, and then lays them beside the widow's boundary stones.\n\nBero is a friend of Adalric's. He mentions it twice before supper, the way a man mentions that his dog bites.",
+    "choices": [
+      {
+        "label": "Read Bero the capitulary, clause by clause.",
+        "goto": "e3_missus_law",
+        "if": {
+          "vars": {
+            "lore": {
+              "gte": 3
+            }
+          }
+        },
+        "locked": "Read him the law -- but he would laugh at your Latin."
+      },
+      {
+        "label": "Hear the poor in the yard before you hear the count.",
+        "goto": "e3_missus_poor",
+        "if": {
+          "vars": {
+            "faith": {
+              "gte": 3
+            }
+          }
+        },
+        "locked": "Hear the poor first -- but no bishop would vouch for you."
+      },
+      {
+        "label": "Report Adalric's friend to the king, and make enemies.",
+        "goto": "e3_missus_report",
+        "when": {
+          "all": [
+            "ada_foe"
+          ]
+        }
+      },
+      {
+        "label": "Sit at the clerks' table, and keep your ears open.",
+        "goto": "e3_missus_clerk"
+      },
+      {
+        "label": "Take Theodric's accounts in hand, and check Bero's.",
+        "goto": "e3_missus_accounts"
+      },
+      {
+        "label": "Dine at Bero's table, and let him talk himself into the law.",
+        "goto": "e3_missus_table",
+        "if": {
+          "vars": {
+            "court": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "o_missus": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Charm him at his table -- but he does not know your name."
+      }
+    ]
+  },
+  "e3_missus_law": {
+    "text": "You read it to him in the hall in front of his people, in Latin and then in the city tongue, clause by clause: what a count may take, what he may not, what the king will do to a count who forgets. Bero laughs at the first clause and is quiet by the tenth. By the last, the widow's stones are going back where they were.\n\nTheodric watches you with his head on one side. 'You read like a man who means it,' he says. 'Dangerous. I shall put you in a poem.' Your name goes into the king's book of missi beside his.",
+    "choices": [
+      {
+        "label": "Ride home with Theodric at the summer's end.",
+        "goto": "e3_winter_y4",
+        "effect": {
+          "flags": {
+            "o_missus": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_missus_poor": {
+    "text": "You have a table carried out into the yard and sit at it in the sun, and hear the widow, and the pressed men, and the unpaid priest, one by one, before Bero is let out of his own hall. It takes two days. The count sulks magnificently. The yard does not.\n\nOn the third morning the priest says a mass for you at the boundary stones, and the widow brings you a cheese she can certainly not spare. Theodric eats half of it. Your name goes into the king's book of missi beside his.",
+    "choices": [
+      {
+        "label": "Ride home with Theodric at the summer's end.",
+        "goto": "e3_winter_y4",
+        "effect": {
+          "flags": {
+            "o_missus": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_missus_report": {
+    "text": "You write it all down in your own hand -- the stones, the pressed men, the perfect accounts, the name of Bero's friend at court -- and send it to the king sealed, by your own rider, so that it cannot be lost on the way.\n\nIt is not lost. Bero loses his county by Michaelmas. You and Adalric are open enemies, and everybody knows it, so the report looks like spite, however true it is. Adalric now has something new not to forgive, and his friends at court make sure the king hears every week what a quarrelsome missus you are.",
+    "choices": [
+      {
+        "label": "Ride home, and let them talk.",
+        "goto": "e3_missus_talk",
+        "effect": {
+          "flags": {
+            "o_missus": true,
+            "e3_cloud": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_missus_clerk": {
+    "text": "You leave the speeches to Theodric and sit at the end of the clerks' table with a pen you do not use. Clerks talk. Bero's steward talks to Bero's chaplain; Bero's chaplain talks to his cook; a pressed man's wife talks to you, because you are the only lord who has ever asked her a question.\n\nBy the end of the summer you know which counts are skimming the king's tithe, which bishops are lending at interest, and which of Adalric's friends write to each other in a cipher a child could read.",
+    "choices": [
+      {
+        "label": "Ride home with a head full of other men's secrets.",
+        "goto": "e3_winter_y4",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_missus_accounts": {
+    "text": "Theodric is a poet and keeps accounts like one. You take them off him on the second day, and then take Bero's, and sit up three nights with a lamp and the counting board. Bero's are perfect. That is the trouble: no honest mill ever ground exactly the same in a wet year as a dry one.\n\nYou find the missing grain, and the missing silver, and the silver goes back to the king's treasury with a note in your hand. Some of it, by the custom of the missi, stays with you for your trouble.",
+    "choices": [
+      {
+        "label": "Ride home with the summer's reckoning in your bags.",
+        "goto": "e3_winter_y4",
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_missus_table": {
+    "text": "Bero's high table is new oak, longer than his bishop's. You sit at his right hand, praise his mill and his wine, and ask him nothing. By the third cup he is explaining the capitulary to you. By the fifth he is explaining what a count of standing does about a neighbor who moves boundary stones -- and stops, the cup halfway up, because from his chair he can see the widow's field.\n\n'Well,' says Bero. 'They can go back. A man keeps the law at his own table.' Theodric writes it down before he can unsay it. By morning you are in the king's book of missi, and Bero is telling the yard it was his idea.",
+    "choices": [
+      {
+        "label": "Ride home with Theodric at the summer's end.",
+        "goto": "e3_winter_y4"
+      }
+    ]
+  },
+  "e3_missus_talk": {
+    "text": "The talk is at court before you are. At table men stop speaking when you sit down, and start again, lower, when you stand. Adalric himself says nothing against you; he is too clever for that. His friends say it for him, in the king's hearing, and always kindly: that the new missus is very zealous; that zeal with a grudge behind it is a sword with no hilt; that poor Bero kept such perfect accounts.\n\nThe king listens, and says nothing, and you watch him put it away somewhere. He will take it out again at the Reckoning, when the names are read.",
+    "choices": [
+      {
+        "label": "Ride on to Reginsburg for the winter.",
+        "goto": "e3_winter_y4"
+      }
+    ]
+  }
+}

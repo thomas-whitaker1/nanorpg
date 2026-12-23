@@ -1,0 +1,89 @@
+{
+  "e1_haristal": {
+    "text": "[STUB] e1_haristal: Adalric's challenge in the hall at Haristal: blunt swords, the whole court watching.",
+    "art": "em_ada",
+    "choices": [
+      {
+        "label": "Beat him before the court.",
+        "goto": "e1_mf3",
+        "if": {
+          "vars": {
+            "arms": {
+              "gte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ada_foe": true
+          },
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Beat Adalric -- but you have never held a sword in earnest."
+      },
+      {
+        "label": "Lose to him gracefully.",
+        "goto": "e1_mf3",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let him win, and learn how he fights.",
+        "goto": "e1_mf3",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Draw steel in the emperor's hall.",
+        "goto": "e1_mf3",
+        "effect": {
+          "flags": {
+            "e1_cloud": true,
+            "ada_foe": true
+          },
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_mf3"
+      ],
+      "reads": {
+        "vars": [
+          "arms"
+        ]
+      }
+    }
+  }
+}

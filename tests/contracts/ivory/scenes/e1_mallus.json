@@ -1,0 +1,71 @@
+{
+  "e1_mallus": {
+    "text": "[STUB] e1_mallus: the count's court at Haristal; a killing at a ford, a wergild to fix, a bribe offered.",
+    "art": "pl_hall",
+    "choices": [
+      {
+        "label": "Judge by the old custom.",
+        "goto": "e1_mf3",
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Judge by the written law.",
+        "goto": "e1_mf3",
+        "if": {
+          "vars": {
+            "lore": {
+              "gte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Judge by the written law -- but you cannot read it."
+      },
+      {
+        "label": "Take the bribe. Someone will talk.",
+        "goto": "e1_mf3",
+        "effect": {
+          "flags": {
+            "e1_cloud": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_mf3"
+      ],
+      "reads": {
+        "vars": [
+          "lore"
+        ]
+      }
+    }
+  }
+}

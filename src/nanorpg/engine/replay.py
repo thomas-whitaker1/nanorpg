@@ -156,11 +156,7 @@ def parse_recording(data: Any) -> Recording:
     """Rebuild a :class:`Recording` from parsed JSON, validating its envelope."""
     envelope = _REPLAY_SHAPE.ensure_dict(data, "recording")
     _REPLAY_SHAPE.check_keys(envelope, _ENVELOPE_KEYS, "recording")
-    version = envelope.get("version")
-    if version != RECORD_VERSION:
-        raise ReplayError(
-            f"unsupported recording version {version!r} (expected {RECORD_VERSION})"
-        )
+    _REPLAY_SHAPE.ensure_version(envelope.get("version"), RECORD_VERSION, "recording")
     steps_raw = _REPLAY_SHAPE.ensure_list(
         envelope.get("steps", []), "recording 'steps'"
     )
@@ -283,6 +279,14 @@ class Replayer:
         self._recording = recording
         self._position = 0
         self._failure: str | None = None
+        # A recording of another story -- or of this one before its start moved
+        # -- cannot be walked meaningfully, and its steps might even line up by
+        # accident, so the mismatch is the result rather than a footnote.
+        if recording.start != game.story.start:
+            self._failure = (
+                f"the recording starts in scene {recording.start!r}, "
+                f"but the story starts in scene {game.story.start!r}"
+            )
 
     def __call__(self, _prompt_text: str) -> str:
         if self._failure is not None or self._position >= len(self._recording.steps):

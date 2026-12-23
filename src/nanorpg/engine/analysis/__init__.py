@@ -39,17 +39,25 @@ from nanorpg.engine.analysis.report import (
     format_report,
     lint_story,
 )
-from nanorpg.engine.analysis.walk import DEFAULT_MAX_STATES, WalkResult, walk_states
+from nanorpg.engine.analysis.walk import (
+    DEFAULT_MAX_STATES,
+    PROGRESS_EVERY,
+    WalkProgress,
+    WalkResult,
+    walk_states,
+)
 
 __all__ = [
     "DEFAULT_CHECKS",
     "DEFAULT_MAX_STATES",
+    "PROGRESS_EVERY",
     "STATIC_CHECKS",
     "Check",
     "Finding",
     "Report",
     "Severity",
     "StaticCheck",
+    "WalkProgress",
     "WalkResult",
     "analyze_story",
     "format_findings",

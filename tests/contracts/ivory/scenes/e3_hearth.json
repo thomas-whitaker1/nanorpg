@@ -1,0 +1,343 @@
+{
+  "e3_hearth": {
+    "text": "Winter at Hollin. The hall has a second hearth now, and a glazed window your father would have called a vanity. The quarrels on the benches are the same quarrels, brought by the sons of the men who brought them first.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e3_hearth_paid"
+          ]
+        },
+        "text": "Another winter by your own fire. The court is a long way off, and its letters arrive a week late and read better for it."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_imma"
+          ]
+        },
+        "text": "Imma sits beside you at the manor court and says nothing, and afterward tells you exactly who lied."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_hrod"
+          ]
+        },
+        "text": "Hrodwyn's people keep their own fire at the end of the hall. At midwinter they sing, and your tenants have started to join in."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_des"
+          ]
+        },
+        "text": "Desira hears the tenants' quarrels from a stool by the fire, in three languages, and corrects your Latin when you give judgment."
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "You read the gospel in your father's chapel at midwinter, and the tenants, who have known you since you were small, try not to smile."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Hold your manor court by custom and good sense.",
+        "goto": "e3_mf2",
+        "when": {
+          "none": [
+            "e3_hearth_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hearth_paid": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hold your manor court by custom and good sense.",
+        "goto": "e3_mf3",
+        "when": {
+          "none": [
+            "e3_hearth_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hearth_paid": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hold your manor court by custom and good sense.",
+        "goto": "e3_mf4",
+        "when": {
+          "none": [
+            "e3_hearth_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hearth_paid": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hold your manor court by custom and good sense.",
+        "goto": "e3_exit",
+        "when": {
+          "none": [
+            "e3_hearth_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hearth_paid": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hold your manor court by the written law.",
+        "goto": "e3_mf2",
+        "when": {
+          "none": [
+            "e3_hearth_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hearth_paid": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hold your manor court by the written law.",
+        "goto": "e3_mf3",
+        "when": {
+          "none": [
+            "e3_hearth_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hearth_paid": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hold your manor court by the written law.",
+        "goto": "e3_mf4",
+        "when": {
+          "none": [
+            "e3_hearth_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hearth_paid": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hold your manor court by the written law.",
+        "goto": "e3_exit",
+        "when": {
+          "none": [
+            "e3_hearth_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hearth_paid": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit by the fire and let the winter pass.",
+        "goto": "e3_mf3",
+        "when": {
+          "all": [
+            "e3_hearth_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit by the fire and let the winter pass.",
+        "goto": "e3_mf4",
+        "when": {
+          "all": [
+            "e3_hearth_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit by the fire and let the winter pass.",
+        "goto": "e3_exit",
+        "when": {
+          "all": [
+            "e3_hearth_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave court forever, and stay at the mill.",
+        "goto": "sk_mill",
+        "effect": {
+          "vars": {
+            "sk_ret": {
+              "set": 26
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf2",
+        "e3_mf3",
+        "e3_mf4",
+        "e3_exit",
+        "sk_mill"
+      ],
+      "reads": {
+        "flags": [
+          "e3_hearth_paid"
+        ],
+        "vars": [
+          "e3_yr"
+        ]
+      }
+    }
+  }
+}

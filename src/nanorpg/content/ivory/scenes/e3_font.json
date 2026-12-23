@@ -1,0 +1,447 @@
+{
+  "e3_font": {
+    "text": "Attiny is a royal villa on a slow brown river, and for a week it has been the most crowded place in Westria. Bishops have come from six sees with their own cooks. The king's guard is doubled and pretends it is not. On the far bank, where the meadow runs into beech wood, a white horse banner went up at dusk, and under it Widrun's people made their fires.\n\nThe font stands on this bank: new stone, a timber canopy, steps cut down into the river.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e3_mf2_surety"
+          ]
+        },
+        "text": "You rode in at Widrun's stirrup. His sons slept on either side of you all the way from the Alba, and you have not been out of their sight for twenty days. Tonight the king sent for you, and you crossed to his bank to report; your saddlebags are still at Widrun's fire."
+      },
+      {
+        "if": {
+          "all": [
+            "e3_mf2_hostage"
+          ]
+        },
+        "text": "On your advice a hostage came ahead of him: Brun, his sister's son, a quiet man of twenty who sits in the bishops' tent under guard and eats what he is given."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_hrod"
+          ]
+        },
+        "text": "Hrodwyn crosses the ford at dusk to sit at the Sahren fires. She comes back smelling of their smoke and says only, 'They are afraid. They are trying very hard not to be.'"
+      },
+      {
+        "if": {
+          "all": [
+            "o_settler"
+          ]
+        },
+        "text": "Families from your clearing on the frontier have walked here to see it. They camp on the gravel between the two banks, belonging to neither."
+      }
+    ],
+    "art": "hr_sahren",
+    "choices": [
+      {
+        "label": "Cross the ford to Widrun's fire.",
+        "goto": "e3_font_fire"
+      },
+      {
+        "label": "Wait on the king in the bishops' tent.",
+        "goto": "e3_font_tent"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_winter_y2"
+      ],
+      "reads": {
+        "flags": [
+          "e3_mf2_hostage",
+          "e3_mf2_surety",
+          "wid_parley"
+        ],
+        "vars": [
+          "b_car",
+          "faith"
+        ]
+      }
+    }
+  },
+  "e3_font_fire": {
+    "text": "Nobody stops you on the far bank. A boy takes your horse as if he had been told you would come.\n\nWidrun sits on a saddle by the biggest fire with his chiefs around him. He is near fifty now, gray to the roots, his forearms knotted like beech roots. He does not rise.\n\nThen, after a long time, to the fire rather than to you: 'Thirteen winters I have kept faith with a pillar that is ash. I am tired, Westrian. Not beaten. Tired.' He lifts his head. 'I will come to your water on my terms. Write them down. You people believe in writing.'",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "p_cleric"
+          ]
+        },
+        "text": "He looks at your mail and almost smiles. 'Iron,' he says. 'Always iron, with you people.'"
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "He looks at your deacon's black, the black of a man who will not shed blood, and almost smiles. 'No iron,' he says. 'You are the first of you to come to my fire without it. Sit there, where I can see you.'"
+      },
+      {
+        "if": {
+          "all": [
+            "e3_mf2_surety"
+          ]
+        },
+        "text": "You are no stranger at this fire. The boy who took your horse has shared it with you for twenty days and knows how you like the girth, and Widrun's sons shift along the log to make room for you without being asked."
+      },
+      {
+        "if": {
+          "all": [
+            "wid_parley"
+          ]
+        },
+        "text": "One of the chiefs knows you, and says a word in Widrun's ear: the word for a truce branch. Something in the circle loosens."
+      },
+      {
+        "if": {
+          "all": [
+            "w_vardun_mercy"
+          ]
+        },
+        "text": "A man across the fire was held at Vardun and went home. He watches you as if he is still working out what it cost you."
+      },
+      {
+        "if": {
+          "all": [
+            "e3_mf1_hard"
+          ]
+        },
+        "text": "Someone here knows what you counseled at Lippespring. Nobody says it. Nobody passes you the cup, either."
+      },
+      {
+        "if": {
+          "all": [
+            "e2_burned"
+          ]
+        },
+        "text": "A woman at the edge of the firelight stood in a doorway once, in the year of the revolt, and watched you decide. She watches you now the same way."
+      },
+      {
+        "if": {
+          "all": [
+            "p_paused"
+          ]
+        },
+        "text": "You paused once, at your own oath, with your hands between the king's. You think Widrun would understand that breath better than any bishop on the other bank."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'Then tell me your terms. I will carry them over.'",
+        "goto": "e3_font_terms"
+      },
+      {
+        "label": "Sit by his fire and say nothing until it burns down.",
+        "goto": "e3_font_water"
+      }
+    ]
+  },
+  "e3_font_tent": {
+    "text": "The bishops' tent smells of wet felt and lamp oil. Six bishops, the archchaplain Hildeward and a flock of clerks are arguing over one sheet of parchment: Widrun's terms, carried across the ford this morning by a Sahren who could not read them.\n\nThe king sits apart on a camp stool, eating an apple, and lets them argue. 'He wants his groves left standing,' he says, without looking around. 'He wants no man of his dragged to the water who does not walk to it. He wants his sons kept by him. The bishops want him to want less.' He bites the apple. 'Mercy is a coin, {title}. I spend it where it buys something. What does this one buy?'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "car_counsel"
+          ]
+        },
+        "text": "'You told me a hard thing once,' he adds. 'I have not forgotten. Tell me another.'"
+      },
+      {
+        "if": {
+          "all": [
+            "alf_letter"
+          ]
+        },
+        "text": "Aelfwin's letter lies in your chest at Hollin, folded small. Faith is a matter of the will, not of the water. You find you know it by heart."
+      },
+      {
+        "if": {
+          "all": [
+            "e3_mf2_hostage"
+          ]
+        },
+        "text": "In the corner, under guard, Brun eats bread and listens to the bishops decide what his uncle will be allowed to keep."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Read the terms over the bishops' shoulders.",
+        "goto": "e3_font_terms"
+      },
+      {
+        "label": "'It buys peace, lord. Let him come.'",
+        "goto": "e3_font_water"
+      }
+    ]
+  },
+  "e3_font_terms": {
+    "text": "The terms fill half a sheet in a clerk's hand, taken down from a Sahren speaking through an interpreter. Every line has been struck through by one bishop and written back in by another.\n\nNo man of Widrun's to be brought to the font who does not walk to it. The groves along the Alra not to be burned. His sons to stay with him, not at court. The Sahren to be judged among themselves by Sahren law. Widrun to kneel to God, and to no one else.\n\nThat last line has been crossed out four times. The ink is still wet.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_cloister"
+          ]
+        },
+        "text": "The monks of Stavel taught you to read a charter the way they read scripture: the last line is the one that matters."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Take the pen and write the terms out fair yourself.",
+        "goto": "e3_font_scribe",
+        "if": {
+          "vars": {
+            "faith": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Write the terms -- but the bishops would not give you the pen."
+      },
+      {
+        "label": "Leave the pen to the bishops, and wait for morning.",
+        "goto": "e3_font_water"
+      }
+    ]
+  },
+  "e3_font_water": {
+    "text": "Morning. All Attiny is on the bank. Widrun comes over the ford in a plain shirt, barefoot, his chiefs behind him, and walks up to the font through a lane of the king's spearmen.\n\nAt the top step he stops. He looks at the water. He looks at the spears. Nobody breathes. The king stands by the font in white, ready to be his godfather, and does not move a hand.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e3_mf2_surety"
+          ]
+        },
+        "text": "You are at his shoulder, where his surety stands. He does not look at you."
+      },
+      {
+        "if": {
+          "all": [
+            "e3_mf2_hostage"
+          ]
+        },
+        "text": "Down the bank, between two guards, stands Brun. Widrun has not looked at him once."
+      }
+    ],
+    "art": "ev_font",
+    "choices": [
+      {
+        "label": "Remind him you once met his people under a truce branch.",
+        "goto": "e3_font_godson",
+        "when": {
+          "all": [
+            "e3_mf2_surety",
+            "wid_parley"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "wid_godson": true,
+            "wid_dead": false
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stand godfather to Widrun on the king's word.",
+        "goto": "e3_font_godson",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        },
+        "when": {
+          "all": [
+            "e3_mf2_surety"
+          ],
+          "none": [
+            "wid_parley"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "wid_godson": true,
+            "wid_dead": false
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Stand godfather -- but the king would not give you his place."
+      },
+      {
+        "label": "Bring Brun down under the spears -- force his hand.",
+        "goto": "e3_font_blood",
+        "when": {
+          "all": [
+            "e3_mf2_hostage"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "wid_dead": true,
+            "wid_godson": false
+          }
+        }
+      },
+      {
+        "label": "Order the spearmen back from the water's edge.",
+        "goto": "e3_font_ranks",
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stand still with the others, and let him choose.",
+        "goto": "e3_font_bank",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_font_godson": {
+    "text": "You go down the steps and hold out your hand to him, the way you would to a man on a cliff path.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "wid_parley"
+          ]
+        },
+        "text": "'Under the branch,' you say, in the little Sahren you have. He hears it. So do his chiefs."
+      },
+      {
+        "if": {
+          "none": [
+            "wid_parley"
+          ]
+        },
+        "text": "The king nods you forward. It was his place at the water, and he gives it to you, and Widrun sees him give it."
+      },
+      {
+        "if": {},
+        "text": "Widrun breathes out, takes your hand, and goes down beside you. When he comes up the steps it is you who puts the white robe round him, and the king who embraces you both, wet as you are. Afterward, on the bank, he takes your hands between his own -- not to swear, he says. Only to see how it is done."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride home to Aquenna with a godson.",
+        "goto": "e3_winter_y2"
+      }
+    ]
+  },
+  "e3_font_blood": {
+    "text": "You give the order. Two guards walk Brun down the bank with their spears at his back, so that his uncle can see what his stillness costs.\n\nWidrun sees. So do his chiefs. One of them shouts, and one of the guards, who is nineteen and frightened, does what frightened men with spears do. Brun goes down on the steps of the font.\n\nAfter that it is quick. Widrun takes a spear from the nearest soldier and does not go into the water. He fights on the bank with the font at his back until there are too many of them, and dies there, facing the forest.",
+    "paragraphs": [
+      {
+        "if": {},
+        "text": "By noon the far bank is empty and the fires are cold. The bishops baptize no one. The king stands a long time looking at the steps; then he looks at you, and does not say what he is thinking. Nobody else at Attiny says anything to you at all."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride home to Aquenna. Say nothing on the road.",
+        "goto": "e3_winter_y2"
+      }
+    ]
+  },
+  "e3_font_ranks": {
+    "text": "'Back,' you say, and then in the voice you use on a field: 'Spears back from the water. Twenty paces.' The captain looks at the king. The king nods once.\n\nThe lane of spears opens and falls back, grumbling, until there is nothing between Widrun and the font but grass and three stone steps.\n\nHe stands a moment longer. Then he goes down of his own accord, the way a man walks into a cold river at home, without hurrying. When he comes up his hair is dark with water and the king is waiting with the white robe. His chiefs go down after him one at a time, and not one of them is pushed.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e3_mf2_hostage"
+          ]
+        },
+        "text": "Brun is let go before noon. He walks back over the ford without a word, and you see him stop at the far side and look back at the font for a long time."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride home to Aquenna for the winter.",
+        "goto": "e3_winter_y2"
+      }
+    ]
+  },
+  "e3_font_bank": {
+    "text": "You stand where you are. So does everyone. It is the longest silence you have heard in the open air: a river, a crow, two thousand people holding their breath.\n\nThen Widrun says something in his own tongue that nobody translates, and goes down the steps.\n\nThe king is his godfather. You see the white robe go round his shoulders and the king's arms go round the robe, and the bishops begin the Te Deum a beat too early. Widrun's face, coming up the steps, is the face of a man who has put down something heavy and is not yet sure his arms are glad of it.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e3_mf2_surety"
+          ]
+        },
+        "text": "Your surety is discharged. His eldest son finds you afterward and hands back the knife you lent him on the road, hilt first."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride home to Aquenna for the winter.",
+        "goto": "e3_winter_y2"
+      }
+    ]
+  },
+  "e3_font_scribe": {
+    "text": "Hildeward gives you the pen, mostly to stop the bishops arguing. You write the terms out fair in the small clean hand Aelfwin made you learn, every line, the struck ones too, from the first, that no man is to be dragged into the water, to the last, that the knee bends to God and to no one else.\n\nIn the morning it is read aloud on the bank in Latin and then in Sahren, and Widrun listens to both with his eyes shut. Then he goes down the steps of his own will. The king is his godfather, and the parchment is kept.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "alf_letter"
+          ]
+        },
+        "text": "You kept Aelfwin's letter against forced baptism. You think he would like this page. You think he would correct your grammar first."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride home with the fair copy in your saddlebag.",
+        "goto": "e3_winter_y2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "e2_baths_b0": {
+    "text": "[STUB] e2_baths_b0: Hunald, rung 0 -- the baths; Hunald's name has been given to a half-brother.",
+    "art": "em_hun",
+    "choices": [
+      {
+        "label": "Spend the season with Hunald; ask nothing.",
+        "goto": "e2_exit",
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see you with the emperor's son.",
+        "goto": "e2_exit",
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Hunald at arm's length.",
+        "goto": "e2_exit",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_exit"
+      ],
+      "assume": {
+        "vars": {
+          "b_hun": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e2_baths_b1": {
+    "text": "[STUB] e2_baths_b1: Hunald, rung 1 -- the baths; Hunald's name has been given to a half-brother.",
+    "choices": [
+      {
+        "label": "Spend the season with Hunald; ask nothing.",
+        "goto": "e2_exit",
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the prince's friendship carry you upward.",
+        "goto": "e2_exit",
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Hunald at arm's length.",
+        "goto": "e2_exit",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_exit"
+      ],
+      "row": "e2_baths_b0",
+      "assume": {
+        "vars": {
+          "b_hun": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e2_baths_peak": {
+    "text": "[STUB] e2_baths_peak: the peak with Hunald -- the baths; Hunald's name has been given to a half-brother.",
+    "art": "em_hun",
+    "choices": [
+      {
+        "label": "Let him show you how much the new name hurts.",
+        "goto": "e2_exit",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Play him at tafl until he forgets the name.",
+        "goto": "e2_exit",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_exit"
+      ],
+      "row": "e2_baths_b0",
+      "assume": {
+        "vars": {
+          "b_hun": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  }
+}

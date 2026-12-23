@@ -1,0 +1,120 @@
+{
+  "e5_fleet": {
+    "text": "The emperor has decided, too late and all at once, to have a fleet. In every harbor from the Rhenus mouth to the Scald the shipwrights are working by torchlight: keels on the slips, oars stacked like firewood, the smell of hot pitch everywhere. Every lord with a coast is to fit out a ship and find a crew for it.\n\nAt Dorstad you find a hull half built and a shipwright with no one to pay him, and a rumor of Dene raiders two days up the coast.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e5_mf2_ships"
+          ]
+        },
+        "text": "You asked for a ship-command at the Mayfield three years ago. You have had time to learn which end of a ship sinks first."
+      }
+    ],
+    "art": "ob_longship",
+    "choices": [
+      {
+        "label": "Fit out a ship at your own cost.",
+        "goto": "e5_fleet_fitted",
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Finish the hull in a week, and go after the raiders.",
+        "goto": "e5_fleet_chase"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_winter_y3",
+        "end_e5_saltsea"
+      ],
+      "reads": {
+        "vars": [
+          "arms"
+        ]
+      }
+    }
+  },
+  "e5_fleet_fitted": {
+    "text": "You pay for her yourself: the oak, the iron, the sail of Fris wool, sixty oars, and the wages of a shipwright from Dorstad who swears at everyone in four languages and builds the best ship on the coast. You call her the Reginar, which makes the old man laugh when he hears, and then go very quiet.\n\nShe never fights a battle. She carries the emperor's messages up and down the coast all summer, faster than any horse, and the Dene, seeing a new hull in every harbor, stay at home. In the autumn the emperor buys her from you at twice what she cost, and says it is cheap.",
+    "choices": [
+      {
+        "label": "Leave her in the harbor, and ride south.",
+        "goto": "e5_winter_y3"
+      }
+    ]
+  },
+  "e5_fleet_hunted": {
+    "text": "Your men are old soldiers who have learned the oar, and the oar has learned them. You do not close with them. You follow, a mile astern, all afternoon, and at dusk the raiders run for a creek behind an island, anchor both ships there, and go ashore to burn a farm.\n\nYou take the ships first. Then you wait. When the Dene come back down to the water with their loot and find their ships full of Westrians, they stand on the mud a long time, deciding, and then they put down their axes. You put them ashore in Danmark at the end of the summer with a loaf each, and keep the ships.",
+    "choices": [
+      {
+        "label": "Bring the longships home, and ride south.",
+        "goto": "e5_winter_y3"
+      }
+    ]
+  },
+  "e5_fleet_chase": {
+    "text": "Two days out you sight them: two longships running north along the coast, low in the water with what they have taken. Your shipwright's ship is faster. By noon you are close enough to see their faces over the rail, and to count them. There are more of them than of you.\n\n'We can board,' your steersman says, 'or we can follow them home and see where they go.' He spits over the side. 'Boarding is quicker. It is also how men drown.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "arms": {
+              "lt": 5
+            }
+          }
+        },
+        "text": "Your rowers are good boatmen and poor soldiers. They know it. They are looking at you to see whether you know it too."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Hunt the Dene raiders at sea.",
+        "goto": "e5_fleet_hunted",
+        "if": {
+          "vars": {
+            "arms": {
+              "gte": 5
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Hunt the raiders -- but your men are not seamen."
+      },
+      {
+        "label": "Board the raiders with too few men.",
+        "goto": "end_e5_saltsea",
+        "when": {
+          "vars": {
+            "arms": {
+              "lt": 5
+            }
+          }
+        }
+      },
+      {
+        "label": "Let them go, and see your ship fitted out properly.",
+        "goto": "e5_fleet_fitted",
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  }
+}

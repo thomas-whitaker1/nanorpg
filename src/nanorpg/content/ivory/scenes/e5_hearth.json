@@ -1,0 +1,710 @@
+{
+  "e5_hearth": {
+    "text": "Winter at Hollin. You sit closer to the fire than you used to. The tenants on the benches are the grandchildren of the first ones you judged, and some of them have your father's name.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e5_hearth_paid"
+          ]
+        },
+        "text": "Another winter at home. The hall is warm, the quarrels are small, and you are, you notice, happy."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_imma"
+          ]
+        },
+        "text": "Imma sits beside you at the manor court, as she has for thirty winters, and dozes through the boundary disputes, and wakes exactly in time to say who lied. She is never wrong. You have stopped checking."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_hrod"
+          ]
+        },
+        "text": "Hrodwyn sits nearest the fire now, under a bearskin older than your marriage. At midwinter she starts the first song in a voice gone thin, and the whole hall, Sahren and Westrian, takes it up from her."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_des"
+          ]
+        },
+        "text": "Desira gives judgment beside you now, from the stool by the fire. The tenants have called her 'the queen' behind her back for twenty years, and she has stopped pretending not to hear it."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Hold your manor court by custom and good sense.",
+        "goto": "e5_mf2",
+        "when": {
+          "none": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hearth_paid": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hold your manor court by custom and good sense.",
+        "goto": "e5_mf3",
+        "when": {
+          "none": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hearth_paid": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hold your manor court by custom and good sense.",
+        "goto": "e5_deathbed",
+        "when": {
+          "none": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hearth_paid": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hold your manor court by the written law.",
+        "goto": "e5_mf2",
+        "when": {
+          "none": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hearth_paid": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hold your manor court by the written law.",
+        "goto": "e5_mf3",
+        "when": {
+          "none": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hearth_paid": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hold your manor court by the written law.",
+        "goto": "e5_deathbed",
+        "when": {
+          "none": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hearth_paid": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit by the fire and let the winter pass.",
+        "goto": "e5_mf3",
+        "when": {
+          "all": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit by the fire and let the winter pass.",
+        "goto": "e5_deathbed",
+        "when": {
+          "all": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Hear the first case: a boundary stone at Ascwic.",
+        "goto": "e5_hearth_case"
+      },
+      {
+        "label": "Sit with Reginar when the hall has emptied.",
+        "goto": "e5_hearth_reginar"
+      },
+      {
+        "label": "Leave court forever, and stay at the mill.",
+        "goto": "sk_mill",
+        "effect": {
+          "vars": {
+            "sk_ret": {
+              "set": 30
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2",
+        "e5_mf3",
+        "e5_deathbed",
+        "sk_mill"
+      ],
+      "reads": {
+        "flags": [
+          "e5_hearth_paid"
+        ],
+        "vars": [
+          "e5_yr"
+        ]
+      }
+    }
+  },
+  "e5_hearth_case": {
+    "text": "The first case of the winter is a boundary stone. Somebody has moved the stone between Ascwic and Merle by a long pace in the night, and two old men are standing in front of your chair, cousins, each swearing on his mother's grave it was the other. Their grandfathers stood in front of your chair over the same stone, in your first winter as lord here. You remember it. They do not.\n\nThe whole hall is waiting to see what you will do with it this time.",
+    "choices": [
+      {
+        "label": "Walk the bounds with them, and judge by custom.",
+        "goto": "e5_mf2",
+        "when": {
+          "none": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hearth_paid": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk the bounds with them, and judge by custom.",
+        "goto": "e5_mf3",
+        "when": {
+          "none": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hearth_paid": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk the bounds with them, and judge by custom.",
+        "goto": "e5_deathbed",
+        "when": {
+          "none": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hearth_paid": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Send for the written charter, and judge by that.",
+        "goto": "e5_mf2",
+        "when": {
+          "none": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hearth_paid": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Send for the written charter, and judge by that.",
+        "goto": "e5_mf3",
+        "when": {
+          "none": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hearth_paid": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Send for the written charter, and judge by that.",
+        "goto": "e5_deathbed",
+        "when": {
+          "none": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hearth_paid": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the reeve settle it, and sit by the fire.",
+        "goto": "e5_mf3",
+        "when": {
+          "all": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the reeve settle it, and sit by the fire.",
+        "goto": "e5_deathbed",
+        "when": {
+          "all": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_hearth_reginar": {
+    "text": "When the court has gone home Reginar stays by the fire, because he no longer sees well enough to find the door in the dark, and pretends it is because he wants to talk.\n\nHe is older now than your father ever was. He has kept Hollin for two lords and most of a third lifetime. '{Lord},' he says, 'when I go, put me on the rise beside your father. He will want someone to complain to about the mill.' He laughs, and it turns into a cough. 'The excuses were very good, you know. I wrote them.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_excuse"
+          ]
+        },
+        "text": "'The emperor kept the last one,' he says. 'A very good letter. I have dined on that for forty years.'"
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "'Bless me, then,' he says, 'since you are in the trade,' and bows his white head, and you bless him."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Promise him, and hold your court in the morning.",
+        "goto": "e5_mf2",
+        "when": {
+          "none": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hearth_paid": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Promise him, and hold your court in the morning.",
+        "goto": "e5_mf3",
+        "when": {
+          "none": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hearth_paid": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Promise him, and hold your court in the morning.",
+        "goto": "e5_deathbed",
+        "when": {
+          "none": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hearth_paid": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Promise him, and send for the charters in the morning.",
+        "goto": "e5_mf2",
+        "when": {
+          "none": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hearth_paid": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Promise him, and send for the charters in the morning.",
+        "goto": "e5_mf3",
+        "when": {
+          "none": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hearth_paid": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Promise him, and send for the charters in the morning.",
+        "goto": "e5_deathbed",
+        "when": {
+          "none": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hearth_paid": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Promise him, and sit with him until he sleeps.",
+        "goto": "e5_hearth_sleep",
+        "when": {
+          "all": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Promise him, and sit with him until he sleeps.",
+        "goto": "e5_hearth_sleep",
+        "when": {
+          "all": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_hearth_sleep": {
+    "text": "He talks on into the dark, about your father mostly: who could never keep a horse sound or a reeve honest until Reginar came, and who once traded the best millstone in the valley for a hawk that would not fly. 'He laughed about that hawk for twenty years,' Reginar says. 'He said it was the only creature at Hollin that ever told him no, and he -- ' He stops in the middle of the word, and for one cold moment you think it is the end.\n\nIt is only sleep. His chin is on his chest and his breath is slow and even. You put your cloak over his knees and sit on until the fire is ash.",
+    "choices": [
+      {
+        "label": "Leave him to sleep by the hearth.",
+        "goto": "e5_mf3",
+        "when": {
+          "all": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to sleep by the hearth.",
+        "goto": "e5_deathbed",
+        "when": {
+          "all": [
+            "e5_hearth_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "end_e3_axe": {
+    "text": "Traitor's Field\n\nFardo the Longbeard informs at midnight. They come for you before dawn, while the snow is still blue, and you are dressed and on your feet before they reach the door, because you have been listening for them all night.\n\nThe trial is short. The king does not look at you during it. He looks at the counts of the east march, one after another, and at his son, whom he cannot bring himself to kill, and does not; Hunald is shorn and sent to Prumia. For the rest of you there is the field outside the walls where the Danuvius bends, and a block, and a priest.\n\nYou walk out in the cold with the others. Someone has spread straw on the frozen ground so that no one will slip, and it strikes you as the kindest thing anyone has done all winter. The priest asks if you repent. You think of the board by the brazier, and the white king alone in the center, and the dark pieces drawn tight around him.\n\n'I swore,' you say. 'I kept it.'\n\nThe river goes on round the bend toward the Plain.",
+    "paragraphs": [
+      {
+        "if": {
+          "any": [
+            "sp_imma",
+            "sp_hrod",
+            "sp_des"
+          ]
+        },
+        "text": "You wrote one letter in the night, to {wife}. The priest has promised to carry it to Hollin himself."
+      }
+    ],
+    "art": "ob_tafl"
+  },
+  "end_e3_tonsure": {
+    "text": "The Island Monastery\n\nFardo the Longbeard informs at midnight. By Easter morning there is no rising, only the counts of the east march taken one by one in their beds, and your name read out among theirs in the cold hall at Reginsburg.\n\nThe king does not have you killed. He looks at you a long time across the hall, and you understand that some old debt between you is being paid, and that it is the last. 'Shear him,' he says. 'Shear them both.'\n\nThey cut your hair in the crown in the palace chapel on the same morning as Hunald's, kneeling side by side. He laughs once, under his breath, when the shears touch him. Then they send him to Prumia, and you to the island abbey on the lake of Bodman, where the water is gray all winter and the brothers keep bees.\n\nYou live a long time. You copy psalters and teach novices their letters, and every spring a letter comes from Prumia with a tafl problem in it and no greeting. You always solve it. You never answer. In summer the bees go out over the water and come back, and nobody on the island asks what you were.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "You were in holy orders already. Now you are only a monk, which the abbot tells you, kindly, is a promotion."
+      },
+      {
+        "if": {
+          "any": [
+            "sp_imma",
+            "sp_hrod",
+            "sp_des"
+          ]
+        },
+        "text": "{wife} is allowed one visit a year, on the shore, with a brother standing by. You talk about Hollin. You never talk about Reginsburg."
+      }
+    ],
+    "art": "pl_abbey"
+  },
+  "end_e3_cup": {
+    "text": "The Queen's Cup\n\nThe wine is good. That is your first thought, and for a while your only one: good wine from the south, sweeter than the court drinks. Fastrine watches you finish it. Then she takes the cup back, rinses it from a jug, and sets the lid on it again.\n\nYou walk back to your rooms through the cold corridors of Reginsburg, past the king's guard dicing by the fire, and nobody looks up. By the time you reach your door your hands are numb, and by midnight it has reached your chest, gently, like snow settling on a roof.\n\nThe physicians say a winter fever. The court says nothing at all; it has learned. The king, when they tell him, says your name once, as if trying to place the face, and then asks after the Avri wagons.\n\nThey bury you at Reginsburg, far from the Mose, in the frozen ground above the Danuvius. In the spring the queen sends a bolt of red silk for the altar of the church where you lie, birds in roundels, beak to beak. Nobody knows why. Within two years she is dead herself, and nobody asks again.",
+    "paragraphs": [
+      {
+        "if": {
+          "any": [
+            "sp_imma",
+            "sp_hrod",
+            "sp_des"
+          ]
+        },
+        "text": "{wife} comes up the river in the thaw and stands a long time at the grave, and goes home to Hollin, and never comes to court again."
+      }
+    ],
+    "art": "em_fas"
+  },
+  "end_e3_ringgold": {
+    "text": "The Robber of the Ring\n\nYou drive all night with the stars ahead of you and the Ring's fires going small behind. Ilkan rides beside the oxen and says nothing until dawn, and then he laughs, once, at the size of the sky.\n\nNobody follows. Heric's clerks count fourteen wagons where there should be fifteen and write it down as the Plain's doing. The king curses for a day, they say, and then forgets you, because he has fourteen wagons and a great deal to give away.\n\nOn the Plain your wagon buys you horses, then men, then a hall of felt and timber by a river whose name you learn in three languages. Avri lords and Vendar chiefs and Golden traders come to drink with the Westrian who robbed the Ring, and go away telling it bigger. In the songs of the borderlands you are seven feet tall and took the gold single-handed from a dragon.\n\nYou grow old in the grass. Your hair goes white and your Westrian goes strange. Sometimes in autumn, when the cranes go over westward, you think of the mill at Hollin turning on its race, and of whose hands yours were once between. Then you send for more wine, and someone sings about you.",
+    "paragraphs": [
+      {
+        "if": {
+          "any": [
+            "sp_imma",
+            "sp_hrod",
+            "sp_des"
+          ]
+        },
+        "text": "You sent word to {wife} from the first river you crossed. No answer ever found you, or none you were willing to read."
+      }
+    ],
+    "art": "pl_road"
+  }
+}

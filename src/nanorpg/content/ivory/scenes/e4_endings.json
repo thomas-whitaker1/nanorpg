@@ -1,0 +1,44 @@
+{
+  "end_e4_steps": {
+    "text": "On the Steps of the Fisherman\n\nYou reach him first, and there is no one behind you.\n\nThe knife meant for the Pontiff's throat finds yours instead. You go down on the white steps with your arms around a small man in a scarred face and a chalice of wine spilling over both of you, and the last thing you hear is the crowd changing its mind and running.\n\nLeontius lives. He kneels in the blood with his hands on your wound and prays you out of the world in a voice that does not shake. The king, when the news comes north, says nothing for a whole day, and then: 'He did not ask whether the man deserved it. Good.'\n\nThey bury you in the Basilica of the Fisherman, near the door, where pilgrims step over your name on their way in, and rub it smooth. Your cloak is cut up for relics. Reginar, when he hears, takes down your father's seal from the chest at Hollin and keeps it on his own table until he dies.\n\nIn the Old City they still tell it: a Westrian lord, nobody quite remembers which, who put himself between a Pontiff and a knife with nobody at his back. Whether the Pontiff deserved it, the story does not say. You never asked.",
+    "art": "ob_relic"
+  },
+  "end_e4_patrician": {
+    "text": "Patrician of the Golden City\n\nYou sail from the Longbeard coast in the spring with Kallinos and his books and a chest that is not yours, and you do not look back at the coast.\n\nTheopolis takes you in the way it takes everyone, with ceremony and suspicion in equal parts. The new emperor there needs men who know the West, and Kallinos knows which doors to knock on and which to leave alone. Within a year you have a house on the hill above the Chain Water, a title in Greek that takes a breath to say, and a seat in a hall of porphyry where men answer every question with a question.\n\nYou learn the answers. You learn the language, and then the other language under it, the one of glances and gifts. When Westrian envoys come, you are the man who sits beside the throne and tells the emperor what they mean. They know your face. Some of them were at your oath.\n\nKallinos dies old, in the house next to yours, complaining of the wine. You keep his books. You keep your father's seal, too, in a box, and when the Westrian embassies come you wear your Golden silk and stand very straight, and do not ask them about the mill.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "kal_owner"
+          ]
+        },
+        "text": "He never mentions the gold you took from him at Aquenna. That is how you know he is keeping count."
+      },
+      {
+        "if": {
+          "any": [
+            "sp_imma",
+            "sp_hrod",
+            "sp_des"
+          ]
+        },
+        "text": "{wife} does not come. The letters stop after the third year, and you do not blame her."
+      }
+    ],
+    "art": "pl_theopolis"
+  },
+  "end_e4_wisdom": {
+    "text": "The House of Wisdom\n\nThe embassy goes home without you. Ezra leaves you his slate and a list, in his small hand, of every book in the Round City he thinks you should not die without reading. It is a long list. You do not finish it.\n\nYou take the empty bench at Yohannan's table. You learn Arabic properly, then Syriac, and you put Galen into Arabic and a little of Arabic back into Latin, for no one in particular. You live in a room above a bookseller's near the Sea Gate and grow old among men who argue across long tables in three languages. When Yohannan dies you take his seat, and the young translators call you the Westrian, and bring you the hard passages.\n\nNow and then a letter comes from Arlesse, in Hebrew and Latin both, correcting your geography. Once a letter comes from Aquenna, with the green-wax seal, asking whether you mean to come home. You write a long answer and do not send it.\n\nYou keep your father's seal in a box with Ezra's slate. Sometimes, in the evening, you take it out and look at the mill-wheel, and the waves under it, and then go back to work.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "alf_heir"
+          ]
+        },
+        "text": "Aelfwin named you his heir. You think he would have been jealous of this room, and proud, in that order."
+      }
+    ],
+    "art": "ob_scroll"
+  }
+}

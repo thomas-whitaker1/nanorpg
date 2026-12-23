@@ -1,0 +1,121 @@
+{
+  "e3_adalgar": {
+    "text": "[STUB] e3_adalgar: Adalgar's landing on the Longbeard coast fails; Desira with the fleet or in her cloister.",
+    "art": "pl_pavane",
+    "choices": [
+      {
+        "label": "Meet the landing on the beach.",
+        "goto": "e3_winter_y3",
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Treat with the fleet's captains.",
+        "goto": "e3_winter_y3",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Shelter Desira from the emperor's men.",
+        "goto": "e3_winter_y3",
+        "when": {
+          "all": [
+            "des_free"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Marry Desira, and end her brother's war.",
+        "goto": "sk_rite_wed",
+        "when": {
+          "all": [
+            "des_trust"
+          ],
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "sp_des": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "sk_ret": {
+              "set": 13
+            }
+          }
+        }
+      },
+      {
+        "label": "Command the coast for the emperor.",
+        "goto": "e3_winter_y3",
+        "when": {
+          "all": [
+            "e3_mf3_coast"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "b_car": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_winter_y3",
+        "sk_rite_wed"
+      ],
+      "reads": {
+        "flags": [
+          "des_free",
+          "des_trust",
+          "e3_mf3_coast",
+          "p_cleric",
+          "sp_ber",
+          "sp_des",
+          "sp_hrod",
+          "sp_imma"
+        ]
+      }
+    }
+  },
+  "e3_adalgar_wed": {
+    "text": "[STUB] e3_adalgar_wed: married to Desira; the Longbeard cause folded into your house.",
+    "choices": [
+      {
+        "label": "Bring your wife north before the emperor hears.",
+        "goto": "e3_winter_y3"
+      }
+    ]
+  }
+}

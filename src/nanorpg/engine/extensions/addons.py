@@ -23,7 +23,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from nanorpg.engine.extensions.base import Command
-from nanorpg.engine.models import ContentError, Scene
+from nanorpg.engine.models import CONTENT_SHAPE, ContentError, Scene
 from nanorpg.engine.state import GameState
 
 __all__ = ["Addon", "DeclaredState"]
@@ -33,13 +33,15 @@ __all__ = ["Addon", "DeclaredState"]
 class DeclaredState:
     """The player-visible state an addon surfaces outside of any condition.
 
-    ``vars`` names the state variables the addon puts on screen; ``inventory``
-    is true when it shows the whole inventory rather than named items. An addon
-    that displays nothing returns the empty default.
+    ``vars`` names the state variables the addon puts on screen; ``flags``
+    names the flags it shows; ``inventory`` is true when it shows the whole
+    inventory rather than named items. An addon that displays nothing returns
+    the empty default.
     """
 
     vars: tuple[str, ...] = ()
     inventory: bool = False
+    flags: tuple[str, ...] = ()
 
 
 class Addon:
@@ -63,6 +65,10 @@ class Addon:
         model's ``from_dict`` owns its fields.
         """
         if options:
+            # The names are quoted back, and they are author input like any
+            # other key, so they must be printable before they are printed.
+            for key in options:
+                CONTENT_SHAPE.check_printable(key, "addon option name")
             names = ", ".join(repr(k) for k in sorted(options))
             raise ContentError(f"takes no options, got: {names}")
         return cls()

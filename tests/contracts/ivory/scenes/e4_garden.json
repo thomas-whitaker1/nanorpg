@@ -1,0 +1,1329 @@
+{
+  "e4_garden_mend": {
+    "text": "The garden gate is open, which with Berthild means nothing. She is cutting back the dead lily stems with a knife meant for letters and does not look up.\n\n'Last winter you kept me at arm's length,' she says. 'I measured it. It was a long arm. I have been wondering all year whether you would come back to see if it had got any shorter.' She cuts another stem. 'Well? Has it?'",
+    "choices": [
+      {
+        "label": "'It has. I was a fool. Let me hold the basket.'",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_ber_cool": false
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'It has. I was a fool. Let me hold the basket.'",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_ber_cool": false
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to her where the court can see you do it.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true,
+            "e4_ber_cool": false
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to her where the court can see you do it.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true,
+            "e4_ber_cool": false
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave the garden, and do not come back.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_ber_shut": true
+          },
+          "vars": {
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave the garden, and do not come back.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_ber_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf3",
+        "e4_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "row": "e4_garden_b0",
+      "assume": {
+        "all": [
+          "e4_ber_cool"
+        ],
+        "none": [
+          "e4_ber_shut"
+        ]
+      }
+    }
+  },
+  "e4_garden_b0": {
+    "text": "Berthild's garden is a square of wall behind the women's hall, with a lily bed under straw for the winter, a medlar tree and one stone bench. She is forty-one and has kept her father's eyes and her own tongue, and she reads on the bench in her cloak, in the cold, because indoors there are people.\n\n'A garden is a kingdom with a wall round it,' she says. 'I am queen of the lilies. Sit, if you can bear the stone.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "rank": {
+              "gte": 1
+            }
+          }
+        },
+        "text": "'Hollin,' she says. 'Or must I say {title} now? How very grand of you.'"
+      },
+      {
+        "if": {
+          "all": [
+            "bg_court"
+          ]
+        },
+        "text": "You were a page in her mother's household once. She remembers you dropping a ewer, and says so."
+      }
+    ],
+    "art": "pl_garden",
+    "choices": [
+      {
+        "label": "Sit on the cold stone, and let her read to you.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit on the cold stone, and let her read to you.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit on the cold stone, and let her read to you.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see the princess smile at you.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see the princess smile at you.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see the princess smile at you.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bow, and keep Berthild at arm's length.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bow, and keep Berthild at arm's length.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bow, and keep Berthild at arm's length.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf2",
+        "e4_mf3",
+        "e4_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e4_ber_cool",
+          "e4_ber_shut"
+        ],
+        "vars": {
+          "b_ber": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e4_garden_b1": {
+    "text": "She has a packet of verses in her lap, tied with a green thread. 'Engilbert,' she says. 'He calls himself Homer. Nobody else does. He writes me verses. Terrible verses. I keep them all.'\n\nShe reads you one. It is terrible. She laughs until she has to wipe her eyes, and then reads it again, more slowly, and does not laugh. 'My father keeps his daughters the way he keeps his relics,' she says. 'Close, and under glass. Engilbert is the only man who has ever tried to break the glass. With a poem. You see the difficulty.'",
+    "choices": [
+      {
+        "label": "'Read me another. I will try not to laugh.'",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Read me another. I will try not to laugh.'",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Read me another. I will try not to laugh.'",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the princess's favor carry you upward.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the princess's favor carry you upward.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the princess's favor carry you upward.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave her with her poet, and keep your distance.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave her with her poet, and keep your distance.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave her with her poet, and keep your distance.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf2",
+        "e4_mf3",
+        "e4_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "row": "e4_garden_b0",
+      "assume": {
+        "none": [
+          "e4_ber_cool",
+          "e4_ber_shut"
+        ],
+        "vars": {
+          "b_ber": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e4_garden_b2": {
+    "text": "The medlars have gone soft and brown on the tree, which is when they are fit to eat; Berthild says that is the only fruit in the world that is honest about it.\n\nToday she is not laughing. Ludwin has written from Aquilon. 'My brother will send us all to convents,' she says. 'He has been drawing up the list since he was nine. When my father dies, the glass breaks, and not the way Engilbert meant.' She looks at you. 'Tell me another way. Somebody must know one.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "lud_tutor"
+          ]
+        },
+        "text": "You tutored Ludwin when he was a boy-king. You remember a child who prayed twice a day and worried it was not enough. You can believe the list."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'I will find one. I will keep looking until I do.'",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'I will find one. I will keep looking until I do.'",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let her trust carry you further up at court.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let her trust carry you further up at court.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'There is no other way, lady. I am sorry.'",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'There is no other way, lady. I am sorry.'",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf2",
+        "e4_mf3"
+      ],
+      "reads": {
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "row": "e4_garden_b0",
+      "assume": {
+        "none": [
+          "e4_ber_cool",
+          "e4_ber_shut"
+        ],
+        "vars": {
+          "b_ber": {
+            "eq": 2
+          }
+        }
+      }
+    }
+  },
+  "e4_garden_peak": {
+    "text": "Snow in the garden, the first of the winter. The lily bed is a white grave and the bench is a white table, and Berthild has brushed a place clear on it for two.\n\nShe does not quote anybody. She takes your cold hands in her cold hands and holds them a long time, the way the emperor held them once, at your oath. 'My father must never know,' she says. 'Say it back to me.'",
+    "art": "em_ber",
+    "choices": [
+      {
+        "label": "'Your father must never know.'",
+        "goto": "e4_garden_door"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf2",
+        "e4_mf3",
+        "e4_exit"
+      ],
+      "reads": {
+        "flags": [
+          "ber_used",
+          "p_cleric",
+          "sp_des",
+          "sp_hrod",
+          "sp_imma"
+        ],
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "row": "e4_garden_b0",
+      "assume": {
+        "none": [
+          "e4_ber_cool",
+          "e4_ber_shut",
+          "e4_ber_peaked"
+        ],
+        "vars": {
+          "b_ber": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e4_garden_y2": {
+    "text": "The court has gone to the Old City and taken the noise with it. Aquenna in winter, with the emperor away, is a big empty house, and Berthild walks it as if she had inherited it.\n\nYou spend the short days in her garden and the long evenings in the library her father never reads, and nobody watches you at all. It is the strangest freedom either of you has ever had.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ber_lover"
+          ]
+        },
+        "text": "You are her lover. With the court in Rome the stair does not creak for anyone but you."
+      },
+      {
+        "if": {
+          "none": [
+            "ber_lover"
+          ]
+        },
+        "text": "Engilbert has gone south with the court and writes from every inn. She reads you the verses. They have not improved."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Keep her company through the empty winter.",
+        "goto": "e4_mf3",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Marry her, in secret, while the court is away.",
+        "goto": "sk_rite_wed",
+        "when": {
+          "all": [
+            "ber_lover"
+          ],
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "sp_ber": true
+          },
+          "vars": {
+            "sk_ret": {
+              "set": 14
+            }
+          }
+        }
+      },
+      {
+        "label": "Stay near her, and see to your own affairs.",
+        "goto": "e4_mf3",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf3",
+        "sk_rite_wed"
+      ],
+      "reads": {
+        "flags": [
+          "ber_lover",
+          "p_cleric",
+          "sp_ber",
+          "sp_des",
+          "sp_hrod",
+          "sp_imma"
+        ]
+      },
+      "row": "e4_garden_b0",
+      "assume": {
+        "all": [
+          "e4_ber_peaked"
+        ],
+        "none": [
+          "e4_ber_shut"
+        ]
+      }
+    }
+  },
+  "e4_garden_y3": {
+    "text": "The court is home and the emperor is an emperor, and everyone at Aquenna walks a little taller and talks a little more Latin. Berthild finds it hilarious.\n\n'He came back with a crown and an elephant,' she says. 'The crown he keeps in a box. The elephant he visits every morning.' She sits on her bench in the thin sun. 'Ludwin's list is longer this year. I have seen it. My name is on it twice.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ber_lover"
+          ]
+        },
+        "text": "You are her lover, and the whole court is home again. You have both learned which step creaks."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_ber"
+          ]
+        },
+        "text": "You are married to her, and nobody knows. She wears no ring. She has started to hum."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Keep her company, as you have all these years.",
+        "goto": "e4_exit",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Marry her, in secret, before the list is read.",
+        "goto": "sk_rite_wed",
+        "when": {
+          "all": [
+            "ber_lover"
+          ],
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "sp_ber": true
+          },
+          "vars": {
+            "sk_ret": {
+              "set": 14
+            }
+          }
+        }
+      },
+      {
+        "label": "Stay near her, and see to your own affairs.",
+        "goto": "e4_exit",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_exit",
+        "sk_rite_wed"
+      ],
+      "reads": {
+        "flags": [
+          "ber_lover",
+          "p_cleric",
+          "sp_ber",
+          "sp_des",
+          "sp_hrod",
+          "sp_imma"
+        ]
+      },
+      "row": "e4_garden_b0",
+      "assume": {
+        "all": [
+          "e4_ber_peaked"
+        ],
+        "none": [
+          "e4_ber_shut"
+        ]
+      }
+    }
+  },
+  "e4_garden_wed": {
+    "text": "In the morning she is up before you, cutting a sprig of the medlar for your cloak as if it were any morning, and there is no ring on either hand and no parchment anywhere, and no witness but a priest who has been paid to forget.\n\n'Now,' she says, 'we go back to being exactly what we were. That is the whole trick. My father must never know. Say it back to me.'",
+    "choices": [
+      {
+        "label": "Go back to court as if nothing happened.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go back to court as if nothing happened.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e4_garden_door": {
+    "text": "Her rooms are at the top of a stair that creaks on the fourth step and the ninth. She tells you which, and laughs at you for counting them under your breath.\n\nAt the door she stops, with her hand on the latch and the lamp in the other, and waits for you to choose. She has been choosing for other people all her life. She will not do it for you.",
+    "paragraphs": [
+      {
+        "if": {
+          "any": [
+            "sp_imma",
+            "sp_hrod",
+            "sp_des"
+          ]
+        },
+        "text": "You are married. She knows it; she has sat at table with {wife}. Before you can open your mouth she takes her hand off the latch, and chooses after all. 'No,' she says, very low. 'Not you. I will not be the thing you confess at Easter. Kiss my hand, and go down the stair, and come back tomorrow as my friend.'"
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "You are in holy orders, and she knows that too. 'The Church got to you first,' she says, and takes her hand off the latch. 'I have never shared anything with the Church, and I do not mean to begin with you. Kiss my hand, and mind the ninth step going down.'"
+      },
+      {
+        "if": {
+          "all": [
+            "ber_used"
+          ],
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des"
+          ]
+        },
+        "text": "You used her favor to rise, once, and she has not forgotten. The latch stays where it is."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Go in with her, and close the door.",
+        "goto": "e4_mf2",
+        "if": {
+          "none": [
+            "ber_used"
+          ]
+        },
+        "when": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des"
+          ],
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_lover": true,
+            "ber_east": false,
+            "e4_ber_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Go in with her -- but you used her favor to rise."
+      },
+      {
+        "label": "Go in with her, and close the door.",
+        "goto": "e4_mf3",
+        "if": {
+          "none": [
+            "ber_used"
+          ]
+        },
+        "when": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des"
+          ],
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_lover": true,
+            "ber_east": false,
+            "e4_ber_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Go in with her -- but you used her favor to rise."
+      },
+      {
+        "label": "Go in with her, and close the door.",
+        "goto": "e4_exit",
+        "if": {
+          "none": [
+            "ber_used"
+          ]
+        },
+        "when": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des"
+          ],
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_lover": true,
+            "ber_east": false,
+            "e4_ber_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Go in with her -- but you used her favor to rise."
+      },
+      {
+        "label": "Kiss her hand, and keep faith with her, and no more.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_ber_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Kiss her hand, and keep faith with her, and no more.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_ber_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Kiss her hand, and keep faith with her, and no more.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_ber_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  }
+}

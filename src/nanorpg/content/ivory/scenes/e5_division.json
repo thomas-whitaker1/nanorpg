@@ -1,0 +1,240 @@
+{
+  "e5_division": {
+    "text": "The Division was read out at Theodonvil in the spring; now, all winter, the council sits at Aquenna to make it work. Three kingdoms on one map: who keeps the treasure, who keeps the passes, which abbeys pay whom. Every afternoon in the great hall the arguments go on until the candles are lit, and every night the clerks write a new draft.\n\nOne name is in none of them. The emperor has four sons living, and the Division names three.",
+    "choices": [
+      {
+        "label": "Go to the council table.",
+        "goto": "e5_division_table"
+      },
+      {
+        "label": "Go first to the clerks' room, where the drafts hang.",
+        "goto": "e5_division_drafts"
+      },
+      {
+        "label": "Find Adalric in the gallery before the session.",
+        "goto": "e5_division_adalric"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2"
+      ],
+      "reads": {
+        "flags": [
+          "hun_spared",
+          "hun_used"
+        ],
+        "vars": [
+          "b_hun",
+          "b_lud"
+        ]
+      }
+    }
+  },
+  "e5_division_hope": {
+    "text": "It is a small thing. In the fourth draft, the clerks have written that if all three kings die without sons, the realm shall go 'to whichever son of ours the people choose'. Not 'to the sons named above'. Any son. A crooked monk at Prumia is a son.\n\nYou leave the clause as it is. You do not argue for it; arguing would get it struck. You let it pass under the emperor's seal with the rest, and in the spring you send a copy of it to Prumia, folded inside a book of psalms, with no letter. You know he will understand. At Easter a novice brings back the psalter, with one tafl piece -- the king -- tucked in at the psalm about the stone the builders refused.",
+    "choices": [
+      {
+        "label": "Put the king piece in your purse.",
+        "goto": "e5_mf2",
+        "effect": {
+          "flags": {
+            "hun_hope": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_division_open": {
+    "text": "You stand up. The clerks stop writing. 'There is a fourth son,' you say. 'He is at Prumia, and he is dying, and he is the eldest. If the Division is to be just, let it name him, even if it gives him nothing but his name.'\n\nThe silence goes on a long time. Then the emperor says, very quietly, 'My son. My eldest son,' and nothing else, and gets up and walks out of his own council on his stick. The clerks look at you as if you had set the hall on fire. By evening nobody will sit beside you at dinner.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "hun_spared"
+          ]
+        },
+        "text": "You pleaded for Hunald's life once before, in another hall. It cost you then too."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Sit down, and bear it.",
+        "goto": "e5_mf2",
+        "effect": {
+          "flags": {
+            "e5_cloud": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_division_votes": {
+    "text": "You say nothing at all for three days, and you count.\n\nWho sits near whom. Whose clerk carries whose letters. Which counts nod when Karlo's envoy speaks, and which look at their hands. By the third day you know to a man who will hold to the Division when the emperor is dead and who will not, and you write it down in a hand nobody else can read, and keep it in your boot. The emperor, at the end, looks down the table at you, the only man who has not spoken. He almost smiles.",
+    "choices": [
+      {
+        "label": "Ride home with your list.",
+        "goto": "e5_mf2",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_division_drafts": {
+    "text": "The clerks' room is off the hall, warm and smelling of ink and sealing wax, with the drafts of the Division hung on lines to dry like washing. There have been four. You read them in order.\n\nIn the first, in the margin, someone has written a name and struck it through three times: Hunald. In the second the margin is clean. The clause about what happens if all three kings die is in every draft, and every draft words it a little differently.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "hun_spared"
+          ]
+        },
+        "text": "You pleaded for Hunald's life. You know better than anyone in this palace what one clause can be worth to a man at Prumia."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Keep Hunald's hope of a crown alive.",
+        "goto": "e5_division_hope",
+        "if": {
+          "none": [
+            "hun_used"
+          ],
+          "vars": {
+            "b_hun": {
+              "gte": 3
+            }
+          }
+        },
+        "when": {
+          "all": [
+            "hun_spared"
+          ]
+        },
+        "locked": "Keep Hunald's hope alive -- but he no longer trusts you."
+      },
+      {
+        "label": "Go in to the council with what you have read.",
+        "goto": "e5_division_table"
+      }
+    ]
+  },
+  "e5_division_adalric": {
+    "text": "Adalric is in the gallery above the hall, white-haired, beautifully dressed, feeding a hawk on his glove with bits of something. He does not turn when you come up.\n\n'Ludwin wants a guardian,' he says. 'Ludwin wants a monk. I can be either.' He lets the hawk take the last scrap. 'I mean to speak for his share today, so that when he is emperor he remembers who did. You may speak too. He can only remember one of us.' He smiles. 'We are old, you and I. We have bitten each other for forty years. Shall we stop? No? Good.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ada_foe"
+          ]
+        },
+        "text": "You and Adalric are open enemies, and have been since you were young men. He says all this pleasantly, the way a man tests the edge of a knife on his thumb."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Go down to the council behind him.",
+        "goto": "e5_division_table"
+      }
+    ]
+  },
+  "e5_division_table": {
+    "text": "The emperor sits at the head of the long table with the map of the Division under his hands, and the envoys of his three sons down either side, each guarding his own country with his elbows. Karlo's man wants the treasure. Pepric's man wants the passes. Ludwin's man is a monk and wants nothing out loud.\n\n'Well?' the emperor says to the table. 'Somebody tell me it is just. I have been told it is wise. I would like, once, to be told it is just.'",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "lud_guardian"
+          ],
+          "vars": {
+            "rank": {
+              "gte": 3
+            },
+            "b_lud": {
+              "lt": 2
+            }
+          }
+        },
+        "text": "Ludwin's monk writes down who speaks and who does not. He has a list already. He finds your name on it without looking."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Speak for Hunald in the open.",
+        "goto": "e5_division_open"
+      },
+      {
+        "label": "Speak for Ludwin's share.",
+        "goto": "e5_division_ludwin",
+        "if": {
+          "vars": {
+            "b_lud": {
+              "gte": 2
+            }
+          }
+        },
+        "locked": "Speak for Ludwin -- but he would not thank you."
+      },
+      {
+        "label": "Say nothing, and count the votes.",
+        "goto": "e5_division_votes"
+      }
+    ]
+  },
+  "e5_division_ludwin": {
+    "text": "You speak for Aquilon: its long coast and its bad roads and its Eskari hills that will not be governed from a cloister, and the young king who has held it since he was three without once asking his father for anything. 'Give him the march as well,' you say, 'and he will hold it.'\n\nKarlo's envoy argues. Pepric's envoy argues. The emperor lets them argue, and then puts his big finger on the map and gives Ludwin the march. When the letter goes south it says who spoke for him. Ludwin writes back in his own hand.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "lud_tutor"
+          ]
+        },
+        "text": "'You taught me to ride,' the letter says, 'and now you have given me somewhere to ride to. Father Abbot says I must not be proud of it. I am a little.'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "Read Ludwin's letter twice, and keep it.",
+        "goto": "e5_mf2",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "b_lud": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  }
+}

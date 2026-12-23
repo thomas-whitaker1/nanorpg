@@ -1,0 +1,354 @@
+{
+  "e4_pontiff": {
+    "text": "The Pontiff goes home to the Old City on a white mule, with two hundred Westrian spears around him and a cloak pulled up over the scars. Adalric commands the escort. He has a new saddle with silver nails and a way of riding past the Pontiff's mule as if it were a cart.\n\nBehind them come archbishops, bishops, counts, and a wagon of the king's letters, which everyone on the road knows say nothing at all about whether the Pontiff is guilty.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e4_mf1_leo"
+          ]
+        },
+        "text": "You swore for him at Padrabrunn, before the whole Mayfield. Your men ride close around the mule, and they have sworn too."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride beside the Pontiff's mule.",
+        "goto": "e4_pontiff_mule"
+      },
+      {
+        "label": "Ride at the head of the column with Adalric.",
+        "goto": "e4_pontiff_ada"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_winter_y1",
+        "end_e4_steps"
+      ],
+      "reads": {
+        "flags": [
+          "e4_mf1_leo",
+          "e4_mf1_letters",
+          "e4_pontiff_men"
+        ],
+        "items": [
+          "saints bones"
+        ],
+        "vars": [
+          "arms"
+        ]
+      }
+    }
+  },
+  "e4_pontiff_mule": {
+    "text": "Leontius is a small man with a farmer's hands. The scars run from his eyebrows to his jaw, white and puckered, and he talks easily about them, the way soldiers do.\n\n'They held me down in the street by Saint Selvin's,' he says. 'They meant to take my eyes and my tongue, so I could neither read the charges nor answer them.' He looks at you with both eyes. 'Do you believe God gave them back to me? You may say no. The king has not said either.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e4_mf1_letters"
+          ]
+        },
+        "text": "You have read his accusers' letters: that he sold offices, that he swore false oaths. Some of it you believe. He seems to guess which parts."
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "He sees the cut of your gown and speaks to you as one cleric to another, which is to say, more carefully."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'I believe you can see, Holy Father. That will do.'",
+        "goto": "e4_pontiff_road"
+      },
+      {
+        "label": "'I believe the men who did it were bad at it.'",
+        "goto": "e4_pontiff_road"
+      }
+    ]
+  },
+  "e4_pontiff_ada": {
+    "text": "Adalric rides with his hawk on his fist and a map of the Old City in his head, every church and every family and which of them hate which. He is good at this. He knows it.\n\n'The nephews of the old Pontiff want this one dead,' he says. 'The primicerius and the treasurer. They are not wrong about him, you understand. They are only out of their depth. A man should never try to put out another man's eyes unless he is sure of finishing.' He feeds the hawk a scrap. 'Remember that, Hollin. It is free.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ada_foe"
+          ]
+        },
+        "text": "You and Adalric are open enemies. He gives you the advice anyway, the way a man throws a bone to a dog he means to kick later."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'And you, cousin? Are you sure of finishing?'",
+        "goto": "e4_pontiff_road"
+      },
+      {
+        "label": "Laugh, and let him think you are on his side.",
+        "goto": "e4_pontiff_road"
+      }
+    ]
+  },
+  "e4_pontiff_road": {
+    "text": "The Old City comes out to meet its Pontiff at the bridge over the Albula with banners, crosses, and every school of foreigners in the city singing in its own tongue: Fris, Sahren, Longbeard, Golden. Leontius weeps, and blesses them, and does not look at the houses along the way, where the shutters stay closed.\n\nThere will be a mass of thanksgiving on the steps of the Basilica of the Fisherman. Everyone will be there. Adalric has doubled the guard and says it is not enough.",
+    "art": "pl_basilica",
+    "choices": [
+      {
+        "label": "Look to your own men for the morning.",
+        "goto": "e4_pontiff_night",
+        "effect": {
+          "flags": {
+            "e4_pontiff_men": true
+          }
+        }
+      },
+      {
+        "label": "Go up and walk the steps of the Basilica tonight.",
+        "goto": "e4_pontiff_night"
+      }
+    ]
+  },
+  "e4_pontiff_night": {
+    "text": "The steps are wide and white in the moonlight, worn into dishes by eight hundred years of pilgrims' feet. Below them the square, the fountain, the alleys going off into the dark like spokes.\n\nA boy in a priest's cast-off cloak watches you from the fountain, then runs. In the morning there will be ten thousand people here, and some of them will have stones in their sleeves. You know it the way you know rain is coming.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e4_mf1_leo"
+          ]
+        },
+        "text": "Your men sleep in their mail on the steps. They swore at Padrabrunn when you did, and they mean it."
+      },
+      {
+        "if": {
+          "all": [
+            "e4_pontiff_men"
+          ],
+          "none": [
+            "e4_mf1_leo"
+          ]
+        },
+        "text": "You spent the evening on your own men: where each of them stands in the morning, and who comes up the steps behind you if anyone runs at the Pontiff. They have it by heart now, and are asleep on the stone with their spears beside them."
+      },
+      {
+        "if": {
+          "items": [
+            "saints bones"
+          ]
+        },
+        "text": "In your baggage, wrapped in wool, are the martyr bones you have carried for twenty years. The Pontiff's chapel is close enough to see."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Wait for the morning.",
+        "goto": "e4_pontiff_steps"
+      }
+    ]
+  },
+  "e4_pontiff_steps": {
+    "text": "The mass is half sung when the first stone comes. Then a shout, a surge, a man in a butcher's apron going up the steps with a knife held low against his leg.\n\nThe Pontiff sees him. Everyone sees him. The guards are at the bottom of the steps, facing the wrong way, and the little man in white with the scarred face stands quite still at the top, holding the chalice, as if he has decided not to run twice.",
+    "art": "ev_steps",
+    "choices": [
+      {
+        "label": "Shield him in the riot with your own body.",
+        "goto": "e4_pontiff_saved",
+        "when": {
+          "vars": {
+            "arms": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "leo_shield": true
+          },
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Shield him in the riot with your own body.",
+        "goto": "e4_pontiff_saved",
+        "when": {
+          "any": [
+            "e4_mf1_leo",
+            "e4_pontiff_men"
+          ],
+          "vars": {
+            "arms": {
+              "lt": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "leo_shield": true
+          },
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Throw yourself over him, with no one at your back.",
+        "goto": "end_e4_steps",
+        "when": {
+          "none": [
+            "e4_mf1_leo",
+            "e4_pontiff_men"
+          ],
+          "vars": {
+            "arms": {
+              "lt": 4
+            }
+          }
+        }
+      },
+      {
+        "label": "Fall back to the colonnade, and watch who runs.",
+        "goto": "e4_pontiff_hearing"
+      },
+      {
+        "label": "Carry the wounded off the steps.",
+        "goto": "e4_pontiff_wounded",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e4_pontiff_saved": {
+    "text": "You reach him first. The knife goes into your shoulder instead of his throat. Only then do your men come up the steps behind you, and the butcher goes down under three of them, and the crowd is running the other way.\n\nThe Pontiff is kneeling beside you with his hands on the wound, praying in a voice that does not shake at all. 'You did not ask whether I deserved it,' he says. 'I will remember that longer than you will.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "arms": {
+              "gte": 4
+            }
+          }
+        },
+        "text": "You did not need your men. You have done this before, in worse places, and your body knew what to do before you did."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride north when the shoulder can bear the reins.",
+        "goto": "e4_winter_y1"
+      }
+    ]
+  },
+  "e4_pontiff_hearing": {
+    "text": "The riot is over by noon. The butcher is dead and nobody admits sending him. Three days later, in the old Corvine hall, the king's archbishops sit in judgment, and the primicerius and the treasurer stand up and read their charges aloud in good Latin.\n\nNobody wants to be the first Westrian to speak. Leontius sits in his chair with his hands folded and his scars toward the window, waiting to see who will.",
+    "choices": [
+      {
+        "label": "Hold what the letters told you over him, privately.",
+        "goto": "e4_pontiff_secret",
+        "when": {
+          "all": [
+            "e4_mf1_letters"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "leo_secret": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Offer your martyr bones for his chapel.",
+        "goto": "e4_pontiff_relics",
+        "when": {
+          "items": [
+            "saints bones"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stand up with the accusers, in front of everyone.",
+        "goto": "e4_pontiff_cloud",
+        "effect": {
+          "flags": {
+            "e4_cloud": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e4_pontiff_secret": {
+    "text": "You find him that evening in his chapel, alone, and tell him what was in the letters you read at Padrabrunn: which charges you believe, and why, and that you have said nothing to anyone.\n\nHe listens without interrupting. 'Partly true,' he says at last. 'You are the first man who has said it to my face. Everyone else says all, or nothing.' He blesses you, very precisely. 'Keep it, then. A Pontiff needs at least one man who knows what he is.'",
+    "choices": [
+      {
+        "label": "Ride north with what you know.",
+        "goto": "e4_winter_y1"
+      }
+    ]
+  },
+  "e4_pontiff_relics": {
+    "text": "The Pontiff's own sacristan unwraps the bones on a cloth in the chapel and goes over them with a lamp and a lens of polished crystal, like a moneychanger looking for clipping. You have never been sure of them yourself.\n\nHe is. 'Old,' he says. 'Old-empire. Holy enough.' Leontius has them put under the altar of his chapel that same week, with your name on the seal, and has a mass said for you in the Fisherman's own church.",
+    "choices": [
+      {
+        "label": "Ride north lighter by a box of bones.",
+        "goto": "e4_winter_y1"
+      }
+    ]
+  },
+  "e4_pontiff_cloud": {
+    "text": "You stand up. You say, in front of the archbishops and the Pontiff and Adalric, that the charges deserve an answer and not a mass of thanksgiving.\n\nNobody argues. That is the worst of it. The archbishops write it down, and in the end they decline to judge a Pontiff at all, and the accusers go home to wait for the king. So do you. On the road north, men you have known for twenty years find reasons to ride at the other end of the column.",
+    "choices": [
+      {
+        "label": "Ride north, under a cloud.",
+        "goto": "e4_winter_y1"
+      }
+    ]
+  },
+  "e4_pontiff_wounded": {
+    "text": "You see Adalric's men close around the little man in white, and you turn your back on him. He has two hundred spears. The steps are full of people who have nobody: an old woman with her scalp opened by a stone, a boy under the feet of the crowd, the deacon who held the censer and is now holding his own arm.\n\nYou carry them down one at a time to the fountain, where the water is cold, and by noon your tunic is stiff with other people's blood. Nobody thanks you. At dusk a nun from the school of the Golden brings you bread, and says a prayer over your hands in a language you do not know.",
+    "choices": [
+      {
+        "label": "Ride north with the column.",
+        "goto": "e4_winter_y1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "e1_chapel": {
+    "text": "In winter the Octagon is the coldest room in Aquenna and the only quiet one. The night offices are sung by a dozen clerks in their cloaks, with their breath going up into the dark of the dome, and after compline nobody stays but the sacristan and whoever cannot sleep.\n\nArchchaplain Hildeward keeps the keys. He watches who stays.",
+    "art": "pl_octagon",
+    "choices": [
+      {
+        "label": "Stay after compline, and keep the night vigils.",
+        "goto": "e1_chapel_vigil"
+      },
+      {
+        "label": "Ask Hildeward for the key to his library.",
+        "goto": "e1_chapel_library"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_mf2",
+        "sk_rite_orders"
+      ],
+      "reads": {
+        "flags": [
+          "p_cleric",
+          "sp_ber",
+          "sp_des",
+          "sp_hrod",
+          "sp_imma"
+        ],
+        "vars": [
+          "faith"
+        ]
+      }
+    }
+  },
+  "e1_chapel_vows": {
+    "text": "The morning after, you stand in the atrium of the Octagon with the stole across your shoulder and the snow coming down, and the court goes past you to mass as if nothing had happened. A few men nod. One crosses himself.\n\nHildeward comes out and stands beside you. 'Now you choose what kind,' he says. 'There are deacons who serve in the world, at court, with their hands full of other men's business. And there are those who go to Saint Mardo's at Turonne and are never heard of again, by choice. Both are honest. Only one is easy.'",
+    "choices": [
+      {
+        "label": "Go back into the world, a deacon.",
+        "goto": "e1_mf2",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave the world, and go to Saint Mardo's for good.",
+        "goto": "end_e1_cloister"
+      }
+    ]
+  },
+  "e1_chapel_vigil": {
+    "text": "You keep the vigils through Advent, on the cold floor where you knelt before the oath. Some nights you pray. Most nights you only kneel, and the candles burn down, and the dome fills with a dark that seems to have its own weather.\n\nOn the feast of Saint Corvin Hildeward unlocks the gilded chest under the altar and lifts the lid for the clerks to see: a length of coarse brown wool, cut clean across, the half the saint kept after he gave the other half to a beggar in the snow.\n\n'He did not keep it to be holy,' Hildeward says. 'He kept it because it was cold.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_paused"
+          ]
+        },
+        "text": "You think of the morning you swore here, and the breath you took before the end. The floor remembers it, you would swear."
+      },
+      {
+        "if": {
+          "all": [
+            "bg_cloister"
+          ]
+        },
+        "text": "At Stavel the night offices were longer and the floor was colder. You find you have missed both."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Keep the vigils to the end of winter.",
+        "goto": "e1_mf2",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask Hildeward for a thread of the Cloak.",
+        "goto": "e1_chapel_thread",
+        "if": {
+          "vars": {
+            "faith": {
+              "gte": 1
+            }
+          }
+        },
+        "locked": "Ask for a thread of the Cloak -- but you are not known here."
+      },
+      {
+        "label": "Ask him, afterward, how a man knows he is called.",
+        "goto": "e1_chapel_call"
+      }
+    ]
+  },
+  "e1_chapel_thread": {
+    "text": "Hildeward looks at you a long time. Then he takes a small pair of shears from his sleeve, lifts the hem of the Cloak where it has frayed, and cuts one loose thread, no longer than your finger.\n\nHe lays it in a lead case the size of a thumb and closes the lid. 'Pilgrims have walked from Gundaria for less,' he says. 'Some men carry these to make other men kneel. Do not be one of them.'\n\nThe case is warm from his hand. You hang it round your neck on a cord, and it lies against your breastbone all winter like a second heartbeat.",
+    "choices": [
+      {
+        "label": "Thank him, and keep the vigils till spring.",
+        "goto": "e1_mf2",
+        "effect": {
+          "items": {
+            "add": [
+              "cloak thread"
+            ]
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_chapel_library": {
+    "text": "Hildeward's library is a cupboard in the sacristy with sixty books in it, which is more books than you have ever seen in one place. Gregory on the duties of pastors. Augustine on the city of God. A copy of Bede, from Aelfwin's own country, with Aelfwin's corrections in the margin in a small, furious hand.\n\nHildeward gives you a candle and a stool and the warning that a man who drips wax on a page will be excommunicated, possibly in jest.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_cloister"
+          ]
+        },
+        "text": "The monks of Stavel had eleven books and loved each one like a child. You stand in front of sixty and feel greedy."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Read through the winter, by the sacristy candle.",
+        "goto": "e1_mf2",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave the books. Keep the vigils in the dome instead.",
+        "goto": "e1_chapel_vigil"
+      }
+    ]
+  },
+  "e1_chapel_call": {
+    "text": "Hildeward does not answer at once. He trims a candle, and then another.\n\n'You do not know,' he says at last. 'You kneel, and you find you have not got up. That is all a call is.' He looks at you sideways. 'The Church asks less of a deacon than of a count, and gets more. You would read the gospel, and hold the chalice, and go where a bishop sent you. You would not marry. You would not fight.'\n\nAbove you the gold on the dome catches the last candle and holds it.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "b_alf": {
+              "gte": 1
+            }
+          }
+        },
+        "text": "Across the courtyard a candle is burning in the school window. Master Aelfwin will have opinions about this. He has opinions about everything you do, which is how you know he is fond of you."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Kneel, and ask him to make you a deacon.",
+        "goto": "sk_rite_orders",
+        "when": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "sk_ret": {
+              "set": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Not yet.' Go back to the vigils.",
+        "goto": "e1_chapel_vigil"
+      }
+    ]
+  }
+}

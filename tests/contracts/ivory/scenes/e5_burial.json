@@ -1,0 +1,65 @@
+{
+  "e5_burial": {
+    "text": "[STUB] e5_burial: Bahlul died on the Fris march; burying an elephant.",
+    "art": "ob_elephant",
+    "choices": [
+      {
+        "label": "Write down where he came from.",
+        "goto": "e5_mf3",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Have the priests bless the grave.",
+        "goto": "e5_mf3",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bury him with Ezra, who walked him home.",
+        "goto": "e5_mf3",
+        "when": {
+          "all": [
+            "ezr_east"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf3"
+      ],
+      "reads": {
+        "flags": [
+          "ezr_east"
+        ]
+      }
+    }
+  }
+}

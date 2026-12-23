@@ -1,0 +1,445 @@
+{
+  "e3_plot": {
+    "text": "Hunald's rooms are the warmest in the palace at Reginsburg, because he has taken the bishop's brazier and the bishop has not dared to ask for it back. The tafl board is set up by the fire, the white king alone in the center, the dark pieces drawn tight around him.\n\n'Sit, Hollin,' he says. He is thirty-two, and his back is worse in the cold; he does not get up. 'You look like a man who has been warned about me. Sit anyway. I sent for you because nobody here watches you, and I need a man nobody watches.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "hun_used"
+          ]
+        },
+        "text": "You have used Hunald's friendship to advance yourself. He says nothing about it. He moves a piece instead, which is how he says things."
+      },
+      {
+        "if": {
+          "none": [
+            "hun_used"
+          ],
+          "vars": {
+            "b_hun": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "He pours you wine from his own jug without asking. He does not do that for anyone."
+      },
+      {
+        "if": {
+          "all": [
+            "e3_mf4_ring"
+          ]
+        },
+        "text": "You came up the river with the Ring's gold a month ago. He looks at you as if you had been away much longer."
+      }
+    ],
+    "art": "ob_tafl",
+    "choices": [
+      {
+        "label": "Sit down at the board, and take the dark pieces.",
+        "goto": "e3_plot_board"
+      },
+      {
+        "label": "Stay standing: 'Who were the men on your stair?'",
+        "goto": "e3_plot_stand"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_exit",
+        "end_e3_tonsure",
+        "end_e3_axe"
+      ],
+      "reads": {
+        "flags": [
+          "e3_mf4_court",
+          "e3_mf4_ring",
+          "hun_used"
+        ],
+        "vars": [
+          "b_car",
+          "b_hun",
+          "guile"
+        ]
+      }
+    }
+  },
+  "e3_plot_board": {
+    "text": "Sit or stand, he plays: fast and mocking, as he always has, giving up pieces you would have kept. Halfway through he stops with a dark piece in his fingers.\n\n'There are men at Reginsburg who think I should have a kingdom,' he says. 'Counts from the east march. A Thoring with a grudge. Two bishops, though they do not know yet that they are in it.' He sets the piece down beside the white king. 'I find I agree with them.'",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "hun_told",
+            "e3_hun_peaked"
+          ]
+        },
+        "text": "'I am not in the succession, Hollin. I have read it twice. My father has three sons, and I am not one of them. And the queen smiles at me. That is how I know she knows.'"
+      },
+      {
+        "if": {
+          "all": [
+            "hun_told"
+          ]
+        },
+        "text": "Hunald told you he is not in the succession, on the bath steps, when he was a boy. He does not tell you again. 'Nothing has changed since the baths,' he says, 'except that I have stopped waiting for it to. The queen smiles at me now. That is how I know she knows.'"
+      },
+      {
+        "if": {
+          "all": [
+            "e3_hun_peaked"
+          ],
+          "none": [
+            "hun_told"
+          ]
+        },
+        "text": "He said it aloud to you once, over this board: he is not in the succession. He does not say it again. 'You know what I am not,' he says. 'Now you know what I mean to be. The queen smiles at me, these days. That is how I know she knows.'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "Hear him out.",
+        "goto": "e3_plot_ask",
+        "when": {
+          "none": [
+            "e3_mf4_ring"
+          ]
+        }
+      },
+      {
+        "label": "Hear him out.",
+        "goto": "e3_plot_late",
+        "when": {
+          "all": [
+            "e3_mf4_ring"
+          ]
+        }
+      }
+    ]
+  },
+  "e3_plot_ask": {
+    "text": "He tells you the whole of it, low and quick, the way he plays. At Easter, when the king goes down to the church without his guard, the counts will take him, and Hunald's crowned brothers with him. The king will be shown to the people and sent to a monastery to pray, and the Westrians will have a king who can read, crooked or not.\n\n'Are you with me?' He holds up a hand before you can speak. 'Do not answer. I can see it in your hands.' Then he waits for you to answer anyway.",
+    "choices": [
+      {
+        "label": "Swear yourself to his plot, on your life.",
+        "goto": "e3_plot_oath"
+      },
+      {
+        "label": "'Put the piece down, Hunald. Listen to me.'",
+        "goto": "e3_plot_talk",
+        "if": {
+          "none": [
+            "hun_used"
+          ],
+          "vars": {
+            "b_hun": {
+              "gte": 2
+            }
+          }
+        },
+        "locked": "Talk him down -- but he would not listen to you now."
+      },
+      {
+        "label": "Say nothing. Leave him at his board.",
+        "goto": "e3_plot_night"
+      }
+    ]
+  },
+  "e3_plot_late": {
+    "text": "But it is already made. While you were on the Plain with Heric, the counts came and went from these rooms, and swore, and the day is set: Easter, when the king goes down to the church without his guard. Hunald tells you all of it as if he were telling you the moves of a game already won.\n\n'I did not ask you,' he says. 'You were with the host, counting the khagan's cups. I could not wait.' He looks at the board, not at you. 'Now you know. That is worse for you than an invitation. I am sorry for it.'",
+    "choices": [
+      {
+        "label": "'Put the piece down, Hunald. Listen to me.'",
+        "goto": "e3_plot_talk",
+        "if": {
+          "none": [
+            "hun_used"
+          ],
+          "vars": {
+            "b_hun": {
+              "gte": 2
+            }
+          }
+        },
+        "locked": "Talk him down -- but he would not listen to you now."
+      },
+      {
+        "label": "Leave him at his board, and go out into the cold.",
+        "goto": "e3_plot_night"
+      }
+    ]
+  },
+  "e3_plot_night": {
+    "text": "The palace corridors are freezing and full of listening. You stand at the head of the stair a long time. Below, in the hall, the king's guard is dicing by the fire; above, a light still burns in the queen's warm room, where it always burns.\n\nThere is a way to end this before Easter, and it runs through the king's door. There is another way, which is to bar your own door and know nothing, and let whoever talks first be the one who talks.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e3_mf4_court"
+          ]
+        },
+        "text": "You have wintered with the court since the Mayfield, and you have seen it all: the faces on the stair, the letters that go out by night, the Thoring's servant at the bishop's kitchen door. You do not need proof. You have it."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_fas": {
+              "gte": 1
+            }
+          }
+        },
+        "text": "The queen's door opens a crack as you pass, and closes again. You have served her before. She is waiting to see whether you will serve her now."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Go down to the king's door tonight.",
+        "goto": "e3_plot_inform",
+        "if": {
+          "vars": {
+            "guile": {
+              "gte": 3
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "e3_mf4_court"
+          ]
+        },
+        "locked": "Go to the king -- but you have no proof he would believe."
+      },
+      {
+        "label": "Go down to the king's door tonight.",
+        "goto": "e3_plot_inform",
+        "when": {
+          "all": [
+            "e3_mf4_court"
+          ]
+        }
+      },
+      {
+        "label": "Climb to the queen's warm room instead.",
+        "goto": "e3_plot_queen"
+      },
+      {
+        "label": "Go to your own room, and bar the door.",
+        "goto": "e3_plot_dawn"
+      }
+    ]
+  },
+  "e3_plot_queen": {
+    "text": "Fastrine is awake, as she always is, wrapped in fur beside the brazier with the covered cup at her elbow. She is twenty-nine and looks older this winter. She coughs into a cloth and folds it away before you can see it.\n\n'Hunald plays tafl with you,' she says. 'You need not tell me what he says over the board. I could tell you.' She does not ask you to inform. She asks you nothing. She only wants you to understand that she has known for a month and let it ripen, and that when it falls, it will fall on whoever is standing under it.",
+    "choices": [
+      {
+        "label": "Go down from her room to the king's door.",
+        "goto": "e3_plot_inform",
+        "if": {
+          "vars": {
+            "guile": {
+              "gte": 3
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "e3_mf4_court"
+          ]
+        },
+        "locked": "Go to the king -- but you have no proof he would believe."
+      },
+      {
+        "label": "Go down from her room to the king's door.",
+        "goto": "e3_plot_inform",
+        "when": {
+          "all": [
+            "e3_mf4_court"
+          ]
+        }
+      },
+      {
+        "label": "Bow to her, and go and bar your own door.",
+        "goto": "e3_plot_dawn"
+      }
+    ]
+  },
+  "e3_plot_inform": {
+    "text": "The guard at the king's door knows your face and lets you in. Carlomar is not asleep. He is sitting on the edge of the bed in his shirt, by one candle, as if he had been waiting for someone and had not known who.\n\nYou tell him: the names, the day, the church. He listens without moving, the way he listened in the tent at Lippespring, and when you have finished he is quiet so long that the candle gutters.\n\n'My son,' he says at last. 'My eldest son.' That is all he says about Hunald, that night or ever. Then he calls the guard and gives his orders in the voice he uses for horses.",
+    "choices": [
+      {
+        "label": "Kneel, and let the guard take you out.",
+        "goto": "e3_plot_dawn",
+        "effect": {
+          "flags": {
+            "hun_informed": true,
+            "hun_spared": false,
+            "o_ear": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_plot_oath": {
+    "text": "Two nights later you go with Hunald through the snow to the church of Saint Emmerad after Compline, and in the crypt, by one candle, you swear on the saint's bones with nine other men: counts of the east march, the Thoring, a young priest who shakes. Hunald swears last and longest.\n\nComing up the crypt stair you count the faces again, and one is missing. Fardo the Longbeard, the chapel clerk who was at every meeting, has gone home early. Nobody else seems to notice. You notice. Whoever talks first, you think, will be the one who lives.",
+    "choices": [
+      {
+        "label": "Go to the king tonight, before Fardo can.",
+        "goto": "e3_plot_double",
+        "if": {
+          "vars": {
+            "guile": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Play both sides -- but you would be caught."
+      },
+      {
+        "label": "Hold to your oath, though it may cost your head.",
+        "goto": "end_e3_tonsure",
+        "when": {
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_plot": true
+          }
+        }
+      },
+      {
+        "label": "Hold to your oath, though it may cost your head.",
+        "goto": "end_e3_axe",
+        "when": {
+          "vars": {
+            "b_car": {
+              "lt": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_plot": true
+          }
+        }
+      }
+    ]
+  },
+  "e3_plot_double": {
+    "text": "You go to the king's door that same night with the snow of Saint Emmerad still on your boots. You give him every name, your own among them, and tell him you swore only to learn the rest. Whether he believes that last part you cannot tell. He looks at you the way he looks at a horse that has thrown a better rider.\n\nFardo arrives an hour later with the same names. The king has him wait in the corridor.\n\nAt dawn they take Hunald at his board. He looks past the guards to where you are standing, and he knows. He moves one piece, very deliberately, before he goes with them.",
+    "choices": [
+      {
+        "label": "Stand there, and let him look at you.",
+        "goto": "e3_plot_dawn",
+        "effect": {
+          "flags": {
+            "hun_plot": true,
+            "hun_informed": true,
+            "hun_spared": false,
+            "o_ear": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_plot_talk": {
+    "text": "'You came to talk me down,' he says. 'Talk, then. I like your voice.'\n\nSo you talk -- not of loyalty, which would make him laugh, but of the board. That the counts want a king they can move, and a crooked one moves easiest. That his father has never forgiven a man who struck at him from inside the house. That there are longer games. He listens with his chin on his fist. Near midnight he sweeps the pieces off the board with the side of his hand, not angrily, and sits looking at the empty squares.\n\n'Then I am nothing,' he says. 'Well. I was nothing before. It is a known position.'",
+    "choices": [
+      {
+        "label": "Stay with him until he sleeps.",
+        "goto": "e3_plot_plead"
+      }
+    ]
+  },
+  "e3_plot_plead": {
+    "text": "It does not save him. Fardo the Longbeard goes to the king before dawn with the names, and they take Hunald at his empty board.\n\nIn the morning you kneel before the king and the whole court and ask for his son's life. Hunald was talked out of it, you say; whatever he meant to do, he was not going to do it. Carlomar hears you with his jaw set like a fist.\n\n'My son,' he says. 'My eldest son.' Then: 'He will live. Shorn, at Prumia. Get up.'",
+    "art": "em_car",
+    "choices": [
+      {
+        "label": "Get up, and thank him for his son.",
+        "goto": "e3_plot_dawn",
+        "effect": {
+          "flags": {
+            "hun_spared": true,
+            "hun_informed": false
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_plot_dawn": {
+    "text": "Easter comes to Reginsburg in sleet, and there is no rising. The counts of the east march are taken in their beds; the Thoring is caught on the river road; a young priest of the plot, who shook all through his arrest, is sent home to his mother. On the Saturday before the feast, in the palace chapel, Prince Hunald kneels and the barber cuts his hair in the crown, and for once nobody looks at the crook in his back, because everybody is looking at his face.\n\nThey send him to Prumia, to the abbey in the hills whose bells you heard on the road to your oath.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "hun_informed"
+          ],
+          "none": [
+            "hun_plot"
+          ]
+        },
+        "text": "Fardo the Longbeard finds you in the cloister afterward. 'I informed,' he says. 'So did you. Shall we pretend we did not, together?' The king has given him the abbey of Saint Dunis. He has given you something stranger: from now on you carry tales to the king in private, and the court knows it."
+      },
+      {
+        "if": {
+          "all": [
+            "hun_plot",
+            "hun_informed"
+          ]
+        },
+        "text": "Hunald does not look at you in the chapel. Only Fardo the Longbeard does, who informed an hour after you and got the abbey of Saint Dunis for it. 'You swore, and then you informed,' he says, almost admiring. 'I only informed. Which of us will sleep?' From now on you carry tales to the king in private. Hunald knows it, and so does the court."
+      },
+      {
+        "if": {
+          "all": [
+            "hun_spared"
+          ]
+        },
+        "text": "Hunald looks at you once, as the barber steps back. Later a lay brother brings you a tafl piece, a dark one, wrapped in a rag, with no message. The court remembers that you pleaded for his life. So does the king; he has not yet decided what he thinks of it."
+      },
+      {
+        "if": {
+          "none": [
+            "hun_informed",
+            "hun_spared",
+            "hun_plot"
+          ]
+        },
+        "text": "You barred your door and heard it all through the wall, the way a house hears a death in the next room. Fardo the Longbeard informed, and got the abbey of Saint Dunis for it. Nobody got anything from you, and nobody asks you anything. That, too, is a kind of answer."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride out of Reginsburg with the court.",
+        "goto": "e3_exit"
+      }
+    ]
+  },
+  "e3_plot_stand": {
+    "text": "Hunald looks up at you from the board and does not ask you to sit again.\n\n'Odgar,' he says. 'A count of the east march, who has a wife at Prumia and would like to be a widower. And the one in the green cloak is Gundold, who calls himself the Thoring's cousin and drinks like it. You have sharp eyes, Hollin, for a man who was not meant to be on my stair either.' He nods at the board. 'Stand, then, if you like. I can play both colors. I have had the practice.'",
+    "choices": [
+      {
+        "label": "Stand at his shoulder, and watch the game.",
+        "goto": "e3_plot_board"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1918 @@
+{
+  "e3_counting_mend": {
+    "text": "Yosef opens the door this time, taller, and looks at you as if you were a mistake in his Greek. Ezra is at the table behind him, measuring a road on a map with a pair of dividers.\n\n'{Lord},' he says, in the street voice, though you are in his house. 'You kept me at arm's length. It is a common distance. The toll-reeve at Arlesse keeps it, and the bishop of Lugdunum, and half the counts of Westria.' He walks the dividers another day's ride across the map. 'I had hoped you were not common. Tell me if I was wrong.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "text": "Snow lies on the street of the dyers. Ezra's house has a blue door and more books than the palace school, which Aelfwin knows and resents."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "He is back from the south with news: a new emir at Qordessa, a bridge down on the Rhodanus, and a toll-reeve at Arlesse who disliked his face replaced by one who dislikes it more."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "text": "His petition for a charter has been in the palace three years now, passed from hand to hand like a hot loaf that nobody will eat and nobody will put down."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "text": "At Reginsburg he lodges over his agent's warehouse on the river, with the barges knocking below. He came up the Danuvius himself, he says, to see whether it really runs east. It does."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'You were not wrong. I was. Show me the map.'",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ezr_cool": false,
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'You were not wrong. I was. Show me the map.'",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ezr_cool": false,
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'You were not wrong. I was. Show me the map.'",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ezr_cool": false,
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up, and ask for his credit again.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_used": true,
+            "e3_ezr_cool": false,
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "wealth": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up, and ask for his credit again.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_used": true,
+            "e3_ezr_cool": false,
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "wealth": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up, and ask for his credit again.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_used": true,
+            "e3_ezr_cool": false,
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave by the blue door, and do not come back.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ezr_shut": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave by the blue door, and do not come back.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ezr_shut": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave by the blue door, and do not come back.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ezr_shut": true,
+            "ezr_met": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf3",
+        "e3_mf4",
+        "e3_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "row": "e3_counting_b0",
+      "assume": {
+        "all": [
+          "e3_ezr_cool"
+        ],
+        "none": [
+          "e3_ezr_shut"
+        ]
+      }
+    }
+  },
+  "e3_counting_b0": {
+    "text": "Ezra's counting-house is mostly maps. They are pinned to the walls and weighted on the table with inkpots and a brass astrolabe. In a corner his son Yosef is copying Greek.\n\n'{Lord},' Ezra says, rising, in the street voice. He has ink on his cuffs and more gray in his beard than you remember. 'You find me drawing the world again. Ptolemy has it wrong and I have it less wrong. Yosef will read Greek if it kills Aelfwin.' He clears a stool. 'Sit. You have come about something, or you have come for no reason. I like both.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "text": "Snow lies on the street of the dyers. Ezra's house has a blue door and more books than the palace school, which Aelfwin knows and resents."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "He is back from the south with news: a new emir at Qordessa, a bridge down on the Rhodanus, and a toll-reeve at Arlesse who disliked his face replaced by one who dislikes it more."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "text": "His petition for a charter has been in the palace three years now, passed from hand to hand like a hot loaf that nobody will eat and nobody will put down."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "text": "At Reginsburg he lodges over his agent's warehouse on the river, with the barges knocking below. He came up the Danuvius himself, he says, to see whether it really runs east. It does."
+      },
+      {
+        "if": {
+          "all": [
+            "ezr_partner"
+          ]
+        },
+        "text": "You have money in his ventures, and he keeps your share in the ledger in a hand smaller than anyone's. He shows you the page without being asked, as he always does."
+      },
+      {
+        "if": {
+          "all": [
+            "ezr_used"
+          ]
+        },
+        "text": "You have used Ezra's friendship to advance yourself. He is courteous about it. He was always courteous; it is the hardest thing about him."
+      },
+      {
+        "if": {
+          "all": [
+            "bg_market"
+          ]
+        },
+        "text": "At Daventer they taught you to weigh coin. Ezra weighs roads, and languages, and men, and his scales are better."
+      }
+    ],
+    "art": "pl_counting",
+    "choices": [
+      {
+        "label": "Sit with him over the maps, and listen.",
+        "goto": "e3_counting_maps",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit with him over the maps, and listen.",
+        "goto": "e3_counting_maps",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit with him over the maps, and listen.",
+        "goto": "e3_counting_maps",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit with him over the maps, and listen.",
+        "goto": "e3_counting_maps",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Carry his petition to court, and let it be known.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_used": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "wealth": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Carry his petition to court, and let it be known.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_used": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "wealth": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Carry his petition to court, and let it be known.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_used": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "wealth": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Carry his petition to court, and let it be known.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_used": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Thank him, and take your business elsewhere.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ezr_cool": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Thank him, and take your business elsewhere.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ezr_cool": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Thank him, and take your business elsewhere.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ezr_cool": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Thank him, and take your business elsewhere.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ezr_cool": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf2",
+        "e3_mf3",
+        "e3_mf4",
+        "e3_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e3_ezr_cool",
+          "e3_ezr_shut"
+        ],
+        "vars": {
+          "b_ezr": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e3_counting_b1": {
+    "text": "It is Friday, near dusk. In the back of the house the lamps are being lit, and the whole place goes quiet and pleased with itself. Ezra says you may stay if you do not talk business, and then talks about the charter.\n\n'A charter,' he says. 'Words on a skin. The right of the Jews of Arlesse to travel the king's roads, to keep our own Sabbath, to be judged by our own law among ourselves, and not to be robbed by every toll-reeve who does not like a face. My people have lived and died on fewer words.' He smiles. 'In my house you are my friend. In the street, {lord}. It is safer for both of us.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "text": "Snow lies on the street of the dyers. Ezra's house has a blue door and more books than the palace school, which Aelfwin knows and resents."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "He is back from the south with news: a new emir at Qordessa, a bridge down on the Rhodanus, and a toll-reeve at Arlesse who disliked his face replaced by one who dislikes it more."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "text": "His petition for a charter has been in the palace three years now, passed from hand to hand like a hot loaf that nobody will eat and nobody will put down."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "text": "At Reginsburg he lodges over his agent's warehouse on the river, with the barges knocking below. He came up the Danuvius himself, he says, to see whether it really runs east. It does."
+      },
+      {
+        "if": {
+          "all": [
+            "ada_foe"
+          ]
+        },
+        "text": "Adalric has said in the hall that a charter for the Jews of Arlesse would be 'very modern'. Everyone knows you and Adalric are open enemies. Ezra knows it too, and wonders aloud whether that helps him or ruins him."
+      },
+      {
+        "if": {
+          "items": [
+            "letter of credit"
+          ]
+        },
+        "text": "He notices the letter of credit folded in your purse, worn soft at the creases, and looks pleased, and says nothing about it."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "lte": 3
+            }
+          }
+        },
+        "text": "At the end of the table Ezra's son Yosef wipes his pen and puts his Greek away before the light goes."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Stay for the lamps, and talk of anything but business.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stay for the lamps, and talk of anything but business.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stay for the lamps, and talk of anything but business.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stay for the lamps, and talk of anything but business.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Come back on Sunday for letters of credit, and use them.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_used": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "wealth": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Come back on Sunday for letters of credit, and use them.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_used": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "wealth": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Come back on Sunday for letters of credit, and use them.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_used": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "wealth": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Come back on Sunday for letters of credit, and use them.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_used": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Plead an engagement, and leave before the lamps.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ezr_cool": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Plead an engagement, and leave before the lamps.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ezr_cool": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Plead an engagement, and leave before the lamps.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ezr_cool": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Plead an engagement, and leave before the lamps.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ezr_cool": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf2",
+        "e3_mf3",
+        "e3_mf4",
+        "e3_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "row": "e3_counting_b0",
+      "assume": {
+        "none": [
+          "e3_ezr_cool",
+          "e3_ezr_shut"
+        ],
+        "vars": {
+          "b_ezr": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e3_counting_b2": {
+    "text": "He shows you the other ledger. It is smaller than the first and kept in a different hand, and every line of it is a name.\n\n'There is a market on the Plain where the Avri sell what they take,' he says. 'People, mostly. I pay men I despise, with coin your king would call smuggled, and the people come home.' He puts his finger on a line. 'Odila. A weaver's daughter from the Forjul, taken in a raid at fourteen. She is at Aglar now, with her mother. She has her own name back.' He closes the book. 'Now you know what I am. Decide what you are.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ezr_partner"
+          ],
+          "vars": {
+            "e3_yr": {
+              "eq": 1
+            }
+          }
+        },
+        "text": "You have money in his ventures, and he keeps your share in the ledger in a hand smaller than anyone's. He shows you the page without being asked, as he always does."
+      },
+      {
+        "if": {
+          "all": [
+            "ezr_used"
+          ]
+        },
+        "text": "You have used Ezra's friendship to advance yourself. He has not said a word about it, and he still pours your wine himself."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'Put my name in your ledger. Not that one. Beside it.'",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Put my name in your ledger. Not that one. Beside it.'",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Put my name in your ledger. Not that one. Beside it.'",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep his secret, and let it buy his credit.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_used": true,
+            "e3_ezr_cool": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep his secret, and let it buy his credit.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_used": true,
+            "e3_ezr_cool": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep his secret, and let it buy his credit.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_used": true,
+            "e3_ezr_cool": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'I did not see this book. I was never here.'",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ezr_cool": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'I did not see this book. I was never here.'",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ezr_cool": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'I did not see this book. I was never here.'",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ezr_cool": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf2",
+        "e3_mf3",
+        "e3_mf4"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "row": "e3_counting_b0",
+      "assume": {
+        "none": [
+          "e3_ezr_cool",
+          "e3_ezr_shut"
+        ],
+        "vars": {
+          "b_ezr": {
+            "eq": 2
+          }
+        }
+      }
+    }
+  },
+  "e3_counting_peak": {
+    "text": "The charter is to be heard tomorrow, before the king and the counts of the palace, and Ezra has not slept. He sits at his table with the petition in front of him, copied in four hands, three languages and Latin.\n\n'I have spoken for my people to kings before,' he says. 'It is always the same. They listen to the stranger with great politeness and then they ask the man beside him.' He looks at you over the candle. 'Will you be the man beside me, my friend? You may say no. I have heard no in six languages. Yours is not the worst.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "text": "At Reginsburg he lodges over his agent's warehouse on the river, with the barges knocking below. He came up the Danuvius himself, he says, to see whether it really runs east. It does."
+      },
+      {
+        "if": {
+          "all": [
+            "ada_foe"
+          ]
+        },
+        "text": "Adalric has said in the hall that a charter for the Jews of Arlesse would be 'very modern'. Everyone knows you and Adalric are open enemies. Ezra knows it too, and wonders aloud whether that helps him or ruins him."
+      },
+      {
+        "if": {},
+        "text": "Ezra's son Yosef, who made the Latin copy, is asleep on the bench with ink to his wrists."
+      }
+    ],
+    "art": "em_ezr",
+    "choices": [
+      {
+        "label": "'I will stand beside you.' Speak for it in the hall.",
+        "goto": "e3_counting_charter",
+        "if": {
+          "none": [
+            "ezr_used"
+          ]
+        },
+        "when": {
+          "none": [
+            "ada_foe"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "ezr_charter": true,
+            "e3_ezr_peaked": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Win his community its charter -- but you used him to rise."
+      },
+      {
+        "label": "Argue it at law against Adalric, line by line.",
+        "goto": "e3_counting_charter",
+        "if": {
+          "none": [
+            "ezr_used"
+          ],
+          "vars": {
+            "lore": {
+              "gte": 3
+            }
+          }
+        },
+        "when": {
+          "all": [
+            "ada_foe"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "ezr_charter": true,
+            "e3_ezr_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Win the charter at law -- but your Latin, or his trust, fails."
+      },
+      {
+        "label": "'Not this year, old friend. Let it wait.'",
+        "goto": "e3_counting_thanks",
+        "effect": {
+          "flags": {
+            "e3_ezr_peaked": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf2",
+        "e3_mf3",
+        "e3_mf4",
+        "e3_exit"
+      ],
+      "reads": {
+        "flags": [
+          "ada_foe",
+          "ezr_used"
+        ],
+        "vars": [
+          "e3_yr",
+          "lore"
+        ]
+      },
+      "row": "e3_counting_b0",
+      "assume": {
+        "none": [
+          "e3_ezr_cool",
+          "e3_ezr_shut",
+          "e3_ezr_peaked"
+        ],
+        "vars": {
+          "b_ezr": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e3_counting_y2": {
+    "text": "Ezra has news from the south and tells it at the table with the maps spread under the dishes: a new emir, a bridge down, a caravan that went over the Teeth in eleven days, which he says is a lie, and then admits was his.\n\nYosef is a grown man now and reads Greek, badly and with great pride. 'Aelfwin would call it heresy,' Ezra says. 'Aelfwin calls most things heresy before breakfast. Stay the winter, my friend. I am making a map of the whole world, and I need someone to tell me where Hollin is.'",
+    "choices": [
+      {
+        "label": "Stay the winter, and put Hollin on his map.",
+        "goto": "e3_mf3",
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Borrow his books, and read them at your own fire.",
+        "goto": "e3_mf3",
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf3"
+      ],
+      "row": "e3_counting_b0",
+      "assume": {
+        "all": [
+          "e3_ezr_peaked"
+        ],
+        "none": [
+          "e3_ezr_shut"
+        ]
+      }
+    }
+  },
+  "e3_counting_y3": {
+    "text": "The house with the blue door is full of travelers this winter -- a Fris shipmaster, two scholars from Qordessa, a monk from Turonne who came to borrow one book and has stayed a month. Ezra moves among them with a lamp, finding everyone the right language.\n\n'Aelfwin is going home to Turonne,' he says to you in a corner. 'He has asked for my copy of Orosius. I have said yes, on condition that he admits Orosius is wrong about the Danuvius. He has said no. We are both very happy.'",
+    "paragraphs": [
+      {
+        "if": {
+          "items": [
+            "letter of credit"
+          ]
+        },
+        "text": "He notices the letter of credit folded in your purse, worn soft at the creases, and looks pleased, and says nothing about it."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Stay among his travelers, and learn their roads.",
+        "goto": "e3_counting_roads",
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Copy his maps at your own table, by your own lamp.",
+        "goto": "e3_mf4",
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf4"
+      ],
+      "row": "e3_counting_b0",
+      "assume": {
+        "all": [
+          "e3_ezr_peaked"
+        ],
+        "none": [
+          "e3_ezr_shut"
+        ]
+      }
+    }
+  },
+  "e3_counting_y4": {
+    "text": "At Reginsburg Ezra has two rooms over his agent's warehouse and a window on the Danuvius, which he watches the way other men watch a fire.\n\n'East,' he says. 'All the way. Past the Plain, past the Ring, to the sea that has no name in Latin. The road-books say there are cities there that make Theopolis look like a village.' He laughs at himself. 'I am fifty-four, my friend, and I want to see them. Is that foolish? Do not answer. Stay, and help me be foolish carefully.'",
+    "choices": [
+      {
+        "label": "Stay at his window, and plan roads you will not ride.",
+        "goto": "e3_exit",
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Call on him when the court lets you.",
+        "goto": "e3_exit",
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_exit"
+      ],
+      "row": "e3_counting_b0",
+      "assume": {
+        "all": [
+          "e3_ezr_peaked"
+        ],
+        "none": [
+          "e3_ezr_shut"
+        ]
+      }
+    }
+  },
+  "e3_counting_charter": {
+    "text": "You stand beside him in the hall. When the counts turn to you, as he said they would, you answer for him -- the roads, the Sabbath, the law among themselves, the toll-reeves -- and then you step back so that they must look at him again to hear the rest.\n\nThe king listens with his chin on his fist. At the end he says, 'Write it,' and it is written, and sealed, and given into Ezra's hands at the foot of the dais. Ezra holds it the way you would hold a child someone has just handed you in the street.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "lte": 3
+            }
+          }
+        },
+        "text": "That night there is wine in the house with the blue door, and Yosef reads the charter aloud to his mother twice, in Latin and then properly."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "text": "That night there is wine in the rooms over the warehouse, and Yosef reads the charter aloud twice, as he will for his mother, in Latin and then properly."
+      },
+      {
+        "if": {
+          "all": [
+            "ada_foe"
+          ]
+        },
+        "text": "Adalric fought it line by line, smiling. You answered him line by line from the law books, and by the end the counts were laughing at him, which he will not forgive. He never forgave anything."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Walk home late through the snow, lighter.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk home late through the snow, lighter.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk home late through the snow, lighter.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk back late through the snow, lighter.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          }
+        }
+      }
+    ]
+  },
+  "e3_counting_thanks": {
+    "text": "Ezra looks at you a long moment, and then nods, as if you had confirmed a distance on one of his maps.\n\n'Not this year,' he says. 'There is always a next year. That is the one thing my people and your king have in common; we both believe in next year.' He rolls the petition up and ties it with a cord, carefully. 'Thank you for coming to tell me. Most men would have stayed away and let me find out in the hall.'\n\nHe goes to the hearing alone, and it is deferred, and he comes back and draws a new map, and does not speak of it again. He keeps his own counsel. He always has.",
+    "choices": [
+      {
+        "label": "Leave him to his maps for the winter.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ezr_peaked": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to his maps for the winter.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ezr_peaked": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to his maps for the winter.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ezr_peaked": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to his maps for the winter.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ezr_peaked": true,
+            "ezr_met": true
+          }
+        }
+      }
+    ]
+  },
+  "e3_counting_maps": {
+    "text": "He spreads the maps under the lamp and walks you across them: the river roads, the passes, the long way round the Teeth that the road-books give as twenty days and he gives as fourteen, if you speak Arabic at the right inn. Halfway he stops, takes a road-book from the shelf, and corrects it in the margin in a small, furious hand. 'Solinus,' he says. 'He copied a man who copied a liar.'\n\nYosef has left his Greek to listen, leaning in the doorway with a candle. 'My son Yosef thinks I am wrong about the Teeth,' Ezra says, without looking up. 'He is sometimes right. Do not tell him.'",
+    "choices": [
+      {
+        "label": "Leave him to the road-books, and go home.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to the road-books, and go home.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to the road-books, and go home.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to the road-books, and go home.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_counting_roads": {
+    "text": "You spend the winter learning roads, and the one you keep is the shipmaster's. He is a Fris with a white beard and four words of Latin, and Ezra sits between you turning his talk into yours: the coast road north from the mouth of the Rhenus, past sandbars that move every spring, to an island market where the Dene sell amber and the Fris buy it and both sides pretend not to be afraid.\n\n'Twelve days with a good wind,' Ezra says. 'Thirty with his luck. He will not tell you which kind he has.'",
+    "choices": [
+      {
+        "label": "Ride for the Mayfield when the roads open.",
+        "goto": "e3_mf4"
+      }
+    ]
+  }
+}

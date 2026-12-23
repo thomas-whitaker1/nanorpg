@@ -1,0 +1,115 @@
+{
+  "e4_proposal": {
+    "text": "[STUB] e4_proposal: the Basilissa Ireneia proposes marriage to the emperor through Kallinos.",
+    "art": "hr_golden",
+    "choices": [
+      {
+        "label": "Help the match along.",
+        "goto": "e4_exit",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sink it quietly.",
+        "goto": "e4_exit",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Take ship east with Kallinos.",
+        "goto": "end_e4_patrician",
+        "when": {
+          "all": [
+            "kal_owner"
+          ]
+        }
+      },
+      {
+        "label": "Take ship east with Kallinos, as his friend.",
+        "goto": "end_e4_patrician",
+        "if": {
+          "vars": {
+            "e4_kal": {
+              "gte": 2
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "kal_owner"
+          ]
+        },
+        "locked": "Go east with Kallinos -- but he hardly knows you."
+      },
+      {
+        "label": "Take the Golden gold, and hope no one sees.",
+        "goto": "e4_exit",
+        "effect": {
+          "flags": {
+            "e4_cloud": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Turn Kallinos now, while his empress falls.",
+        "goto": "e4_exit",
+        "if": {
+          "vars": {
+            "guile": {
+              "gte": 5
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "kal_asset",
+            "kal_owner"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "kal_asset": true,
+            "kal_owner": false
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Turn Kallinos -- but he is still the better player."
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_exit",
+        "end_e4_patrician"
+      ],
+      "reads": {
+        "flags": [
+          "kal_asset",
+          "kal_owner"
+        ],
+        "vars": [
+          "e4_kal",
+          "guile"
+        ]
+      }
+    }
+  }
+}

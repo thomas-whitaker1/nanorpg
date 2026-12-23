@@ -1,0 +1,51 @@
+{
+  "e2_twins": {
+    "text": "[STUB] e2_twins: the queen's lying-in; twin princes; Ludwin at the font; Berthild in the doorway.",
+    "choices": [
+      {
+        "label": "Bear the news through the palace.",
+        "goto": "e2_exit",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "b_lud": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stand at the font for the younger twin.",
+        "goto": "e2_exit",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "b_lud": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Watch Hunald watching the cradle.",
+        "goto": "e2_exit",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_exit"
+      ]
+    }
+  }
+}

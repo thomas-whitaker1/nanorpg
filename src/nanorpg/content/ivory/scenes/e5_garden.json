@@ -1,0 +1,1894 @@
+{
+  "e5_garden_mend": {
+    "text": "The garden gate is open, which is either an invitation or carelessness. Berthild is pruning a quince against the wall and does not turn around.\n\n'Hollin. You kept your distance last winter,' she says. 'I counted the days. There were a great many of them, and it is a long winter, and I am too old to count for nothing.' She cuts a branch, hard. 'Well? Come in, or shut the gate. The draft is bad for the quince.'",
+    "paragraphs": [],
+    "choices": [
+      {
+        "label": "Come in, and take up the other shears.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": false
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Come in, and take up the other shears.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": false
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Come in, and ask her to speak for you after.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true,
+            "e5_ber_cool": false
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Come in, and ask her to speak for you after.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true,
+            "e5_ber_cool": false
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Shut the gate, gently, from the outside.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_shut": true
+          },
+          "vars": {
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Shut the gate, gently, from the outside.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf3",
+        "e5_deathbed"
+      ],
+      "reads": {
+        "vars": [
+          "e5_yr"
+        ]
+      },
+      "row": "e5_garden_b0",
+      "assume": {
+        "all": [
+          "e5_ber_cool"
+        ],
+        "none": [
+          "e5_ber_shut"
+        ]
+      }
+    }
+  },
+  "e5_garden_b0": {
+    "text": "Berthild's garden is a square of lily beds inside a high wall, on the warm side of the baths. In winter the beds are under straw, and the princess is on her knees in the straw in a man's old cloak, pushing it down round the bulbs with her bare hands. She is fifty, or near it. She has her father's pale eyes and nothing else of his.\n\n'Mind the bulbs,' she says, without getting up. 'They are the last subjects I have, and my brother means to take them. Hand me that sack.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "rank": {
+              "gte": 1
+            }
+          }
+        },
+        "text": "'{title},' she says to the bulbs, 'come to stand over a princess in the dirt. Someone should put it in the chronicle.'"
+      },
+      {
+        "if": {
+          "any": [
+            "sp_imma",
+            "sp_hrod",
+            "sp_des"
+          ],
+          "none": [
+            "ber_lover"
+          ]
+        },
+        "text": "She asks after {wife} first, properly, and listens to the answer. You are a married man and an old friend, and she treats you as both, which is more than most of the court manages."
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ],
+          "none": [
+            "ber_lover"
+          ]
+        },
+        "text": "She calls you {lord} when the gardeners can hear, and something else when they cannot, and asks you to bless her lily bulbs, which you do."
+      }
+    ],
+    "art": "pl_garden",
+    "choices": [
+      {
+        "label": "Kneel in the straw beside her, and work the other row.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel in the straw beside her, and work the other row.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel in the straw beside her, and work the other row.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see the princess smile at you.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see the princess smile at you.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see the princess smile at you.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hand her the sack, and keep your distance.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hand her the sack, and keep your distance.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hand her the sack, and keep your distance.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask her what her brother means to do.",
+        "goto": "e5_garden_b0_list"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2",
+        "e5_mf3",
+        "e5_deathbed"
+      ],
+      "reads": {
+        "vars": [
+          "e5_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e5_ber_cool",
+          "e5_ber_shut"
+        ],
+        "vars": {
+          "b_ber": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e5_garden_b1": {
+    "text": "The garden in winter, the lilies under straw. Berthild is on the bench with the cook's small daughter, who is learning her letters from a psalter older than both of them put together. The child reads a verse aloud, very slowly, with her finger under every word, and Berthild mouths it with her.\n\n'She will read better than my brother by Easter,' Berthild says, sending the child off with a honey cake. 'That is not difficult. Sit, {title}. Engilbert has written me a poem, and I cannot bear it alone.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "rank": {
+              "gte": 1
+            }
+          }
+        },
+        "text": "She says the title as if it were a joke the two of you are in on, and moves her psalter to make room. 'The bench does not care what you are called, and today neither do I.'"
+      },
+      {
+        "if": {
+          "any": [
+            "sp_imma",
+            "sp_hrod",
+            "sp_des"
+          ],
+          "none": [
+            "ber_lover"
+          ],
+          "vars": {
+            "e5_yr": {
+              "eq": 1
+            }
+          }
+        },
+        "text": "She asks after {wife} first, properly, and listens to the answer. You are a married man and an old friend, and she treats you as both, which is more than most of the court manages."
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ],
+          "none": [
+            "ber_lover"
+          ],
+          "vars": {
+            "e5_yr": {
+              "eq": 1
+            }
+          }
+        },
+        "text": "She calls you {lord} when the gardeners can hear, and something else when they cannot, and asks you to bless her lily bulbs, which you do."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Sit on the cold bench with her until the light goes.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit on the cold bench with her until the light goes.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit on the cold bench with her until the light goes.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the princess's favor carry you upward.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the princess's favor carry you upward.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the princess's favor carry you upward.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild at arm's length.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild at arm's length.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild at arm's length.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit, and hear the poem.",
+        "goto": "e5_garden_b1_verses"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2",
+        "e5_mf3",
+        "e5_deathbed"
+      ],
+      "reads": {
+        "vars": [
+          "e5_yr"
+        ]
+      },
+      "row": "e5_garden_b0",
+      "assume": {
+        "none": [
+          "e5_ber_cool",
+          "e5_ber_shut"
+        ],
+        "vars": {
+          "b_ber": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e5_garden_b2": {
+    "text": "She has a letter in her lap and is not reading it. When you sit down she gives it to you without a word: the abbess of Kella, in a firm small hand, offering a princess of the blood the guest-house, the orchard, and the garden, 'which is not large but faces south'.\n\n'Kella has a garden,' Berthild says. 'I asked.' She takes the letter back. 'My father must never know I wrote. He would think I was waiting for him to die. I am. So is everyone. I am only the one who has written to an abbess about it.'",
+    "paragraphs": [
+      {
+        "if": {
+          "any": [
+            "sp_imma",
+            "sp_hrod",
+            "sp_des"
+          ],
+          "none": [
+            "ber_lover"
+          ],
+          "vars": {
+            "e5_yr": {
+              "eq": 1
+            }
+          }
+        },
+        "text": "She asks after {wife} first, properly, and listens to the answer. You are a married man and an old friend, and she treats you as both, which is more than most of the court manages."
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ],
+          "none": [
+            "ber_lover"
+          ],
+          "vars": {
+            "e5_yr": {
+              "eq": 1
+            }
+          }
+        },
+        "text": "She calls you {lord} when the gardeners can hear, and something else when they cannot, and asks you to bless her lily bulbs, which you do."
+      },
+      {
+        "if": {
+          "all": [
+            "ber_lover"
+          ],
+          "none": [
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "p_cleric",
+            "sp_ber"
+          ],
+          "vars": {
+            "e5_yr": {
+              "eq": 1
+            }
+          }
+        },
+        "text": "You are Berthild's lover, and have been for years, and in the garden she does not pretend otherwise: her hand finds yours on the bench, under the cloak, and stays there."
+      },
+      {
+        "if": {
+          "all": [
+            "ber_lover",
+            "p_cleric"
+          ],
+          "vars": {
+            "e5_yr": {
+              "eq": 1
+            }
+          }
+        },
+        "text": "You are Berthild's lover, and in holy orders, and she says she has never been able to decide which of those she ought to mind more."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_ber"
+          ],
+          "vars": {
+            "e5_yr": {
+              "eq": 1
+            }
+          }
+        },
+        "text": "She is your wife, before God and a priest who was paid to forget your faces. In the garden, where nobody can hear, she says, 'No -- your name. Say mine.'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "Keep her secret, and stay with her until dark.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep her secret, and stay with her until dark.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask what her father's favor might do for you.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask what her father's favor might do for you.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Give her back the letter, and keep out of it.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Give her back the letter, and keep out of it.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2",
+        "e5_mf3"
+      ],
+      "reads": {
+        "vars": [
+          "e5_yr"
+        ]
+      },
+      "row": "e5_garden_b0",
+      "assume": {
+        "none": [
+          "e5_ber_cool",
+          "e5_ber_shut"
+        ],
+        "vars": {
+          "b_ber": {
+            "eq": 2
+          }
+        }
+      }
+    }
+  },
+  "e5_garden_peak": {
+    "text": "The lily beds are dug over and the straw is in heaps, and Berthild sits in the middle of them with her hands black to the wrist. 'I have decided,' she says. 'When my father dies, Ludwin will come north with his list and his monks, and I will not be here. I will not be put in a cart. I will walk out of this palace on my own feet, with my women, before he can send for me.'\n\nShe wipes her hands on the old cloak. 'I need someone the court trusts and my brother cannot frighten. Tell me there is another way, Hollin.'",
+    "paragraphs": [
+      {
+        "if": {
+          "any": [
+            "sp_imma",
+            "sp_hrod",
+            "sp_des"
+          ],
+          "none": [
+            "ber_lover"
+          ]
+        },
+        "text": "She asks after {wife} first, properly, and listens to the answer. You are a married man and an old friend, and she treats you as both, which is more than most of the court manages."
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ],
+          "none": [
+            "ber_lover"
+          ]
+        },
+        "text": "She calls you {lord} when the gardeners can hear, and something else when they cannot, and asks you to bless her lily bulbs, which you do."
+      },
+      {
+        "if": {
+          "all": [
+            "ber_lover"
+          ],
+          "none": [
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "p_cleric",
+            "sp_ber"
+          ]
+        },
+        "text": "You are Berthild's lover, and have been for years, and in the garden she does not pretend otherwise: her hand finds yours on the bench, under the cloak, and stays there."
+      },
+      {
+        "if": {
+          "all": [
+            "ber_lover",
+            "p_cleric"
+          ]
+        },
+        "text": "You are Berthild's lover, and in holy orders, and she says she has never been able to decide which of those she ought to mind more."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_ber"
+          ]
+        },
+        "text": "She is your wife, before God and a priest who was paid to forget your faces. In the garden, where nobody can hear, she says, 'No -- your name. Say mine.'"
+      }
+    ],
+    "art": "em_ber",
+    "choices": [
+      {
+        "label": "'Marry me first. In secret, before he comes.'",
+        "goto": "sk_rite_wed",
+        "when": {
+          "all": [
+            "ber_lover"
+          ],
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "sp_ber": true,
+            "e5_ber_peaked": true
+          },
+          "vars": {
+            "sk_ret": {
+              "set": 15
+            }
+          }
+        }
+      },
+      {
+        "label": "'Then we will plan it like a siege, you and I.'",
+        "goto": "e5_garden_kella"
+      },
+      {
+        "label": "'Let me talk to your brother's monks first.'",
+        "goto": "e5_garden_monks"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2",
+        "e5_mf3",
+        "e5_deathbed",
+        "sk_rite_wed"
+      ],
+      "reads": {
+        "flags": [
+          "ber_lover",
+          "p_cleric",
+          "sp_ber",
+          "sp_des",
+          "sp_hrod",
+          "sp_imma"
+        ],
+        "vars": [
+          "e5_yr"
+        ]
+      },
+      "row": "e5_garden_b0",
+      "assume": {
+        "none": [
+          "e5_ber_cool",
+          "e5_ber_shut",
+          "e5_ber_peaked"
+        ],
+        "vars": {
+          "b_ber": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e5_garden_y2": {
+    "text": "The hardest winter anyone can remember. The lilies have frozen in their beds under the straw, and Berthild says they will come up anyway, which is the whole point of lilies. The plan for Kella is ready and waiting, folded in her psalter. Her father goes to mass every morning on his knees and has to be helped up, and she goes with him and helps.\n\n'I am a dutiful daughter,' she says. 'It surprises everyone. Mostly me.'",
+    "paragraphs": [],
+    "choices": [
+      {
+        "label": "Spend the winter in her garden, as old friends do.",
+        "goto": "e5_mf3",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep near her this winter, on your own affairs.",
+        "goto": "e5_mf3",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf3"
+      ],
+      "row": "e5_garden_b0",
+      "assume": {
+        "all": [
+          "e5_ber_peaked"
+        ],
+        "none": [
+          "e5_ber_shut"
+        ]
+      }
+    }
+  },
+  "e5_garden_y3": {
+    "text": "The last winter. Ludwin is at Aquenna for his crowning, and his monks walk the galleries with their lists, very politely. Berthild has stopped pruning. She sits on her bench in the garden in her father's old fur, which he gave her when he went to bed and did not get up again, and watches the gate.\n\n'When the bell goes,' she says, 'I will be on the road to Kella before it stops. Do not come to see me off. I could not bear to be seen off.'",
+    "choices": [
+      {
+        "label": "Sit with her on the bench until the bell.",
+        "goto": "e5_garden_bell",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep near her this winter, on your own affairs.",
+        "goto": "e5_deathbed",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_deathbed"
+      ],
+      "row": "e5_garden_b0",
+      "assume": {
+        "all": [
+          "e5_ber_peaked"
+        ],
+        "none": [
+          "e5_ber_shut"
+        ]
+      }
+    }
+  },
+  "e5_garden_wed": {
+    "text": "You go back to court in the morning by different doors, and nobody knows. That is the whole of it, and the strangest part. You sit in the hall at dinner and pass the salt down the table to your wife, and call her Princess, and she calls you {title}, very coolly, and asks after the price of wool.\n\nOnly once, when the candles are lit, she looks down the table at you, and for a moment she looks the way she must have looked at twenty, before anybody had decided anything for her.",
+    "choices": [
+      {
+        "label": "Pass her the salt, and say nothing.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Pass her the salt, and say nothing.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Pass her the salt, and say nothing.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_garden_b0_list": {
+    "text": "'Do?' She sits back on her heels and laughs. 'Make a list. He has made it already. You will want to know who is on it: everyone with a laugh in them. My women. My sisters. Engilbert, who writes me terrible verses and whom I keep for that reason. My old nurse. The cook's boy, who is cleverer than Adalric and has been heard to say so.' She ticks them off on cold fingers. 'Convents for the women, a monastery for the poet, the road for the rest. My brother started it on his first wax tablet, and he has never crossed anyone off.' She puts her hands in her sleeves. 'And me, of course. He put me first. I was very touched.'",
+    "choices": [
+      {
+        "label": "Help her with the straw until it is too dark to see.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Help her with the straw until it is too dark to see.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Help her with the straw until it is too dark to see.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk her back through the hall, where the court can see.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk her back through the hall, where the court can see.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk her back through the hall, where the court can see.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Wish her well, and keep out of her brother's way.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Wish her well, and keep out of her brother's way.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Wish her well, and keep out of her brother's way.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_garden_b1_verses": {
+    "text": "Engilbert's new poem is about a nightingale, and it is very bad. Berthild reads it aloud in the voice of a bishop at a funeral, and then in the voice of Engilbert himself, who calls himself Homer and nobody else does, and you laugh until the gardener looks over the wall.\n\nThen she folds the poem very small and puts it in her sleeve with the others. 'I keep them all,' she says. 'Somebody ought to. When Ludwin burns the rest of us, these will be the only proof we were ever happy in this house.'",
+    "choices": [
+      {
+        "label": "Ask her to read you another, slower.",
+        "goto": "e5_garden_slower",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask her to read you another, slower.",
+        "goto": "e5_garden_slower",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask her to read you another, slower.",
+        "goto": "e5_garden_slower",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let her speak for you to her father at supper.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let her speak for you to her father at supper.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let her speak for you to her father at supper.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Laugh, and make your excuses before the next one.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Laugh, and make your excuses before the next one.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Laugh, and make your excuses before the next one.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_garden_kella": {
+    "text": "You plan it like a campaign, at night, on the back of Engilbert's worst poem. A letter from her father, under his seal, giving her leave to make a retreat at Kella -- he signs what she puts in front of him, these days, if she puts it kindly. Two wagons, which you will lend. Her women first, a few at a time, so that nobody counts them. The poet last, disguised as a poet.\n\n'And when my brother comes,' Berthild says, 'he will find a garden with cabbages in it, and he will be so pleased.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ber_lover"
+          ],
+          "none": [
+            "sp_ber"
+          ]
+        },
+        "text": "At the gate she says, 'Kella has a guest-house. Guests come and go.' She is looking at the gate, not at you, when she says it."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Seal the plan, and burn the poem.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Seal the plan, and burn the poem.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Seal the plan, and burn the poem.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_garden_monks": {
+    "text": "Abbot Bennet keeps Ludwin's conscience, and comes north every winter to see how the old court is sinning. You find him in the chapter house with his lists. He is a hard man and an honest one, and he has never been bribed in his life, so you do not try.\n\nInstead you trade. Her women may go to Kella, as nuns or as guests, and keep their jewels. The poet may go to Saint Dunis and write about nightingales. And in exchange the princess will leave the palace quietly, of her own will, before she is asked, so that the new reign need not be seen to ask. Bennet writes it down. He looks almost grateful.",
+    "choices": [
+      {
+        "label": "Shake his hand on it, and tell her after.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_peaked": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Shake his hand on it, and tell her after.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_peaked": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Shake his hand on it, and tell her after.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_peaked": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_garden_slower": {
+    "text": "The second poem is about a lily, and it is worse than the nightingale. She reads it slowly, as you asked, in nobody's voice but her own, and somewhere in the third verse she stops doing it to make you laugh.\n\nIt is still a bad poem. But it is about a garden behind a wall, and a woman in an old cloak who is the only thing in it awake all winter, and Engilbert has seen her more truly than his rhymes deserve. Berthild folds it into her sleeve with the others and does not look at you for a while.",
+    "choices": [
+      {
+        "label": "Leave her to the garden and the dusk.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave her to the garden and the dusk.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave her to the garden and the dusk.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_garden_bell": {
+    "text": "You sit with her on the bench in the cold every evening while the light goes. Each time a bell rings in the palace -- for vespers, for compline, for a fire in the bakehouse -- she lifts her head, and her hand closes on the fur at her throat; and then it is only vespers, or compline, or the bakehouse, and she lets her breath go.\n\n'Every bell is the wrong one,' she says on the fourth evening. 'I used to pray that he would live forever. Now I pray he will not take all winter about it, and then I go in and ask God to forgive me for both.'",
+    "choices": [
+      {
+        "label": "Walk her in out of the cold.",
+        "goto": "e5_deathbed"
+      }
+    ]
+  }
+}

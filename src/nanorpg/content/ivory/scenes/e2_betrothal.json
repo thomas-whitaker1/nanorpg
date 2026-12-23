@@ -1,0 +1,165 @@
+{
+  "e2_betrothal": {
+    "text": "Adalric gives a supper in his rooms above the chapel court: eight guests, wine from the Rhenus in Fris glass, a harper who knows when to stop. He seats you at his right hand, which he has never done, and waits until the honey cakes before he says it.\n\n'My sister Imma is clever and has a dowry,' he says pleasantly. 'You are neither. It might work.' He raises his glass to you. 'Think about it. She is in the next room, thinking about it too.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_court"
+          ]
+        },
+        "text": "You were raised among the queen's pages, and you know the look of a man who has already written the contract and is only waiting for a name."
+      }
+    ],
+    "art": "em_ada",
+    "choices": [
+      {
+        "label": "Excuse yourself, and go into the next room.",
+        "goto": "e2_betrothal_imma"
+      },
+      {
+        "label": "'Why me, cousin of the king?' Then go and see her.",
+        "goto": "e2_betrothal_whyme"
+      }
+    ],
+    "region": {
+      "exits": [
+        "sk_rite_wed",
+        "e2_mf2"
+      ],
+      "reads": {
+        "flags": [
+          "p_cleric",
+          "sp_ber",
+          "sp_des",
+          "sp_hrod",
+          "sp_imma"
+        ]
+      }
+    }
+  },
+  "e2_betrothal_wed": {
+    "text": "There is still grain in your hair on the church steps when Adalric takes your elbow, lightly, the way a man touches something he has paid for. 'Brother,' he murmurs in your ear. 'How delightful. Does the mill go round?'\n\nImma takes your arm on the steps. 'Do not mind him,' she says. 'He will try to own you for a year, and then he will find out that I own you, and then he will be very angry, and then we will have him to dinner.' She looks up at your gray winter sky with perfect contentment. 'Take me home, husband. I want to see this famous ford.'",
+    "choices": [
+      {
+        "label": "Take your wife home to Hollin for the winter.",
+        "goto": "e2_betrothal_home",
+        "effect": {
+          "vars": {
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_betrothal_imma": {
+    "text": "Imma is twenty, dark where her brother is golden, and reading by the window with her shoes off. She does not stand when you come in.\n\n'My brother arranged this,' she says. 'He arranges everything. He arranged my first suitor, who was sixty, and my second, who was a horse-breeder from the Brezh March and smelled of it.' She closes the book on her finger. 'I have asked about you. I would rather this one than the next one. If you take me, I mean to make it worth more than he paid. That is my consent, and you may have it in writing.'",
+    "choices": [
+      {
+        "label": "'Then marry me, Imma, and we will both outwit him.'",
+        "goto": "sk_rite_wed",
+        "when": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "sp_imma": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "sk_ret": {
+              "set": 11
+            }
+          }
+        }
+      },
+      {
+        "label": "Agree to it, take the dowry, and plan to break it off.",
+        "goto": "e2_betrothal_break"
+      },
+      {
+        "label": "'Not yet. First tell me what your brother wants.'",
+        "goto": "e2_betrothal_why"
+      }
+    ]
+  },
+  "e2_betrothal_break": {
+    "text": "The dowry is a string of Fris silver, a vineyard on the Rhenus and two good horses, and it comes to Hollin in the week after the betrothal is sworn. In the week after that you find a reason -- a cousin, a vow, a quarrel over a mill -- and break the match.\n\nAdalric says nothing at all in hall. He sends the vineyard's deed back to you with a note: 'Keep it. Every time you drink the wine, think of me.' By Candlemas the court has decided whom to believe, and it is not you.\n\nImma sends nothing. You hear she laughed when she was told.",
+    "choices": [
+      {
+        "label": "Keep the dowry, and let them talk.",
+        "goto": "e2_mf2",
+        "effect": {
+          "flags": {
+            "ada_foe": true,
+            "e2_cloud": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_betrothal_why": {
+    "text": "Imma looks at you over the book with something like respect. 'My brother wants the Mose,' she says. 'Your mill and your ford and the three hamlets, and the road over them, in the family, when the king starts building at Aquenna in earnest and every cart of stone must come by your river. He wants a brother-in-law with a toll-bridge. He would have been very kind to you.'\n\nShe opens the book again. 'Go and tell him no. Do it charmingly. He respects only competence, and he will never forgive you, and he will never quite be able to touch you either.'",
+    "choices": [
+      {
+        "label": "Go and tell Adalric no, charmingly.",
+        "goto": "e2_betrothal_no"
+      }
+    ]
+  },
+  "e2_betrothal_no": {
+    "text": "Adalric hears you out in the doorway with his glass in his hand and his smile perfectly in place. You decline beautifully. You praise his sister, his wine, his harper and his judgment, and you mention, in passing, how much stone the king will need carted up the Mose for the new palace.\n\nThe smile does not move at all. 'You are learning,' he says. 'How tiresome.' He raises his glass to you. 'To the Mose, then. May it never freeze.'",
+    "choices": [
+      {
+        "label": "Drink to the Mose, and keep what Imma told you.",
+        "goto": "e2_mf2",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_betrothal_whyme": {
+    "text": "Adalric looks pleased, as if you had passed a small test. 'Because you are useful,' he says, counting on his fingers, 'and you are not dangerous. You have a mill, a ford, and no ambitions anyone has noticed. And my cousin trusts dull men. He says they tell him the truth because they cannot think of anything better to tell him.'\n\nHe drinks. 'You would be astonished how few of us are dull enough. Go on. She is waiting, and she reads faster than you.'",
+    "choices": [
+      {
+        "label": "Go into the next room.",
+        "goto": "e2_betrothal_imma"
+      }
+    ]
+  },
+  "e2_betrothal_home": {
+    "text": "Hollin in midwinter is a ford under ice, a mill with its wheel frozen fast, and three hamlets of chimney smoke. Imma walks all of it the first morning, in a pair of your boots that are too big for her.\n\nReginar brings her the accounts as if he were handing over a sick child. She reads them at the kitchen table in one sitting, and asks him two questions he has been dreading for years. Then she has the miller's tally carried up from the mill to the hall, where she can see it from her chair.\n\n'There,' she says. 'Now the eels.'",
+    "choices": [
+      {
+        "label": "Winter at Hollin, and ride to the Mayfield in spring.",
+        "goto": "e2_mf2"
+      }
+    ]
+  }
+}

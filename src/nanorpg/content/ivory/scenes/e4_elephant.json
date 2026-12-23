@@ -1,0 +1,228 @@
+{
+  "e4_elephant": {
+    "text": "Portus is the Old City's harbor, a tangle of quays and warehouses at the river mouth, and the whole of it has come down to the water to see the ship from Ifrana unload.\n\nThe ramp is the width of a cart and bends when he steps on it. He comes down it slowly, gray as river stone, his ears moving like sails, and the crowd goes back ten paces as one man. Behind him, holding nothing, comes the envoy Carlomar sent to the Caliph three years ago: Ezra of Arlesse.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ezr_met"
+          ]
+        },
+        "text": "He is thinner than you remember, and browner, and walks as if the quay were still moving."
+      },
+      {
+        "if": {
+          "all": [
+            "e4_mf3_portus"
+          ]
+        },
+        "text": "You asked at the Mayfield to ride and meet him, and the emperor's letter says you are to bring him north. The harbor reeve has been told. He looks at you with deep pity."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Push through the crowd to Ezra.",
+        "goto": "e4_elephant_quay"
+      },
+      {
+        "label": "Stand your ground, and look at the elephant.",
+        "goto": "e4_elephant_quay"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_winter_y3"
+      ],
+      "reads": {
+        "flags": [
+          "e4_mf3_portus"
+        ],
+        "vars": [
+          "court"
+        ]
+      }
+    }
+  },
+  "e4_elephant_quay": {
+    "text": "Ezra is sixty-four and has been three years on the road.\n\n'Lantbert died of a fever on the Feroth,' he says. 'Sigwin in the desert, coming home. I buried them both and said the prayer over them, and one of them would have been very cross about it.' He puts his hand on the elephant's leg, flat, the way you would on a horse. 'This is Bahlul. He has walked from the Caliph's stable to the emperor's. Neither of them asked him.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ezr_met"
+          ]
+        },
+        "text": "Then he embraces you, which he has never done in public, and steps back, and is {lord} to you again."
+      },
+      {
+        "if": {
+          "none": [
+            "ezr_met"
+          ]
+        },
+        "text": "He gives his report as an envoy gives it to a lord, with a bow before and a bow after, and then asks, politely, which lord the emperor has sent to meet him."
+      },
+      {
+        "if": {
+          "all": [
+            "ezr_partner"
+          ]
+        },
+        "text": "You have money in his ventures. He does not mention it. He asks about Hollin, and whether the mill-race held."
+      },
+      {
+        "if": {
+          "all": [
+            "ezr_charter"
+          ]
+        },
+        "text": "'Yosef met the ship at Arlesse with the charter in his hand,' he says, 'in case the toll-reeve had forgotten it. The toll-reeve had.'"
+      },
+      {
+        "if": {
+          "vars": {
+            "b_ezr": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "Later, out of earshot of the reeve, he calls you my friend, and his voice is not quite steady."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'Then we will ask him. Will you walk north, Bahlul?'",
+        "goto": "e4_elephant_road"
+      },
+      {
+        "label": "'You came home alone, Ezra. Tell me how.'",
+        "goto": "e4_elephant_how"
+      }
+    ]
+  },
+  "e4_elephant_road": {
+    "text": "You go north at Bahlul's pace, which is eleven miles a day and not one more. Every town on the road comes out to see him. Children run under his belly for luck. Priests bless him, to be safe. He eats a vineyard in Tuscia and the emperor pays for it.\n\nEzra walks beside him and talks, all day, in Arabic and Greek and Hebrew and a little Westrian, and the elephant's ear swings toward his voice the way a dog's does.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e4_mf3_portus"
+          ]
+        },
+        "text": "You learn, the first week, that an elephant cannot be hurried, persuaded, or reasoned with, and the second week that he does not need to be."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Walk on north, toward the mountains.",
+        "goto": "e4_elephant_pass"
+      }
+    ]
+  },
+  "e4_elephant_pass": {
+    "text": "The pass over the Snows is clear in August and snowing anyway. Bahlul stops in the first drift, lifts one foot, and looks at it.\n\nHassan, Bahlul's groom since the Caliph's stables, wraps the great feet in felt and talks to him the whole way up, in a tongue nobody else on the mountain speaks. Ezra walks at the trunk with apples in both pockets. It takes four days. Nobody, afterward, can quite believe it took only four.",
+    "art": "ev_elephant_alps",
+    "choices": [
+      {
+        "label": "Take an apple, and walk at the trunk with Ezra.",
+        "goto": "e4_elephant_aquenna"
+      },
+      {
+        "label": "Help the keeper with the felt.",
+        "goto": "e4_elephant_aquenna"
+      }
+    ]
+  },
+  "e4_elephant_aquenna": {
+    "text": "Aquenna, in the autumn. The emperor comes down into the courtyard himself, in his old Westrian coat, and stands in front of the elephant a long time with his thumbs in his belt.\n\nThen he laughs, like a boy, the laugh that fills a hall. 'Now that,' he says, 'is a gift.' He does not ask who walked Bahlul here. Ezra, at the trunk, does not seem to have expected him to. He turns around to the court. 'Who will keep him? He cannot keep himself. Someone must see he is fed and watered and not stared to death by bishops.'",
+    "art": "em_bah",
+    "choices": [
+      {
+        "label": "Ask to be named Keeper of the Elephant.",
+        "goto": "e4_elephant_stable",
+        "if": {
+          "vars": {
+            "court": {
+              "gte": 4
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "e4_mf3_portus"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "o_keeper": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Ask to keep the elephant -- but you have no standing."
+      },
+      {
+        "label": "Ask to be named Keeper of the Elephant.",
+        "goto": "e4_elephant_stable",
+        "when": {
+          "all": [
+            "e4_mf3_portus"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "o_keeper": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Offer to keep the accounts of the Caliph's gifts.",
+        "goto": "e4_elephant_stable",
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask the keeper to teach you his tongue.",
+        "goto": "e4_elephant_stable",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e4_elephant_stable": {
+    "text": "They put him in the old horse stables below the palace, with the partitions knocked out and a trough the length of a ship. The first night he will not lie down. He stands in the dark, swaying, too far from everything he knows.\n\nEzra brings a stool and sits by his head and talks to him: about the Round City, the House of Wisdom, the road, in a low voice, for hours. Near midnight the elephant lies down with a sigh like a cart unloading, and the whole stable goes quiet.",
+    "choices": [
+      {
+        "label": "Leave them to it, and go up to the winter court.",
+        "goto": "e4_winter_y3"
+      }
+    ]
+  },
+  "e4_elephant_how": {
+    "text": "'Slowly,' Ezra says. He walks you along the quay while Hassan waters the elephant. 'Lantbert we buried on the bank of the Feroth, with a stone at his head and a stone at his feet, so the river would know where he was. Sigwin we buried in the sand, two days from any water.\n\n'After that there was no road, only the edge of the desert, and towns that had never seen anything larger than a camel. A winter on the coast to Ifrana. A ship whose master wept when he saw his cargo.' He shrugs. 'That is how. On foot.'",
+    "choices": [
+      {
+        "label": "Walk north with him and the elephant.",
+        "goto": "e4_elephant_road"
+      }
+    ]
+  }
+}

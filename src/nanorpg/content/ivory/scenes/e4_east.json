@@ -1,0 +1,389 @@
+{
+  "e4_east": {
+    "text": "The embassy is three men and a letter. Count Lantbert, who has been to the Old City twice and thinks that is the east; Sigwin, a Mayfield lord with a good seat on a horse; and you. The letter is sealed in green wax and says, in Latin and in Arabic, that the king of the Westrians greets the Commander of the Faithful.\n\nEzra rides behind with the baggage, translating the letter back to himself under his breath and frowning at the Latin.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ezr_partner"
+          ]
+        },
+        "text": "You have money in Ezra's ventures. This time you are putting in yourself."
+      },
+      {
+        "if": {
+          "all": [
+            "ezr_used"
+          ]
+        },
+        "text": "Ezra greets you civilly and no more. You have used Ezra's friendship to advance yourself; it is in his face, and nowhere else."
+      }
+    ],
+    "art": "mp_east",
+    "choices": [
+      {
+        "label": "Ride south with the embassy to Arlesse.",
+        "goto": "e4_east_arlesse"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf3",
+        "end_e4_wisdom"
+      ],
+      "reads": {
+        "flags": [
+          "ezr_used"
+        ],
+        "vars": [
+          "lore"
+        ]
+      }
+    }
+  },
+  "e4_east_arlesse": {
+    "text": "Ezra's house at Arlesse stands below the arena the old emperors built, close enough that the shadow of its arches crosses the yard at evening. It is Friday. The table is laid, the lamps are lit before sundown, and his son Yosef, a grave man of thirty with ink on his cuffs, reads the blessing over the wine.\n\n'In the street, {lord},' Ezra says, and pours for you. 'In my house, my friend. We sail on Sunday. Tomorrow nobody here lifts anything heavier than a cup.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ezr_charter"
+          ]
+        },
+        "text": "The charter lies in a cedar box on the shelf, where Yosef can reach it. You stood beside his father the day it was sealed."
+      }
+    ],
+    "art": "pl_e2_arlesse",
+    "choices": [
+      {
+        "label": "Stay for the Sabbath, and listen to Yosef read.",
+        "goto": "e4_east_sail"
+      },
+      {
+        "label": "Thank him, and lodge with the envoys at the count's.",
+        "goto": "e4_east_sail"
+      }
+    ]
+  },
+  "e4_east_sail": {
+    "text": "The ship is an Arlesse merchantman with a lateen sail and a cargo of Fris cloth that smells of sheep all the way to Trinacra. Sigwin is sick for nine days and blames the sea, the ship, and on the tenth day Ezra, for being well.\n\nEzra spends the crossing on a coil of rope with a wax slate, writing the Arabic letters for anyone who will look. 'Twenty-eight,' he says. 'They join hands. Your Latin letters stand apart like monks who have quarreled.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_cloister"
+          ]
+        },
+        "text": "At Stavel the monks said there were three holy tongues. Ezra laughs and counts you six more before Kandar."
+      },
+      {
+        "if": {
+          "vars": {
+            "lore": {
+              "gte": 4
+            }
+          }
+        },
+        "text": "By Kandar you can read the green-wax letter yourself, slowly. Ezra corrects one word and looks pleased about it."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Sit by Ezra and learn the letters that join hands.",
+        "goto": "e4_east_coast"
+      },
+      {
+        "label": "Sit with the counts, and plan what to say to a caliph.",
+        "goto": "e4_east_coast"
+      }
+    ]
+  },
+  "e4_east_coast": {
+    "text": "You land on the coast of Shamar and go inland by Qalbet, which the Golden call something else, and Ezra calls by both names and a third. Then the Feroth, brown and wide, and a road along it that has been a road since before there was an empire to argue about.\n\nSigwin will not share a tent with Ezra. He says it in Westrian, thinking no one but you will follow it. Ezra, who follows it in six languages, moves his bedroll without a word and later asks Sigwin, very politely, how his stomach is.",
+    "choices": [
+      {
+        "label": "Carry your bedroll over to Ezra's fire.",
+        "goto": "e4_east_fever"
+      },
+      {
+        "label": "Keep the peace, and eat with the counts.",
+        "goto": "e4_east_fever"
+      }
+    ]
+  },
+  "e4_east_fever": {
+    "text": "At a river town whose name Ezra gives in four languages, Count Lantbert takes a fever. It is quick. He asks for a priest and there is none; he asks for his wife, who is at home in the Mosella country; on the third morning he asks for nothing.\n\nYou bury him on a rise above the water. Sigwin reads the office badly from a borrowed book. When he has done, Ezra stands a little apart, covers his head, and says a prayer of his own in a low voice, swaying a little on his heels, as he does every morning on the road.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "You are in orders. In the end it is you who reads the office, and Sigwin who holds the book."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Stand beside Ezra until he has finished.",
+        "goto": "e4_east_gate"
+      },
+      {
+        "label": "Write the king the news, plainly.",
+        "goto": "e4_east_gate"
+      }
+    ]
+  },
+  "e4_east_gate": {
+    "text": "The Round City rises out of the plain in rings: a ditch, a wall, a wider wall, another, and at the center a green dome you can see from a morning's ride away. Four gates, four roads, one for each corner of the world the Caliph rules.\n\n'The road-books say it is perfectly round,' Ezra says. 'I intend to measure it.' He does, with a knotted cord and a boy to hold the other end, and it takes him two days.",
+    "art": "pl_round_city",
+    "choices": [
+      {
+        "label": "Hold the other end of the cord yourself.",
+        "goto": "e4_east_audience"
+      },
+      {
+        "label": "Present the king's letter at the Sunrise Gate.",
+        "goto": "e4_east_audience"
+      }
+    ]
+  },
+  "e4_east_audience": {
+    "text": "The audience is in a hall with a fountain in the floor. The Caliph sits behind a curtain of figured silk, and a vizier in black speaks for him, and Ezra speaks for you, and the fountain speaks for itself.\n\nThe questions come through the curtain one at a time. Is the Westrian king strong? Does he make war on the Emir of Qordessa, who is no friend of this house? Is it true his people cannot read? Ezra translates the last one without changing his face at all.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "car_letters"
+          ]
+        },
+        "text": "You think of the wax tablets under a pillow at Aquenna, and keep your face as still as Ezra's."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'He makes war on Qordessa. He will make more.'",
+        "goto": "e4_east_wisdom"
+      },
+      {
+        "label": "'He is learning to read. So are we all.'",
+        "goto": "e4_east_wisdom"
+      }
+    ]
+  },
+  "e4_east_wisdom": {
+    "text": "They let you into the House of Wisdom. It has more books than Westria has candles to read them by, Ezra says, and for once he is not exaggerating. Men copy Greek into Syriac and Syriac into Arabic at long tables, and argue across them in all three.\n\nAn old translator named Yohannan, a Christian of the eastern church, shows you a Ptolemy with the margins full of corrections. Ezra reads them and goes pink with pleasure. 'Somebody,' he says, 'finally got his feet wet.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "alf_heir"
+          ]
+        },
+        "text": "Aelfwin named you his heir, and you think of his school's twelve psalters. Here they would fill one shelf."
+      },
+      {
+        "if": {
+          "vars": {
+            "lore": {
+              "gte": 4
+            }
+          }
+        },
+        "text": "You can follow the Greek, and Yohannan notices. He begins to save the hard passages for you."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Spend the winter at the copying tables.",
+        "goto": "e4_east_gifts"
+      },
+      {
+        "label": "Spend it in the city, with Ezra as your guide.",
+        "goto": "e4_east_gifts"
+      }
+    ]
+  },
+  "e4_east_gifts": {
+    "text": "In the spring of the thirty-third year the Caliph answers the king, and the answer is things. A water-clock of brass, taller than a man, that drops a ball into a bowl at every hour and sends twelve small horsemen out of twelve small doors at noon. A set of chessmen carved from ivory. Bolts of silk, and perfumes in sealed jars, and a tent.\n\nAnd, in the palace yard, swaying gently from foot to foot in the shade of a plane tree, an elephant.",
+    "choices": [
+      {
+        "label": "Go down into the yard to see him.",
+        "goto": "e4_east_bahlul"
+      }
+    ]
+  },
+  "e4_east_bahlul": {
+    "text": "His name is Bahlul. He is gray as river stone and taller than the stable door, and his ears move like slow sails. His keeper is Hassan, a quiet young man from the far side of the Hindar, who talks to him in a tongue no one else in the yard speaks.\n\nEzra walks straight up to him and speaks in Arabic, then Greek, then Hebrew. At the Hebrew the trunk comes around and feels his pocket. 'Apples,' Ezra says. 'Shade. The sound of my voice. In that order.'",
+    "art": "ob_elephant",
+    "choices": [
+      {
+        "label": "Hold out an apple, flat on your palm.",
+        "goto": "e4_east_stay"
+      },
+      {
+        "label": "Stand back, and let the elephant come to you.",
+        "goto": "e4_east_stay"
+      }
+    ]
+  },
+  "e4_east_stay": {
+    "text": "The night before the embassy leaves, Yohannan finds you in the courtyard of the House of Wisdom. He has a bench at his table that is empty, he says, and a Galen that nobody has turned into Arabic yet, and the Caliph pays his translators in gold by the weight of the book.\n\n'Your king has an elephant now,' he says. 'He does not need you to walk it home. Stay. There is more to do here than any of us will live to finish.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "lore": {
+              "lt": 4
+            }
+          }
+        },
+        "text": "He says it kindly, and you both know it is not yet true: a bench is not learning."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Stay in the Round City among the translators.",
+        "goto": "end_e4_wisdom",
+        "if": {
+          "vars": {
+            "lore": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Stay among the translators -- but your Arabic is a child's."
+      },
+      {
+        "label": "'My oath is at home, old man. So is my mill.'",
+        "goto": "e4_east_road"
+      }
+    ]
+  },
+  "e4_east_road": {
+    "text": "Sigwin dies on the road home, in the summer, in a caravanserai two days out from the river. He has been ill since the Round City and would not let the Caliph's physician near him. You bury him in the evening, when the ground has cooled.\n\nEzra says the prayer over him too. Afterward he sits by the fire a long time. 'Two of the envoys died on the road,' he says. 'I said the prayer for both. One of them would have objected.' He pokes the fire. 'I said it anyway. It is not his prayer. It is mine.'",
+    "choices": [
+      {
+        "label": "'Then say it for me too, when it is my turn.'",
+        "goto": "e4_east_sands"
+      },
+      {
+        "label": "Sit with him, and say nothing.",
+        "goto": "e4_east_sands"
+      }
+    ]
+  },
+  "e4_east_sands": {
+    "text": "There is no ship in the east big enough for an elephant, and no desert road he would survive, so you go the long way: west to the Nilus, and then along the edge of the sands, town by town, toward Ifrana, where the emir has promised a ship. In the spring, at one of those towns, a merchant out of the west brings news three months old: at Christmas, in the Old City, the Pontiff set a crown on Carlomar's head, and the city's people hailed him emperor.\n\nBahlul walks eleven miles a day and not one more. On the seventh day of every week Ezra will not travel, and the whole caravan rests. 'Tomorrow is the Sabbath,' he says. 'The mules approve. So, I think, does Bahlul.' The elephant stands in the shade and fans his ears, and does seem to.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "b_ezr": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "On those rest days he teaches you the names of the stars in his own tongue, and corrects your Arabic for them."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Walk on west, toward the sea.",
+        "goto": "e4_east_parting"
+      }
+    ]
+  },
+  "e4_east_parting": {
+    "text": "At Rakoth, in the autumn of the thirty-fourth year, there is a fast ship for the Old City. It can carry the water-clock and the Caliph's letter, or the books you have had copied, but not both, and not an elephant. Bahlul must keep walking, west along the coast to Ifrana, with Ezra beside him, all winter.\n\n'Go ahead,' Ezra says. 'The emperor will want his answer before the Mayfield. I can walk an elephant. I have walked worse.'",
+    "choices": [
+      {
+        "label": "Sail ahead with the water-clock and the Caliph's answer.",
+        "goto": "e4_east_ahead",
+        "effect": {
+          "flags": {
+            "ezr_east": true,
+            "o_keeper": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Sail ahead with the books of the House of Wisdom.",
+        "goto": "e4_east_ahead",
+        "effect": {
+          "flags": {
+            "ezr_east": true,
+            "o_keeper": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "'No. I will walk home beside you and the elephant.'",
+        "goto": "e4_east_walk",
+        "if": {
+          "none": [
+            "ezr_used"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "ezr_east": true,
+            "o_keeper": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "b_ezr": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 2
+            }
+          }
+        },
+        "locked": "Walk home beside Ezra -- but you used his friendship to rise."
+      }
+    ]
+  },
+  "e4_east_ahead": {
+    "text": "The ship makes Portus in thirty days, which the captain says is a miracle and Ezra, when his letter finds you, says is the wind. You ride north with the Caliph's gifts in a wagon and come into Aquenna with a story nobody believes until the water-clock strikes noon in the great hall and twelve brass horsemen ride out of their doors.\n\nThe emperor laughs like a boy. He names you Keeper of the Elephant before the elephant has landed, and nobody at the table mentions the man who is walking it home. In the spring a letter comes from Ifrana: Bahlul is well, and eating everything.",
+    "choices": [
+      {
+        "label": "Ride to the Mayfield of the thirty-fifth year.",
+        "goto": "e4_mf3"
+      }
+    ]
+  },
+  "e4_east_walk": {
+    "text": "You walk the winter along the coast of Ifrana at an elephant's pace, and it is the slowest and the best season of your life. Ezra measures every town; Bahlul eats every orchard; Hassan teaches you nine words of his tongue and laughs at all of them.\n\nIn the spring the emir's ship carries the three of you over to Portus, and the elephant walks down the ramp onto Westrian ground as if he had always meant to. A rider is waiting with the emperor's seal. You are Keeper of the Elephant. Ezra, reading over your shoulder, says you were already.",
+    "choices": [
+      {
+        "label": "Ride north to the Mayfield, with the news.",
+        "goto": "e4_mf3"
+      }
+    ]
+  }
+}

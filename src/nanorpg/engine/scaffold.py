@@ -100,6 +100,10 @@ def _create_dir(target: Path, created: list[Path]) -> None:
     """
     if target.is_dir():
         return
+    if target.parent == target:
+        # A filesystem root that is not a directory: a drive that does not
+        # exist. Recursing further would never terminate.
+        raise OSError(f"{target} does not exist")
     _create_dir(target.parent, created)
     target.mkdir()
     created.append(target)
@@ -122,15 +126,19 @@ def _undo(created: list[Path]) -> None:
 def write_scaffold(path: Path) -> None:
     """Write a new story directory at ``path``.
 
-    Refuses a target that already holds anything, and leaves nothing behind if
+    Refuses a target that already holds anything but an ``art/`` folder (art
+    drawn before the story is written is kept), and leaves nothing behind if
     a write fails partway through: every path created is removed again, so a
     second attempt sees a clean slate rather than half a story.
     """
     if path.exists() and not path.is_dir():
         raise ContentError(f"refusing to write a new story over a file: {path}")
-    if path.is_dir() and any(path.iterdir()):
+    if path.is_dir() and any(
+        entry.name != "art" or not entry.is_dir() for entry in path.iterdir()
+    ):
         raise ContentError(
-            f"refusing to write a new story into a non-empty directory: {path}"
+            f"refusing to write a new story into a non-empty directory: {path} "
+            "(only an art/ folder may be there already)"
         )
 
     created: list[Path] = []
@@ -142,6 +150,7 @@ def write_scaffold(path: Path) -> None:
             target = path.joinpath(*relative.split("/"))
             target.write_text(text, encoding="utf-8")
             created.append(target)
-    except OSError as err:
+    # ValueError: a path no filesystem accepts, such as one holding a NUL byte.
+    except (OSError, ValueError) as err:
         _undo(created)
         raise ContentError(f"could not create a new story at {path}: {err}") from err

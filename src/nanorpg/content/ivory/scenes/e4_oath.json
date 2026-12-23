@@ -1,0 +1,215 @@
+{
+  "e4_oath": {
+    "text": "The edict is read at every church door in Westria: every free man over twelve shall swear again to the emperor, now that he is an emperor, and the oath shall be written down, county by county, man by man, so that no one can say afterward that he did not swear.\n\nAt Aquenna the court swears first, in the Octagon, on the cloak of Saint Corvin. The rolls lie on a table by the door, waiting for the names.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e4_mf3_oath"
+          ]
+        },
+        "text": "You swore first, at the Mayfield, before the whole hall. Your name heads the roll already. This time the oath is not yours to take but to carry, and the clerks look to you to bring the others to it."
+      }
+    ],
+    "art": "pl_hall",
+    "choices": [
+      {
+        "label": "Go up to the Octagon with the court.",
+        "goto": "e4_oath_octagon"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_exit"
+      ],
+      "reads": {
+        "flags": [
+          "e4_mf3_oath"
+        ],
+        "items": [
+          "seal of hollin"
+        ],
+        "vars": [
+          "lore"
+        ]
+      }
+    }
+  },
+  "e4_oath_octagon": {
+    "text": "Thirty years since you knelt here the first time. The Octagon has not changed: the two tiers of arches, the dome like dusk, the stone throne in the gallery. You have.\n\nOne by one the great men go up. The words are new, longer, careful: to be faithful to the emperor as a man ought to be to his lord, without fraud or ill will. When your turn comes the emperor holds out his hands, palms together, as he did when he was thirty. They are colder now, and they shake.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_paused"
+          ]
+        },
+        "text": "At the place in the words where you paused once, one breath, thirty years ago, he looks at you. You do not pause. He smiles, very slightly, as if he had been hoping you might."
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "You swear as a man in orders, on the cloak and on the gospels both. The clerks write you on the clergy's roll, which is shorter, and has better spelling."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Put your hands between his, and swear it plainly.",
+        "goto": "e4_oath_rolls"
+      },
+      {
+        "label": "Swear it in the full Latin, every word.",
+        "goto": "e4_oath_rolls"
+      }
+    ]
+  },
+  "e4_oath_rolls": {
+    "text": "Afterward the clerks sit at the long table by the door and the rolls come in: from the march, from the Longbeard kingdom, from Sahrland, where half the names are written by priests who cannot spell them. Some counties have sent nothing at all.\n\nSomeone must ride out and take the oaths where they have not been taken, and write them down, and read them back to men who cannot read. The emperor stands over the table, frowning at the gaps.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e4_mf3_oath"
+          ]
+        },
+        "text": "You swore first, before the whole hall, at the Mayfield. The emperor remembers. 'You,' he says. 'You know the words. Go and teach them.'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "Offer to ride as missus and take the county oaths.",
+        "goto": "e4_oath_missus",
+        "if": {
+          "vars": {
+            "lore": {
+              "gte": 4
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "e4_mf3_oath"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "o_missus": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Take the oaths as missus -- but you are not lettered enough."
+      },
+      {
+        "label": "Offer to ride as missus and take the county oaths.",
+        "goto": "e4_oath_missus",
+        "when": {
+          "all": [
+            "e4_mf3_oath"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "o_missus": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bring Hollin's roll, and seal it with your father's seal.",
+        "goto": "e4_oath_seal",
+        "when": {
+          "items": [
+            "seal of hollin"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave the rolls to the clerks, and drink to the oath.",
+        "goto": "e4_oath_feast",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e4_oath_missus": {
+    "text": "You ride out in pairs, as missi always do, a lord and a cleric. Yours is Theodric of Andalor, the poet-bishop, who has done this before. 'Last time it was accounts,' he says. 'This time it is souls. The counts will find souls much easier to falsify.'\n\nAll winter you read the oath aloud in cold churches, and men put their hands on the gospels and say it back, and you write their names. In one county the count cannot read his own roll. You read it to him. He swears very loudly, to be sure God hears.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "o_missus"
+          ]
+        },
+        "text": "You have ridden as the emperor's missus. This time you know which counts will lie, and you start with them."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride back to Aquenna with the rolls, by spring.",
+        "goto": "e4_exit"
+      }
+    ]
+  },
+  "e4_oath_seal": {
+    "text": "Hollin's roll comes up the Mose in Reginar's son's own hand: every free man of Hollin, Ascwic and Merle, the miller and the smith and the widow's sons, two hundred and nine names and a note at the bottom that the mill is grinding well.\n\nYou take your father's seal out of the chest and press it into the wax at the foot of the roll: the mill-wheel over the ford, worn softer now by seventy years of wax. The clerk blows on it. The emperor, passing, stops to look.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_promise"
+          ]
+        },
+        "text": "You promised Reginar at the ford to come back with the land still yours. The roll says you did."
+      }
+    ],
+    "art": "ob_seal",
+    "choices": [
+      {
+        "label": "Give the roll to the clerk, and go home for the winter.",
+        "goto": "e4_exit"
+      }
+    ]
+  },
+  "e4_oath_feast": {
+    "text": "The oath feast is in the great hall, and for once the emperor drinks. He raises his cup to the whole sworn realm, Westria and Sahrland and the Longbeards and the march, and the hall roars back at him.\n\nYou drink with the men you swore beside, some of them thirty years ago and some of them this morning, and somewhere near midnight a bishop starts singing a Sahren song he learned on the frontier, badly, and nobody stops him.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "wid_godson"
+          ]
+        },
+        "text": "Widrun's people swore too, this winter, in Sahrland. You stood godfather to Widrun; somebody at the low table drinks to him, and then, seeing you, to you."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Drink one more to the oath, and go to bed.",
+        "goto": "e4_exit"
+      }
+    ]
+  }
+}

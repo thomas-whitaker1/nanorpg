@@ -1,0 +1,60 @@
+{
+  "e5_fleet": {
+    "text": "[STUB] e5_fleet: the new coast fleet; a ship of your own.",
+    "art": "ob_longship",
+    "choices": [
+      {
+        "label": "Fit out a ship at your own cost.",
+        "goto": "e5_winter_y3",
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hunt the Danish raiders at sea.",
+        "goto": "e5_winter_y3",
+        "if": {
+          "vars": {
+            "arms": {
+              "gte": 5
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Hunt the raiders -- but your men are not seamen."
+      },
+      {
+        "label": "Board the raiders with too few men.",
+        "goto": "end_e5_saltsea",
+        "when": {
+          "vars": {
+            "arms": {
+              "lt": 5
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_winter_y3",
+        "end_e5_saltsea"
+      ],
+      "reads": {
+        "vars": [
+          "arms"
+        ]
+      }
+    }
+  }
+}

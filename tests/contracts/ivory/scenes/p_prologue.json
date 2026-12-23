@@ -1,0 +1,598 @@
+{
+  "p_hollin": {
+    "text": "Your father is buried on the rise above the ford, where he could see the mill from his window and find fault with it. Below, the mill wheel stands still on its race -- it has not turned since he died -- and the water goes past it with nothing to do, talking to itself.\n\nYou are eighteen. Hollin is yours now: the mill, the ford, the hamlets of Hollin and Ascwic and Merle, and whatever Odo owed. Behind you, at a polite distance, the steward waits with a bundle of tally sticks.",
+    "art": "tc_oath",
+    "choices": [
+      {
+        "label": "Kneel, and say goodbye to him properly.",
+        "goto": "p_reginar",
+        "effect": {
+          "flags": {
+            "p_knelt": true
+          }
+        }
+      },
+      {
+        "label": "Turn from the grave and go down to the steward.",
+        "goto": "p_reginar"
+      }
+    ]
+  },
+  "p_reginar": {
+    "text": "Reginar is a lean man of forty with ink worked into the cracks of his knuckles. He unrolls the debts on the table in the mill house, weighting the corners with millstone chips.\n\n'Forty days' service owed to the crown,' he says. 'And a horse. Your father promised the king a horse three springs running and sent excuses instead. They were very good excuses, {lord}. I wrote them.' He taps the last line. 'The king has a long memory for horses.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_knelt"
+          ]
+        },
+        "text": "He waited at the foot of the rise until you had finished, and took his cap off when you came down."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'Then we send the horse. The best in the stable.'",
+        "goto": "p_youth"
+      },
+      {
+        "label": "'Send the horse, with one more excuse for its lateness.'",
+        "goto": "p_youth",
+        "effect": {
+          "flags": {
+            "p_excuse": true
+          }
+        }
+      },
+      {
+        "label": "'Send the horse. Then show me the rest. All of it.'",
+        "goto": "p_youth",
+        "effect": {
+          "flags": {
+            "p_ledger": true
+          }
+        }
+      }
+    ]
+  },
+  "p_youth": {
+    "text": "Reginar rolls the debts away. 'You were not raised for this,' he says, not unkindly. 'Odo sent you away at seven, as lords do. Whatever they made of you, it will have to serve.'\n\nYou think of where you grew up: the smell of the place, the voices, the first thing you were ever good at.",
+    "choices": [
+      {
+        "label": "Among the monks of Stavel, learning letters by candle.",
+        "goto": "p_summons",
+        "effect": {
+          "flags": {
+            "bg_cloister": true,
+            "bg_warband": false,
+            "bg_market": false,
+            "bg_court": false
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "In a count's warband, learning to sit a horse in mail.",
+        "goto": "p_summons",
+        "effect": {
+          "flags": {
+            "bg_cloister": false,
+            "bg_warband": true,
+            "bg_market": false,
+            "bg_court": false
+          },
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "In a counting-house at Daventer, learning to weigh coin.",
+        "goto": "p_summons",
+        "effect": {
+          "flags": {
+            "bg_cloister": false,
+            "bg_warband": false,
+            "bg_market": true,
+            "bg_court": false
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Among the pages of the old queen's household.",
+        "goto": "p_summons",
+        "effect": {
+          "flags": {
+            "bg_cloister": false,
+            "bg_warband": false,
+            "bg_market": false,
+            "bg_court": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "p_summons": {
+    "text": "The rider comes in the rain, in a cloak the color of wet slate, and will not dismount. He holds out a letter with a seal as big as your palm. The king keeps Easter at Aquenna. Every man who holds land of him and has not sworn will come and swear, with his hands between the king's hands.\n\nReginar fetches your father's seal from the chest and presses it into your hand: a mill-wheel over the waves of the ford, the edges worn soft by forty years of wax.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_cloister"
+          ]
+        },
+        "text": "The monks of Stavel would say a seal is only a promise cut in bronze. You hold it as if it might break."
+      },
+      {
+        "if": {
+          "all": [
+            "bg_warband"
+          ]
+        },
+        "text": "In the warband a summons meant a war. This one means a church, which may be worse."
+      },
+      {
+        "if": {
+          "all": [
+            "bg_market"
+          ]
+        },
+        "text": "At Daventer you learned that a seal is worth exactly what the man behind it is good for. You wonder what that is, now."
+      },
+      {
+        "if": {
+          "all": [
+            "bg_court"
+          ]
+        },
+        "text": "Among the pages you saw a hundred men come to swear. You never thought about what they felt."
+      }
+    ],
+    "art": "ob_seal",
+    "choices": [
+      {
+        "label": "Close your hand on the seal.",
+        "goto": "p_ford"
+      }
+    ]
+  },
+  "p_ford": {
+    "text": "You leave on the Monday after Palm Sunday with four men, two pack mules and the horse your father never sent. The whole of Hollin comes down to the ford to watch: the miller, the smith, the widow from Merle with her geese.\n\nReginar holds your stirrup in the water. '{Lord}, come back with the land still yours,' he says. 'Anything else you bring is extra.' The ford is cold enough to make the horses blow.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_ledger"
+          ]
+        },
+        "text": "You have the debts by heart now, every one of them, down to the miller's daughter's dowry. Reginar looks at you as if that were worth more than the horse."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'I will. Keep the mill turning for me.'",
+        "goto": "p_road",
+        "effect": {
+          "flags": {
+            "p_promise": true
+          }
+        }
+      },
+      {
+        "label": "Raise a hand to them, and do not look back.",
+        "goto": "p_road"
+      }
+    ]
+  },
+  "p_road": {
+    "text": "The road to Aquenna is two days' ride down the Mose and east over the long bare hills, through beech country. Everyone is going the same way for Easter. At Prumia, a morning off the road, the abbey bells are ringing for the pilgrims. Past the river, a train of merchant wagons creaks along under a man who reads while he rides. And on the high road a company of horsemen goes by at the canter, laughing, with a big fair man at the front and an ivory horn on his hip.",
+    "art": "mp_empire",
+    "choices": [
+      {
+        "label": "Turn aside to the abbey at Prumia and pray.",
+        "goto": "p_road_dunis",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride with the merchant's wagons and listen.",
+        "goto": "p_road_ezra",
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spur after the horsemen and fall in with them.",
+        "goto": "p_road_rothar",
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "p_road_dunis": {
+    "text": "The abbey church at Prumia is the biggest room you have ever stood in. Pilgrims sleep in rows along the north aisle; the air is wax and wet wool and the low murmur of a hundred people praying for a hundred different things.\n\nYou kneel at the saint's tomb and find you do not know what to ask for. A monk with a broom tells you that is the beginning of wisdom, and then that you are kneeling on the part he has just swept.",
+    "choices": [
+      {
+        "label": "Ride on to Aquenna.",
+        "goto": "p_aquenna"
+      }
+    ]
+  },
+  "p_road_ezra": {
+    "text": "The man who reads while he rides is called Ezra, of Arlesse, and he is going to Aquenna to sell pepper and buy wool and, he says, to see whether the king's new chapel is really eight-sided or whether the travelers lie. He names every place you pass and what it was called before, and in which language, and which of the old geographers got it wrong.\n\n'Ptolemy puts this river forty miles east,' he says. 'Ptolemy never got his feet wet.' By the second day you are naming the rivers back to him, and he corrects your Latin.",
+    "choices": [
+      {
+        "label": "Ride on to Aquenna.",
+        "goto": "p_aquenna"
+      }
+    ]
+  },
+  "p_road_rothar": {
+    "text": "The big fair man is Rothar, who holds the Brezh March for the king and wants everyone on the road to know it. He is twenty-four and has killed more men than he can remember, or so he says, and he says a great deal. He likes the way you ride. He likes the way you laugh at his stories, even the ones that are not funny.\n\nAt night he lets you hold the ivory horn. It is heavier than it looks, yellow as old teeth, carved with hounds. 'I have never blown it in earnest,' he says. 'I never will. A man who calls for help is a man who needed it.'",
+    "choices": [
+      {
+        "label": "Ride on to Aquenna.",
+        "goto": "p_aquenna"
+      }
+    ]
+  },
+  "p_aquenna": {
+    "text": "Aquenna comes up out of the morning steam like something half built and half dreamed. The springs smoke in a dozen stone basins. Around them the king's palace sprawls up the hill in raw new timber and old-empire brick -- halls, barracks, a school, the long colonnade -- and at the top, white as a loaf, the eight-sided chapel with its dome.\n\nThe whole town smells of sulfur and sawdust. Every second man you pass is a mason.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_court"
+          ]
+        },
+        "text": "You know these streets from the other side: from the pages' benches, looking out. It is strange to ride in through the gate."
+      }
+    ],
+    "art": "pl_aquenna",
+    "choices": [
+      {
+        "label": "Go down to the baths at first light, as they tell you to.",
+        "goto": "p_baths"
+      }
+    ]
+  },
+  "p_baths": {
+    "text": "Steam lies on the water like a fleece. Forty men float in the king's spring at first light -- counts, abbots, a Fris envoy who cannot swim -- and among them Carlomar swims hard lengths, blowing like a smith's bellows. Nobody speaks until he does.\n\nOn the steps a crooked boy of twelve sits with a tafl board on his knees, watching his father with the look of a dog that has been kicked once. In the shallows a golden youth of seventeen holds court: Adalric, the king's cousin, whom everyone watches to see whom he watches.",
+    "choices": [
+      {
+        "label": "Sit down on the step beside the crooked boy.",
+        "goto": "p_baths_boy",
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bow to Adalric, and make sure you are seen doing it.",
+        "goto": "p_baths_bow",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Swim out into the hot water and keep your head down.",
+        "goto": "p_octagon",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "p_octagon": {
+    "text": "The chapel is eight-sided: the stories did not lie. Inside it goes up and up in two tiers of arches, striped stone and borrowed old-empire columns, to a dome so high the gold on it looks like dusk. In the gallery stands a plain stone throne.\n\nIn a chest of gilded wood under the altar lies the cloak of Saint Corvin, who cut it in half for a beggar. It is what the court swears on. You can feel the room arranged around it, the way a hall is arranged around a fire.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ezr_met"
+          ]
+        },
+        "text": "Ezra will want to know. You can tell him the travelers did not lie."
+      },
+      {
+        "if": {
+          "all": [
+            "bg_cloister"
+          ]
+        },
+        "text": "The monks of Stavel had a fragment of a fragment of a saint. Here they have half his cloak. You do the sum, and it frightens you a little."
+      }
+    ],
+    "art": "pl_octagon",
+    "choices": [
+      {
+        "label": "Stay when the others leave, and keep the vigil.",
+        "goto": "p_vigil"
+      }
+    ]
+  },
+  "p_vigil": {
+    "text": "The night before the oath you keep vigil on the cold floor, as your father did. The candles burn down. Somewhere after midnight a man comes in with a lamp and a stack of books, and stops when he sees you.\n\nHe is thin and precise, in a black gown, with a northern burr. 'Aelfwin,' he says, 'of Eborac. I keep the king's school, and I come here when I cannot sleep, which is always.' He looks at you over the lamp. 'You are the new Hollin. You look like a boy who has been traveling with an angel and has not noticed.'",
+    "choices": [
+      {
+        "label": "'Sit with me, Master. Tell me what I am swearing.'",
+        "goto": "p_vigil_talk",
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Forgive me, Master. I would rather keep it alone.'",
+        "goto": "p_oath"
+      }
+    ]
+  },
+  "p_vigil_talk": {
+    "text": "He sits down on the step beside you and sets the lamp between your feet.\n\n'Commendo me,' he says. 'I put myself into your hands. That is the whole of it; the rest is ornament. You will kneel, and he will close his hands over yours, and from then on they are not only yours. Most men think they are promising to fight. They are promising to be held.' He looks at the dome. 'It is a thing you can do only once, Tobias, if you mean it. Mean it, or pause.' He calls you Tobias as if it were your name, and does not say why.\n\nHe stays until the candles are stubs, correcting a psalter on his knee, and says nothing more, which is somehow the kindest thing anyone has done for you in a year.",
+    "choices": [
+      {
+        "label": "Watch the light come up in the windows.",
+        "goto": "p_oath"
+      }
+    ]
+  },
+  "p_oath": {
+    "text": "Easter morning. The Octagon is packed to the gallery with men in their best wool, and the doors stand open so the crowd in the atrium can see. One by one the new men go up to the king's chair.\n\nWhen it is your turn you kneel. Carlomar is thirty, broad as a door, with a short fair beard and very pale eyes. He holds out his hands, palms together. You put your hands between them. They are hot from the springs and hard as a plowman's.\n\n'Hollin,' he says. 'Swear.'",
+    "art": "ev_oath",
+    "choices": [
+      {
+        "label": "Swear it plainly, and look him in the eye.",
+        "goto": "p_oath2",
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Swear it in the full Latin, every flourish.",
+        "goto": "p_oath2",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Begin -- and stop, for one breath, before the end.",
+        "goto": "p_oath_pause",
+        "effect": {
+          "flags": {
+            "p_paused": true
+          }
+        }
+      }
+    ]
+  },
+  "p_oath_pause": {
+    "text": "The words are in your mouth, and then they are not. One breath. You feel the whole chapel hear it -- the clerks, the counts, the boy on the gallery stairs.\n\nThe king does not move his hands. He waits, with your hands between his, as if he had all morning. Then he says, very quietly, so that only you hear it: 'Good. A man who swears too fast has not read it.' You finish the oath. He does not let go at once.",
+    "choices": [
+      {
+        "label": "Finish, and rise.",
+        "goto": "p_oath2"
+      }
+    ]
+  },
+  "p_oath2": {
+    "text": "He raises you up by the hands, as the custom is, and gives you the kiss of peace. Up close he smells of horse and sulfur and wax.\n\n'Your father owed me a horse,' Carlomar says. 'I hear it came.' His laugh fills the dome and the whole chapel laughs with him without knowing why. Then, lower: 'Serve me well, Hollin. I have too many men who serve me cleverly.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_excuse"
+          ]
+        },
+        "text": "'With a letter,' he adds. 'A very good letter. Tell your steward I kept it.'"
+      },
+      {
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "text": "He holds your eyes a breath longer than he held the last man's. You looked at him the whole time you swore, and he noticed."
+      },
+      {
+        "if": {
+          "none": [
+            "p_paused"
+          ],
+          "vars": {
+            "b_car": {
+              "lt": 1
+            }
+          }
+        },
+        "text": "He glances at the clerks, who are still admiring your Latin. 'Cleverly,' he says again, under his breath, and you cannot tell whether he meant it kindly."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'I will, lord.'",
+        "goto": "p_feast"
+      },
+      {
+        "label": "Bow, and say nothing at all.",
+        "goto": "p_feast",
+        "effect": {
+          "flags": {
+            "p_silent": true
+          }
+        }
+      }
+    ]
+  },
+  "p_feast": {
+    "text": "The Easter feast goes on into the night in the great hall: roast swans, a whole ox, wine from the Rhenus in Fris glass. The king eats like a soldier and barely drinks, and watches everyone. At the high table the queen sits very straight, a Longbeard princess of nineteen who speaks a flawless Westrian learned last year and is answered in Latin anyway.\n\nRothar is telling a story. Adalric is laughing at it, a beat late. Down at the low end, the crooked prince eats alone.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "b_rot": {
+              "gte": 1
+            }
+          }
+        },
+        "text": "Rothar sees you and roars your name down the hall, and makes the men beside him shove up."
+      },
+      {
+        "if": {
+          "vars": {
+            "b_hun": {
+              "gte": 1
+            }
+          }
+        },
+        "text": "Hunald -- the crooked boy from the baths, the king's eldest son -- catches your eye and moves his tafl board an inch, as if inviting you to the game."
+      },
+      {
+        "if": {
+          "vars": {
+            "b_alf": {
+              "gte": 1
+            }
+          }
+        },
+        "text": "Master Aelfwin is not at the feast. You find you miss him."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Drink to the king, and to Hollin.",
+        "goto": "p_dawn"
+      },
+      {
+        "label": "Slip out early and see to your men.",
+        "goto": "p_dawn",
+        "effect": {
+          "flags": {
+            "p_early": true
+          }
+        }
+      },
+      {
+        "label": "Go and sit across the board from him.",
+        "goto": "p_feast_tafl",
+        "when": {
+          "vars": {
+            "b_hun": {
+              "gte": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "p_dawn": {
+    "text": "Before dawn the trumpets go in the courtyard. The Mayfield is called to Vormatia, and the host musters in the meadows below the palace in the half dark: horses steaming, banners furled, carts of iron and bread. The king rides past bareheaded and every man straightens without meaning to.\n\nYou find your four men and your father's banner. Your hands are still warm, you would swear it, from the king's.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_early"
+          ]
+        },
+        "text": "You went to bed before the toasts and are up before the trumpets. Your four men are not, and you have the pleasure of waking them."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride for Vormatia with the host.",
+        "goto": "e1_entry",
+        "effect": {
+          "vars": {
+            "era": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "p_baths_boy": {
+    "text": "He moves over exactly as far as he has to, and no further. Out in the steam his father reaches the end of a length, turns, and starts back, throwing water like a mill-race.\n\n'He counts them,' the boy says, without looking up. 'Forty. If anyone passes him, he swims forty-one. Nobody has passed him yet. They are not stupid.' Then he tips the tafl board toward you, an inch, so you can see how the pieces stand: a king boxed in by his own men, and the attackers waiting at the edges for him to come out.",
+    "choices": [
+      {
+        "label": "Go up to the chapel with the others.",
+        "goto": "p_octagon"
+      }
+    ]
+  },
+  "p_baths_bow": {
+    "text": "Adalric does not turn his head. He lets the bow go on for exactly as long as it takes the men around him to see it, and then he smiles -- at the water, not at you.\n\n'The new one from the ford,' he says to the count at his elbow. 'He bows as if he meant it. Someone should tell him that is the expensive way.' The count laughs. Adalric does not. He looks at you once, the way a clerk looks at a tally stick before he drops it into the chest with the others.",
+    "choices": [
+      {
+        "label": "Go up to the chapel with the others.",
+        "goto": "p_octagon"
+      }
+    ]
+  },
+  "p_feast_tafl": {
+    "text": "You take the bench across the board from him. Hunald does not say good evening. He turns the board so that the attackers are yours, and waits.\n\nYou move. He answers at once, as if he had decided before you sat down. You move again, more slowly, and he smiles for the first time -- a crooked smile, to match the rest of him -- and lifts one of your men off the board with two fingers.\n\nOn the third move a servant comes down the hall for him: the prince is to go to bed. He goes without a word, and leaves the pieces standing where they are, as if the game had only been put off.",
+    "choices": [
+      {
+        "label": "Find your bed before the trumpets.",
+        "goto": "p_dawn"
+      }
+    ]
+  }
+}

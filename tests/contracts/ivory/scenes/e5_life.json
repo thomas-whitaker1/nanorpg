@@ -1,0 +1,49 @@
+{
+  "e5_life": {
+    "text": "[STUB] e5_life: Ennard the Small and the emperor's Life.",
+    "art": "pl_school",
+    "choices": [
+      {
+        "label": "Begin the emperor's Life.",
+        "goto": "e5_deathbed",
+        "effect": {
+          "flags": {
+            "o_chronicler": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Pray for the emperor in the Octagon.",
+        "goto": "e5_deathbed",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Read him the first chapter.",
+        "goto": "e5_deathbed",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_deathbed"
+      ]
+    }
+  }
+}

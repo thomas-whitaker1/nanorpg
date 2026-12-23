@@ -1,0 +1,312 @@
+{
+  "e2_counting_b0": {
+    "text": "Ezra's new house in Aquenna is narrow and tall, wedged between a cooper's and the wool market, and smells of ink and cold stone. The ground floor is a counting-room. The upper floor, he tells you, is the actual business: maps.\n\nA boy of ten sits at the end of the long table, copying Greek letters onto a slate with his tongue between his teeth. 'Yosef,' says Ezra. 'He will read Greek. Aelfwin says Greek is a heresy. Aelfwin says many things.' He bows to you. 'Welcome, {lord}.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_market"
+          ]
+        },
+        "text": "You were raised in a counting-house. The smell of the place -- wax, ink, damp ledgers -- takes you back so hard you have to stop in the door."
+      },
+      {
+        "if": {
+          "all": [
+            "ezr_partner"
+          ]
+        },
+        "text": "You have money in Ezra's ventures, and he shows you the ledger where it lives before he shows you anything else, so that you never have to ask."
+      },
+      {
+        "if": {
+          "items": [
+            "silk bolt"
+          ]
+        },
+        "text": "He asks after the bolt of eastern silk you had at the fair. 'It came from further than either of us has been,' he says. 'Wear it, or give it away. Do not keep it in a chest.'"
+      }
+    ],
+    "art": "pl_counting",
+    "choices": [
+      {
+        "label": "Go up and look at the maps.",
+        "goto": "e2_counting_b0_map"
+      },
+      {
+        "label": "Sit down by Yosef and look at his slate.",
+        "goto": "e2_counting_b0_map"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_mf2"
+      ],
+      "assume": {
+        "vars": {
+          "b_ezr": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e2_counting_b1": {
+    "text": "'Come in, my friend,' Ezra says, at his own door, and then, because the cooper's boy is listening in the street behind you, '{Lord}', for the street's benefit. Inside, the stove is lit and Yosef is asleep over his slate.\n\nIt is a Friday, late in the afternoon. He finishes the letter he is writing, sands it, folds it, and does not start another.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ezr_used"
+          ]
+        },
+        "text": "You have used Ezra's friendship to advance yourself, and he is too courteous to mention it. He is also too careful to forget it. He pours your wine himself, and does not drink with you."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ask him what the letter was.",
+        "goto": "e2_counting_b1_lamps"
+      },
+      {
+        "label": "Say nothing, and warm your hands at the stove.",
+        "goto": "e2_counting_b1_lamps"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_mf2"
+      ],
+      "row": "e2_counting_b0",
+      "assume": {
+        "vars": {
+          "b_ezr": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e2_counting_peak": {
+    "text": "Ezra takes you upstairs to the maps and shuts the door, which he has never done. He puts his finger on Arlesse, and draws it south and west along the coast, over the Teeth by a pass marked only with a little sheep, and down to Qordessa.\n\n'The king goes to Andalor next summer,' he says. 'I go every summer. My mules go over here, with a shepherd called Belasko who has never lost one.' He looks at you. 'I am looking for a partner on this road, my friend. Not for the silver. For the company.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ezr_used"
+          ]
+        },
+        "text": "He says it carefully. You have used his friendship to advance yourself, and you both know it, and he is asking anyway, to see what you will say."
+      }
+    ],
+    "art": "em_ezr",
+    "choices": [
+      {
+        "label": "Ask him why Qordessa, every summer.",
+        "goto": "e2_counting_peak_road"
+      },
+      {
+        "label": "Study the sheep on the map.",
+        "goto": "e2_counting_peak_road"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_mf2"
+      ],
+      "reads": {
+        "flags": [
+          "ezr_used"
+        ]
+      },
+      "row": "e2_counting_b0",
+      "assume": {
+        "vars": {
+          "b_ezr": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e2_counting_b0_map": {
+    "text": "Upstairs, the maps are pinned edge to edge across three walls: roads in red, rivers in blue, and in a careful small hand the days between each town and the languages spoken there. 'Arlesse to Saint Dunis,' he says, laying a finger on it. 'Eighteen days and three languages either way.'\n\nThere is one trouble this winter. The palace chamberlain's clerk, Hucbert, will not honor a letter of credit signed by Ezra's house, and says why to anyone who will listen. It is not a reason that does Hucbert any credit.",
+    "choices": [
+      {
+        "label": "Stay, and let Yosef teach you the Greek alphabet.",
+        "goto": "e2_mf2",
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Vouch for his letters at the chamberlain's table, loudly.",
+        "goto": "e2_mf2",
+        "effect": {
+          "flags": {
+            "ezr_used": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "wealth": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Copy his road from Aquenna to the Teeth, and go.",
+        "goto": "e2_mf2",
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_counting_b1_lamps": {
+    "text": "'A letter to a man in Qordessa,' he says, 'about a debt of honor. It is a long story, and it is not finished.' He does not tell you the rest.\n\nBefore the sun is down his wife, Miriam, comes in from the kitchen, lights two lamps on the table, and says a blessing under her breath in Hebrew. Ezra puts the pen away until tomorrow's stars. Yosef wakes and sits up, blinking, and his father puts a hand on his head.\n\n'Stay and eat,' says Ezra. 'Or go. Both are permitted.'",
+    "choices": [
+      {
+        "label": "Stay, and eat with them.",
+        "goto": "e2_counting_b1_supper",
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Come back after the Sabbath for letters of credit.",
+        "goto": "e2_mf2",
+        "effect": {
+          "flags": {
+            "ezr_used": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "wealth": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Thank him, borrow a book, and go before the meal.",
+        "goto": "e2_mf2",
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_counting_peak_road": {
+    "text": "He is quiet a moment. 'There are markets at Qordessa,' he says, 'where men are sold who were taken in wars that are not theirs. Fris fishermen. Sahren boys. Westrians, sometimes. Some of them go home again. Do not ask me how; it is better for you not to know how.'\n\nHe takes a folded letter of credit from the drawer, already written, your name left blank. 'That is all you need to know about the road,' he says. 'The rest is weather and mules.'",
+    "choices": [
+      {
+        "label": "Take the letter, and a partner's share in the road.",
+        "goto": "e2_mf2",
+        "if": {
+          "none": [
+            "ezr_used"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "ezr_partner": true,
+            "ezr_met": true
+          },
+          "items": {
+            "add": [
+              "letter of credit"
+            ]
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "A partner's share -- but you used his friendship to rise."
+      },
+      {
+        "label": "Leave the letter, and learn the road from his maps.",
+        "goto": "e2_mf2",
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_counting_b1_supper": {
+    "text": "Miriam brings in a dish of fish that was off the fire before the lamps were lit, finds you still at the table, and gives her husband a look that says nobody warned her. Then she laughs, and sets another bowl. She came north this year, and has not forgiven the weather.\n\nEzra blesses the wine and the bread, and Yosef says every word a breath behind him. Afterward the boy wants to know if the Round City is really round. 'Four gates and a green dome,' says Ezra. 'On everything else the travelers disagree.' Miriam says he invents the half the travelers leave out.",
+    "choices": [
+      {
+        "label": "Walk home late, past the shuttered wool market.",
+        "goto": "e2_mf2"
+      }
+    ]
+  }
+}

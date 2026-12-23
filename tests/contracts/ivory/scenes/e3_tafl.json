@@ -1,0 +1,842 @@
+{
+  "e3_tafl_mend": {
+    "text": "Hunald plays alone this winter, both sides, in a corner of the hall by the fire. He sees you come and does not stop.\n\n'Hollin. You kept me at arm's length, once. It is a good length. Everyone uses it.' He moves a piece for white, considers, moves one for black. 'I am told I should be grateful for company. I am trying. I am not very good at gratitude; I have had so little practice.' He does not ask you to sit. He does not ask you to go.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "Across the hall the new queen smiles at him, softly, the way she smiles at everyone. 'The queen smiles at me,' Hunald says. 'That is how I know.' He does not say what."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Sit down and take black. Say you were wrong.",
+        "goto": "e3_mf3",
+        "effect": {
+          "flags": {
+            "e3_hun_cool": false
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up, and walk in to supper at his side.",
+        "goto": "e3_mf3",
+        "effect": {
+          "flags": {
+            "hun_used": true,
+            "e3_hun_cool": false
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to play both sides.",
+        "goto": "e3_mf3",
+        "effect": {
+          "flags": {
+            "e3_hun_shut": true
+          },
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf3"
+      ],
+      "row": "e3_tafl_b0",
+      "assume": {
+        "all": [
+          "e3_hun_cool"
+        ],
+        "none": [
+          "e3_hun_shut"
+        ]
+      }
+    }
+  },
+  "e3_tafl_b0": {
+    "text": "The baths at dawn, steam on the water, the court asleep. Hunald has a brazier on the top step and a board beside it, and is playing against no one.\n\nHe is twenty-two, thin, with his father's pale eyes in a face that never finished deciding which way to grow. He does not look up. 'Your move, Hollin,' he says. 'You always take too long. Kings take too long.' He sets a piece in the center of the board. 'The king in the center cannot move far. That is the whole game.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "Across the hall the new queen smiles at him, softly, the way she smiles at everyone. 'The queen smiles at me,' Hunald says. 'That is how I know.' He does not say what."
+      },
+      {
+        "if": {
+          "all": [
+            "hun_used"
+          ]
+        },
+        "text": "He has not forgotten that you once used his friendship to climb. He lets you see that he has not forgotten, which is a kind of courtesy."
+      },
+      {
+        "if": {
+          "all": [
+            "bg_court"
+          ]
+        },
+        "text": "Among the queen's pages you learned which princes it was safe to laugh at. He was always one of them. You never laughed; you are not sure he noticed."
+      }
+    ],
+    "art": "em_hun",
+    "choices": [
+      {
+        "label": "Sit down across the board and play him honestly.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit down across the board and play him honestly.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Play him where the court can see you with the prince.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Play him where the court can see you with the prince.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Wish him good morning, and swim your lengths.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hun_cool": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Wish him good morning, and swim your lengths.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hun_cool": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf2",
+        "e3_mf3"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e3_hun_cool",
+          "e3_hun_shut"
+        ],
+        "vars": {
+          "b_hun": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e3_tafl_b1": {
+    "text": "You play most mornings now. He wins more than half, and talks the whole time, quick and mocking, about everyone who walks past the steps.\n\n'Adalric is golden. I am crooked. We are both cousins of something.' A piece taken. 'My father swims like a horse. Have you noticed? My brothers swim like colts. I sit on the step.' Another. 'They gave my name to the baby, you know. Years ago. I am to be called something else now. The Crooked, mostly.' He sweeps your king off the board with one finger. 'Laugh. Everyone laughs. It is the only thing I am good for at feasts.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "Across the hall the new queen smiles at him, softly, the way she smiles at everyone. 'The queen smiles at me,' Hunald says. 'That is how I know.' He does not say what."
+      },
+      {
+        "if": {
+          "all": [
+            "hun_used"
+          ]
+        },
+        "text": "He has not forgotten that you once used his friendship to climb. He lets you see that he has not forgotten, which is a kind of courtesy."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Do not laugh. Set up the board again.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Do not laugh. Set up the board again.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him to name you to his father at the feast.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him to name you to his father at the feast.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'You are feeling sorry for yourself, prince.'",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hun_cool": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'You are feeling sorry for yourself, prince.'",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hun_cool": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf2",
+        "e3_mf3"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "row": "e3_tafl_b0",
+      "assume": {
+        "none": [
+          "e3_hun_cool",
+          "e3_hun_shut"
+        ],
+        "vars": {
+          "b_hun": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e3_tafl_b2": {
+    "text": "Midwinter, and too cold for the baths. Hunald moves the board to his own rooms, which are small and at the back of the palace, over the kitchens, and smell of bread all night.\n\nHe plays badly tonight. Twice he starts a sentence and stops it with a move. He looks at the king in the center of the board for a long time.",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "hun_told"
+          ]
+        },
+        "text": "'I read a thing once I should not have,' he says at last. 'When I was thirteen. In my father's chamber, on his table, in a clerk's hand. Do not ask me what. You will, eventually. Everyone asks eventually. You are the first one I might tell.'"
+      },
+      {
+        "if": {
+          "all": [
+            "hun_told"
+          ]
+        },
+        "text": "'You remember what I told you on the bath steps,' he says at last. 'The thing on my father's table. I was thirteen, and I thought that saying it might change it.' He turns the king a quarter-turn, as if it could be unscrewed. 'Do not ask me whether it has. You will, eventually. Everyone asks eventually.'"
+      },
+      {
+        "if": {
+          "all": [
+            "hun_used"
+          ]
+        },
+        "text": "He has not forgotten that you once used his friendship to climb. He lets you see that he has not forgotten, which is a kind of courtesy."
+      },
+      {
+        "if": {
+          "all": [
+            "bg_court"
+          ]
+        },
+        "text": "Among the queen's pages you learned which princes it was safe to laugh at. He was always one of them. You never laughed; you are not sure he noticed."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'Then do not tell me tonight. Your move.'",
+        "goto": "e3_mf2",
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Promise him your friendship at court, loudly.",
+        "goto": "e3_mf2",
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Keep it. I would rather not know.'",
+        "goto": "e3_mf2",
+        "effect": {
+          "flags": {
+            "e3_hun_cool": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf2"
+      ],
+      "row": "e3_tafl_b0",
+      "assume": {
+        "none": [
+          "e3_hun_cool",
+          "e3_hun_shut"
+        ],
+        "vars": {
+          "b_hun": {
+            "eq": 2
+          }
+        }
+      }
+    }
+  },
+  "e3_tafl_peak": {
+    "text": "He beats you in eleven moves, which he has never done, and then sits looking at the board as if it had beaten him.\n\n'I am not in it,' he says. 'The succession. I have read it twice.' He says it quite lightly, the way he says everything. 'Karlo gets Westria. Pepric gets the Longbeards, under my name. Ludwin, who cries at mass, gets Aquilon. And the eldest son gets a step at the baths and a board to play on.' He sets the king back in the center.",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "hun_told"
+          ]
+        },
+        "text": "'There. Now it has been said aloud. Is the roof still on?'"
+      },
+      {
+        "if": {
+          "all": [
+            "hun_told"
+          ]
+        },
+        "text": "'I told you once already, on the bath steps, when I was a boy. I hoped it would sound smaller out loud. It does not. Is the roof still on?'"
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "Across the hall the new queen smiles at him, softly, the way she smiles at everyone. 'The queen smiles at me,' Hunald says. 'That is how I know.' He does not say what."
+      }
+    ],
+    "art": "em_hun",
+    "choices": [
+      {
+        "label": "'How do you know? Tell me all of it.'",
+        "goto": "e3_tafl_listen",
+        "when": {
+          "none": [
+            "hun_told"
+          ]
+        }
+      },
+      {
+        "label": "'Make your peace with it, Hunald. It is not a game.'",
+        "goto": "e3_tafl_peace"
+      },
+      {
+        "label": "'You told me once, at the baths. Tell me all of it now.'",
+        "goto": "e3_tafl_listen",
+        "when": {
+          "all": [
+            "hun_told"
+          ]
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf2",
+        "e3_mf3"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ],
+        "flags": [
+          "hun_told"
+        ]
+      },
+      "row": "e3_tafl_b0",
+      "assume": {
+        "none": [
+          "e3_hun_cool",
+          "e3_hun_shut",
+          "e3_hun_peaked"
+        ],
+        "vars": {
+          "b_hun": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e3_tafl_y2": {
+    "text": "He is quieter this winter. He still wins, but he no longer narrates the hall while he does it; he watches it instead, over the board, and now and then makes a small note on a wax tablet he keeps in his sleeve.\n\n'Your move,' he says, and then, without looking up: 'You are the only one who plays me for the game. Do you know that? Everyone else plays me for my father. Or for the queen, now.' He turns a captured piece over in his fingers. 'Sit. Stay the winter. I will try not to be good company; it alarms people.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "Across the hall the new queen smiles at him, softly, the way she smiles at everyone. 'The queen smiles at me,' Hunald says. 'That is how I know.' He does not say what."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Stay the winter at his board, as old friends do.",
+        "goto": "e3_mf3",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Play him now and then, and watch what he watches.",
+        "goto": "e3_mf3",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf3"
+      ],
+      "row": "e3_tafl_b0",
+      "assume": {
+        "all": [
+          "e3_hun_peaked"
+        ],
+        "none": [
+          "e3_hun_shut"
+        ]
+      }
+    }
+  },
+  "e3_tafl_listen": {
+    "text": "He tells you all of it, very quietly, moving the pieces as he talks. He was thirteen, and it was Christmas. The draft lay on his father's table under a wax tablet, and he could read, and nobody thought to hide it from a crooked boy of thirteen. He has read every draft since. They have all been the same.\n\n'You are the only one who knows that I know,' he says. 'Except the queen, perhaps. Queens know everything; it is what they are for.' He tips the king over with one finger and watches it roll. 'Keep it for me, Hollin. I find it is heavy, carried alone.'",
+    "choices": [
+      {
+        "label": "Leave him with the board, and the secret with you.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hun_peaked": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him with the board, and the secret with you.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hun_peaked": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "hun_told"
+          ]
+        },
+        "text": "You heard the start of it once before, on the bath steps, from a boy who had not yet learned to say it lightly. He has learned since. That is the worst of it."
+      }
+    ]
+  },
+  "e3_tafl_peace": {
+    "text": "He laughs, properly, for the first time you can remember. 'Peace,' he says. 'Make my peace. You sound like my confessor. He is very fond of peace; he has never had to make any.'\n\nBut he is listening, under the laugh. When you tell him there are worse things than a step at the baths and a friend across the board, he does not answer, and he does not mock you either, which from Hunald is nearly a promise.\n\n'I will think about it,' he says. 'I think about everything. It is my one accomplishment.'",
+    "choices": [
+      {
+        "label": "Say goodnight, and leave him thinking.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hun_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Say goodnight, and leave him thinking.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hun_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  }
+}

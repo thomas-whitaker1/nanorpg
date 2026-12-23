@@ -1,0 +1,1205 @@
+{
+  "e3_entry": {
+    "text": "The fifteenth year. You are twenty-eight, and there is gray in the king's beard. The Sahren have risen again and cut a Westrian army to pieces in the Suentel hills, and the king has come north himself, very quiet, which is worse than shouting.\n\nThe Mayfield is called to Lippespring, where the river rises. Everyone knows there will be a judgment.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "t_count"
+          ]
+        },
+        "text": "Hesbin raises its levy for you now: forty horse under your banner, and the mallus waiting when you come home."
+      },
+      {
+        "if": {
+          "all": [
+            "t_abbot"
+          ]
+        },
+        "text": "Your abbey sends you north with a cart of books and a cellarer who disapproves of every one of them."
+      }
+    ],
+    "art": "tc_e3",
+    "choices": [
+      {
+        "label": "Ride to the Mayfield.",
+        "goto": "e3_mf1",
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_mf1": {
+    "text": "At Lippespring the king sits in judgment on the Sahren who rose. Four thousand five hundred men have been brought to Vardun on the Alra and are held there in the water-meadows. Nobody says aloud what is being decided. The lords are asked for counsel one at a time, in a tent, with no clerk present.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "rank": {
+              "gte": 1
+            }
+          }
+        },
+        "text": "The king's chamberlain calls you '{title}' at the tent door, and holds the flap."
+      }
+    ],
+    "art": "ev_vardun",
+    "choices": [
+      {
+        "label": "Counsel mercy for the prisoners at Vardun.",
+        "goto": "e3_summer_y1",
+        "when": {
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          },
+          "count": {
+            "flags": [
+              "car_counsel",
+              "alf_letter",
+              "wid_parley"
+            ],
+            "gte": 1
+          }
+        },
+        "effect": {
+          "flags": {
+            "w_vardun_mercy": true,
+            "car_counsel": true
+          }
+        }
+      },
+      {
+        "label": "Counsel mercy for the prisoners at Vardun.",
+        "goto": "e3_summer_y1",
+        "when": {
+          "vars": {
+            "b_car": {
+              "lt": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_counsel": true,
+            "e3_mf1_plea": true
+          }
+        }
+      },
+      {
+        "label": "Counsel mercy for the prisoners at Vardun.",
+        "goto": "e3_summer_y1",
+        "when": {
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          },
+          "count": {
+            "flags": [
+              "car_counsel",
+              "alf_letter",
+              "wid_parley"
+            ],
+            "lt": 1
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_counsel": true,
+            "e3_mf1_plea": true
+          }
+        }
+      },
+      {
+        "label": "Counsel severity. Let the law take its course.",
+        "goto": "e3_summer_y1",
+        "effect": {
+          "flags": {
+            "e3_mf1_hard": true
+          }
+        }
+      },
+      {
+        "label": "Keep silent.",
+        "goto": "e3_summer_y1"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_summer_y1"
+      ],
+      "reads": {
+        "flags": [
+          "alf_letter",
+          "car_counsel",
+          "wid_parley"
+        ],
+        "vars": [
+          "b_car"
+        ]
+      }
+    }
+  },
+  "e3_mf2": {
+    "text": "The eighteenth year. Queen Hiltrude died two springs ago, and the king married again before the mourning was out: Fastrine, a girl of twenty with a soft voice. The palace has been very quiet since. Widrun has sent word from beyond the Alba: he is weary, and he will come to the font -- on terms. He asks for a surety, a lord of rank to stand hostage for his safety while he crosses into Westria. The king is pleased and suspicious in equal parts, and asks the Mayfield who will stand.",
+    "choices": [
+      {
+        "label": "Offer yourself as Widrun's surety.",
+        "goto": "e3_summer_y2",
+        "effect": {
+          "flags": {
+            "e3_mf2_surety": true
+          }
+        }
+      },
+      {
+        "label": "Advise a hostage from his own people instead.",
+        "goto": "e3_summer_y2",
+        "effect": {
+          "flags": {
+            "e3_mf2_hostage": true
+          }
+        }
+      },
+      {
+        "label": "Keep your counsel.",
+        "goto": "e3_summer_y2"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_summer_y2"
+      ]
+    }
+  },
+  "e3_summer_y1": {
+    "text": "Summer in Sahrland, the year of Vardun. The Golden envoy has come all the way from Theopolis with a proposal and a cart of presents, and the king keeps him waiting a month to show he can. Along the Alra the fords are full of soldiers.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e3_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      },
+      {
+        "if": {
+          "all": [
+            "w_vardun_mercy"
+          ]
+        },
+        "text": "The prisoners at Vardun went home. You said the word in the tent at Lippespring and the king said it after you, and along the Alra the villages are full of men who should be dead. Some of them know your name."
+      },
+      {
+        "if": {
+          "all": [
+            "e3_mf1_plea"
+          ]
+        },
+        "text": "You asked for mercy at Lippespring and were not heard. The sentence was carried out on the water-meadows at Vardun in a single day. The king has given you orders since, and nothing else."
+      },
+      {
+        "if": {
+          "all": [
+            "e3_mf1_hard"
+          ]
+        },
+        "text": "You counseled severity. The sentence was carried out at Vardun in a single day, and the king thanked you for your plain speaking. The Sahren along the Alra know whose counsel it was; you will not be welcome at their fords."
+      },
+      {
+        "if": {
+          "none": [
+            "w_vardun_mercy",
+            "e3_mf1_plea",
+            "e3_mf1_hard"
+          ]
+        },
+        "text": "You kept silent in the tent. The sentence was carried out at Vardun in a single day, and the Alra ran on past the water-meadows as if nothing had happened."
+      }
+    ],
+    "art": "pl_road",
+    "choices": [
+      {
+        "label": "Receive the Golden envoy and his proposal.",
+        "goto": "e3_kallinos"
+      },
+      {
+        "label": "Ride north to the Alra.",
+        "goto": "e3_alra"
+      },
+      {
+        "label": "Ride to the ford below the Suentel hills.",
+        "goto": "e3_lippe"
+      },
+      {
+        "label": "Ride to Rothar's camp on the march.",
+        "goto": "e3_camp_b0",
+        "when": {
+          "all": [
+            "rot_debt"
+          ],
+          "none": [
+            "e3_rot_cool",
+            "e3_rot_shut"
+          ],
+          "vars": {
+            "b_rot": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Rothar's camp on the march.",
+        "goto": "e3_camp_b1",
+        "when": {
+          "all": [
+            "rot_debt"
+          ],
+          "none": [
+            "e3_rot_cool",
+            "e3_rot_shut"
+          ],
+          "vars": {
+            "b_rot": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Rothar's camp on the march.",
+        "goto": "e3_camp_b2",
+        "when": {
+          "all": [
+            "rot_debt"
+          ],
+          "none": [
+            "e3_rot_cool",
+            "e3_rot_shut"
+          ],
+          "vars": {
+            "b_rot": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Rothar's camp on the march.",
+        "goto": "e3_camp_peak",
+        "when": {
+          "all": [
+            "rot_debt"
+          ],
+          "none": [
+            "e3_rot_cool",
+            "e3_rot_shut",
+            "e3_rot_peaked"
+          ],
+          "vars": {
+            "b_rot": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Go home to Hollin for the summer.",
+        "goto": "e3_hollin"
+      }
+    ]
+  },
+  "e3_winter_y1": {
+    "text": "Winter at Aquenna. Queen Hiltrude is ill, and the physicians have stopped pretending otherwise. Hunald has taken over the baths at dawn with a board and a brazier.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e3_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      },
+      {
+        "if": {
+          "all": [
+            "w_vardun_mercy"
+          ]
+        },
+        "text": "At the high table the king drinks to the Sahren who went home from Vardun, once, without saying why, and looks at you over the cup."
+      },
+      {
+        "if": {
+          "none": [
+            "w_vardun_mercy"
+          ]
+        },
+        "text": "Nobody at court says the word Vardun. They say 'the judgment', or 'the autumn', and change the subject."
+      },
+      {
+        "if": {
+          "none": [
+            "ber_east"
+          ]
+        },
+        "text": "Berthild's garden is frozen, and she walks in it anyway, every morning, alone."
+      },
+      {
+        "if": {
+          "all": [
+            "ber_east"
+          ]
+        },
+        "text": "Berthild keeps to her rooms, learning Greek from a tutor Kallinos left behind. She goes east in the spring, a Golden bride, and her garden is shut."
+      }
+    ],
+    "art": "pl_aquenna",
+    "choices": [
+      {
+        "label": "Play tafl with Hunald by the brazier.",
+        "goto": "e3_tafl_b0",
+        "when": {
+          "none": [
+            "e3_hun_cool",
+            "e3_hun_shut"
+          ],
+          "vars": {
+            "b_hun": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Play tafl with Hunald by the brazier.",
+        "goto": "e3_tafl_b1",
+        "when": {
+          "none": [
+            "e3_hun_cool",
+            "e3_hun_shut"
+          ],
+          "vars": {
+            "b_hun": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Play tafl with Hunald by the brazier.",
+        "goto": "e3_tafl_b2",
+        "when": {
+          "none": [
+            "e3_hun_cool",
+            "e3_hun_shut"
+          ],
+          "vars": {
+            "b_hun": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Play tafl with Hunald by the brazier.",
+        "goto": "e3_tafl_peak",
+        "when": {
+          "none": [
+            "e3_hun_cool",
+            "e3_hun_shut",
+            "e3_hun_peaked"
+          ],
+          "vars": {
+            "b_hun": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Go to the school; Aelfwin is teaching princes now.",
+        "goto": "e3_school_b0",
+        "when": {
+          "none": [
+            "e3_alf_cool",
+            "e3_alf_shut"
+          ],
+          "vars": {
+            "b_alf": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Go to the school; Aelfwin is teaching princes now.",
+        "goto": "e3_school_b1",
+        "when": {
+          "none": [
+            "e3_alf_cool",
+            "e3_alf_shut"
+          ],
+          "vars": {
+            "b_alf": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go to the school; Aelfwin is teaching princes now.",
+        "goto": "e3_school_b2",
+        "when": {
+          "none": [
+            "e3_alf_cool",
+            "e3_alf_shut"
+          ],
+          "vars": {
+            "b_alf": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Go to the school; Aelfwin is teaching princes now.",
+        "goto": "e3_school_peak",
+        "when": {
+          "none": [
+            "e3_alf_cool",
+            "e3_alf_shut",
+            "e3_alf_peaked"
+          ],
+          "vars": {
+            "b_alf": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden in the frost.",
+        "goto": "e3_garden_b0",
+        "when": {
+          "none": [
+            "e3_ber_cool",
+            "e3_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden in the frost.",
+        "goto": "e3_garden_b1",
+        "when": {
+          "none": [
+            "e3_ber_cool",
+            "e3_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden in the frost.",
+        "goto": "e3_garden_b2",
+        "when": {
+          "none": [
+            "e3_ber_cool",
+            "e3_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Call at Ezra's counting-house.",
+        "goto": "e3_counting_b0",
+        "when": {
+          "none": [
+            "e3_ezr_cool",
+            "e3_ezr_shut"
+          ],
+          "vars": {
+            "b_ezr": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Call at Ezra's counting-house.",
+        "goto": "e3_counting_b1",
+        "when": {
+          "none": [
+            "e3_ezr_cool",
+            "e3_ezr_shut"
+          ],
+          "vars": {
+            "b_ezr": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Call at Ezra's counting-house.",
+        "goto": "e3_counting_b2",
+        "when": {
+          "none": [
+            "e3_ezr_cool",
+            "e3_ezr_shut"
+          ],
+          "vars": {
+            "b_ezr": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Call at Ezra's counting-house.",
+        "goto": "e3_counting_peak",
+        "when": {
+          "none": [
+            "e3_ezr_cool",
+            "e3_ezr_shut",
+            "e3_ezr_peaked"
+          ],
+          "vars": {
+            "b_ezr": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Winter at Hollin, away from the judgment.",
+        "goto": "e3_hearth"
+      }
+    ]
+  },
+  "e3_summer_y2": {
+    "text": "The summer of the font. Widrun is coming in from the forest with his chiefs, and Attiny is full of bishops and nervous soldiers. South over the mountains, the boy-king of Aquilon is learning to sit a horse.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e3_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      },
+      {
+        "if": {
+          "all": [
+            "e3_mf2_surety"
+          ]
+        },
+        "text": "You are Widrun's surety. You are expected to ride among his chiefs, eat at his fire, and sleep with his sons on either side of you until he is at the water. Both banks will notice if you are not there."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride to Attiny for Widrun's baptism.",
+        "goto": "e3_font"
+      },
+      {
+        "label": "Ride to Rothar's summer camp.",
+        "goto": "e3_camp_mend",
+        "when": {
+          "all": [
+            "e3_rot_cool",
+            "rot_debt"
+          ],
+          "none": [
+            "e3_rot_shut",
+            "e3_mf2_surety"
+          ]
+        }
+      },
+      {
+        "label": "Ride to Rothar's summer camp.",
+        "goto": "e3_camp_b0",
+        "when": {
+          "all": [
+            "rot_debt"
+          ],
+          "none": [
+            "e3_rot_cool",
+            "e3_rot_shut",
+            "e3_mf2_surety"
+          ],
+          "vars": {
+            "b_rot": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Rothar's summer camp.",
+        "goto": "e3_camp_b1",
+        "when": {
+          "all": [
+            "rot_debt"
+          ],
+          "none": [
+            "e3_rot_cool",
+            "e3_rot_shut",
+            "e3_mf2_surety"
+          ],
+          "vars": {
+            "b_rot": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Rothar's summer camp.",
+        "goto": "e3_camp_b2",
+        "when": {
+          "all": [
+            "rot_debt"
+          ],
+          "none": [
+            "e3_rot_cool",
+            "e3_rot_shut",
+            "e3_mf2_surety"
+          ],
+          "vars": {
+            "b_rot": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Rothar's summer camp.",
+        "goto": "e3_camp_peak",
+        "when": {
+          "all": [
+            "rot_debt"
+          ],
+          "none": [
+            "e3_rot_cool",
+            "e3_rot_shut",
+            "e3_rot_peaked",
+            "e3_mf2_surety"
+          ],
+          "vars": {
+            "b_rot": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Rothar's summer camp.",
+        "goto": "e3_camp_y2",
+        "when": {
+          "all": [
+            "e3_rot_peaked",
+            "rot_debt"
+          ],
+          "none": [
+            "e3_rot_shut",
+            "e3_mf2_surety"
+          ]
+        }
+      },
+      {
+        "label": "Ride south to the boy-king in Aquilon.",
+        "goto": "e3_aquilon_b0",
+        "when": {
+          "none": [
+            "e3_lud_cool",
+            "e3_lud_shut",
+            "e3_mf2_surety"
+          ],
+          "vars": {
+            "b_lud": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride south to the boy-king in Aquilon.",
+        "goto": "e3_aquilon_b1",
+        "when": {
+          "none": [
+            "e3_lud_cool",
+            "e3_lud_shut",
+            "e3_mf2_surety"
+          ],
+          "vars": {
+            "b_lud": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to the ford below the Suentel hills.",
+        "goto": "e3_lippe",
+        "when": {
+          "none": [
+            "e3_lippe_seen",
+            "e3_mf2_surety"
+          ]
+        }
+      },
+      {
+        "label": "Go home to Hollin for the summer.",
+        "goto": "e3_hollin",
+        "when": {
+          "none": [
+            "e3_mf2_surety"
+          ]
+        }
+      },
+      {
+        "label": "Leave Widrun's fire, and ride south to Aquilon.",
+        "goto": "e3_aquilon_b0",
+        "when": {
+          "all": [
+            "e3_mf2_surety"
+          ],
+          "none": [
+            "e3_lud_cool",
+            "e3_lud_shut"
+          ],
+          "vars": {
+            "b_lud": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave Widrun's fire, and ride south to Aquilon.",
+        "goto": "e3_aquilon_b1",
+        "when": {
+          "all": [
+            "e3_mf2_surety"
+          ],
+          "none": [
+            "e3_lud_cool",
+            "e3_lud_shut"
+          ],
+          "vars": {
+            "b_lud": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave Widrun's fire, and ride to the Suentel ford.",
+        "goto": "e3_lippe",
+        "when": {
+          "all": [
+            "e3_mf2_surety"
+          ],
+          "none": [
+            "e3_lippe_seen"
+          ]
+        }
+      },
+      {
+        "label": "Leave Widrun's fire, and go home to Hollin.",
+        "goto": "e3_hollin",
+        "when": {
+          "all": [
+            "e3_mf2_surety"
+          ]
+        }
+      }
+    ]
+  },
+  "e3_winter_y2": {
+    "text": "Queen Fastrine has been married to the king two years and runs the palace from a small warm room with a covered cup on the table. People go in and come out thinner. The school is busy; the garden is quiet under snow.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e3_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      },
+      {
+        "if": {
+          "all": [
+            "ber_east"
+          ]
+        },
+        "text": "Berthild's garden is shut up for the winter. She has gone east, a Golden bride, and her letters say the lilies of Theopolis are larger and stupider than hers. Hers die under the snow without her."
+      },
+      {
+        "if": {
+          "all": [
+            "wid_godson"
+          ]
+        },
+        "text": "You stood godfather to Widrun. He has gone back beyond the Alba with his chiefs, and the bishops count him among their triumphs. He sends no word, which, from Widrun, is not unfriendly."
+      },
+      {
+        "if": {
+          "all": [
+            "wid_dead"
+          ]
+        },
+        "text": "Widrun died on the bank at Attiny, beside the font he had walked to. At the Christmas feast the bishops give thanks for the Sahren who were baptized, and nobody says his name."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Find Hunald at his board; he is quieter now.",
+        "goto": "e3_tafl_mend",
+        "when": {
+          "all": [
+            "e3_hun_cool"
+          ],
+          "none": [
+            "e3_hun_shut"
+          ]
+        }
+      },
+      {
+        "label": "Find Hunald at his board; he is quieter now.",
+        "goto": "e3_tafl_b0",
+        "when": {
+          "none": [
+            "e3_hun_cool",
+            "e3_hun_shut"
+          ],
+          "vars": {
+            "b_hun": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Find Hunald at his board; he is quieter now.",
+        "goto": "e3_tafl_b1",
+        "when": {
+          "none": [
+            "e3_hun_cool",
+            "e3_hun_shut"
+          ],
+          "vars": {
+            "b_hun": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Find Hunald at his board; he is quieter now.",
+        "goto": "e3_tafl_peak",
+        "when": {
+          "none": [
+            "e3_hun_cool",
+            "e3_hun_shut",
+            "e3_hun_peaked"
+          ],
+          "vars": {
+            "b_hun": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Find Hunald at his board; he is quieter now.",
+        "goto": "e3_tafl_y2",
+        "when": {
+          "all": [
+            "e3_hun_peaked"
+          ],
+          "none": [
+            "e3_hun_shut"
+          ]
+        }
+      },
+      {
+        "label": "Go to the school while it is still Aelfwin's.",
+        "goto": "e3_school_mend",
+        "when": {
+          "all": [
+            "e3_alf_cool"
+          ],
+          "none": [
+            "e3_alf_shut"
+          ]
+        }
+      },
+      {
+        "label": "Go to the school while it is still Aelfwin's.",
+        "goto": "e3_school_b0",
+        "when": {
+          "none": [
+            "e3_alf_cool",
+            "e3_alf_shut"
+          ],
+          "vars": {
+            "b_alf": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Go to the school while it is still Aelfwin's.",
+        "goto": "e3_school_b1",
+        "when": {
+          "none": [
+            "e3_alf_cool",
+            "e3_alf_shut"
+          ],
+          "vars": {
+            "b_alf": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go to the school while it is still Aelfwin's.",
+        "goto": "e3_school_peak",
+        "when": {
+          "none": [
+            "e3_alf_cool",
+            "e3_alf_shut",
+            "e3_alf_peaked"
+          ],
+          "vars": {
+            "b_alf": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Go to the school while it is still Aelfwin's.",
+        "goto": "e3_school_y2",
+        "when": {
+          "all": [
+            "e3_alf_peaked"
+          ],
+          "none": [
+            "e3_alf_shut"
+          ]
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden under the snow.",
+        "goto": "e3_garden_mend",
+        "when": {
+          "all": [
+            "e3_ber_cool"
+          ],
+          "none": [
+            "e3_ber_shut",
+            "ber_east"
+          ]
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden under the snow.",
+        "goto": "e3_garden_b0",
+        "when": {
+          "none": [
+            "e3_ber_cool",
+            "e3_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden under the snow.",
+        "goto": "e3_garden_b1",
+        "when": {
+          "none": [
+            "e3_ber_cool",
+            "e3_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden under the snow.",
+        "goto": "e3_garden_b2",
+        "when": {
+          "none": [
+            "e3_ber_cool",
+            "e3_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden under the snow.",
+        "goto": "e3_garden_peak",
+        "when": {
+          "none": [
+            "e3_ber_cool",
+            "e3_ber_shut",
+            "e3_ber_peaked",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Call at Ezra's; he has news from the south.",
+        "goto": "e3_counting_mend",
+        "when": {
+          "all": [
+            "e3_ezr_cool"
+          ],
+          "none": [
+            "e3_ezr_shut"
+          ]
+        }
+      },
+      {
+        "label": "Call at Ezra's; he has news from the south.",
+        "goto": "e3_counting_b0",
+        "when": {
+          "none": [
+            "e3_ezr_cool",
+            "e3_ezr_shut"
+          ],
+          "vars": {
+            "b_ezr": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Call at Ezra's; he has news from the south.",
+        "goto": "e3_counting_b1",
+        "when": {
+          "none": [
+            "e3_ezr_cool",
+            "e3_ezr_shut"
+          ],
+          "vars": {
+            "b_ezr": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Call at Ezra's; he has news from the south.",
+        "goto": "e3_counting_b2",
+        "when": {
+          "none": [
+            "e3_ezr_cool",
+            "e3_ezr_shut"
+          ],
+          "vars": {
+            "b_ezr": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Call at Ezra's; he has news from the south.",
+        "goto": "e3_counting_peak",
+        "when": {
+          "none": [
+            "e3_ezr_cool",
+            "e3_ezr_shut",
+            "e3_ezr_peaked"
+          ],
+          "vars": {
+            "b_ezr": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Call at Ezra's; he has news from the south.",
+        "goto": "e3_counting_y2",
+        "when": {
+          "all": [
+            "e3_ezr_peaked"
+          ],
+          "none": [
+            "e3_ezr_shut"
+          ]
+        }
+      },
+      {
+        "label": "Answer the queen's summons.",
+        "goto": "e3_chamber_b0",
+        "when": {
+          "none": [
+            "e3_fas_cool",
+            "e3_fas_shut"
+          ],
+          "vars": {
+            "e3_fas": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Winter at Hollin.",
+        "goto": "e3_hearth"
+      }
+    ]
+  }
+}

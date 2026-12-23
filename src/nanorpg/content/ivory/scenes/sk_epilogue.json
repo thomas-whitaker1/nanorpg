@@ -1,0 +1,1043 @@
+{
+  "sk_ep_entry": {
+    "text": "They bury the emperor under the dome of the Octagon the morning after he died, in the old way, before the body can be argued over: seated, they say, on a stone chair, with a gospel book on his knees and a pilgrim's satchel at his belt. The chapel is as full as it was on the morning of your oath, forty-two years ago, when your hands were between his.\n\nYou are sixty. Around you are the men you grew old beside, and the sons of the ones who did not.",
+    "paragraphs": [
+      {
+        "if": {
+          "any": [
+            "t_abbot",
+            "t_bishop",
+            "t_archbishop"
+          ]
+        },
+        "text": "You are not on the floor with the others. You stand at the altar in a cope stiff with gold, and say the prayers over him yourself, and your voice does not shake until the end."
+      },
+      {
+        "if": {
+          "none": [
+            "t_abbot",
+            "t_bishop",
+            "t_archbishop"
+          ]
+        },
+        "text": "Your knees tell you so on the cold floor."
+      },
+      {
+        "if": {
+          "all": [
+            "oath_released"
+          ]
+        },
+        "text": "Your hands are your own now. He gave them back himself, three nights ago, and you are still not used to the weight of them."
+      },
+      {
+        "if": {
+          "none": [
+            "oath_released"
+          ],
+          "count": {
+            "items": [
+              "wax tablets"
+            ],
+            "lt": 1
+          }
+        },
+        "text": "Nobody released you; there was no one left to do it. The oath ends where he does, under the dome, and you feel it go like a rope cut somewhere far off."
+      },
+      {
+        "if": {
+          "none": [
+            "oath_released"
+          ],
+          "items": [
+            "wax tablets"
+          ]
+        },
+        "text": "He offered you your hands back, three nights ago, and you would not take them. So the oath was yours to the end, and the end is here: it goes into the ground with him, under the dome, and nobody will ever hold your hands that way again."
+      }
+    ],
+    "art": "tc_ep",
+    "choices": [
+      {
+        "label": "Stay on your knees until the last psalm.",
+        "goto": "sk_ep_wake",
+        "effect": {
+          "flags": {
+            "ep_knelt": true
+          }
+        }
+      },
+      {
+        "label": "Look around the chapel at who has come.",
+        "goto": "sk_ep_wake"
+      }
+    ]
+  },
+  "sk_ep_wake": {
+    "text": "Afterward, under the dome, people come to stand beside you for a moment and say something, or nothing. You find you are counting them. You find you are counting the ones who are not there.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ep_knelt"
+          ]
+        },
+        "text": "When you get up off your knees at last the chapel is half empty, and the ones who are left are the ones who waited for you."
+      },
+      {
+        "if": {
+          "all": [
+            "rot_debt"
+          ]
+        },
+        "text": "Rothar comes, enormous in a fur cloak, with his old horn on his hip. 'Little brother,' he says, and nothing else, and does not let go of your shoulder."
+      },
+      {
+        "if": {
+          "none": [
+            "rot_debt",
+            "rot_song"
+          ],
+          "vars": {
+            "b_rot": {
+              "gte": 1
+            }
+          },
+          "count": {
+            "items": [
+              "the oliphant"
+            ],
+            "lt": 1
+          }
+        },
+        "text": "Somewhere a harper is singing the Song of the Thornpass, softly, and you think of Rothar, who never got old."
+      },
+      {
+        "if": {
+          "none": [
+            "rot_debt",
+            "rot_song"
+          ],
+          "vars": {
+            "b_rot": {
+              "lt": 1
+            }
+          },
+          "count": {
+            "items": [
+              "the oliphant"
+            ],
+            "lt": 1
+          }
+        },
+        "text": "Somewhere a harper is singing the Song of the Thornpass, softly, and you think of the big fair man with the ivory horn who passed you at the canter on the road to your oath, laughing, and never got old."
+      },
+      {
+        "if": {
+          "all": [
+            "rot_song"
+          ],
+          "none": [
+            "rot_debt"
+          ],
+          "count": {
+            "items": [
+              "the oliphant"
+            ],
+            "lt": 1
+          }
+        },
+        "text": "You wrote the Song of the Thornpass yourself, and took the lies out of it. Somewhere a harper is singing it now, softly, and he has nearly all the words right, and you think of Rothar, who never got old."
+      },
+      {
+        "if": {
+          "none": [
+            "rot_debt"
+          ],
+          "items": [
+            "the oliphant"
+          ]
+        },
+        "text": "Somewhere a harper is singing the Song of the Thornpass, and you think of the horn in your chest at Hollin, and of who carried it out of the pass."
+      },
+      {
+        "if": {
+          "all": [
+            "alf_heir"
+          ]
+        },
+        "text": "Aelfwin's school sends its boys in a line, in black, and the smallest one has been told who you are and stares."
+      },
+      {
+        "if": {
+          "all": [
+            "hun_hope"
+          ]
+        },
+        "text": "A monk with a crooked back stands at the edge of the crowd with his hood up, and when you look again he is gone."
+      },
+      {
+        "if": {
+          "all": [
+            "hun_informed"
+          ]
+        },
+        "text": "Fardo the Longbeard is here, an abbot now. He does not come near you. He knows what you share."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_ber"
+          ]
+        },
+        "text": "Berthild stands among the princesses and does not look at you, which is how you know she is thinking of nothing else."
+      },
+      {
+        "if": {
+          "all": [
+            "ber_lover"
+          ],
+          "none": [
+            "sp_ber"
+          ]
+        },
+        "text": "Berthild stands among the princesses. Once, across the snow, she lifts her hand an inch."
+      },
+      {
+        "if": {
+          "all": [
+            "ezr_charter"
+          ]
+        },
+        "text": "Yosef son of Ezra comes on his old father's behalf, carrying the charter you spoke for in a cedar case, as if it were a relic."
+      },
+      {
+        "if": {
+          "all": [
+            "lud_guardian"
+          ]
+        },
+        "text": "Ludwin, the new emperor, comes himself, and takes your hands, and holds them a moment longer than the custom asks."
+      },
+      {
+        "if": {
+          "all": [
+            "lud_tutor"
+          ]
+        },
+        "text": "He rides well, the new emperor. You taught him, on a fat pony in Aquilon, and he has never once forgotten to thank you."
+      },
+      {
+        "if": {
+          "none": [
+            "lud_guardian"
+          ],
+          "vars": {
+            "b_lud": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "Ludwin nods to you across the chapel, gravely. He has always liked you. He does not always like what he likes."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_des"
+          ]
+        },
+        "text": "Desira takes your arm, a queen once and your wife now, and says drily that she has outlived another emperor."
+      },
+      {
+        "if": {
+          "all": [
+            "des_trust"
+          ],
+          "none": [
+            "sp_des"
+          ]
+        },
+        "text": "A Longbeard lady in gray comes up the steps, and you know her by her walk before you see her face: Desira, older, upright."
+      },
+      {
+        "if": {
+          "all": [
+            "wid_godson"
+          ]
+        },
+        "text": "A tall old Sahren in a Westrian cloak stands at the back: your godson Widrun, who has walked from beyond the Alba to bury his godfather's lord."
+      },
+      {
+        "if": {
+          "all": [
+            "wid_dead"
+          ]
+        },
+        "text": "No Sahren come. Widrun died on the bank at Attiny, beside the font he had walked to, nearly thirty years ago, and his people do not mourn Westrian emperors."
+      },
+      {
+        "if": {
+          "all": [
+            "bah_saved"
+          ]
+        },
+        "text": "From the stables, absurdly, an elephant trumpets. Bahlul, old and gray, has heard the bells."
+      },
+      {
+        "if": {
+          "all": [
+            "o_keeper"
+          ],
+          "none": [
+            "bah_saved"
+          ]
+        },
+        "text": "You think of Bahlul, buried by the Lupia, and are ashamed to find it is the elephant you weep for."
+      },
+      {
+        "if": {
+          "all": [
+            "ada_foe"
+          ]
+        },
+        "text": "Adalric is here, white-haired and still handsome, and you nod to each other like two old dogs who have bitten each other once too often."
+      },
+      {
+        "if": {
+          "none": [
+            "ada_foe",
+            "sp_imma"
+          ]
+        },
+        "text": "Adalric nods to you across the chapel, as he nods to everyone, and you cannot tell whether he remembers your name. Perhaps he cannot either."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_imma"
+          ],
+          "none": [
+            "ada_foe"
+          ]
+        },
+        "text": "Adalric, your brother-in-law these thirty-odd years, kisses his sister and nods to you, and you still cannot tell what he thinks of either of you."
+      },
+      {
+        "if": {
+          "any": [
+            "sp_imma",
+            "sp_hrod"
+          ]
+        },
+        "text": "And {wife} is at your side through all of it, and does not let go of your arm."
+      }
+    ],
+    "art": "pl_octagon_in",
+    "choices": [
+      {
+        "label": "Go out into the snow.",
+        "goto": "sk_ep_last"
+      }
+    ]
+  },
+  "sk_ep_last": {
+    "text": "That night you sit up late in your lodging with a cup of wine going cold. The old reign is over. In a week the new one will have its own men in every office, its own monks in every abbey, its own opinions about everything you did. You have, if God is kind, a few years left.\n\nHow will you spend what is left?",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "hun_spared"
+          ],
+          "none": [
+            "hun_hope"
+          ]
+        },
+        "text": "Tonight a letter comes from Prumia in a shaking hand: 'The king in the center cannot move far. He has stopped moving.'"
+      },
+      {
+        "if": {
+          "all": [
+            "ber_east"
+          ]
+        },
+        "text": "Tonight a letter comes from Theopolis, months late, in Berthild's quick ironic hand, asking whether her father died well."
+      },
+      {
+        "if": {
+          "all": [
+            "ezr_east"
+          ]
+        },
+        "text": "Ezra is too old to travel now. He sends a map of the road to the Round City, with your name written beside his on the margin."
+      },
+      {
+        "if": {
+          "all": [
+            "kal_asset"
+          ]
+        },
+        "text": "A Golden merchant you have never met presses a sealed letter into your hand. The seal is Kallinos's."
+      },
+      {
+        "if": {
+          "all": [
+            "kal_owner"
+          ]
+        },
+        "text": "A Golden merchant reminds you, very politely, that his masters are still owed."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Go to the Old City; the conclave has sent for you.",
+        "goto": "end_ep_pontiff",
+        "when": {
+          "all": [
+            "p_cleric",
+            "t_archbishop"
+          ],
+          "any": [
+            "leo_shield",
+            "leo_secret"
+          ],
+          "vars": {
+            "faith": {
+              "gte": 6
+            }
+          }
+        }
+      },
+      {
+        "label": "Go home to your shrine and the pilgrims.",
+        "goto": "end_ep_saint",
+        "when": {
+          "all": [
+            "o_shrine"
+          ],
+          "vars": {
+            "faith": {
+              "gte": 6
+            }
+          }
+        }
+      },
+      {
+        "label": "Take his wax tablets, and teach his grandsons.",
+        "goto": "end_ep_tablets",
+        "when": {
+          "all": [
+            "car_letters"
+          ],
+          "none": [
+            "car_used"
+          ],
+          "vars": {
+            "b_car": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit down with Ennard and finish the Life.",
+        "goto": "end_ep_life",
+        "when": {
+          "all": [
+            "o_chronicler"
+          ],
+          "vars": {
+            "lore": {
+              "gte": 5
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Prumia. Hunald is waiting.",
+        "goto": "end_ep_kingmaker",
+        "when": {
+          "all": [
+            "hun_spared",
+            "hun_hope"
+          ],
+          "none": [
+            "hun_used"
+          ],
+          "vars": {
+            "b_hun": {
+              "gte": 3
+            },
+            "guile": {
+              "gte": 5
+            }
+          }
+        }
+      },
+      {
+        "label": "Answer Kallinos's letter from the Golden City.",
+        "goto": "end_ep_horn",
+        "when": {
+          "all": [
+            "kal_asset"
+          ],
+          "vars": {
+            "guile": {
+              "gte": 5
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride south to Pavane and the boy-king.",
+        "goto": "end_ep_longbeard",
+        "when": {
+          "any": [
+            "sp_des",
+            "des_trust"
+          ],
+          "vars": {
+            "court": {
+              "gte": 5
+            },
+            "rank": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Go north to Haemmaburg and the river.",
+        "goto": "end_ep_alba",
+        "when": {
+          "all": [
+            "o_haemmaburg"
+          ],
+          "any": [
+            "wid_godson",
+            "wid_parley"
+          ]
+        }
+      },
+      {
+        "label": "Go to Kella, where Berthild is waiting.",
+        "goto": "end_ep_kella",
+        "when": {
+          "all": [
+            "sp_ber"
+          ],
+          "none": [
+            "ber_used"
+          ]
+        }
+      },
+      {
+        "label": "Take ship with Ezra's son for Arlesse.",
+        "goto": "end_ep_merchant",
+        "when": {
+          "all": [
+            "ezr_partner",
+            "ezr_charter"
+          ],
+          "none": [
+            "ezr_used"
+          ],
+          "vars": {
+            "wealth": {
+              "gte": 6
+            }
+          }
+        }
+      },
+      {
+        "label": "Go to Lippeham. Bahlul will want his apples.",
+        "goto": "end_ep_keeper",
+        "when": {
+          "all": [
+            "o_keeper",
+            "bah_saved"
+          ]
+        }
+      },
+      {
+        "label": "Take Rothar's horn back to the Thornpass.",
+        "goto": "end_ep_hermit",
+        "when": {
+          "none": [
+            "rot_debt"
+          ],
+          "items": [
+            "the oliphant"
+          ],
+          "vars": {
+            "faith": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Go home to Hollin.",
+        "goto": "end_ep_hollin",
+        "when": {
+          "none": [
+            "t_vassal"
+          ]
+        }
+      },
+      {
+        "label": "Take your place in the new reign.",
+        "goto": "sk_ep_reign",
+        "when": {
+          "all": [
+            "lud_guardian"
+          ]
+        }
+      },
+      {
+        "label": "Take your place in the new reign.",
+        "goto": "sk_ep_reign",
+        "when": {
+          "none": [
+            "lud_guardian"
+          ],
+          "vars": {
+            "b_lud": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Take your place in the new reign.",
+        "goto": "sk_ep_reign",
+        "when": {
+          "none": [
+            "lud_guardian"
+          ],
+          "vars": {
+            "b_lud": {
+              "lt": 2
+            },
+            "rank": {
+              "lt": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Face Ludwin's list, and take what the new reign gives.",
+        "goto": "sk_ep_reign",
+        "when": {
+          "none": [
+            "lud_guardian"
+          ],
+          "vars": {
+            "rank": {
+              "gte": 3
+            },
+            "b_lud": {
+              "lt": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Go home to Hollin.",
+        "goto": "end_ep_vassal",
+        "when": {
+          "all": [
+            "t_vassal"
+          ]
+        }
+      }
+    ]
+  },
+  "sk_ep_reign": {
+    "text": "Ludwin does not wait. Within a week of the funeral the new emperor's men are in every room of the palace with lists: of his father's concubines, his sisters' lovers, the old men who laughed too loudly at the old jokes. The sisters are sent to convents. The jesters are sent home. Some of the counts are sent further.\n\nThen a monk with a list comes to your door.",
+    "choices": [
+      {
+        "label": "Go up to the hall when the new emperor sends for you.",
+        "goto": "sk_ep_g",
+        "when": {
+          "all": [
+            "lud_guardian"
+          ]
+        }
+      },
+      {
+        "label": "Go up to the hall when the new emperor sends for you.",
+        "goto": "sk_ep_p",
+        "when": {
+          "none": [
+            "lud_guardian"
+          ]
+        }
+      }
+    ],
+    "region": {
+      "exits": [],
+      "reads": {
+        "flags": [
+          "lud_guardian",
+          "p_cleric",
+          "t_abbot",
+          "t_advocate",
+          "t_archbishop",
+          "t_bishop",
+          "t_castellan",
+          "t_chamberlain",
+          "t_chancellor",
+          "t_count",
+          "t_deacon",
+          "t_margrave",
+          "t_notary",
+          "t_palatine",
+          "t_prefect",
+          "t_reeve",
+          "t_steward",
+          "t_vassal"
+        ],
+        "vars": [
+          "b_lud",
+          "rank"
+        ]
+      }
+    }
+  },
+  "sk_ep_g": {
+    "text": "Ludwin sees you alone, in his father's room, with his father's things still on the table. He has grown into a grave, careful man, and he is frightened, and he does not hide it from you, which is the greatest compliment he knows how to pay.\n\n'You were my guardian when I was a boy,' he says. 'I need one still.'",
+    "choices": [
+      {
+        "label": "'Then I am yours.'",
+        "goto": "end_ep_archchaplain",
+        "when": {
+          "all": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "gte": 4
+            }
+          }
+        }
+      },
+      {
+        "label": "'Then I am yours.'",
+        "goto": "end_ep_guardian",
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "gte": 4
+            }
+          }
+        }
+      },
+      {
+        "label": "'Then I am yours.'",
+        "goto": "sk_ep_titles",
+        "when": {
+          "vars": {
+            "rank": {
+              "lt": 4
+            }
+          }
+        }
+      }
+    ]
+  },
+  "sk_ep_p": {
+    "text": "Ludwin's monk is polite. He has a list, and he reads from it without looking up: the emperor would be glad to see you, at your convenience, today.",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "lud_visited"
+          ],
+          "vars": {
+            "rank": {
+              "gte": 3
+            },
+            "b_lud": {
+              "lt": 2
+            }
+          }
+        },
+        "text": "You can see the list from the door. Your name is on it, near the bottom, in a careful hand, among the great men of the old reign who never once rode to Aquilon."
+      },
+      {
+        "if": {
+          "all": [
+            "lud_visited"
+          ],
+          "vars": {
+            "rank": {
+              "gte": 3
+            },
+            "b_lud": {
+              "lt": 2
+            }
+          }
+        },
+        "text": "You can see the list from the door. Your name is on it all the same, near the bottom, among the great men of the old reign, and beside it a note in Ludwin's own careful hand: once."
+      },
+      {
+        "if": {
+          "vars": {
+            "rank": {
+              "lt": 3
+            }
+          }
+        },
+        "text": "You are not on the list of the great; you are on the long one, with every other lord who held something of the old emperor. It is not the same list. The monk wants you to know that."
+      },
+      {
+        "if": {
+          "vars": {
+            "rank": {
+              "gte": 3
+            },
+            "b_lud": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "Your name is on the list, and beside it, in Ludwin's own hand, a small cross that means: bring this one to me myself."
+      },
+      {
+        "if": {
+          "vars": {
+            "rank": {
+              "lt": 3
+            },
+            "b_lud": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "Halfway down the long list, beside your name, someone has drawn a small cross in a different ink."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Go and explain yourself.",
+        "goto": "sk_ep_p3",
+        "when": {
+          "vars": {
+            "b_lud": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Go and explain yourself.",
+        "goto": "sk_ep_p2",
+        "when": {
+          "vars": {
+            "b_lud": {
+              "lt": 2
+            }
+          }
+        }
+      }
+    ]
+  },
+  "sk_ep_p2": {
+    "text": "Ludwin does not look up when you come in. He is reading. He reads the whole page before he speaks, and when he does it is to his clerk, not to you.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "lud_visited"
+          ]
+        },
+        "text": "'This one came to Tolosa once,' he says to the clerk, still not looking at you. 'Write that down as well.' The clerk writes it, small, in the margin, where there is room for very little."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Wait to hear what he has decided.",
+        "goto": "end_ep_purged",
+        "when": {
+          "vars": {
+            "rank": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Wait to hear what he has decided.",
+        "goto": "sk_ep_titles",
+        "when": {
+          "vars": {
+            "rank": {
+              "lt": 3
+            }
+          }
+        }
+      }
+    ]
+  },
+  "sk_ep_titles": {
+    "text": "In the end the new reign decides what to do with you the way the old one did: by what you are called, and what you have done to deserve it.",
+    "choices": [
+      {
+        "label": "Hear what the new reign makes of you.",
+        "goto": "end_ep_vassal",
+        "when": {
+          "all": [
+            "t_vassal"
+          ]
+        }
+      },
+      {
+        "label": "Hear what the new reign makes of you.",
+        "goto": "end_ep_lord",
+        "when": {
+          "all": [
+            "t_castellan"
+          ]
+        }
+      },
+      {
+        "label": "Hear what the new reign makes of you.",
+        "goto": "end_ep_lord",
+        "when": {
+          "all": [
+            "t_steward"
+          ]
+        }
+      },
+      {
+        "label": "Hear what the new reign makes of you.",
+        "goto": "end_ep_lord",
+        "when": {
+          "all": [
+            "t_notary"
+          ]
+        }
+      },
+      {
+        "label": "Hear what the new reign makes of you.",
+        "goto": "end_ep_lord",
+        "when": {
+          "all": [
+            "t_advocate"
+          ]
+        }
+      },
+      {
+        "label": "Hear what the new reign makes of you.",
+        "goto": "end_ep_lord",
+        "when": {
+          "all": [
+            "t_reeve"
+          ]
+        }
+      },
+      {
+        "label": "Hear what the new reign makes of you.",
+        "goto": "end_ep_deacon",
+        "when": {
+          "all": [
+            "t_deacon"
+          ]
+        }
+      },
+      {
+        "label": "Hear what the new reign makes of you.",
+        "goto": "end_ep_count",
+        "when": {
+          "all": [
+            "t_count"
+          ]
+        }
+      },
+      {
+        "label": "Hear what the new reign makes of you.",
+        "goto": "end_ep_abbot",
+        "when": {
+          "all": [
+            "t_abbot"
+          ]
+        }
+      },
+      {
+        "label": "Hear what the new reign makes of you.",
+        "goto": "end_ep_margrave",
+        "when": {
+          "all": [
+            "t_margrave"
+          ]
+        }
+      },
+      {
+        "label": "Hear what the new reign makes of you.",
+        "goto": "end_ep_palatine",
+        "when": {
+          "all": [
+            "t_palatine"
+          ]
+        }
+      },
+      {
+        "label": "Hear what the new reign makes of you.",
+        "goto": "end_ep_chamberlain",
+        "when": {
+          "all": [
+            "t_chamberlain"
+          ]
+        }
+      },
+      {
+        "label": "Hear what the new reign makes of you.",
+        "goto": "end_ep_bishop",
+        "when": {
+          "all": [
+            "t_bishop"
+          ]
+        }
+      },
+      {
+        "label": "Hear what the new reign makes of you.",
+        "goto": "end_ep_prefect",
+        "when": {
+          "all": [
+            "t_prefect"
+          ]
+        }
+      },
+      {
+        "label": "Hear what the new reign makes of you.",
+        "goto": "end_ep_chancellor",
+        "when": {
+          "all": [
+            "t_chancellor"
+          ]
+        }
+      },
+      {
+        "label": "Hear what the new reign makes of you.",
+        "goto": "end_ep_archbishop",
+        "when": {
+          "all": [
+            "t_archbishop"
+          ]
+        }
+      }
+    ]
+  },
+  "sk_ep_p3": {
+    "text": "The monk does not leave you in the anteroom with the others. He takes you straight in. Ludwin is standing at the window with the list, and he turns it so that you can see the small cross beside your name.\n\n'That is mine,' he says. 'Father Abbot marks the men to send away. I mark the ones I mean to keep, and then I must answer to God for them, which is heavier. A cross is the sign of a burden, {lord}. Carry it well, and do not make me answer badly.'",
+    "choices": [
+      {
+        "label": "Bow, and go where he sends you.",
+        "goto": "sk_ep_titles"
+      }
+    ]
+  }
+}

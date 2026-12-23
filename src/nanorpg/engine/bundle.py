@@ -26,10 +26,19 @@ from nanorpg.engine.models import (
     Condition,
     ContentError,
     Effect,
+    InitialState,
+    Problem,
+    Region,
     Scene,
     Story,
+    Term,
     VarCheck,
     VarOp,
+    parse_check,
+    parse_groups,
+    parse_order,
+    parse_refrains,
+    parse_terms,
 )
 
 __all__ = [
@@ -48,6 +57,22 @@ BUNDLE_VERSION = 1
 
 #: The conventional extension for a single-file story.
 BUNDLE_SUFFIX = ".nanostory"
+
+#: Every top-level field a bundle may carry; anything else is an author typo.
+_ENVELOPE_KEYS = {
+    "nanorpg_story",
+    "title",
+    "start",
+    "scenes",
+    "art",
+    "addons",
+    "initial",
+    "terms",
+    "groups",
+    "check",
+    "refrains",
+    "order",
+}
 
 
 # --------------------------------------------------------------------------- #
@@ -80,6 +105,14 @@ def _condition_to_dict(condition: Condition) -> dict[str, Any]:
         d["items"] = list(condition.items)
     if condition.var_checks:
         d["vars"] = _group_vars(condition.var_checks)
+    if condition.count is not None:
+        count: dict[str, Any] = {}
+        if condition.count.flags:
+            count["flags"] = list(condition.count.flags)
+        if condition.count.items:
+            count["items"] = list(condition.count.items)
+        count.update(condition.count.ops)
+        d["count"] = count
     return d
 
 
@@ -99,10 +132,24 @@ def _effect_to_dict(effect: Effect) -> dict[str, Any]:
     return d
 
 
+def _term_to_dict(term: Term) -> dict[str, Any]:
+    """A term in its ``meta.json`` shape; ``cases`` left out when there are none."""
+    d: dict[str, Any] = {}
+    if term.cases:
+        d["cases"] = [
+            {"if": _condition_to_dict(case.condition), "text": case.text}
+            for case in term.cases
+        ]
+    d["else"] = term.default
+    return d
+
+
 def _choice_to_dict(choice: Choice) -> dict[str, Any]:
     d: dict[str, Any] = {"label": choice.label, "goto": choice.goto}
     if choice.effect is not None:
         d["effect"] = _effect_to_dict(choice.effect)
+    if choice.when is not None:
+        d["when"] = _condition_to_dict(choice.when)
     if choice.condition is not None:
         d["if"] = _condition_to_dict(choice.condition)
     if choice.once:
@@ -114,10 +161,40 @@ def _choice_to_dict(choice: Choice) -> dict[str, Any]:
 
 def _scene_to_dict(scene: Scene) -> dict[str, Any]:
     d: dict[str, Any] = {"text": scene.text}
+    if scene.paragraphs:
+        d["paragraphs"] = [
+            {"if": _condition_to_dict(p.condition), "text": p.text}
+            for p in scene.paragraphs
+        ]
     if scene.choices:
         d["choices"] = [_choice_to_dict(choice) for choice in scene.choices]
     if scene.art is not None:
         d["art"] = scene.art
+    if scene.region is not None:
+        d["region"] = _region_to_dict(scene.region)
+    return d
+
+
+def _region_to_dict(region: Region) -> dict[str, Any]:
+    """A region in its scene-file shape, leaving out what is empty."""
+    d: dict[str, Any] = {}
+    if region.exits:
+        d["exits"] = list(region.exits)
+    reads = {
+        kind: list(names)
+        for kind, names in (
+            ("flags", region.reads_flags),
+            ("items", region.reads_items),
+            ("vars", region.reads_vars),
+        )
+        if names
+    }
+    if reads:
+        d["reads"] = reads
+    if region.assume is not None:
+        d["assume"] = _condition_to_dict(region.assume)
+    if region.row is not None:
+        d["row"] = region.row
     return d
 
 
@@ -143,6 +220,18 @@ def bundle_story(story: Story) -> dict[str, Any]:
     }
     if story.addons:
         bundle["addons"] = [_addon_to_json(spec) for spec in story.addons]
+    if story.initial.to_dict():
+        bundle["initial"] = story.initial.to_dict()
+    if story.terms:
+        bundle["terms"] = {term.name: _term_to_dict(term) for term in story.terms}
+    if story.groups:
+        bundle["groups"] = {group.name: group.to_dict() for group in story.groups}
+    if story.check != "whole":
+        bundle["check"] = story.check
+    if story.refrains:
+        bundle["refrains"] = list(story.refrains)
+    if story.order is not None:
+        bundle["order"] = story.order
     return bundle
 
 
@@ -158,18 +247,29 @@ def parse_bundle(data: Any) -> Story:
     offending piece for the author.
     """
     envelope = CONTENT_SHAPE.ensure_dict(data, "story bundle")
-    version = envelope.get("nanorpg_story")
-    if version != BUNDLE_VERSION:
-        raise ContentError(
-            f"unsupported story bundle version {version!r} (expected {BUNDLE_VERSION})"
-        )
+    # Version first: a newer bundle's new fields are a version problem, not
+    # unknown-field typos.
+    CONTENT_SHAPE.ensure_version(
+        envelope.get("nanorpg_story"), BUNDLE_VERSION, "story bundle"
+    )
+    CONTENT_SHAPE.check_keys(envelope, _ENVELOPE_KEYS, "story bundle")
     title = CONTENT_SHAPE.ensure_str(envelope.get("title"), "story bundle 'title'")
     start = CONTENT_SHAPE.ensure_str(envelope.get("start"), "story bundle 'start'")
 
     scenes_raw = CONTENT_SHAPE.ensure_dict(
         envelope.get("scenes"), "story bundle 'scenes'"
     )
-    scenes = {sid: Scene.from_dict(sid, raw) for sid, raw in scenes_raw.items()}
+    # Like the directory loader: every scene is parsed, and all of their
+    # problems are reported together.
+    scenes: dict[str, Scene] = {}
+    problems: list[Problem] = []
+    for sid, raw in scenes_raw.items():
+        try:
+            scenes[sid] = Scene.from_dict(sid, raw)
+        except ContentError as err:
+            problems.extend(err.problems)
+    if problems:
+        raise ContentError.collect(problems)
 
     art_raw = CONTENT_SHAPE.ensure_dict(envelope.get("art", {}), "story bundle 'art'")
     art: dict[str, str] = {}
@@ -184,7 +284,29 @@ def parse_bundle(data: Any) -> Story:
     )
     addons = tuple(AddonSpec.from_dict(entry) for entry in addons_raw)
 
-    return Story(title=title, start=start, scenes=scenes, art=art, addons=addons)
+    initial = InitialState.from_dict(
+        envelope.get("initial", {}), "story bundle 'initial'"
+    )
+    terms = parse_terms(envelope.get("terms", {}), "story bundle")
+    groups = parse_groups(envelope.get("groups", {}), "story bundle")
+    check = parse_check(envelope.get("check", "whole"), "story bundle")
+    refrains = parse_refrains(envelope.get("refrains", []), "story bundle")
+    order = (
+        parse_order(envelope["order"], "story bundle") if "order" in envelope else None
+    )
+    return Story(
+        title=title,
+        start=start,
+        scenes=scenes,
+        art=art,
+        addons=addons,
+        initial=initial,
+        terms=terms,
+        groups=groups,
+        check=check,
+        refrains=refrains,
+        order=order,
+    )
 
 
 # --------------------------------------------------------------------------- #

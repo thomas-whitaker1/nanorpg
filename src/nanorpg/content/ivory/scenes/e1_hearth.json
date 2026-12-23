@@ -1,0 +1,310 @@
+{
+  "e1_hearth": {
+    "text": "Winter at Hollin. The hall is smoky and warm; the dogs sleep against the hearth stones. Reginar brings the tally sticks and the year's quarrels, and the tenants wait on the benches in their good cloaks to be judged.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e1_hearth_paid"
+          ]
+        },
+        "text": "The benches are emptier this winter. The tenants have learned that you judge the same way twice, and Reginar calls that a reputation."
+      },
+      {
+        "if": {
+          "vars": {
+            "rank": {
+              "gte": 1
+            }
+          }
+        },
+        "text": "The tenants call you {lord} now, and stand when you come in. You have not got used to it."
+      }
+    ],
+    "art": "ob_hearth",
+    "choices": [
+      {
+        "label": "Hear the tenants' quarrels, one by one.",
+        "goto": "e1_hearth_court",
+        "when": {
+          "none": [
+            "e1_hearth_paid"
+          ]
+        }
+      },
+      {
+        "label": "Sit by the fire and let the winter pass.",
+        "goto": "e1_hearth_fire",
+        "when": {
+          "all": [
+            "e1_hearth_paid"
+          ]
+        }
+      },
+      {
+        "label": "Leave court forever, and stay at the mill.",
+        "goto": "sk_mill",
+        "effect": {
+          "vars": {
+            "sk_ret": {
+              "set": 22
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_mf2",
+        "e1_mf3",
+        "e1_exit",
+        "sk_mill"
+      ],
+      "reads": {
+        "flags": [
+          "e1_hearth_paid"
+        ],
+        "vars": [
+          "e1_yr"
+        ]
+      }
+    }
+  },
+  "e1_hearth_court": {
+    "text": "The first quarrel is a pig that ate a neighbor's seed corn; the second, a debt of three shillings that both men swear was paid; the third, the walking boundary stone at Merle, again. Reginar stands at your elbow with the tally sticks and the old charters in a box, and says nothing unless you ask.\n\nYou can do it the way your father did: listen, ask the old men what was done before, and split the difference so that both sides go home equally aggrieved. Or you can have Reginar read out what the charters say, and hold them to it.",
+    "paragraphs": [
+      {
+        "if": {
+          "items": [
+            "seal of hollin"
+          ]
+        },
+        "text": "Your father's seal sits on the table between you and the tenants. They look at it more than at you."
+      },
+      {
+        "if": {
+          "all": [
+            "bg_cloister"
+          ]
+        },
+        "text": "The charters are in a Latin the monks of Stavel would have blushed at. You can read them, which is more than your father could."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Judge by custom and good sense, as your father did.",
+        "goto": "e1_mf2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_hearth_paid": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Judge by custom and good sense, as your father did.",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_hearth_paid": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Judge by custom and good sense, as your father did.",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_hearth_paid": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Have the charters read, and judge by the written law.",
+        "goto": "e1_mf2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_hearth_paid": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Have the charters read, and judge by the written law.",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_hearth_paid": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Have the charters read, and judge by the written law.",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_hearth_paid": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave court forever, and stay at the mill.",
+        "goto": "sk_mill",
+        "effect": {
+          "vars": {
+            "sk_ret": {
+              "set": 22
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_hearth_fire": {
+    "text": "So you let the benches empty. You spend the long evenings by the fire with your boots on the dogs and Reginar across the hearth, mending a bridle, telling you about your father: how he once rode to Haristal to fight a man over a heron and came back friends with him; how he could not read and kept the accounts in his head and was never wrong by more than a penny.\n\n'He would have liked to see you at court,' Reginar says. 'He would have hated it. Both.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_excuse"
+          ]
+        },
+        "text": "'The king kept my letter, you say,' he adds. 'The excuse. I am more pleased about that than I should be.'"
+      },
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "Christmas is eight days off, and the king is keeping it at Aquenna. Reginar has had your good cloak brushed already. He does not ask whether you mean to go. He has packed for you."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride back to court when the roads open.",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride back for the Christmas court.",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave court forever, and stay at the mill.",
+        "goto": "sk_mill",
+        "effect": {
+          "vars": {
+            "sk_ret": {
+              "set": 22
+            }
+          }
+        }
+      }
+    ]
+  }
+}

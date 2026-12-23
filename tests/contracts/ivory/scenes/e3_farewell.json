@@ -1,0 +1,82 @@
+{
+  "e3_farewell": {
+    "text": "[STUB] e3_farewell: Aelfwin leaves for Turonne; he will name an heir to the school.",
+    "art": "em_alf",
+    "choices": [
+      {
+        "label": "Accept the school from his hands.",
+        "goto": "e3_mf4",
+        "effect": {
+          "flags": {
+            "alf_heir": true,
+            "o_master": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "if": {
+          "none": [
+            "alf_used"
+          ],
+          "vars": {
+            "b_alf": {
+              "gte": 3
+            },
+            "lore": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Accept the school -- but he would not give it to you."
+      },
+      {
+        "label": "Follow him to Turonne for the winter.",
+        "goto": "e3_mf4",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Take his books; he blesses you.",
+        "goto": "e3_mf4",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf4"
+      ],
+      "reads": {
+        "flags": [
+          "alf_used"
+        ],
+        "vars": [
+          "b_alf",
+          "lore"
+        ]
+      }
+    }
+  }
+}

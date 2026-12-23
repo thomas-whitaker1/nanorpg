@@ -1,0 +1,148 @@
+{
+  "e1_oldcity": {
+    "text": "The Old City is too big for the people left in it. Sheep graze in the old forums. Whole hills of houses stand empty, roofless, with fig trees growing out of the windows.\n\nThe Basilica of the Fisherman stands across the river, outside the walls, at the top of a great flight of steps. A mile off, the king gets down from his horse and walks.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e1_mf3_rome"
+          ]
+        },
+        "text": "You rode with him from Pavane, at his asking. He has not said ten words the whole way. He is nervous, you realize, and has never been nervous in his life."
+      }
+    ],
+    "art": "pl_basilica",
+    "choices": [
+      {
+        "label": "Walk behind him to the foot of the steps.",
+        "goto": "e1_oldcity_steps"
+      },
+      {
+        "label": "Fall back among the Old City's lords who have come out.",
+        "goto": "e1_oldcity_romans"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_winter_y3"
+      ],
+      "reads": {
+        "flags": [
+          "e1_mf3_rome"
+        ]
+      }
+    }
+  },
+  "e1_oldcity_steps": {
+    "text": "At the foot of the steps Carlomar kneels, and the whole host behind him goes quiet. Then he climbs the steps on his knees, one at a time, and at every step he bends and kisses the stone. There are a great many steps. He does not hurry.\n\nAt the top, in the doorway, an old man in white is waiting with his arms out: Adrianus, the Pontiff, small and smiling, who has been begging for this man to come for two years. They embrace like father and son. Then they go in together, and the doors stay open.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_paused"
+          ]
+        },
+        "text": "You think of the breath you took at the oath. He is taking his own now, one step at a time, and making no secret of it."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Go down to the Fisherman's tomb, and kneel there.",
+        "goto": "e1_oldcity_tomb"
+      },
+      {
+        "label": "Follow the king in to his audience with Adrianus.",
+        "goto": "e1_oldcity_audience",
+        "when": {
+          "all": [
+            "e1_mf3_rome"
+          ]
+        }
+      }
+    ]
+  },
+  "e1_oldcity_tomb": {
+    "text": "The tomb is below the altar, down worn steps, in a small dark room that smells of oil and stone and centuries of breath. A grille. Lamps. A hundred pilgrims shuffling past on their knees -- Brezhen, Golden, a Fris fisherman with his cap in his hands -- each one touching the grille as they pass, and the bronze there worn bright by the touching.\n\nBeyond it, they say, lies the man who denied his lord three times and was forgiven. You put your hand where all the other hands have been.",
+    "paragraphs": [
+      {
+        "if": {
+          "items": [
+            "cloak thread"
+          ]
+        },
+        "text": "The thread of the Cloak lies against your breastbone in its lead case. Here it feels very small, and very warm."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Kneel there until the lamps are trimmed.",
+        "goto": "e1_winter_y3",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_oldcity_romans": {
+    "text": "The Old City's lords have come out in silk to watch the Westrians arrive, and they watch the way men watch a flood: politely, from high ground. They speak Latin to each other that you can almost follow, and Greek that you cannot, and they are very interested in which Westrian stands where.\n\nThat night, at the Pontiff's banquet, the king puts you at his elbow, among them. They ask you about your estates. They ask you whether it is true that Westrians eat with their hands. One of them, a prefect with rings on every finger, asks how many men it took to make Pavane open its gates.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "w_pavane_peace"
+          ]
+        },
+        "text": "'One woman,' you could tell him, 'and some patience.' He would not believe you."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Answer for the king, and hold your own among them.",
+        "goto": "e1_oldcity_answer",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Slip away from the banquet to the Fisherman's tomb.",
+        "goto": "e1_oldcity_tomb"
+      }
+    ]
+  },
+  "e1_oldcity_audience": {
+    "text": "The audience is in a small room behind the apse with a brazier and one window. Adrianus reads aloud the old promises the king's father made to the Old City: towns, lands, revenues, a whole strip of the Longbeard country. Carlomar listens with his arms folded.\n\nThen he takes the pen, which he cannot use, and gives it to a clerk, who writes his name, and Carlomar makes his mark beside it, a cross, pressing so hard the nib splits.\n\nOn the way out he says to you, quietly: 'The Old City begs. I like being begged. It does not last.' Adrianus, behind him, calls you back and blesses you, unasked.",
+    "choices": [
+      {
+        "label": "Bow your head for the old man's blessing.",
+        "goto": "e1_winter_y3",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "b_car": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_oldcity_answer": {
+    "text": "You answer for the king, which means not answering at all: as many as were needed, you tell the prefect, and the king has more. They try you after that in Latin, then on your estates, then on whether a Westrian can tell a fig from an olive, and you hold. At your shoulder Carlomar eats with his hands throughout and says nothing.\n\nNear midnight the prefect lifts his cup to you an inch and says something in Greek to the man beside him. The king's chaplain tells you later what it was: 'He answers like his master. That is not a compliment, and not an insult.'",
+    "choices": [
+      {
+        "label": "Ride north with the court when the feasts are done.",
+        "goto": "e1_winter_y3"
+      }
+    ]
+  }
+}

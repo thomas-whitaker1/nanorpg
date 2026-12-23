@@ -1,0 +1,91 @@
+{
+  "e2_twins": {
+    "text": "The queen's lying-in goes on two days. The antechamber outside her rooms fills with women and priests and courtiers pretending they happened to be passing, and empties, and fills again. Somebody has brought a brazier. Somebody else has brought dice, and been sent away.\n\nThe king does not come. He is in the Octagon, they say, with the Thornpass dead. Queen Hiltrude has borne him six children already. She has told the midwives, they say, to fetch him when there is something to look at.",
+    "choices": [
+      {
+        "label": "Wait in the antechamber with the women.",
+        "goto": "e2_twins_born"
+      },
+      {
+        "label": "Find a stool by the brazier, and keep it warm.",
+        "goto": "e2_twins_born"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_exit"
+      ]
+    }
+  },
+  "e2_twins_born": {
+    "text": "Near midnight the door opens and a midwife comes out with her sleeves rolled to the elbow and says, to the room in general, 'Two.'\n\nTwo boys, both alive, one large and furious and one small and very quiet. The room fills with noise. In the doorway to the inner chamber Princess Berthild, twenty and tired and ink on one finger, leans on the frame and says to you, since you are nearest: 'Another brother. The house is full of brothers, and nobody asks the sisters anything.'",
+    "choices": [
+      {
+        "label": "Run to tell the king, and the whole palace on the way.",
+        "goto": "e2_twins_news"
+      },
+      {
+        "label": "Ask the queen's chaplain if the boys will need a sponsor.",
+        "goto": "e2_twins_font"
+      },
+      {
+        "label": "Look for Hunald. He should be here, and is not.",
+        "goto": "e2_twins_watch"
+      }
+    ]
+  },
+  "e2_twins_news": {
+    "text": "You run. Down the stair, across the snowy court, past the guards, who stare, and into the Octagon, where the king sits on the altar step in the dark.\n\n'Two,' you say, out of breath. 'Two boys, lord. Both well.'\n\nHe stands up so fast he nearly falls. Then he laughs, the whole-chest laugh nobody has heard since the summer, and it goes up into the dome and comes back down. By morning the whole palace has heard that you were the one who made the king laugh again.",
+    "choices": [
+      {
+        "label": "Walk back with him through the snow.",
+        "goto": "e2_exit",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "b_lud": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_twins_font": {
+    "text": "They are christened three days later in the Octagon, with the court packed to the gallery and the king holding each boy up in turn: the large one Ludwin, the small one Hunald, after his half-brother.\n\nYou stand at the font for Ludwin. He screams through the whole of the Latin, and grips your finger so hard at the water that the archchaplain has to stop and laugh. 'Strong,' says Hildeward. 'And stubborn. God help us all.' The king, for once, does not argue.",
+    "choices": [
+      {
+        "label": "Make him the promises a godparent makes, and mean them.",
+        "goto": "e2_exit",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "b_lud": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_twins_watch": {
+    "text": "You find Hunald in the nursery, after the christening, when the nurses have gone to eat. He is standing over the second cradle, the small one, looking down.\n\nHe does not hear you come in. For a long time he only looks at the baby, who has his name now, and the baby looks back at him with the vague gray eyes of the newly born. Then Hunald reaches down and very carefully straightens the blanket, and turns, and sees you.\n\n'He is very small,' he says. 'Someone should tell him what he is in for.'",
+    "choices": [
+      {
+        "label": "Say nothing, and remember the look on his face.",
+        "goto": "e2_exit",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  }
+}

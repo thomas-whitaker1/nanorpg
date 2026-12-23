@@ -10,46 +10,54 @@ Registration is a loop over :data:`~nanorpg_mcp.tools.TOOLS` and
 :data:`~nanorpg_mcp.resources.RESOURCES` rather than a stack of decorators, so
 neither a tool nor a resource can be written and then silently left
 unregistered. The SDK derives each tool's name from the function, its
-description from the docstring, and its input schema from the type hints -- so
-the docstrings in ``tools`` are the agent-facing documentation, not just
-developer notes. A resource carries its own metadata instead, because what a
-client shows for it is a description of the *content*, not of a call.
-
-The two halves answer opposite ends of the same problem: the tools tell an agent
-what is wrong with what it wrote, the resources tell it what to write in the
-first place.
+description from the docstring, and its input schema from the annotated type
+hints -- so the docstrings and ``Field`` descriptions in ``tools`` are the
+agent-facing documentation. Each :class:`~nanorpg_mcp.tools.ToolSpec` adds the
+behavior hints (read-only, destructive, idempotent) a client shows.
 """
 
 from __future__ import annotations
 
 from mcp.server import MCPServer
+from mcp.types import ToolAnnotations
 
 from nanorpg import __version__
 from nanorpg_mcp import resources, tools
 
-__all__ = ["build_server", "main"]
+__all__ = ["INSTRUCTIONS", "build_server", "main"]
 
 INSTRUCTIONS = """\
-Authoring tools for nanorpg, a stdlib-only choose-your-own-adventure engine.
+Tools for writing nanorpg stories: choose-your-own-adventure games made of
+scenes (text plus numbered choices) that link to each other by scene id.
 
-A story is a directory holding meta.json (title and start scene), scenes/*.json,
-and art/*.txt -- or a single .nanostory bundle file. Every tool accepts either
-form wherever it takes a path, and most accept a list of expansion overlays to
-layer on first.
+Workflow:
+1. new_story creates a working starter story (or open an existing one with
+   story_overview).
+2. write_scene adds or replaces one scene; write_scenes writes several that
+   link to each other in one call. Choices link scenes by id; linking to a
+   scene you have not written yet is fine -- the answer lists it under
+   next_steps.
+3. check_story after edits ('quick'); before finishing, check_story with
+   depth='full', then play_path to read a route the way a player would.
 
-Before writing scene JSON, read the nanorpg://schema resource -- it is the whole
-field reference, and nanorpg://minimal-story is a working story to shape yours
-after. nanorpg://addons lists the addon names meta.json accepts.
-
-Write scene files with your own file tools; use these to check what you wrote.
-After an edit, validate_story is the cheap first check and lint_story catches
-silent mistakes; reach for check_story when you need to know what play can
-actually reach, and graph_story to see the branch structure. Only scaffold_story
-writes to disk.
-
-Errors come back as {"ok": false, "error": ...} carrying the engine's own
-message, which names the offending scene, choice and field -- read it literally,
-it is written to be acted on.
+Every answer has ok, problems (each with a fix) and next_steps -- follow them.
+ok means the call worked; what is wrong with the story is under problems.
+Expansion packs: write with path=the pack and base=the story it extends; check
+and play with path=the story and overlays=[the pack].
+get_reference(topic) explains any part of the format; start with 'overview'.
+To make a scene react to earlier choices without copying it, give it
+'paragraphs' (text shown only while a condition holds); for a word that
+changes with state, like how people address the player, declare a term with
+set_story_info(terms=...) and write {name} in the text.
+All text must be printable ASCII: write -- for a dash and plain " quotes.
+A large story ('regions' check mode, several authors): pass prefix and/or
+files to story_overview and check_story to see only your part; check one
+region with check_story(region=...); play_path(to=scene) plays to any scene,
+and play_path(from_region=entry) plays a region from one of its arrival
+states while the scenes before it are being rewritten; write_scene with
+labels fills in a stub's choices without retyping them;
+save_witness and repair_witnesses keep the recorded proof routes working;
+generate_witnesses finds the routes a full check could not confirm.
 """
 
 
@@ -66,8 +74,17 @@ def build_server() -> MCPServer:
         version=__version__,
         instructions=INSTRUCTIONS,
     )
-    for tool in tools.TOOLS:
-        server.tool()(tool)
+    for spec in tools.TOOLS:
+        server.tool(
+            title=spec.title,
+            annotations=ToolAnnotations(
+                title=spec.title,
+                read_only_hint=spec.read_only,
+                destructive_hint=spec.destructive,
+                idempotent_hint=spec.idempotent,
+                open_world_hint=False,
+            ),
+        )(spec.fn)
     for resource in resources.RESOURCES:
         server.resource(
             resource.uri,

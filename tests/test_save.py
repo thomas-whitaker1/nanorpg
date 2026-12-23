@@ -88,6 +88,32 @@ def test_wrong_version_raises(tmp_path: Path) -> None:
         load_game(path)
 
 
+@pytest.mark.parametrize("version", ["true", f"{SAVE_VERSION}.0"])
+def test_version_must_be_the_exact_int(tmp_path: Path, version: str) -> None:
+    path = tmp_path / "slot.nanosave"
+    path.write_text(f'{{"version": {version}, "scene": "a"}}', encoding="utf-8")
+    with pytest.raises(SaveError, match="unsupported save version"):
+        load_game(path)
+
+
+def test_unknown_field_is_refused(tmp_path: Path) -> None:
+    path = tmp_path / "slot.nanosave"
+    path.write_text(
+        f'{{"version": {SAVE_VERSION}, "scene": "a", "gold": 5}}', encoding="utf-8"
+    )
+    with pytest.raises(SaveError, match=r"save file has unknown field\(s\): 'gold'"):
+        load_game(path)
+
+
+def test_duplicate_inventory_items_collapse_on_load(tmp_path: Path) -> None:
+    path = tmp_path / "slot.nanosave"
+    path.write_text(
+        f'{{"version": {SAVE_VERSION}, "scene": "a", "inventory": ["k", "lamp", "k"]}}',
+        encoding="utf-8",
+    )
+    assert load_game(path).state.inventory == ["k", "lamp"]
+
+
 def test_bad_field_type_raises(tmp_path: Path) -> None:
     path = tmp_path / "slot.nanosave"
     path.write_text(
@@ -121,6 +147,26 @@ def test_var_must_be_a_number(tmp_path: Path) -> None:
     )
     with pytest.raises(SaveError, match="must be a number"):
         load_game(path)
+
+
+@pytest.mark.parametrize("token", ["NaN", "Infinity", "-Infinity", "9" * 400])
+def test_var_must_be_finite(tmp_path: Path, token: str) -> None:
+    path = tmp_path / "slot.nanosave"
+    path.write_text(
+        f'{{"version": {SAVE_VERSION}, "scene": "a", "vars": {{"gold": {token}}}}}',
+        encoding="utf-8",
+    )
+    with pytest.raises(SaveError, match="must be a finite number"):
+        load_game(path)
+
+
+def test_an_overflowed_var_is_refused_on_save(tmp_path: Path) -> None:
+    # Play can still overflow a var to infinity; the save would be unreadable.
+    state = GameState(scene="a", vars={"gold": float("inf")})
+    path = tmp_path / "slot.nanosave"
+    with pytest.raises(SaveError, match="overflowed"):
+        save_game(state, path)
+    assert not path.exists()
 
 
 def test_vars_must_be_an_object(tmp_path: Path) -> None:

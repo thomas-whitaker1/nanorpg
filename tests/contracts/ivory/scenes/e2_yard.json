@@ -1,0 +1,157 @@
+{
+  "e2_yard_b0": {
+    "text": "[STUB] e2_yard_b0: Rothar, rung 0 -- Rothar in the yard at Padrabrunn, louder than ever.",
+    "art": "em_rot",
+    "choices": [
+      {
+        "label": "Spend the season with Rothar; ask nothing.",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spar with Rothar where the court can see.",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Rothar at arm's length.",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_winter_y1"
+      ],
+      "assume": {
+        "vars": {
+          "b_rot": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e2_yard_b1": {
+    "text": "[STUB] e2_yard_b1: Rothar, rung 1 -- Rothar in the yard at Padrabrunn, louder than ever.",
+    "choices": [
+      {
+        "label": "Spend the season with Rothar; ask nothing.",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let Rothar's name carry you upward.",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Rothar at arm's length.",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_winter_y1"
+      ],
+      "row": "e2_yard_b0",
+      "assume": {
+        "vars": {
+          "b_rot": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e2_yard_peak": {
+    "text": "[STUB] e2_yard_peak: the peak with Rothar -- Rothar in the yard at Padrabrunn, louder than ever.",
+    "art": "em_rot",
+    "choices": [
+      {
+        "label": "Hear him tell his dream of a narrow pass.",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Tell no one about the dream, and watch him.",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_winter_y1"
+      ],
+      "row": "e2_yard_b0",
+      "assume": {
+        "vars": {
+          "b_rot": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  }
+}

@@ -96,6 +96,25 @@ def test_scaffold_refuses_a_non_empty_directory(tmp_path: Path) -> None:
     assert list(target.iterdir()) == [target / "notes.txt"]
 
 
+def test_scaffold_keeps_art_drawn_before_the_story(tmp_path: Path) -> None:
+    # Art drawn first is no reason to
+    # refuse: the story is written around it.
+    target = tmp_path / "drawn"
+    (target / "art").mkdir(parents=True)
+    (target / "art" / "gate.txt").write_text("[]", encoding="utf-8")
+    write_scaffold(target)
+    assert (target / "meta.json").is_file()
+    assert (target / "art" / "gate.txt").read_text(encoding="utf-8") == "[]"
+
+
+def test_scaffold_refuses_a_file_named_art(tmp_path: Path) -> None:
+    target = tmp_path / "odd"
+    target.mkdir()
+    (target / "art").write_text("not a folder", encoding="utf-8")
+    with pytest.raises(ContentError, match="only an art/ folder"):
+        write_scaffold(target)
+
+
 def test_scaffold_refuses_an_existing_file(tmp_path: Path) -> None:
     target = tmp_path / "already.txt"
     target.write_text("mine", encoding="utf-8")
@@ -112,6 +131,22 @@ def test_scaffold_reports_an_unwritable_path(tmp_path: Path) -> None:
 
     with pytest.raises(ContentError, match="could not create a new story"):
         write_scaffold(blocker / "mytale")
+
+
+def test_scaffold_on_a_missing_drive_fails_instead_of_recursing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # On Windows a missing drive's root is its own parent and is not a
+    # directory; with nothing reading as a directory, every platform walks up
+    # to such a root.
+    monkeypatch.setattr(Path, "is_dir", lambda self: False)
+    with pytest.raises(ContentError, match="does not exist"):
+        write_scaffold(tmp_path / "mytale")
+
+
+def test_scaffold_reports_a_path_no_filesystem_accepts(tmp_path: Path) -> None:
+    with pytest.raises(ContentError, match="could not create a new story"):
+        write_scaffold(tmp_path / "bad\x00name")
 
 
 def test_scaffold_leaves_nothing_behind_when_a_write_fails(

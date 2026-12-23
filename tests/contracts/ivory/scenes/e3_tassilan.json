@@ -1,0 +1,75 @@
+{
+  "e3_tassilan": {
+    "text": "[STUB] e3_tassilan: Duke Tassilan's trial at Angelsheim; old charges, written by someone.",
+    "art": "pl_hall",
+    "choices": [
+      {
+        "label": "Read the charges closely.",
+        "goto": "e3_winter_y3",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Find out who wrote the charges.",
+        "goto": "e3_winter_y3",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Condemn him.",
+        "goto": "e3_winter_y3",
+        "when": {
+          "all": [
+            "e3_mf3_jury"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Vote to acquit him.",
+        "goto": "e3_winter_y3",
+        "when": {
+          "all": [
+            "e3_mf3_jury"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e3_cloud": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_winter_y3"
+      ],
+      "reads": {
+        "flags": [
+          "e3_mf3_jury"
+        ]
+      }
+    }
+  }
+}

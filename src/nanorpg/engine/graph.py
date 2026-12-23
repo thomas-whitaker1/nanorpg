@@ -22,7 +22,7 @@ should be instant on a ninety-scene story.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Collection, Mapping
 from pathlib import Path
 from typing import Final
 
@@ -93,7 +93,7 @@ def _node_text(scene: Scene, labels: str) -> str:
 
 def _edge_kind(choice: Choice) -> str:
     """Which of the three edge styles ``choice`` is drawn with."""
-    if choice.condition is not None:
+    if choice.gates:
         return _GATED
     if choice.once:
         return _ONCE
@@ -118,33 +118,60 @@ def _dot_quote(text: str) -> str:
     return f'"{escaped}"'
 
 
-def to_dot(story: Story, labels: str = DEFAULT_LABELS) -> str:
-    """Render ``story`` as a Graphviz ``digraph``.
+def _drawn(
+    story: Story, part: Collection[str] | None
+) -> tuple[list[str], frozenset[str]]:
+    """The scenes a graph draws, in id order, and those it draws from elsewhere.
 
-    Assumes the graph already validates (every ``goto`` resolves); run
+    The whole story, or ``part`` and every scene a choice in it leads to: a
+    scene outside the part is drawn (so a link out shows where it goes) but
+    not its own choices.
+    """
+    if part is None:
+        return sorted(story.scenes), frozenset()
+    inside = frozenset(part)
+    out = {c.goto for sid in inside for c in story.scenes[sid].choices} - inside
+    return sorted(inside | out), frozenset(out)
+
+
+def to_dot(
+    story: Story, labels: str = DEFAULT_LABELS, part: Collection[str] | None = None
+) -> str:
+    """Render ``story`` as a Graphviz ``digraph`` -- or only ``part`` of it.
+
+    With ``part``, a scene outside it that a choice in it leads to is drawn
+    dotted, with none of its own choices (see :func:`_drawn`). Assumes the
+    graph already validates (every ``goto`` resolves); run
     :func:`nanorpg.engine.validator.validate` first.
     """
     reachable = reachable_scenes(story)
+    drawn, elsewhere = _drawn(story, part)
     title = _flatten(story.title)
     lines = [f"// nanorpg story graph: {_dot_quote(title)}", *_DOT_LEGEND]
+    if part is not None:
+        lines.append(f"// {_PART_NOTE}")
     lines.append("digraph story {")
     lines.append("  rankdir=LR;")
     lines.append(f"  label={_dot_quote(title)};")
     lines.append("  labelloc=t;")
     lines.append("  node [shape=box];")
 
-    for scene_id in sorted(story.scenes):
+    for scene_id in drawn:
         scene = story.scenes[scene_id]
         attrs = [f"label={_dot_quote(_node_text(scene, labels))}"]
         if not scene.choices:
             attrs.append("shape=doubleoctagon")
         if scene_id == story.start:
             attrs.append("penwidth=2")
-        if scene_id not in reachable:
+        if scene_id in elsewhere:
+            attrs.append("style=dotted")
+        elif scene_id not in reachable:
             attrs.append("style=dashed")
         lines.append(f"  {_dot_quote(scene_id)} [{', '.join(attrs)}];")
 
-    for scene_id in sorted(story.scenes):
+    for scene_id in drawn:
+        if scene_id in elsewhere:
+            continue
         for choice in story.scenes[scene_id].choices:
             attrs = [f"label={_dot_quote(_truncate(choice.label))}"]
             style = _DOT_EDGE_ATTRS[_edge_kind(choice)]
@@ -170,6 +197,9 @@ _MERMAID_LEGEND: Final = (
     "%% rounded node = ending, thick outline = start scene, dashed = unreachable",
 )
 
+#: The legend's extra line for a graph of part of a story.
+_PART_NOTE: Final = "dotted node = outside the part drawn (its own choices not shown)"
+
 
 def _mermaid_text(text: str) -> str:
     """Escape ``text`` for a quoted Mermaid label.
@@ -180,8 +210,11 @@ def _mermaid_text(text: str) -> str:
     return text.replace("#", "#35;").replace('"', "#quot;")
 
 
-def to_mermaid(story: Story, labels: str = DEFAULT_LABELS) -> str:
-    """Render ``story`` as a Mermaid ``flowchart``.
+def to_mermaid(
+    story: Story, labels: str = DEFAULT_LABELS, part: Collection[str] | None = None
+) -> str:
+    """Render ``story`` as a Mermaid ``flowchart`` -- or only ``part`` of it
+    (as :func:`to_dot` does).
 
     Node ids are synthetic (``n0``, ``n1``, ...) because a scene id is free-form
     printable ASCII and Mermaid's identifier grammar is not. The real id travels
@@ -191,10 +224,12 @@ def to_mermaid(story: Story, labels: str = DEFAULT_LABELS) -> str:
     :func:`nanorpg.engine.validator.validate` first.
     """
     reachable = reachable_scenes(story)
-    scene_ids = sorted(story.scenes)
+    scene_ids, elsewhere = _drawn(story, part)
     node_of = {scene_id: f"n{index}" for index, scene_id in enumerate(scene_ids)}
 
     lines = [f"%% nanorpg story graph: {_flatten(story.title)}", *_MERMAID_LEGEND]
+    if part is not None:
+        lines.append(f"%% {_PART_NOTE}")
     lines.append("flowchart LR")
 
     for scene_id in scene_ids:
@@ -207,6 +242,8 @@ def to_mermaid(story: Story, labels: str = DEFAULT_LABELS) -> str:
         lines.append(f"  {node_of[scene_id]}{shape}")
 
     for scene_id in scene_ids:
+        if scene_id in elsewhere:
+            continue
         for choice in story.scenes[scene_id].choices:
             arrow = _MERMAID_ARROWS[_edge_kind(choice)]
             label = _mermaid_text(_truncate(choice.label))
@@ -218,9 +255,14 @@ def to_mermaid(story: Story, labels: str = DEFAULT_LABELS) -> str:
 
     lines.append("  classDef nanoStart stroke-width:3px;")
     lines.append("  classDef nanoUnreachable stroke-dasharray:4 4;")
-    lines.append(f"  class {node_of[story.start]} nanoStart;")
+    if elsewhere:
+        lines.append("  classDef nanoElsewhere stroke-dasharray:1 3;")
+    if story.start in node_of:
+        lines.append(f"  class {node_of[story.start]} nanoStart;")
     for scene_id in scene_ids:
-        if scene_id not in reachable:
+        if scene_id in elsewhere:
+            lines.append(f"  class {node_of[scene_id]} nanoElsewhere;")
+        elif scene_id not in reachable:
             lines.append(f"  class {node_of[scene_id]} nanoUnreachable;")
 
     return "\n".join(lines) + "\n"
@@ -231,7 +273,9 @@ def to_mermaid(story: Story, labels: str = DEFAULT_LABELS) -> str:
 # --------------------------------------------------------------------------- #
 
 #: The renderers ``--graph-format`` chooses between, by name.
-GRAPH_FORMATS: Final[Mapping[str, Callable[[Story, str], str]]] = {
+GRAPH_FORMATS: Final[
+    Mapping[str, Callable[[Story, str, Collection[str] | None], str]]
+] = {
     "dot": to_dot,
     "mermaid": to_mermaid,
 }
@@ -245,7 +289,7 @@ def write_graph(
     labels: str = DEFAULT_LABELS,
 ) -> None:
     """Render ``story`` in format ``fmt`` and write it to ``path``."""
-    text = GRAPH_FORMATS[fmt](story, labels)
+    text = GRAPH_FORMATS[fmt](story, labels, None)
     try:
         path.write_text(text, encoding="utf-8")
     except OSError as err:

@@ -77,6 +77,22 @@ def test_flag_set_but_never_read_is_warned() -> None:
     )
 
 
+def test_flag_the_status_bar_shows_is_not_write_only() -> None:
+    # Shown to the player, it is observed -- by them rather than a condition.
+    story = _story(
+        {
+            "a": Scene(
+                "a",
+                "A",
+                (Choice("go", "end", effect=Effect(set_flags=(("seen", True),))),),
+            ),
+            "end": Scene("end", "END"),
+        },
+        addons=[_status(flags={"seen": "you were seen"})],
+    )
+    assert not any("'seen'" in w for w in _warnings(story))
+
+
 def test_flag_a_condition_reads_is_not_write_only() -> None:
     story = _story(
         {
@@ -160,35 +176,11 @@ def _grants_an_item() -> dict[str, Scene]:
     }
 
 
-def test_item_granted_but_never_required_is_warned() -> None:
-    assert any(
-        "item 'lamp' is added or removed" in w and "changes nothing" in w
-        for w in _warnings(_story(_grants_an_item()))
-    )
-
-
-def test_item_a_condition_requires_is_not_write_only() -> None:
-    story = _story(
-        {
-            "a": Scene(
-                "a",
-                "A",
-                (Choice("take", "b", effect=Effect(add_items=("lamp",))),),
-            ),
-            "b": Scene(
-                "b",
-                "B",
-                (Choice("use", "end", condition=Condition(items=("lamp",))),),
-            ),
-            "end": Scene("end", "END"),
-        }
-    )
-    assert not any("'lamp'" in w for w in _warnings(story))
-
-
-def test_no_item_is_write_only_when_an_addon_shows_the_inventory() -> None:
-    # `"items": true` puts the whole inventory on screen, so every item in it is
-    # observed and the check has nothing left to say.
+def test_no_item_is_write_only_since_the_inventory_command_shows_it() -> None:
+    # The default `inventory` command lists every item held, so an item
+    # no condition requires is still observed -- with or without a status bar
+    # showing the inventory.
+    assert not any("'lamp'" in w for w in _warnings(_story(_grants_an_item())))
     story = _story(_grants_an_item(), addons=[_status(items=True)])
     assert not any("'lamp'" in w for w in _warnings(story))
 
@@ -220,6 +212,16 @@ def test_gate_on_a_var_nothing_writes_cannot_open() -> None:
     assert any(
         "choice 0 gates on var 'coin' gte 3" in w and "can never open" in w
         for w in _warnings(story)
+    )
+
+
+def test_lint_findings_carry_their_check_name_and_location() -> None:
+    story = _gated_on(VarCheck("coin", "gte", 3), writes=False)
+    (finding,) = lint_story(story)
+    assert (finding.code, finding.scene, finding.choice) == (
+        "unsatisfiable-var-gate",
+        "a",
+        0,
     )
 
 
@@ -337,7 +339,7 @@ def test_lint_story_takes_a_custom_static_check() -> None:
 def test_a_static_check_adapted_for_a_walk_reports_identically() -> None:
     # DEFAULT_CHECKS is STATIC_CHECKS adapted through as_check(), so --check and
     # --validate cannot disagree about the story-only half.
-    story = _story(_grants_an_item())
+    story = _story(_scores_a_var())
     lint = lint_story(story)
     assert lint  # the fixture does carry a lint mistake, or this proves nothing
     walked = analyze_story(story).findings

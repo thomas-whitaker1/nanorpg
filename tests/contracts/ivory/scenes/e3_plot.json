@@ -1,0 +1,175 @@
+{
+  "e3_plot": {
+    "text": "[STUB] e3_plot: Reginsburg: Hunald's plot against his father; Fardo the Longbeard; Fastrine knows.",
+    "art": "ob_tafl",
+    "choices": [
+      {
+        "label": "Inform on the plot, early.",
+        "goto": "e3_exit",
+        "if": {
+          "vars": {
+            "guile": {
+              "gte": 3
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "e3_mf4_court"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "hun_informed": true,
+            "hun_spared": false,
+            "o_ear": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Inform on the plot -- but you have no proof yet."
+      },
+      {
+        "label": "Inform on the plot, early.",
+        "goto": "e3_exit",
+        "when": {
+          "all": [
+            "e3_mf4_court"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "hun_informed": true,
+            "hun_spared": false,
+            "o_ear": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Join the plot; inform at the last hour.",
+        "goto": "e3_exit",
+        "if": {
+          "vars": {
+            "guile": {
+              "gte": 4
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "e3_mf4_ring"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "hun_plot": true,
+            "hun_informed": true,
+            "hun_spared": false,
+            "o_ear": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Play both sides -- but you would be caught."
+      },
+      {
+        "label": "Join the plot, and hold to it.",
+        "goto": "end_e3_tonsure",
+        "when": {
+          "none": [
+            "e3_mf4_ring"
+          ],
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_plot": true
+          }
+        }
+      },
+      {
+        "label": "Join the plot, and hold to it.",
+        "goto": "end_e3_axe",
+        "when": {
+          "none": [
+            "e3_mf4_ring"
+          ],
+          "vars": {
+            "b_car": {
+              "lt": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_plot": true
+          }
+        }
+      },
+      {
+        "label": "Talk him down; then plead for his life.",
+        "goto": "e3_exit",
+        "effect": {
+          "flags": {
+            "hun_spared": true,
+            "hun_informed": false
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        },
+        "if": {
+          "none": [
+            "hun_used"
+          ],
+          "vars": {
+            "b_hun": {
+              "gte": 2
+            }
+          }
+        },
+        "locked": "Talk him down -- but he would not listen to you now."
+      },
+      {
+        "label": "Stay out of it.",
+        "goto": "e3_exit"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_exit",
+        "end_e3_tonsure",
+        "end_e3_axe"
+      ],
+      "reads": {
+        "flags": [
+          "e3_mf4_court",
+          "e3_mf4_ring",
+          "hun_used"
+        ],
+        "vars": [
+          "b_car",
+          "b_hun",
+          "guile"
+        ]
+      }
+    }
+  }
+}

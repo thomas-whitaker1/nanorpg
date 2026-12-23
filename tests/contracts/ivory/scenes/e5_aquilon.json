@@ -1,0 +1,1879 @@
+{
+  "e5_aquilon_mend": {
+    "text": "He receives you standing, with Abbot Bennet at his elbow like a second conscience.\n\n'You kept away,' Ludwin says. 'Abbot Bennet said you would, and that I should not mind it. I minded it.' He looks at the abbot, and then, a little defiantly, back at you. 'I will hear you, {lord}, if you have come to be heard. I have not forgotten that you are my father's friend, whatever else you are.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "The hard winter has reached even Tolosa. There is frost on the vines, the monks break the ice in their basins before lauds, and the bells of the three abbeys come thin and far apart across the frozen valley."
+      },
+      {
+        "if": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "He is at Aquenna this winter, in rooms over the stables, waiting to be crowned. His monks have come north with him and sleep in the passage."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Kneel to the king as his subject, and say no more.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_cool": false,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel to the king as his subject, and say no more.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_cool": false,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make your peace, and let his monks see you make it.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_cool": false,
+            "lud_used": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "faith": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make your peace, and let his monks see you make it.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_cool": false,
+            "lud_used": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bow to the abbot, and turn away for good.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_shut": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bow to the abbot, and turn away for good.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_shut": true,
+            "lud_visited": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf3",
+        "e5_deathbed"
+      ],
+      "reads": {
+        "vars": [
+          "e5_yr"
+        ]
+      },
+      "row": "e5_aquilon_b0",
+      "assume": {
+        "all": [
+          "e5_lud_cool"
+        ],
+        "none": [
+          "e5_lud_shut"
+        ]
+      }
+    }
+  },
+  "e5_aquilon_b0": {
+    "text": "Ludwin makes you wait through the whole of the night office before he will see you, and comes out of the chapel with his knees gray from the floor. He is a grown man and a king, tall, already a little stooped, and he looks at you the way a monk looks at a visitor who has come in with mud on his boots.\n\n'Abbot Bennet says I should trust no one from the old court,' he says. 'You are from the old court.' He waits. 'I am told I should give you wine. Do you want wine?'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e5_yr": {
+              "eq": 1
+            }
+          }
+        },
+        "text": "Tolosa is warm even in winter, after Aquenna: vines on the hills, olive oil on the bread, and bells from three monasteries at once."
+      },
+      {
+        "if": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "The hard winter has reached even Tolosa. There is frost on the vines, the monks break the ice in their basins before lauds, and the bells of the three abbeys come thin and far apart across the frozen valley."
+      },
+      {
+        "if": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "He is at Aquenna this winter, in rooms over the stables, waiting to be crowned. His monks have come north with him and sleep in the passage."
+      },
+      {
+        "if": {
+          "all": [
+            "lud_tutor"
+          ]
+        },
+        "text": "You tutored Ludwin when he was a boy-king, and it shows: he still sits a horse the way you taught him on the fat pony, heels down, and still says thank you to the groom."
+      }
+    ],
+    "art": "em_lud",
+    "choices": [
+      {
+        "label": "Spend the season at Ludwin's side, hearing his plans out.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season at Ludwin's side, hearing his plans out.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season at Ludwin's side, hearing his plans out.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make sure his court knows you came.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_used": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "faith": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make sure his court knows you came.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_used": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "faith": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make sure his court knows you came.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_used": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Ludwin at arm's length.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_cool": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Ludwin at arm's length.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_cool": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Ludwin at arm's length.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_cool": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him what he will do when he is emperor.",
+        "goto": "e5_aquilon_b0_plans"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2",
+        "e5_mf3",
+        "e5_deathbed"
+      ],
+      "reads": {
+        "vars": [
+          "e5_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e5_lud_cool",
+          "e5_lud_shut"
+        ],
+        "vars": {
+          "b_lud": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e5_aquilon_b1": {
+    "text": "He sends for you this time, which is something. You find him in his stable looking at a gray mare with the attention other men give to manuscripts, and two monks at the door looking at him.\n\n'You knew my mother,' he says, without turning around. 'Everyone of your age knew my mother. Nobody of mine did.' He runs his hand down the mare's neck. 'Abbot Bennet still thinks horses are vanity. I asked him once if the horse knew that. I am still doing the penance.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e5_yr": {
+              "eq": 1
+            }
+          }
+        },
+        "text": "Tolosa is warm even in winter, after Aquenna: vines on the hills, olive oil on the bread, and bells from three monasteries at once."
+      },
+      {
+        "if": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "The hard winter has reached even Tolosa. There is frost on the vines, the monks break the ice in their basins before lauds, and the bells of the three abbeys come thin and far apart across the frozen valley."
+      },
+      {
+        "if": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "He is at Aquenna this winter, in rooms over the stables, waiting to be crowned. His monks have come north with him and sleep in the passage."
+      },
+      {
+        "if": {
+          "all": [
+            "lud_tutor"
+          ],
+          "vars": {
+            "e5_yr": {
+              "eq": 1
+            }
+          }
+        },
+        "text": "You tutored Ludwin when he was a boy-king, and it shows: he still sits a horse the way you taught him on the fat pony, heels down, and still says thank you to the groom."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride out with Ludwin each morning, and let him talk.",
+        "goto": "e5_aquilon_mornings",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride out with Ludwin each morning, and let him talk.",
+        "goto": "e5_aquilon_mornings",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride out with Ludwin each morning, and let him talk.",
+        "goto": "e5_aquilon_mornings",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the young king's favor carry you upward.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_used": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "faith": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the young king's favor carry you upward.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_used": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "faith": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the young king's favor carry you upward.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_used": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Ludwin at arm's length.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_cool": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Ludwin at arm's length.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_cool": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Ludwin at arm's length.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_cool": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Tell him about his mother.",
+        "goto": "e5_aquilon_b1_mother"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2",
+        "e5_mf3",
+        "e5_deathbed"
+      ],
+      "reads": {
+        "vars": [
+          "e5_yr"
+        ]
+      },
+      "row": "e5_aquilon_b0",
+      "assume": {
+        "none": [
+          "e5_lud_cool",
+          "e5_lud_shut"
+        ],
+        "vars": {
+          "b_lud": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e5_aquilon_b2": {
+    "text": "Late, after the monks are in bed, he comes to your lodging himself with a lamp and no servant, and sits on the end of your bed like a boy who cannot sleep.\n\n'I am afraid of him,' he says. 'I have always been afraid of him. When he looks at me I can see him counting my brothers. Now there is nobody else to count.' He turns the lamp in his hands. 'You are the only one I have said it to. I do not know why it is you. Do not make me sorry.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e5_yr": {
+              "eq": 1
+            }
+          }
+        },
+        "text": "Tolosa is warm even in winter, after Aquenna: vines on the hills, olive oil on the bread, and bells from three monasteries at once."
+      },
+      {
+        "if": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "The hard winter has reached even Tolosa. There is frost on the vines, the monks break the ice in their basins before lauds, and the bells of the three abbeys come thin and far apart across the frozen valley."
+      },
+      {
+        "if": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "He is at Aquenna this winter, in rooms over the stables, waiting to be crowned. His monks have come north with him and sleep in the passage."
+      },
+      {
+        "if": {
+          "all": [
+            "lud_tutor"
+          ],
+          "vars": {
+            "e5_yr": {
+              "eq": 1
+            }
+          }
+        },
+        "text": "You tutored Ludwin when he was a boy-king, and it shows: he still sits a horse the way you taught him on the fat pony, heels down, and still says thank you to the groom."
+      },
+      {
+        "if": {
+          "none": [
+            "lud_guardian"
+          ],
+          "vars": {
+            "rank": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "You have seen the list his clerks keep. You do not say so, and neither does he."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Sit up with him until he can sleep.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit up with him until he can sleep.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Promise him your help, and name your price softly.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_used": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "faith": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Promise him your help, and name your price softly.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_used": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "faith": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Tell him it is late, and see him to the door.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_cool": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Tell him it is late, and see him to the door.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_cool": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2",
+        "e5_mf3"
+      ],
+      "reads": {
+        "vars": [
+          "e5_yr"
+        ]
+      },
+      "row": "e5_aquilon_b0",
+      "assume": {
+        "none": [
+          "e5_lud_cool",
+          "e5_lud_shut"
+        ],
+        "vars": {
+          "b_lud": {
+            "eq": 2
+          }
+        }
+      }
+    }
+  },
+  "e5_aquilon_peak": {
+    "text": "He has sent the monks away, all of them, and that has never happened before. He stands at the window with his back to you.\n\n'When my father dies I will be emperor of the West, and I do not know how,' he says. 'I know how to pray. I know the psalter by heart. Kingdoms are not prayed; he says so, and he is right.' He turns. 'Be my guardian. I know I am too old to need one. I need one. Stand by me when they all come to Aquenna to watch me fail, and tell me the truth when it is ugly.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e5_yr": {
+              "eq": 1
+            }
+          }
+        },
+        "text": "Tolosa is warm even in winter, after Aquenna: vines on the hills, olive oil on the bread, and bells from three monasteries at once."
+      },
+      {
+        "if": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "The hard winter has reached even Tolosa. There is frost on the vines, the monks break the ice in their basins before lauds, and the bells of the three abbeys come thin and far apart across the frozen valley."
+      },
+      {
+        "if": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "He is at Aquenna this winter, in rooms over the stables, waiting to be crowned. His monks have come north with him and sleep in the passage."
+      },
+      {
+        "if": {
+          "all": [
+            "lud_tutor"
+          ]
+        },
+        "text": "You tutored Ludwin when he was a boy-king, and it shows: he still sits a horse the way you taught him on the fat pony, heels down, and still says thank you to the groom."
+      },
+      {
+        "if": {
+          "all": [
+            "lud_used"
+          ]
+        },
+        "text": "You have used Ludwin's friendship to advance yourself. He does not quite look at you when he asks, and he asks anyway."
+      }
+    ],
+    "art": "em_lud",
+    "choices": [
+      {
+        "label": "Accept his guardianship.",
+        "goto": "e5_aquilon_ward",
+        "if": {
+          "none": [
+            "lud_used"
+          ]
+        },
+        "locked": "Accept his guardianship -- but you used him to rise."
+      },
+      {
+        "label": "Counsel him, and keep your distance from his court.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_peaked": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Counsel him, and keep your distance from his court.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_peaked": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Counsel him, and keep your distance from his court.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_peaked": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2",
+        "e5_mf3",
+        "e5_deathbed"
+      ],
+      "reads": {
+        "flags": [
+          "lud_used"
+        ],
+        "vars": [
+          "e5_yr"
+        ]
+      },
+      "row": "e5_aquilon_b0",
+      "assume": {
+        "none": [
+          "e5_lud_cool",
+          "e5_lud_shut",
+          "e5_lud_peaked"
+        ],
+        "vars": {
+          "b_lud": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e5_aquilon_y2": {
+    "text": "Pepric is dead; the Longbeard kingdom has gone to his boy Bernhar, and Aquilon is all Ludwin has, and all he wants. He spends the winter riding his own hills, hearing his own lawsuits, building a monastery a year. He asks your advice about everything and takes about half of it, which is more than his father ever did.\n\n'A guardian,' he says once, 'is a man who lets you fall off the horse, and then makes you get back on.'",
+    "choices": [
+      {
+        "label": "Ride his hills with him all winter, and pray with him.",
+        "goto": "e5_mf3",
+        "effect": {
+          "flags": {
+            "lud_visited": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep near him, and see to your own affairs.",
+        "goto": "e5_mf3",
+        "effect": {
+          "flags": {
+            "lud_visited": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf3"
+      ],
+      "row": "e5_aquilon_b0",
+      "assume": {
+        "all": [
+          "e5_lud_peaked"
+        ],
+        "none": [
+          "e5_lud_shut"
+        ]
+      }
+    }
+  },
+  "e5_aquilon_y3": {
+    "text": "He is at Aquenna for the crowning, in rooms over the stables because he asked for rooms over the stables. Every night he walks to his father's door and stands outside it, and does not knock, and comes back.\n\n'I have been afraid of him my whole life,' he says. 'And now I shall have to be him.' He turns on his finger the ring his father sent him for the crowning, too big, his father's size. 'Stay near me this winter. I do not trust anyone else to tell me when I am being a fool.'",
+    "choices": [
+      {
+        "label": "Stay by him all winter, and pray with him at night.",
+        "goto": "e5_deathbed",
+        "effect": {
+          "flags": {
+            "lud_visited": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep near him, and see to your own affairs.",
+        "goto": "e5_deathbed",
+        "effect": {
+          "flags": {
+            "lud_visited": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_deathbed"
+      ],
+      "row": "e5_aquilon_b0",
+      "assume": {
+        "all": [
+          "e5_lud_peaked"
+        ],
+        "none": [
+          "e5_lud_shut"
+        ]
+      }
+    }
+  },
+  "e5_aquilon_b0_plans": {
+    "text": "He considers the question as if it were scripture. 'My father's court is a stable,' he says at last. 'I mean to muck it out. The singers, the poets, the counts who keep two wives and the abbots who keep none and a mistress besides. My sisters live like -- ' He stops. 'I will not say it. You know what I mean.'\n\nHe looks at you with his father's pale eyes in his mother's soft face. 'I will be just. I will try to be merciful. Abbot Bennet says the two are often the same. I do not think he has ever tried both on the same day.'",
+    "choices": [
+      {
+        "label": "Tell him he will need both, and stay to help.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Tell him he will need both, and stay to help.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Tell him he will need both, and stay to help.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Praise his zeal where his monks can hear you.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_used": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "faith": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Praise his zeal where his monks can hear you.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_used": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "faith": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Praise his zeal where his monks can hear you.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_used": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Wish him well of it, and keep out of the stable.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_cool": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Wish him well of it, and keep out of the stable.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_cool": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Wish him well of it, and keep out of the stable.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_cool": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_aquilon_b1_mother": {
+    "text": "So you tell him about Queen Hiltrude: how she laughed at the emperor's jokes before he had finished them, and how she rode to every Mayfield with the children in a cart behind, and how the whole hall went quiet when she died, the way a hall goes quiet when the fire goes out.\n\nHe listens without moving. When you stop he says, 'I was five. I remember her hands, and a blue cloak. Nobody talks about her. My father cannot, and the monks will not.' He wipes his eyes with the back of his wrist, like a boy. 'Thank you, {lord}. Will you tell me again, another year?'",
+    "choices": [
+      {
+        "label": "'Every year you ask.' Stay, and let it rest.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Every year you ask.' Stay, and let it rest.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Every year you ask.' Stay, and let it rest.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Promise him, and ask him to remember who told him.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_used": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "faith": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Promise him, and ask him to remember who told him.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_used": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "faith": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Promise him, and ask him to remember who told him.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "lud_used": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "b_lud": {
+              "inc": 1
+            },
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bow, and leave him with his mother's cloak.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_cool": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bow, and leave him with his mother's cloak.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_cool": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bow, and leave him with his mother's cloak.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_cool": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_aquilon_ward": {
+    "text": "He holds out his hands, palms together, and for a moment you do not understand. Then you do. It is the old gesture, the oath gesture, the one his father made in the Octagon when you were eighteen -- but turned around, so that it is the king who puts himself into your hands.\n\nYou close your hands over his. They are cold and very steady. 'Commendo me,' he says, and smiles for the first time since you came, a young man's smile, sheepish. 'Abbot Bennet will be furious. I find I do not mind.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_paused"
+          ]
+        },
+        "text": "You pause, one breath, before you answer him, as you did once before. He waits, exactly as his father did."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Let go of his hands, and go out to his monks.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_peaked": true,
+            "lud_guardian": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let go of his hands, and go out to his monks.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_peaked": true,
+            "lud_guardian": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let go of his hands, and go out to his monks.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_lud_peaked": true,
+            "lud_guardian": true,
+            "lud_visited": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_aquilon_mornings": {
+    "text": "Every morning, before his monks are done with prime, you ride out together, and he talks. Not about his father, or the Division, or the list. About the price of a plow-ox in the hill country, and which of his abbots keeps the best bees, and a boy in the cathedral choir who can sing the whole psalter from memory and cannot read a word of it. He wants a school for boys like that. He wants a bridge at the ford below Tolosa. He wants, he says, one thing in his kingdom that he built himself and nobody had to pray over first.\n\nOn the last morning he rides the whole way in silence, and at the stable door he says, 'Thank you for not answering.'",
+    "choices": [
+      {
+        "label": "Ride for the Mayfield.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride for the Mayfield.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go back to the palace.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        }
+      }
+    ]
+  }
+}

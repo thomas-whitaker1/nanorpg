@@ -1,0 +1,891 @@
+{
+  "e3_school_mend": {
+    "text": "Aelfwin sees you in the doorway and goes on teaching. He teaches the whole lesson without once looking toward the door, which is how you know he has seen you.\n\nAfterward he collects the slates himself, one by one, slowly. 'Tobias,' he says to the slates. 'You kept me at arm's length, once. It is a scholarly length. I measured it.' He stacks them. 'I am an old man and I sulk; it is one of my few remaining pleasures. Say something that will spoil it for me.'",
+    "choices": [
+      {
+        "label": "'I was a fool, Master. Set me a lesson.'",
+        "goto": "e3_mf3",
+        "effect": {
+          "flags": {
+            "e3_alf_cool": false
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up, and ask him to speak for you at court.",
+        "goto": "e3_mf3",
+        "effect": {
+          "flags": {
+            "alf_used": true,
+            "e3_alf_cool": false
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to his slates. You are done with the school.",
+        "goto": "e3_mf3",
+        "effect": {
+          "flags": {
+            "e3_alf_shut": true
+          },
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf3"
+      ],
+      "row": "e3_school_b0",
+      "assume": {
+        "all": [
+          "e3_alf_cool"
+        ],
+        "none": [
+          "e3_alf_shut"
+        ]
+      }
+    }
+  },
+  "e3_school_b0": {
+    "text": "The school has outgrown its room. Aelfwin teaches princes now -- Karlo, ten and bored by everything, and little Pepric on a cushion -- and counts' sons behind them, and clerks behind those, three to a bench and one candle to three.\n\nHe is grayer, and walks the benches with a rod he never uses. He looks at you over a boy's slate. 'Tobias. You have come back to the school, or you have come to see what the school has become. Every count must keep a school, I am writing. Every count must therefore learn to read.' A thin smile. 'Imagine their faces.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "There are new faces at the benches this winter, and fewer old ones. The queen's chaplain sits in on the lessons and takes notes, and Aelfwin teaches straight at him."
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "'A deacon at my benches,' he says, looking at your stole. 'The Church expects less of deacons than of scholars, and is usually right to.'"
+      },
+      {
+        "if": {
+          "all": [
+            "alf_used"
+          ]
+        },
+        "text": "You have used Aelfwin's friendship to advance yourself. 'Tobias the courtier,' he says, to no one, and corrects a comma very hard."
+      }
+    ],
+    "art": "em_alf",
+    "choices": [
+      {
+        "label": "Take a bench at the back, and copy what he sets.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Take a bench at the back, and copy what he sets.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let it be known at court whose pupil you are.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let it be known at court whose pupil you are.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave the school to the boys, and go to chapel.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave the school to the boys, and go to chapel.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf2",
+        "e3_mf3"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e3_alf_cool",
+          "e3_alf_shut"
+        ],
+        "vars": {
+          "b_alf": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e3_school_b1": {
+    "text": "Aelfwin keeps you after the lesson to read him the day's draft of his admonition, because his eyes are tired and he likes to hear his sentences in someone else's mouth. Every count to keep a school. Every monastery to keep its books corrected. Every priest to understand the words he says at the altar.\n\n'You have been at court all morning,' he says, when you stop. 'You smell of it. Rushes and flattery.' He sniffs. 'I am not jealous. I am observant. They are different vices.' He takes the draft back. 'Well? Is it any good, or only true?'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "There are new faces at the benches this winter, and fewer old ones. The queen's chaplain sits in on the lessons and takes notes, and Aelfwin teaches straight at him."
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ],
+          "vars": {
+            "e3_yr": {
+              "eq": 1
+            }
+          }
+        },
+        "text": "'A deacon at my benches,' he says, looking at your stole. 'The Church expects less of deacons than of scholars, and is usually right to.'"
+      },
+      {
+        "if": {
+          "all": [
+            "alf_used"
+          ]
+        },
+        "text": "You have used Aelfwin's friendship to advance yourself. It is not forgiven; it is only filed away, like a variant reading."
+      },
+      {
+        "if": {
+          "all": [
+            "alf_letter"
+          ],
+          "vars": {
+            "e3_yr": {
+              "eq": 1
+            }
+          }
+        },
+        "text": "He knows you kept his letter against forced baptism. He has never said so. Once, passing your bench, he touches your shoulder, which he does to no one."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'It is good, Master. It is also too long. Here.'",
+        "goto": "e3_school_cut",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'It is good, Master. It is also too long. Here.'",
+        "goto": "e3_school_cut",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him to name you to the king as his scholar.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him to name you to the king as his scholar.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'It is good. I must go; they are waiting.'",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'It is good. I must go; they are waiting.'",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf2",
+        "e3_mf3"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "row": "e3_school_b0",
+      "assume": {
+        "none": [
+          "e3_alf_cool",
+          "e3_alf_shut"
+        ],
+        "vars": {
+          "b_alf": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e3_school_b2": {
+    "text": "Late, with the school empty and one candle left, Aelfwin sits at the master's desk with a letter from Eborac he has read so often the folds are going soft.\n\n'My brother is dead,' he says. 'Last spring. They have only now thought to tell me.' He does not weep; he corrects a word in the letter instead. 'Turonne is very quiet, I am told. The abbey of Saint Mardo has a library a man could die in, and the abbot would let him.' He looks up. 'I am lonely, Tobias. There. I have said a thing in Westrian that I could not say in Latin.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "alf_letter"
+          ],
+          "vars": {
+            "e3_yr": {
+              "eq": 1
+            }
+          }
+        },
+        "text": "He knows you kept his letter against forced baptism. He has never said so. Once, passing your bench, he touches your shoulder, which he does to no one."
+      },
+      {
+        "if": {
+          "all": [
+            "alf_used"
+          ]
+        },
+        "text": "You have used Aelfwin's friendship to advance yourself. Tonight he seems to have forgotten it, or to have decided he is too lonely to remember."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Pull up a bench and sit with him till the candle dies.",
+        "goto": "e3_school_candle",
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Tell him the king would miss him, and you with him.",
+        "goto": "e3_mf2",
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'You have the school, Master. It is enough.'",
+        "goto": "e3_mf2",
+        "effect": {
+          "flags": {
+            "e3_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf2"
+      ],
+      "row": "e3_school_b0",
+      "assume": {
+        "none": [
+          "e3_alf_cool",
+          "e3_alf_shut"
+        ],
+        "vars": {
+          "b_alf": {
+            "eq": 2
+          }
+        }
+      }
+    }
+  },
+  "e3_school_peak": {
+    "text": "The admonition is finished: forty sheets in the small clean hand, sealed, ready to be read to every count in the realm. Aelfwin sets it on your knees as if it were a child he did not want to hold.\n\n'It wants a voice,' he says. 'Not mine. They have heard mine; it is foreign and it sulks. Yours they will listen to.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "alf_letter"
+          ]
+        },
+        "text": "He knows you kept his letter against forced baptism. He has never said so. Once, passing your bench, he touches your shoulder, which he does to no one."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "There are new faces at the benches this winter, and fewer old ones. The queen's chaplain sits in on the lessons and takes notes, and Aelfwin teaches straight at him."
+      },
+      {
+        "if": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "text": "He hesitates, which he never does. 'Or -- there is the other thing. You have the hands for it, and the patience, nearly. If you asked me to present you for orders, I would.'"
+      }
+    ],
+    "art": "em_alf",
+    "choices": [
+      {
+        "label": "Take the admonition to the counts yourself.",
+        "goto": "e3_school_counts"
+      },
+      {
+        "label": "'Present me for holy orders, Master.'",
+        "goto": "e3_school_orders",
+        "when": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf2",
+        "e3_mf3",
+        "sk_rite_orders"
+      ],
+      "reads": {
+        "flags": [
+          "p_cleric",
+          "sp_ber",
+          "sp_des",
+          "sp_hrod",
+          "sp_imma"
+        ],
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "row": "e3_school_b0",
+      "assume": {
+        "none": [
+          "e3_alf_cool",
+          "e3_alf_shut",
+          "e3_alf_peaked"
+        ],
+        "vars": {
+          "b_alf": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e3_school_y2": {
+    "text": "The admonition has gone out to every county, and the answers are coming back: a school here, a schoolmaster there, a count in Baiaria who writes, in a clerk's hand, that he cannot read the admonition and would be glad of someone to explain it.\n\nAelfwin reads that one aloud to the whole school and laughs until he coughs. He is thinner this winter. He corrects psalters at night and teaches all day, and talks about Turonne the way other men talk about women. 'Stay,' he says. 'Read to me. No -- the other book. The one with the mistakes.'",
+    "choices": [
+      {
+        "label": "Read to him all winter, mistakes and all.",
+        "goto": "e3_mf3",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Visit when you can, and keep chapel when you cannot.",
+        "goto": "e3_mf3",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf3"
+      ],
+      "row": "e3_school_b0",
+      "assume": {
+        "all": [
+          "e3_alf_peaked"
+        ],
+        "none": [
+          "e3_alf_shut"
+        ]
+      }
+    }
+  },
+  "e3_school_vows": {
+    "text": "You come back to the school a deacon, with the stole still strange on your shoulder. The boys stand up when you come in, which they have never done before, and then do not know what to do with themselves.\n\nAelfwin does not stand. He looks at you over a psalter and says, 'Tobias. A deacon. The angel will be relieved. Sit; you are in my light,' and goes back to his commas. But that night there is a new candle at your bench, a good wax one, and nobody else in the school has a wax candle.",
+    "choices": [
+      {
+        "label": "Go back to your bench, a deacon.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go back to your bench, a deacon.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_school_counts": {
+    "text": "You read it in the great hall at Candlemas, to forty counts who would rather be hunting. Every count to keep a school. The counts look at their boots.\n\nBut the king is there, at the high table, listening with his whole face the way he listens to nothing else, and when you finish he says, 'Again. Slower.' So you read it again, slower, and by the end the counts are writing it down, or having it written down, which comes to the same.\n\nAelfwin was not in the hall. He sends you a note afterward: two words, in Latin, translated underneath. Well read.",
+    "choices": [
+      {
+        "label": "Go back to the benches, hoarse and pleased.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_alf_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go back to the benches, hoarse and pleased.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_alf_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_school_orders": {
+    "text": "Aelfwin looks at you for a long time, the way he looks at a page he suspects of a mistake.\n\n'Orders,' he says. 'Well. Men take vows to God and to kings, and the kings at least notice when you break them.' Then, more gently: 'A deacon first. The stole, the gospel, the chalice held for better men. It is a beginning. Most beginnings are small; it is how you know them.' He stands and takes his cloak. 'Hildeward is in the Octagon. He owes me a kindness, and I have been saving it. Come.'",
+    "choices": [
+      {
+        "label": "Follow him across the frozen court to the Octagon.",
+        "goto": "sk_rite_orders",
+        "when": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e3_alf_peaked": true
+          },
+          "vars": {
+            "sk_ret": {
+              "set": 4
+            }
+          }
+        }
+      },
+      {
+        "label": "'Not yet, Master. Let me be sure.'",
+        "goto": "e3_school_peak"
+      }
+    ]
+  },
+  "e3_school_cut": {
+    "text": "He reads your cut in silence, with his lips moving, the way he reads a student's Latin when he is hoping for the worst. You have taken out a paragraph on the duties of archdeacons and two of his three examples from Jerome.\n\n'Jerome,' he says, 'is never too long.' He sulks through the whole of Vespers, audibly. But when the fair copy goes to the chancery a week later, you read it over the clerk's shoulder, and the paragraph is gone, and so is Jerome.",
+    "choices": [
+      {
+        "label": "Leave him to his admonition.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to his admonition.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_school_candle": {
+    "text": "You pull a bench up to the master's desk. He does not thank you. He talks instead, while the candle goes down: about Eborac, and the cold school where he learned his letters from a man who beat him for every false quantity; about his brother, who kept bees and could not read and was the better man; about a Pliny at Turonne he has wanted to hold for twenty years.\n\nThe candle gutters and goes out. In the dark he says, quite steadily, 'Thank you. Do not tell anyone. I have a reputation.'",
+    "choices": [
+      {
+        "label": "Go out through the empty school.",
+        "goto": "e3_mf2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "e3_abbey": {
+    "text": "[STUB] e3_abbey: land for an abbey; a charter, a founder, perhaps an abbot.",
+    "art": "pl_abbey",
+    "choices": [
+      {
+        "label": "Found the abbey for the love of God.",
+        "goto": "e3_mf4",
+        "if": {
+          "vars": {
+            "faith": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "o_abbey": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Found an abbey -- but no bishop would bless it."
+      },
+      {
+        "label": "Found the abbey and endow it richly.",
+        "goto": "e3_mf4",
+        "if": {
+          "vars": {
+            "wealth": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "o_abbey": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Found an abbey -- but you cannot endow it."
+      },
+      {
+        "label": "Found the abbey around your relic.",
+        "goto": "e3_mf4",
+        "when": {
+          "count": {
+            "items": [
+              "cloak thread",
+              "saints bones"
+            ],
+            "gte": 1
+          }
+        },
+        "effect": {
+          "flags": {
+            "o_abbey": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Found the abbey, and take its abbacy yourself.",
+        "goto": "sk_rite_orders",
+        "if": {
+          "vars": {
+            "faith": {
+              "gte": 3
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "o_abbey": true
+          },
+          "vars": {
+            "sk_ret": {
+              "set": 5
+            }
+          }
+        },
+        "locked": "Take the abbacy -- but you are no churchman."
+      },
+      {
+        "label": "Draw up another lord's charter for him.",
+        "goto": "e3_mf4",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Give the land to the monks of Saint Mardo instead.",
+        "goto": "e3_mf4",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf4",
+        "sk_rite_orders"
+      ],
+      "reads": {
+        "flags": [
+          "p_cleric",
+          "sp_ber",
+          "sp_des",
+          "sp_hrod",
+          "sp_imma"
+        ],
+        "items": [
+          "cloak thread",
+          "saints bones"
+        ],
+        "vars": [
+          "faith",
+          "wealth"
+        ]
+      }
+    }
+  },
+  "e3_abbey_vows": {
+    "text": "[STUB] e3_abbey_vows: ordained, and abbot of your own house.",
+    "choices": [
+      {
+        "label": "Go to your abbey for the winter.",
+        "goto": "e3_mf4",
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  }
+}

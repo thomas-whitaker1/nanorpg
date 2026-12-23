@@ -1,0 +1,80 @@
+{
+  "e4_barcina": {
+    "text": "[STUB] e4_barcina: the siege of Barcina with the young king Ludwin; Rothar, if he lives.",
+    "choices": [
+      {
+        "label": "Win Barcina at Rothar's side.",
+        "goto": "e4_winter_y2",
+        "when": {
+          "all": [
+            "rot_debt"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Give Ludwin the victory.",
+        "goto": "e4_winter_y2",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "b_lud": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Take the glory for yourself.",
+        "goto": "e4_winter_y2",
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sound Rothar's horn under the walls.",
+        "goto": "e4_winter_y2",
+        "when": {
+          "items": [
+            "the oliphant"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_winter_y2"
+      ],
+      "reads": {
+        "flags": [
+          "rot_debt"
+        ],
+        "items": [
+          "the oliphant"
+        ]
+      }
+    }
+  }
+}

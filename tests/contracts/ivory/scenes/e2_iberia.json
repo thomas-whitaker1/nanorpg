@@ -1,0 +1,807 @@
+{
+  "e2_iberia": {
+    "text": "The host goes up into the Teeth in two columns, and the mountains take the singing and give back only the mules. Rock, then beech, then rock again; snow in the north gullies at midsummer.\n\nSomewhere ahead rides the king with Sulaim's envoys, and with them Ezra of Arlesse, brought along because he speaks Arabic and the Eskari tongue and will not stop correcting anyone's Latin. Somewhere behind, under a red hound banner, rides Rothar.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_warband"
+          ]
+        },
+        "text": "You were raised in a warband, and you count the places a column could be stopped without meaning to. By the second day you have stopped counting."
+      }
+    ],
+    "art": "mp_teeth",
+    "choices": [
+      {
+        "label": "Ride up the column and find Ezra.",
+        "goto": "e2_iberia_ezra",
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          }
+        }
+      },
+      {
+        "label": "Drop back down the column to the red hound banner.",
+        "goto": "e2_iberia_rothar"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_winter_y2",
+        "end_e2_rearguard",
+        "end_e2_qordessa"
+      ],
+      "reads": {
+        "flags": [
+          "e2_mf2_main",
+          "e2_mf2_rear",
+          "ezr_partner",
+          "rot_used"
+        ],
+        "vars": [
+          "arms",
+          "b_rot"
+        ]
+      }
+    }
+  },
+  "e2_iberia_ezra": {
+    "text": "Ezra rides a gray mule with a book open on the pommel, and closes it on his thumb when he sees you. 'The old emperors called this pass the Summit,' he says, 'the Eskari call it something I will not try to spell, and Sulaim's people call it the place where the Westrians get tired. All three are correct.'\n\nHe has been over the Teeth eleven times. He tells you which springs are bad, which villages are Eskari and which only pretend, and that the hill people count in twenties. 'They have no quarrel with you yet,' he says. 'Give them one, and they will remember it longer than you will.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "b_ezr": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "'{Lord},' he says, for the benefit of the riders around you, and then, under his breath, 'my friend. A mountain is not quite the street.'"
+      },
+      {
+        "if": {
+          "all": [
+            "ezr_partner"
+          ]
+        },
+        "text": "You have money in Ezra's ventures, so he introduces you to the man walking at his mule's head. Belasko is an Eskari shepherd who takes Ezra's mule trains over the Teeth twice a year. He looks at the host the way a shepherd watches wolves passing down the valley."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ask him what the Eskari make of the host.",
+        "goto": "e2_iberia_eskari"
+      },
+      {
+        "label": "Ask him about Zaraqos, and let him talk.",
+        "goto": "e2_iberia_talk"
+      }
+    ]
+  },
+  "e2_iberia_rothar": {
+    "text": "Rothar's men march at the back with the baggage, which they hate, and sing about it, which helps. Rothar rides up and down the column on a tall roan too big for the track, telling the mule drivers how he would take Zaraqos if anyone asked him.\n\nThe ivory horn bumps on his hip. 'They have oranges in Andalor,' he says. 'Have you ever eaten an orange? Neither have I. I mean to eat one off the king's own plate, inside the walls.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "b_rot": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "'Little brother!' He throws an arm round your neck from the saddle, which nearly has you both in the brambles."
+      },
+      {
+        "if": {
+          "vars": {
+            "b_rot": {
+              "lt": 1
+            }
+          }
+        },
+        "text": "He knows your face from court, and has to be told your name. He is gracious about it."
+      },
+      {
+        "if": {
+          "all": [
+            "rot_used"
+          ]
+        },
+        "text": "You have used Rothar's friendship to advance yourself, and he has noticed. He introduces you to his captains as 'the one who borrowed my name', and laughs, and does not quite mean the laugh."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride on toward Zaraqos at his side.",
+        "goto": "e2_iberia_zaraqos"
+      },
+      {
+        "label": "'Save me half the orange.'",
+        "goto": "e2_iberia_zaraqos"
+      }
+    ]
+  },
+  "e2_iberia_zaraqos": {
+    "text": "Zaraqos stands on its river in the heat, honey-colored walls in a green belt of orchards, and its gates are shut.\n\nSulaim rides out alone, the falconer's glove on his hand, and does not dismount. The city, he says, has decided otherwise. His own people will not open to a Christian king. He is sorry. He rides back in, and the gate closes behind him like a mouth.\n\nThe king looks at the walls for a long time.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "w_pavane_peace"
+          ]
+        },
+        "text": "Pavane opened its gates without a sack. The men who were there say so now, loudly, as if it were a trick the king could do twice."
+      }
+    ],
+    "art": "pl_zaraqos",
+    "choices": [
+      {
+        "label": "Walk the siege lines with the king's captains.",
+        "goto": "e2_iberia_council"
+      },
+      {
+        "label": "Go with Ezra to the gate under a white cloth.",
+        "goto": "e2_iberia_gate"
+      }
+    ]
+  },
+  "e2_iberia_gate": {
+    "text": "Ezra ties a white cloth to a spear-shaft and walks to the gate as if he were going to market. You walk beside him, because someone should.\n\nThe captain on the wall is a young man with a clipped beard, and his Arabic is so courtly that Ezra smiles. They talk a long while. Walking back, Ezra translates without being asked. 'He says the city was never Sulaim's to give. He says they have heard what was done at the springs at Padrabrunn, and would rather starve as themselves.' A pause. 'He also says your horses are thin.'",
+    "choices": [
+      {
+        "label": "Carry the captain's words to the king's tent.",
+        "goto": "e2_iberia_council"
+      },
+      {
+        "label": "Keep his words to yourself. They will not help.",
+        "goto": "e2_iberia_council"
+      }
+    ]
+  },
+  "e2_iberia_council": {
+    "text": "Six weeks. The engines are never built, because there is no timber; the wells outside the walls go brackish; the horses eat the orchards down to the bark. Then a rider comes over the Teeth, mud to his thighs: the Sahren have risen behind the host and are burning the Rhenus forts.\n\nThe king hears him out in silence. 'Home,' he says. Nobody argues. Adalric, at his elbow, says it was always the wise course and that he had said so, which he had not.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "Afterward the king catches your eye across the tent. For a moment he looks younger than his years, and frightened. Then he does not."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Turn north with the host.",
+        "goto": "e2_iberia_walls"
+      }
+    ]
+  },
+  "e2_iberia_walls": {
+    "text": "On the road home the host comes to Irunna, an Eskari town in a ring of hills that opened its gates in the spring and fed the army on its way south. The king orders its walls pulled down, so that no one can hold it against him next time.\n\nIt takes two days. The townspeople watch from the slopes with their sheep. An old woman sits on a stone by the gate and watches the stones come down one by one, and does not look away from any of them.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ezr_met"
+          ]
+        },
+        "text": "Ezra, beside you, says quietly, 'Now they have a quarrel.'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "Put your men to the wall. It is the order.",
+        "goto": "e2_iberia_order"
+      },
+      {
+        "label": "Stand aside, and watch the old woman watching.",
+        "goto": "e2_iberia_order"
+      },
+      {
+        "label": "'Leave them the gate, at least. They fed us.'",
+        "goto": "e2_iberia_walls_gate"
+      }
+    ]
+  },
+  "e2_iberia_order": {
+    "text": "Beyond Irunna the road climbs to the Thornpass: a valley of brambles between two shoulders of beechwood, a day long, in places narrow enough to touch both sides with a spear. The host will go over first with the king. Rothar's rearguard follows with the baggage, the sick and what treasure the south gave up.\n\nEgard the seneschal is writing the order of march on a board with a stick of chalk.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e2_mf2_rear"
+          ]
+        },
+        "text": "Your name is on the board already, under Rothar's, where you asked for it at the Mayfield."
+      },
+      {
+        "if": {
+          "all": [
+            "e2_mf2_main"
+          ]
+        },
+        "text": "Your name is on the board already, with the king's household in the van, where you asked for it at the Mayfield."
+      },
+      {
+        "if": {
+          "none": [
+            "e2_mf2_rear",
+            "e2_mf2_main"
+          ]
+        },
+        "text": "Your name is not on the board yet. Egard looks up at you, and waits, chalk in hand."
+      },
+      {
+        "if": {
+          "all": [
+            "ezr_partner"
+          ]
+        },
+        "text": "Belasko, Ezra's hill-guide, squats beside the board. He is not looking at the chalk. He is looking at the beechwood above the pass."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Take your place with Rothar at the back.",
+        "goto": "e2_iberia_eve",
+        "when": {
+          "all": [
+            "e2_mf2_rear"
+          ]
+        }
+      },
+      {
+        "label": "Take your place with the king in the van.",
+        "goto": "e2_iberia_main",
+        "when": {
+          "all": [
+            "e2_mf2_main"
+          ]
+        }
+      },
+      {
+        "label": "'Put me with Rothar, at the back.'",
+        "goto": "e2_iberia_eve",
+        "when": {
+          "none": [
+            "e2_mf2_rear",
+            "e2_mf2_main"
+          ]
+        }
+      },
+      {
+        "label": "'Put me with the king's household.'",
+        "goto": "e2_iberia_main",
+        "when": {
+          "none": [
+            "e2_mf2_rear",
+            "e2_mf2_main"
+          ]
+        }
+      },
+      {
+        "label": "Go up into the beechwood tonight, with Belasko.",
+        "goto": "e2_iberia_scout",
+        "when": {
+          "all": [
+            "ezr_partner"
+          ]
+        }
+      }
+    ]
+  },
+  "e2_iberia_main": {
+    "text": "The van goes over the Thornpass in a morning, singing, and comes down into the green valleys of the Westrian side with the sun on its spears. The king rides bareheaded. Someone has found him a basket of figs.\n\nAt noon Adalric rides up from the rear on a lathered horse, alone, and falls in beside the king. 'Rothar sends his duty,' he says. 'All quiet at the back. I thought someone should report.' Nobody asks him why he did not wait for the rearguard to come through.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ada_foe"
+          ]
+        },
+        "text": "You and Adalric are open enemies. He sees you looking at his horse's lather, and smiles, and offers you a fig."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Take a fig, and ride on.",
+        "goto": "e2_iberia_far"
+      },
+      {
+        "label": "Watch Adalric, and remember the hour.",
+        "goto": "e2_iberia_far"
+      }
+    ]
+  },
+  "e2_iberia_far": {
+    "text": "In the late afternoon, from very far off, a horn.\n\nIt comes over the ridges thin as a gnat, and again, and a third time, long, until it cracks. The column halts. The king stands in his stirrups. 'That is Rothar's horn.' Adalric says, 'He is hunting. He is always hunting,' and the king turns his horse anyway.\n\nIt is half a day back to the pass, and you ride all of it, in the dark.",
+    "art": "ob_oliphant",
+    "choices": [
+      {
+        "label": "Ride back through the night.",
+        "goto": "e2_iberia_dead"
+      }
+    ]
+  },
+  "e2_iberia_dead": {
+    "text": "The Thornpass at dawn. The baggage wagons lie on their sides in the brambles. The Eskari have taken what they could carry and burned the rest, and gone back into the beechwood as if they had never been.\n\nEgard is there, and Anshelm the Count Palatine, and the rearguard, in a line that did not break. Rothar lies by a gray stone at the head of the pass with his sword under him, the horn split down its length beside his hand. The king gets down from his horse and kneels in the mud, and the whole host is silent behind him.",
+    "choices": [
+      {
+        "label": "Stand beside the king until he rises.",
+        "goto": "e2_iberia_report"
+      },
+      {
+        "label": "Go and close Rothar's eyes.",
+        "goto": "e2_iberia_report"
+      }
+    ]
+  },
+  "e2_iberia_report": {
+    "text": "That night, in a tent that smells of wet wool, the king sends for the men who rode in the van. He asks each of them one question -- how did it happen? -- and listens with his eyes shut.\n\nWhen it is your turn he opens them. 'Say it,' he says. 'Slowly.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "He has not called for wine. His hands are clasped so hard the knuckles are white."
+      },
+      {
+        "if": {
+          "all": [
+            "ada_foe"
+          ]
+        },
+        "text": "Adalric stands at the tent pole, very still, watching you the way he has watched you since you became enemies."
+      }
+    ],
+    "art": "em_car",
+    "choices": [
+      {
+        "label": "'It was your plan, lord, and your pride.'",
+        "goto": "e2_iberia_report_plan",
+        "effect": {
+          "flags": {
+            "car_counsel": true
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Adalric left the rearguard before the pass.'",
+        "goto": "e2_iberia_report_ada",
+        "effect": {
+          "flags": {
+            "ada_foe": true,
+            "car_counsel": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Give him the court's version: treachery, and God's will.",
+        "goto": "e2_winter_y2",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_iberia_rear": {
+    "text": "The pass narrows until the sky is a gray ribbon. The baggage carts groan behind you; somewhere ahead the main host is over the crest, singing. Rothar rides at your stirrup with the ivory horn bumping on his hip, and Egard comes behind with his chalk board, counting wagons.\n\n'They say the hillmen hear a horn three valleys off,' Rothar says, grinning. 'Let them listen. I am not blowing it for goatherds.'\n\nAbove you, in the beech scrub, something that is not a goat moves, and goes still.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_warband"
+          ]
+        },
+        "text": "You were raised in a warband, and every hair on your arms knows what a quiet slope means."
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "You are in holy orders. Twice this morning a carter has asked you to bless his axle, and you have."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride up beside Rothar and tell him what you saw.",
+        "goto": "e2_iberia_warn"
+      },
+      {
+        "label": "Say nothing. Loosen your sword and watch the scrub.",
+        "goto": "e2_iberia_ambush"
+      }
+    ]
+  },
+  "e2_iberia_warn": {
+    "text": "Rothar hears you out and looks up at the beechwood, and for a moment his face is not a boaster's face at all. Then it is again.\n\n'Goats,' he says. 'Or Eskari boys after our mules. Do you know what they would sing, if I blew this for boys? They would sing it for a hundred years.' He pats the horn. 'A man who calls for help is a man who needed it.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "b_rot": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "Then, more quietly, not looking at you: 'Stay close to me today, little brother.'"
+      },
+      {
+        "if": {
+          "all": [
+            "rot_used"
+          ]
+        },
+        "text": "He does not quite look at you while he says it. You have used Rothar's friendship to advance yourself. Since then he has not once looked at you squarely."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Fall back to the wagons, and keep watching.",
+        "goto": "e2_iberia_ambush"
+      },
+      {
+        "label": "Stay at his stirrup, whatever he says.",
+        "goto": "e2_iberia_ambush"
+      }
+    ]
+  },
+  "e2_iberia_ambush": {
+    "text": "Stones shut the pass before and behind, and the Eskari come out of the beeches with javelins. Egard goes down. Rothar is roaring from the roan, laying about him, and the horn swings at his hip, silent.",
+    "art": "ev_thornpass",
+    "choices": [
+      {
+        "label": "Stand in the line beside him; you have done this before.",
+        "goto": "e2_iberia_survive",
+        "when": {
+          "vars": {
+            "arms": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Stand in the line beside him, though you are no soldier.",
+        "goto": "e2_iberia_fall",
+        "when": {
+          "vars": {
+            "arms": {
+              "lt": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Make him blow the horn while there is time.",
+        "goto": "e2_iberia_horn",
+        "if": {
+          "none": [
+            "rot_used"
+          ],
+          "vars": {
+            "b_rot": {
+              "gte": 2
+            }
+          }
+        },
+        "locked": "Make him blow the horn -- but he would not hear it from you."
+      },
+      {
+        "label": "Take the rearguard yourself, whatever it costs you.",
+        "goto": "e2_iberia_command"
+      },
+      {
+        "label": "Throw down your sword when the line breaks.",
+        "goto": "e2_iberia_taken"
+      }
+    ]
+  },
+  "e2_iberia_fall": {
+    "text": "You take your place between a carter with an axe and a boy from Rothar's march who is praying out loud. You are not what Rothar is, and the Eskari see it before you do; but you hold, longer than anyone at court would have wagered.\n\nThe javelins come in flights, like birds settling. The carter goes down. The boy stops praying.\n\nNear the end you hear the horn at last, enormous, filling the pass from wall to wall, and you think: too late. And then: good.",
+    "choices": [
+      {
+        "label": "Hold the line to the end.",
+        "goto": "end_e2_rearguard"
+      }
+    ]
+  },
+  "e2_iberia_survive": {
+    "text": "You hold. You were made for this, it turns out, or made into it: shield up, step, cut, step. The line goes down around you man by man. At the very end Rothar puts the horn to his mouth and blows it three times, until it cracks and there is blood on his lips.\n\nThen you are under a dead mule, and it is dark, and quiet.\n\nAt dawn you crawl out. Rothar is on his back against the gray stone where the pass is narrowest, his eyes open. The horn has split down its length. You take it out of his hand.",
+    "choices": [
+      {
+        "label": "Wait for the host on the gray stone.",
+        "goto": "e2_iberia_carry"
+      }
+    ]
+  },
+  "e2_iberia_carry": {
+    "text": "The host comes back over the crest at midmorning, too late, at a gallop. The king sees the pass, and then he sees you on the gray stone with the split horn across your knees.\n\nHe gets down. He does not ask what happened. He holds out his hand for the horn, turns it over, and gives it back.\n\n'You carry it,' he says. 'You were here.'",
+    "art": "ob_oliphant",
+    "choices": [
+      {
+        "label": "Carry Rothar's horn home to Hollin.",
+        "goto": "e2_winter_y2",
+        "effect": {
+          "items": {
+            "add": [
+              "the oliphant"
+            ]
+          },
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_iberia_horn": {
+    "text": "You catch his bridle. He tries to shake you off and you do not let go. 'Blow it,' you say. 'Rothar. Blow it now.'\n\nHe looks at you, and you see the thing he has never let anyone see. Not fear of the Eskari. Fear of this: of being the man who called for help.\n\n'They will sing that I was afraid,' he says.\n\n'Let them sing. Be alive to hear it.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "b_rot": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "'Little brother,' he says, as if it were an answer to something, and lifts the ivory."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Hold his bridle while he lifts the horn.",
+        "goto": "e2_iberia_horn_end"
+      }
+    ]
+  },
+  "e2_iberia_horn_end": {
+    "text": "The sound is enormous. It fills the pass and goes up over the beechwood and the ridges, and every Eskari on the slope stops, for one breath, to look up.\n\nThe van hears it. By late afternoon the king's household comes down over the crest at a gallop, and the Eskari melt into the trees with what they have taken. Egard is dead, and Anshelm, and too many of the march. Rothar is alive, sitting on a wagon wheel, staring at the horn as if it had bitten him.\n\n'I owe you my life,' he says at last. 'I hate owing.'",
+    "choices": [
+      {
+        "label": "'Then buy me a horse, and we are even.'",
+        "goto": "e2_winter_y2",
+        "effect": {
+          "flags": {
+            "rot_debt": true
+          },
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit down beside him on the wheel, and say nothing.",
+        "goto": "e2_winter_y2",
+        "effect": {
+          "flags": {
+            "rot_debt": true
+          },
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_iberia_command": {
+    "text": "'Give me the rearguard,' you say. Rothar stares at you. Then -- because the Eskari are already in the wagons, and he is a better fighter than captain and knows it -- he laughs like a man throwing dice. 'Take it!'\n\nThe men look at you. There are two ways out. Forward, through the narrows, where the stones came down and the Eskari are thickest. Or back and up into the beechwood the Eskari came out of, where the slope is too steep for a horse and the trees break up a javelin's flight.",
+    "choices": [
+      {
+        "label": "Take them up into the beechwood, horses and all.",
+        "goto": "e2_iberia_beech",
+        "if": {
+          "vars": {
+            "arms": {
+              "gte": 3
+            }
+          }
+        },
+        "locked": "Take them into the beechwood -- but the men would not follow you."
+      },
+      {
+        "label": "Hold the narrows with whoever will stand, to the end.",
+        "goto": "e2_iberia_stand"
+      }
+    ]
+  },
+  "e2_iberia_beech": {
+    "text": "It is madness, which is why it works. The Eskari are hunters of a road, not of a hillside choked with Westrians dragging horses by the bridle and swearing. Among the trunks the javelins break up; the slope is yours and not theirs.\n\nYou lose the wagons. You lose Egard and Anshelm, who would not leave them. You bring out the rest, Rothar among them, cursing you every step for a coward and a genius, and you come down the far side at dusk to meet the host riding back.",
+    "choices": [
+      {
+        "label": "Report to the king with the rearguard behind you.",
+        "goto": "e2_winter_y2",
+        "effect": {
+          "flags": {
+            "rot_debt": true
+          },
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_iberia_stand": {
+    "text": "You send Rothar back up the line to the wagons, and he goes, because you gave the order and he gave you the right to. Then you plant the red hound banner at the narrows and stand under it with forty men who choose to stay.\n\nIt is a good place to stand. That is the trouble with it.\n\nYou hold until the sun is off the pass. Behind you, at last, a horn blows, enormous, and you hope it means what you think.",
+    "choices": [
+      {
+        "label": "Stand under the banner to the end.",
+        "goto": "end_e2_rearguard"
+      }
+    ]
+  },
+  "e2_iberia_taken": {
+    "text": "The line breaks. You throw your sword into the brambles and stand with your hands open, and an Eskari boy of fifteen with a javelin looks at you for a long moment and decides you are worth more alive.\n\nThey take your mail, your boots and your seal-ring, and walk you south over the shoulder of the pass with eight other Westrians on one rope. Behind you, very late, a horn is blowing.",
+    "choices": [
+      {
+        "label": "Walk south, and keep your eyes open.",
+        "goto": "e2_iberia_ransom"
+      }
+    ]
+  },
+  "e2_iberia_ransom": {
+    "text": "They sell you south, valley by valley, and by autumn you are in Qordessa, in a storeroom behind the cloth market, where captives are kept until someone pays for them. You learn Arabic from the man who brings the bread.\n\nIn the first cold a quiet man named Hasdai comes with a letter from Ezra's people, and pays what is asked for two of you. The other is Tado, a carter's boy who drove the baggage at the Thornpass. He is going home to his mother at Merle, on your own river.\n\nHasdai asks, politely, whether you are coming too.",
+    "choices": [
+      {
+        "label": "Go north with Hasdai and Tado.",
+        "goto": "e2_winter_y2",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "b_ezr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stay in Qordessa. You have barely begun the language.",
+        "goto": "end_e2_qordessa"
+      }
+    ]
+  },
+  "e2_iberia_scout": {
+    "text": "Belasko speaks no Westrian, so he says nothing at all, which suits the night. He takes you up through the beeches by a sheep track you would never have seen, and at the ridge he lies down on his belly, and you lie down beside him.\n\nBelow, on the slope above the narrows, there are fires. Not many; carefully small. Men asleep in their cloaks, javelins stacked like kindling, and more coming in all the time from the valleys, quietly. Irunna's men, and their cousins, and their cousins' cousins.",
+    "choices": [
+      {
+        "label": "Get down before dawn, and wake Rothar.",
+        "goto": "e2_iberia_scout2"
+      }
+    ]
+  },
+  "e2_iberia_scout2": {
+    "text": "Rothar does not want to believe you. Then Belasko draws in the dust with a stick -- the narrows, the fires, the slope -- and Rothar watches the stick for a long time. 'A shepherd,' he says, disgusted. But he sends archers up both shoulders of the pass before a wagon moves.\n\nWhen the stones come down, they come down on an empty road. The Eskari take the baggage anyway and vanish with it into the beeches. The rearguard comes through bruised and furious and alive, and at the far end Rothar blows his horn once, for the joke of it.",
+    "choices": [
+      {
+        "label": "Ride north with every man of the rearguard.",
+        "goto": "e2_winter_y2",
+        "effect": {
+          "flags": {
+            "rot_debt": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_iberia_eve": {
+    "text": "The last night before the pass, the rearguard camps in the rubble of Irunna's gate, because the stones make a good windbreak. Nobody says anything about that.\n\nEgard counts the wagons by firelight and finds one more than yesterday, and nobody can tell him where it came from. Anshelm the Count Palatine, who has never been in a rearguard in his life, asks you very politely how one is done.\n\nRothar sits on a block of the old wall with the horn in his lap, polishing it with his sleeve, round and round, long after it shines.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "b_rot": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "'Little brother,' he says, when you sit down. 'Tomorrow, oranges.' There are no oranges on this side of the Teeth. You do not tell him."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Sit with Rothar until he puts the horn away.",
+        "goto": "e2_iberia_rear"
+      },
+      {
+        "label": "Help Egard count the wagons one more time.",
+        "goto": "e2_iberia_rear"
+      }
+    ]
+  },
+  "e2_iberia_report_plan": {
+    "text": "The king does not answer. The lamp gutters, and a page creeps in to trim it and creeps out again. Outside, the rain finds the one bad seam in the tent and drips into a helmet someone left by the pole.\n\nWhen Carlomar speaks at last, it is to the canvas over your head. 'Mine,' he says. 'Yes. Somebody write that down before I think better of it.' Nobody moves to write it. He shuts his eyes again. 'Next.'",
+    "choices": [
+      {
+        "label": "Go out into the rain, and home for the winter.",
+        "goto": "e2_winter_y2"
+      }
+    ]
+  },
+  "e2_iberia_report_ada": {
+    "text": "'Adalric,' says the king, not loudly.\n\nAdalric comes into the lamplight unhurried, his cloak dry, as if the rain had kept away from him out of courtesy. He hears what you said and gives you a small bow. 'I carried word to the king that the van was through,' he says. 'A pity the hills did not wait for me to come back.' He spreads his clean hands.\n\nThe king looks at him, and then at you, for a long time. He says nothing to either of you. Then he shuts his eyes, and the next man steps up.",
+    "choices": [
+      {
+        "label": "Go out into the rain, and home for the winter.",
+        "goto": "e2_winter_y2"
+      }
+    ]
+  },
+  "e2_iberia_eskari": {
+    "text": "Ezra looks up the slope, where a boy sits on a rock above the track with his chin on his knees, doing nothing at all.\n\n'They count,' he says. 'Wagons, mules, banners, men. In twenties, on their fingers and then on their toes, and then another boy goes down the valley with the total. By tonight every village from here to the sea will know how many we are, to the last mule.' He opens his book again. 'They were counting armies before the king was born. They are better at it than his clerks.'",
+    "choices": [
+      {
+        "label": "Ride on toward Zaraqos.",
+        "goto": "e2_iberia_zaraqos"
+      }
+    ]
+  },
+  "e2_iberia_talk": {
+    "text": "He talks for most of a day. Zaraqos sits on its river with its back to the hills; the old empire built its walls, and the Andalori have patched them so often that nobody knows any more which half is whose. The road-books put it nine days beyond the Teeth. It is twelve, he says, with mules, and fourteen with a king. The road-books give it five gates. It has four, and one of those is a door for goats.\n\n'Everything in the road-books is true,' he says, 'of some other city.'",
+    "choices": [
+      {
+        "label": "Ride on toward Zaraqos.",
+        "goto": "e2_iberia_zaraqos"
+      }
+    ]
+  },
+  "e2_iberia_walls_gate": {
+    "text": "You say it to the king at supper, where he is eating beans out of a bowl with his fingers. He hears you out. 'The gate stays,' he says. 'They fed us. Tell the sappers.'\n\nYou tell the sappers. In the morning the gate is down with the rest, a heap of dressed stone across the road. The sapper captain swears he had the order from the king's household, and cannot say from whom, and does not seem to think it matters. The old woman is gone from her stone.",
+    "choices": [
+      {
+        "label": "Ride on toward the Thornpass.",
+        "goto": "e2_iberia_order"
+      }
+    ]
+  }
+}

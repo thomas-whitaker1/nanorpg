@@ -1,0 +1,452 @@
+{
+  "e2_cloister_mend": {
+    "text": "[STUB] e2_cloister_mend: you refused Desira last time; a chance to mend it.",
+    "choices": [
+      {
+        "label": "Make it up to Desira; ask nothing.",
+        "goto": "e2_exit",
+        "effect": {
+          "flags": {
+            "e2_des_cool": false
+          },
+          "vars": {
+            "e2_des": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to Desira, and let it carry you.",
+        "goto": "e2_exit",
+        "effect": {
+          "flags": {
+            "e2_des_used": true,
+            "e2_des_cool": false
+          },
+          "vars": {
+            "e2_des": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Turn away from Desira for good.",
+        "goto": "e2_exit",
+        "effect": {
+          "flags": {
+            "e2_des_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_exit"
+      ],
+      "row": "e2_cloister_b0",
+      "assume": {
+        "all": [
+          "e2_des_cool"
+        ],
+        "none": [
+          "e2_des_shut"
+        ]
+      }
+    }
+  },
+  "e2_cloister_b0": {
+    "text": "[STUB] e2_cloister_b0: Desira, rung 0 -- letters from Desira in her cloister.",
+    "art": "em_des",
+    "choices": [
+      {
+        "label": "Write back, and ask nothing.",
+        "goto": "e2_mf2",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e2_des": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Write back, and ask nothing.",
+        "goto": "e2_exit",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e2_des": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Answer, and let it be known you did.",
+        "goto": "e2_mf2",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_des_used": true
+          },
+          "vars": {
+            "e2_des": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Answer, and let it be known you did.",
+        "goto": "e2_exit",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_des_used": true
+          },
+          "vars": {
+            "e2_des": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let her letters go unanswered.",
+        "goto": "e2_mf2",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_des_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let her letters go unanswered.",
+        "goto": "e2_exit",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_des_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_mf2",
+        "e2_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e2_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e2_des_cool",
+          "e2_des_shut"
+        ],
+        "vars": {
+          "e2_des": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e2_cloister_b1": {
+    "text": "[STUB] e2_cloister_b1: Desira, rung 1 -- letters from Desira in her cloister.",
+    "choices": [
+      {
+        "label": "Write back, and ask nothing.",
+        "goto": "e2_mf2",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e2_des": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Write back, and ask nothing.",
+        "goto": "e2_exit",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e2_des": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let her name open Longbeard doors for you.",
+        "goto": "e2_mf2",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_des_used": true
+          },
+          "vars": {
+            "e2_des": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let her name open Longbeard doors for you.",
+        "goto": "e2_exit",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_des_used": true
+          },
+          "vars": {
+            "e2_des": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let her letters go unanswered.",
+        "goto": "e2_mf2",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_des_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let her letters go unanswered.",
+        "goto": "e2_exit",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_des_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_mf2",
+        "e2_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e2_yr"
+        ]
+      },
+      "row": "e2_cloister_b0",
+      "assume": {
+        "none": [
+          "e2_des_cool",
+          "e2_des_shut"
+        ],
+        "vars": {
+          "e2_des": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e2_cloister_peak": {
+    "text": "[STUB] e2_cloister_peak: the peak with Desira -- letters from Desira in her cloister.",
+    "art": "em_des",
+    "choices": [
+      {
+        "label": "Carry letters for her brother's cause.",
+        "goto": "e2_exit",
+        "effect": {
+          "flags": {
+            "des_trust": true,
+            "e2_des_peaked": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        },
+        "if": {
+          "none": [
+            "e2_des_used"
+          ]
+        },
+        "locked": "Carry her letters -- but you used her name to rise."
+      },
+      {
+        "label": "Answer her kindly, and carry nothing.",
+        "goto": "e2_exit",
+        "effect": {
+          "flags": {
+            "e2_des_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_exit"
+      ],
+      "reads": {
+        "flags": [
+          "e2_des_used"
+        ]
+      },
+      "row": "e2_cloister_b0",
+      "assume": {
+        "none": [
+          "e2_des_cool",
+          "e2_des_shut",
+          "e2_des_peaked"
+        ],
+        "vars": {
+          "e2_des": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  }
+}

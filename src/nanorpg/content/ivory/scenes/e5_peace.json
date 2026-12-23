@@ -1,0 +1,189 @@
+{
+  "e5_peace": {
+    "text": "The Golden envoys come up the river in the forty-sixth summer, in three barges hung with purple, rowing very slowly so that everyone can see them. They have come from Theopolis, after twelve years of war and letters, to call the emperor of the West by his title at last.\n\nThe emperor goes down to the landing to meet them on foot, leaning on his stick, and stands there in the sun the whole time they take to tie up.",
+    "art": "hr_golden",
+    "choices": [
+      {
+        "label": "Take your seat at the talks.",
+        "goto": "e5_peace_talks"
+      },
+      {
+        "label": "Look for an old face among the envoys.",
+        "goto": "e5_peace_kallinos"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_winter_y3"
+      ],
+      "reads": {
+        "flags": [
+          "kal_asset",
+          "kal_owner"
+        ],
+        "vars": [
+          "court"
+        ]
+      }
+    }
+  },
+  "e5_peace_seat": {
+    "text": "You sit at the emperor's left hand through nine days of it, and you learn more about the Golden court than in forty years of rumor: that they count in their own years, from the making of the world; that they will not sit until the emperor sits, and the emperor will not sit until they do. You solve that one with two stools, set down at once.\n\nOn the ninth day they say the word: Basileus. The emperor of the West. The old man nods as if he had expected nothing less, and after they have gone, he sits a long time in the empty hall.",
+    "choices": [
+      {
+        "label": "Go to him in the empty hall.",
+        "goto": "e5_peace_hall"
+      }
+    ]
+  },
+  "e5_peace_read": {
+    "text": "You sit at the end of the table and watch, and say nothing, and listen to what the envoys do not say. They do not say the Basilissa's name, who is dead. They do not say the word emperor. They do not say what they want in return, which means they want a great deal, and will ask for it later, in Venetia, where it is warmer.\n\nWhen they finally say Basileus, you watch the youngest envoy's face, and see him swallow, and know what it cost them. That night you write it all down for the emperor, in a cipher of your own that nobody else can read, and some nights neither can you.",
+    "choices": [
+      {
+        "label": "Read him your notes, then burn them.",
+        "goto": "e5_peace_cipher"
+      }
+    ]
+  },
+  "e5_peace_broker": {
+    "text": "You work it the way Kallinos taught you to work everything: sideways. He carries your words to the envoys as if they were his own, and theirs to you as if they were yours, and between you two old men the word that nobody wanted to say gets said, a day early, without anyone losing face.\n\n'Recognition,' Kallinos says afterward, sniffing a cup of beer. 'Such a small word. Do you know how many men died to avoid saying it?' The emperor sends for you that night, and holds your hand a long time, and says nothing at all.",
+    "choices": [
+      {
+        "label": "Drink to it with Kallinos, and ride south.",
+        "goto": "e5_winter_y3"
+      }
+    ]
+  },
+  "e5_peace_paid": {
+    "text": "Kallinos does not look at you when he passes you the purse. He never does. 'My masters are grateful,' he says, 'for the emperor's friends' advice on the wording of the treaty. Is that not what we call it? Advice?'\n\nThe wording is very slightly better for Theopolis than it would otherwise have been. Nobody will ever notice. You take Kallinos's gold, as you have before, and he drinks your beer, as he has before, with the same expression of theatrical suffering.",
+    "choices": [
+      {
+        "label": "Weigh the purse, and ride south.",
+        "goto": "e5_winter_y3"
+      }
+    ]
+  },
+  "e5_peace_kallinos": {
+    "text": "Among the envoys is an old man in purple who drinks Westrian beer with an expression of theatrical suffering: Kallinos, who has outlived his empress, three emperors and most of his enemies. He squints at a cloudless sky. 'Is it raining yet, {lord}? It will be. Should we not have done this twenty years ago? Why did we not?'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "kal_asset"
+          ]
+        },
+        "text": "Kallinos works for you, and has for years. He answers your question before you ask it, in a low voice, as a question. 'Do you think of the terrace still,' he asks, 'and the lamp with nine flames? I do. It was the cheapest bargain I ever made. Was it yours?'"
+      },
+      {
+        "if": {
+          "all": [
+            "kal_owner"
+          ]
+        },
+        "text": "You take Kallinos's gold, and have for years. He greets you like a nephew, and you both know exactly what that costs. 'The chest on the terrace,' he murmurs. 'You did not even count it. I liked that in you. Do you count now?'"
+      },
+      {
+        "if": {
+          "items": [
+            "ivory diptych"
+          ]
+        },
+        "text": "'You still have my ivory,' he says -- not a question, for once. 'The princess with the face my carver was told to give her. I hear she never came to Theopolis after all. Was that you as well? Would you tell me if it were?'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "Broker the recognition through Kallinos.",
+        "goto": "e5_peace_broker",
+        "if": {
+          "vars": {
+            "court": {
+              "gte": 5
+            }
+          }
+        },
+        "when": {
+          "all": [
+            "kal_asset"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "b_car": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Broker the peace -- but you have not the standing."
+      },
+      {
+        "label": "Let Kallinos's masters pay you for it.",
+        "goto": "e5_peace_paid",
+        "when": {
+          "all": [
+            "kal_owner"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to his beer, and take your seat.",
+        "goto": "e5_peace_talks"
+      }
+    ]
+  },
+  "e5_peace_talks": {
+    "text": "The Golden envoys sit on one side of the long table in the great hall at Aquenna, the emperor's men on the other, and between them a cloth of purple silk with nothing on it, which is the point. They have come three thousand miles to say one word, and they will take nine days not to say it. The emperor sits at the head of the table with his stick across his knees and looks at the empty cloth as if he could read it.",
+    "choices": [
+      {
+        "label": "Sit at the talks for the emperor.",
+        "goto": "e5_peace_seat",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Read what the envoys leave unsaid.",
+        "goto": "e5_peace_read",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_peace_hall": {
+    "text": "The benches are pushed back and the purple cloth is folded away, and the hall smells of the envoys' incense and of the dogs. He sits alone at the head of the long table with his stick across his knees.\n\n'Basileus,' he says when he hears your step. He says it the way they did, trying it. 'Twelve years of war and letters for one word. Now I have it, and I find I wanted it more when they would not say it.' He laughs, not loudly, and holds out his hand. 'Help me up. It is a long way to bed, for an emperor.'",
+    "choices": [
+      {
+        "label": "Help him up, and walk him to his bed.",
+        "goto": "e5_winter_y3"
+      }
+    ]
+  },
+  "e5_peace_cipher": {
+    "text": "He has you read it to him at night, in his bedchamber, with the door barred: what the envoys did not say, and when, and whose face moved. The Basilissa's name, left out on every one of nine days. The word emperor, swallowed. The youngest envoy, and his throat.\n\nHe listens with his eyes shut. 'They will want Venetia,' he says when you have done. 'Let them think they will get it.' Then he holds out his hand for the pages and looks at the rows of your cipher as if they might confess to him, and gives them back. 'Burn them. I have it now. Nobody else needs it.' You feed them to the brazier one by one.",
+    "choices": [
+      {
+        "label": "Ride south when the envoys have gone.",
+        "goto": "e5_winter_y3"
+      }
+    ]
+  }
+}

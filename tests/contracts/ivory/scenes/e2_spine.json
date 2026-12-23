@@ -1,0 +1,868 @@
+{
+  "e2_entry": {
+    "text": "The tenth year. The war in Sahrland has been won three times and is still not over, and the emperor has decided to hold the Mayfield in the middle of it, at Padrabrunn, among the springs, where the Sahren can watch him do it.\n\nYou ride east with your own men behind you now, and a banner Reginar's daughter sewed: the mill-wheel over the ford, a little crooked.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "t_castellan"
+          ]
+        },
+        "text": "Your castle on the river crossing can spare you twenty men for the season. Its keys ride on your belt, heavy as a promise."
+      },
+      {
+        "if": {
+          "all": [
+            "t_steward"
+          ]
+        },
+        "text": "The household's tally sticks come with you in a locked box: the emperor's candles do not stop burning because he has gone to war."
+      },
+      {
+        "if": {
+          "all": [
+            "t_notary"
+          ]
+        },
+        "text": "Your parchment knife is in your saddlebag, and a clerk rides behind you with the ink, complaining about the cold."
+      },
+      {
+        "if": {
+          "all": [
+            "t_advocate"
+          ]
+        },
+        "text": "Your abbey sends a lay brother with you to keep an eye on its advocate. He prays for you loudly at every ford."
+      },
+      {
+        "if": {
+          "all": [
+            "t_reeve"
+          ]
+        },
+        "text": "You have counted the emperor's mills along the Mose twice since the reckoning. The third count is in your saddlebag."
+      },
+      {
+        "if": {
+          "all": [
+            "t_deacon"
+          ]
+        },
+        "text": "You ride in a deacon's black, with the stole folded in your saddlebag for feast days, and the soldiers do not know whether to swear in front of you."
+      }
+    ],
+    "art": "tc_e2",
+    "choices": [
+      {
+        "label": "Ride to the Mayfield.",
+        "goto": "e2_mf1",
+        "effect": {
+          "vars": {
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_mf1": {
+    "text": "Padrabrunn is a new palace of raw timber beside a ring of springs. The Sahren come in under guard by the hundred to be baptized, and the bishops want lords to stand sponsor for the families. On the same day a quiet man in a silk coat, a falconer's glove tucked in his belt, rides in from the south: Sulaim, Emir of Zaraqos, offering the emperor a city in Andalor for the taking.\n\nBetween the springs and the Emir, the clerks come round with their tablets.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "rank": {
+              "gte": 1
+            }
+          }
+        },
+        "text": "The clerk who comes to you bows lower than the clerks did at Vormatia, and says '{title}' as if he had practiced it."
+      }
+    ],
+    "art": "pl_mayfield",
+    "choices": [
+      {
+        "label": "Stand sponsor for a Sahren family.",
+        "goto": "e2_summer_y1",
+        "effect": {
+          "flags": {
+            "e2_mf1_sponsor": true
+          }
+        }
+      },
+      {
+        "label": "Ask that no one be driven to the water.",
+        "goto": "e2_summer_y1",
+        "effect": {
+          "flags": {
+            "e2_mf1_plea": true
+          }
+        }
+      },
+      {
+        "label": "Keep your counsel.",
+        "goto": "e2_summer_y1"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_summer_y1"
+      ]
+    }
+  },
+  "e2_mf2": {
+    "text": "The Mayfield of the eleventh year. The host will go into Andalor in two columns over the Teeth, and come home the same way, and someone must guard the baggage at the back. The emperor names the rearguard: Rothar's. Then, because the Sahren are stirring again behind them, he asks who will stay.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e2_cloud"
+          ]
+        },
+        "text": "You are still under a cloud. Before anything else this spring, there is the matter of the emperor's pardon."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Kneel and ask the emperor's pardon.",
+        "goto": "e2_summer_y2",
+        "when": {
+          "all": [
+            "e2_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e2_cloud": false
+          }
+        }
+      },
+      {
+        "label": "Stand on your pride, and say nothing.",
+        "goto": "e2_summer_y2",
+        "when": {
+          "all": [
+            "e2_cloud"
+          ]
+        }
+      },
+      {
+        "label": "Ask for a place in the rearguard.",
+        "goto": "e2_summer_y2",
+        "when": {
+          "none": [
+            "e2_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e2_mf2_rear": true,
+            "e2_mf2_main": false,
+            "e2_mf2_stay": false
+          }
+        }
+      },
+      {
+        "label": "Ask for a place in the main host.",
+        "goto": "e2_summer_y2",
+        "when": {
+          "none": [
+            "e2_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e2_mf2_main": true,
+            "e2_mf2_rear": false,
+            "e2_mf2_stay": false
+          }
+        }
+      },
+      {
+        "label": "Ask to stay and hold Sahrland.",
+        "goto": "e2_summer_y2",
+        "when": {
+          "none": [
+            "e2_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e2_mf2_stay": true,
+            "e2_mf2_rear": false,
+            "e2_mf2_main": false
+          }
+        }
+      },
+      {
+        "label": "Keep your counsel.",
+        "goto": "e2_summer_y2",
+        "when": {
+          "none": [
+            "e2_cloud"
+          ]
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_summer_y2"
+      ],
+      "reads": {
+        "flags": [
+          "e2_cloud"
+        ]
+      }
+    }
+  },
+  "e2_summer_y1": {
+    "text": "Summer at Padrabrunn. The springs steam in the morning cold; the camp is half court and half army, and the Sahren in the stockade watch both. South-westward, the Emir's people wait for an answer. North, past the last palisade, the clearings are being cut.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e2_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      },
+      {
+        "if": {
+          "all": [
+            "e2_mf1_plea"
+          ]
+        },
+        "text": "You asked, at the springs, that no one be driven to the water. The emperor has not forgiven it: when the Emir's people come to talk of Andalor, you are not asked to sit with them."
+      }
+    ],
+    "art": "pl_road",
+    "choices": [
+      {
+        "label": "Go down to the springs at Padrabrunn.",
+        "goto": "e2_font"
+      },
+      {
+        "label": "Sit at the Emir Sulaim's audience.",
+        "goto": "e2_emir",
+        "when": {
+          "none": [
+            "e2_mf1_plea"
+          ]
+        }
+      },
+      {
+        "label": "Ride out to the frontier clearings.",
+        "goto": "e2_clearing",
+        "when": {
+          "none": [
+            "e2_mf1_sponsor"
+          ]
+        }
+      },
+      {
+        "label": "Find Rothar in the yard at Padrabrunn.",
+        "goto": "e2_yard_b0",
+        "when": {
+          "vars": {
+            "b_rot": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Find Rothar in the yard at Padrabrunn.",
+        "goto": "e2_yard_b1",
+        "when": {
+          "vars": {
+            "b_rot": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Find Rothar in the yard at Padrabrunn.",
+        "goto": "e2_yard_peak",
+        "when": {
+          "vars": {
+            "b_rot": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Go home to Hollin; let the war wait.",
+        "goto": "e2_hollin"
+      }
+    ]
+  },
+  "e2_winter_y1": {
+    "text": "The court goes back to Aquenna for the winter with the Emir's promise in its pocket. Everyone is talking about Andalor: oranges, gold, a city that will open its gates.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e2_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      },
+      {
+        "if": {
+          "none": [
+            "ada_foe",
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "text": "Adalric has a sister of marriageable age, and has begun looking at you the way a man looks at a field he might buy."
+      },
+      {
+        "if": {
+          "all": [
+            "des_shamed"
+          ]
+        },
+        "text": "Letters come up from a Longbeard convent for half the court. None for you. You laughed in the hall when Desira was put aside, and she has a long memory for laughter."
+      }
+    ],
+    "art": "pl_aquenna",
+    "choices": [
+      {
+        "label": "Hear what Adalric proposes for his sister.",
+        "goto": "e2_betrothal",
+        "when": {
+          "none": [
+            "ada_foe",
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        }
+      },
+      {
+        "label": "Look at the bones the peddler is selling.",
+        "goto": "e2_relics"
+      },
+      {
+        "label": "Call at Ezra's new counting-house.",
+        "goto": "e2_counting_b0",
+        "when": {
+          "vars": {
+            "b_ezr": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Call at Ezra's new counting-house.",
+        "goto": "e2_counting_b1",
+        "when": {
+          "vars": {
+            "b_ezr": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Call at Ezra's new counting-house.",
+        "goto": "e2_counting_peak",
+        "when": {
+          "vars": {
+            "b_ezr": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Go back to Aelfwin's benches.",
+        "goto": "e2_school_b0",
+        "when": {
+          "none": [
+            "e2_alf_cool",
+            "e2_alf_shut"
+          ],
+          "vars": {
+            "b_alf": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Go back to Aelfwin's benches.",
+        "goto": "e2_school_b1",
+        "when": {
+          "none": [
+            "e2_alf_cool",
+            "e2_alf_shut"
+          ],
+          "vars": {
+            "b_alf": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go back to Aelfwin's benches.",
+        "goto": "e2_school_b2",
+        "when": {
+          "none": [
+            "e2_alf_cool",
+            "e2_alf_shut"
+          ],
+          "vars": {
+            "b_alf": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Go back to Aelfwin's benches.",
+        "goto": "e2_school_peak",
+        "when": {
+          "none": [
+            "e2_alf_cool",
+            "e2_alf_shut",
+            "e2_alf_peaked"
+          ],
+          "vars": {
+            "b_alf": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Read Desira's letter from her cloister.",
+        "goto": "e2_cloister_b0",
+        "when": {
+          "none": [
+            "e2_des_cool",
+            "e2_des_shut",
+            "des_shamed",
+            "des_free"
+          ],
+          "vars": {
+            "e2_des": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Read Desira's letter from her cloister.",
+        "goto": "e2_cloister_b1",
+        "when": {
+          "all": [
+            "des_free"
+          ],
+          "none": [
+            "e2_des_cool",
+            "e2_des_shut",
+            "des_shamed"
+          ],
+          "vars": {
+            "e2_des": {
+              "eq": 0
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e2_des": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Winter at Hollin with the snow on the ford.",
+        "goto": "e2_hearth"
+      }
+    ]
+  },
+  "e2_summer_y2": {
+    "text": "The host goes over the Teeth into Andalor in two great columns, singing, and the passes swallow the sound. Behind it Sahrland smolders. On the road south, Ezra's wagons are leaving for Arlesse whether there is a war or not.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e2_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Cross the Teeth with the host into Andalor.",
+        "goto": "e2_iberia",
+        "when": {
+          "none": [
+            "e2_mf2_stay"
+          ]
+        }
+      },
+      {
+        "label": "Ride against the Sahren rising.",
+        "goto": "e2_revolt",
+        "when": {
+          "none": [
+            "e2_mf2_rear",
+            "e2_mf2_main"
+          ]
+        }
+      },
+      {
+        "label": "Ride with Ezra's caravan to Arlesse.",
+        "goto": "e2_caravan"
+      },
+      {
+        "label": "Stay at Hollin while the host goes south.",
+        "goto": "e2_hollin"
+      }
+    ]
+  },
+  "e2_winter_y2": {
+    "text": "Winter, and the news from the Teeth has reached every hall in Westria. The emperor does not hunt. He sits in the chapel at night and does not speak. In the queen's rooms the midwives come and go, and Hunald sits on the bath steps with his board and does not play.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e2_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      },
+      {
+        "if": {
+          "all": [
+            "e2_mf2_rear"
+          ],
+          "items": [
+            "the oliphant"
+          ]
+        },
+        "text": "You were in the pass. You brought his horn out of it, and it is in a chest at Hollin. When the harpers start on the Song in hall, you find a reason to leave."
+      },
+      {
+        "if": {
+          "all": [
+            "rot_debt"
+          ]
+        },
+        "text": "Rothar is alive. He sounded the horn in time, and he is loud about it in every hall that will have him, and furious that the songs are all about the dead."
+      },
+      {
+        "if": {
+          "all": [
+            "des_shamed"
+          ]
+        },
+        "text": "Desira writes from her cloister to the queen, to the bishops, to Aelfwin. To you she does not write."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Stand before the emperor in his mourning.",
+        "goto": "e2_lament"
+      },
+      {
+        "label": "Wait outside the queen's lying-in.",
+        "goto": "e2_twins"
+      },
+      {
+        "label": "Go down to the baths; Hunald is there.",
+        "goto": "e2_baths_b0",
+        "when": {
+          "vars": {
+            "b_hun": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Go down to the baths; Hunald is there.",
+        "goto": "e2_baths_b1",
+        "when": {
+          "vars": {
+            "b_hun": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go down to the baths; Hunald is there.",
+        "goto": "e2_baths_peak",
+        "when": {
+          "vars": {
+            "b_hun": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit with Aelfwin while the court mourns.",
+        "goto": "e2_school_mend",
+        "when": {
+          "all": [
+            "e2_alf_cool"
+          ],
+          "none": [
+            "e2_alf_shut"
+          ]
+        }
+      },
+      {
+        "label": "Sit with Aelfwin while the court mourns.",
+        "goto": "e2_school_b0",
+        "when": {
+          "none": [
+            "e2_alf_cool",
+            "e2_alf_shut"
+          ],
+          "vars": {
+            "b_alf": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit with Aelfwin while the court mourns.",
+        "goto": "e2_school_b1",
+        "when": {
+          "none": [
+            "e2_alf_cool",
+            "e2_alf_shut"
+          ],
+          "vars": {
+            "b_alf": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit with Aelfwin while the court mourns.",
+        "goto": "e2_school_peak",
+        "when": {
+          "none": [
+            "e2_alf_cool",
+            "e2_alf_shut",
+            "e2_alf_peaked"
+          ],
+          "vars": {
+            "b_alf": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit with Aelfwin while the court mourns.",
+        "goto": "e2_school_y2",
+        "when": {
+          "all": [
+            "e2_alf_peaked"
+          ],
+          "none": [
+            "e2_alf_shut"
+          ]
+        }
+      },
+      {
+        "label": "Answer Desira's winter letter.",
+        "goto": "e2_cloister_mend",
+        "when": {
+          "all": [
+            "e2_des_cool"
+          ],
+          "none": [
+            "e2_des_shut",
+            "des_shamed"
+          ]
+        }
+      },
+      {
+        "label": "Answer Desira's winter letter.",
+        "goto": "e2_cloister_b0",
+        "when": {
+          "none": [
+            "e2_des_cool",
+            "e2_des_shut",
+            "des_shamed",
+            "des_free"
+          ],
+          "vars": {
+            "e2_des": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Answer Desira's winter letter.",
+        "goto": "e2_cloister_b1",
+        "when": {
+          "none": [
+            "e2_des_cool",
+            "e2_des_shut",
+            "des_shamed"
+          ],
+          "vars": {
+            "e2_des": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Answer Desira's winter letter.",
+        "goto": "e2_cloister_b1",
+        "when": {
+          "all": [
+            "des_free"
+          ],
+          "none": [
+            "e2_des_cool",
+            "e2_des_shut",
+            "des_shamed"
+          ],
+          "vars": {
+            "e2_des": {
+              "eq": 0
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e2_des": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Answer Desira's winter letter.",
+        "goto": "e2_cloister_peak",
+        "when": {
+          "none": [
+            "e2_des_cool",
+            "e2_des_shut",
+            "e2_des_peaked",
+            "des_shamed"
+          ],
+          "vars": {
+            "e2_des": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Go home to Hollin, away from the mourning.",
+        "goto": "e2_hearth"
+      }
+    ]
+  },
+  "e2_exit": {
+    "text": "The eleventh year ends in snow. The Song of the Thornpass is already being sung in the kitchens. The emperor will hold his reckoning at Aquenna before Lent, and the names will be read, the living and the dead.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "rot_debt"
+          ]
+        },
+        "text": "It is a strange song this year: Rothar is in it, alive, and he complains about the tune."
+      },
+      {
+        "if": {
+          "items": [
+            "the oliphant"
+          ],
+          "none": [
+            "rot_debt"
+          ]
+        },
+        "text": "Rothar's horn is in your chest at Hollin. Nobody sings about who carried it out."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Go into the hall to hear the names read.",
+        "goto": "sk_rk2",
+        "when": {
+          "none": [
+            "e2_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e2_alf_cool": false,
+            "e2_alf_peaked": false,
+            "e2_alf_shut": false,
+            "e2_cloud": false,
+            "e2_des_cool": false,
+            "e2_des_peaked": false,
+            "e2_des_shut": false,
+            "e2_des_used": false,
+            "e2_hearth_paid": false,
+            "e2_hollin_paid": false,
+            "e2_mf1_plea": false,
+            "e2_mf1_sponsor": false,
+            "e2_mf2_main": false,
+            "e2_mf2_rear": false,
+            "e2_mf2_stay": false
+          }
+        }
+      },
+      {
+        "label": "Go into the hall to hear the names read.",
+        "goto": "sk_rk_passed",
+        "when": {
+          "all": [
+            "e2_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e2_alf_cool": false,
+            "e2_alf_peaked": false,
+            "e2_alf_shut": false,
+            "e2_cloud": false,
+            "e2_des_cool": false,
+            "e2_des_peaked": false,
+            "e2_des_shut": false,
+            "e2_des_used": false,
+            "e2_hearth_paid": false,
+            "e2_hollin_paid": false,
+            "e2_mf1_plea": false,
+            "e2_mf1_sponsor": false,
+            "e2_mf2_main": false,
+            "e2_mf2_rear": false,
+            "e2_mf2_stay": false
+          }
+        }
+      }
+    ]
+  }
+}

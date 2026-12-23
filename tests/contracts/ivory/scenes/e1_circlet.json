@@ -1,0 +1,61 @@
+{
+  "e1_circlet": {
+    "text": "[STUB] e1_circlet: Pavane's surrender; the Iron Circlet carried out; Desira's letter for her brother's men.",
+    "art": "ob_circlet",
+    "choices": [
+      {
+        "label": "Witness the Iron Circlet change hands.",
+        "goto": "e1_winter_y3",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Count the Longbeard treasury for the crown.",
+        "goto": "e1_winter_y3",
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Carry Desira's letter to her brother's men.",
+        "goto": "e1_winter_y3",
+        "when": {
+          "all": [
+            "e1_mf3_pavane",
+            "des_free"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "des_trust": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_winter_y3"
+      ],
+      "reads": {
+        "flags": [
+          "des_free",
+          "e1_mf3_pavane"
+        ]
+      }
+    }
+  }
+}

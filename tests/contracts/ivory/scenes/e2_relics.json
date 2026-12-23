@@ -1,0 +1,95 @@
+{
+  "e2_relics": {
+    "text": "[STUB] e2_relics: a peddler with martyr bones of doubtful origin; abbots bidding.",
+    "art": "ob_relic",
+    "choices": [
+      {
+        "label": "Test the bones, and find them false.",
+        "goto": "e2_mf2",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Buy the bones, and believe in them.",
+        "goto": "e2_mf2",
+        "if": {
+          "vars": {
+            "faith": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "items": {
+            "add": [
+              "saints bones"
+            ]
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Buy the bones -- but no abbot would take your word."
+      },
+      {
+        "label": "Buy the bones, and keep your doubts.",
+        "goto": "e2_mf2",
+        "effect": {
+          "items": {
+            "add": [
+              "saints bones"
+            ]
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sell the bones on to an abbey.",
+        "goto": "e2_mf2",
+        "effect": {
+          "flags": {
+            "e2_cloud": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_mf2"
+      ],
+      "reads": {
+        "vars": [
+          "faith"
+        ]
+      }
+    }
+  }
+}

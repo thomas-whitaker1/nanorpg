@@ -107,6 +107,19 @@ def test_is_bundle_path_keys_off_the_suffix() -> None:
     assert not is_bundle_path(Path("a_directory"))
 
 
+def test_every_bad_scene_in_a_bundle_is_reported_at_once() -> None:
+    data = {
+        "nanorpg_story": BUNDLE_VERSION,
+        "title": "T",
+        "start": "a",
+        "scenes": {"a": {"text": 5}, "b": {"text": "B"}, "c": {}},
+    }
+    with pytest.raises(ContentError) as excinfo:
+        parse_bundle(data)
+    assert str(excinfo.value).startswith("story content has 2 problems:")
+    assert [p.scene for p in excinfo.value.problems] == ["a", "c"]
+
+
 def _valid_bundle() -> dict[str, object]:
     return {
         "nanorpg_story": BUNDLE_VERSION,
@@ -122,6 +135,9 @@ def _valid_bundle() -> dict[str, object]:
     [
         (lambda d: ["not a dict"], "story bundle must be an object"),
         (lambda d: {**d, "nanorpg_story": 99}, "unsupported story bundle version"),
+        (lambda d: {**d, "nanorpg_story": True}, "unsupported story bundle version"),
+        (lambda d: {**d, "nanorpg_story": 1.0}, "unsupported story bundle version"),
+        (lambda d: {**d, "bogus": [1, 2]}, r"story bundle has unknown field\(s\)"),
         (
             lambda d: {k: v for k, v in d.items() if k != "title"},
             "'title' must be a string",

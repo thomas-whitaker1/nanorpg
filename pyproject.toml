@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nanorpg"
-version = "1.0.0"
+version = "1.1.0"
 description = "A lean, terminal-based engine for choose-your-own-adventure games with small ASCII-art vignettes."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -76,7 +76,7 @@ nanorpg_mcp = ["py.typed"]
 [tool.ruff]
 line-length = 88
 target-version = "py311"
-src = ["src", "tests"]
+src = ["src", "tests", "."]
 
 [tool.ruff.lint]
 select = [
@@ -104,6 +104,9 @@ warn_unused_ignores = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# The repo root, so tests can import the dev-only `benchmarks` package (the
+# story generator and the frozen reference walk) that never ships.
+pythonpath = ["."]
 addopts = "-q"
 # Stdlib faulthandler (no new dependency): if a test ever spins past a minute,
 # dump its traceback so a hang names itself instead of being a silent -q run.

@@ -1,0 +1,594 @@
+{
+  "e4_tablets_mend": {
+    "text": "The chamberlain who comes for you is the same one you sent away last time, and he makes sure you know it. 'He asked for you,' he says. 'Again. I would not keep him waiting twice.'\n\nThe emperor is in his chair by the brazier with a cloak over his knees. He does not look around. 'You had a bed you liked better,' he says. 'Last winter. I remember. I remember everything, these days, except where I put things.'",
+    "choices": [
+      {
+        "label": "'I was wrong to stay away, lord. I am here.'",
+        "goto": "e4_exit",
+        "effect": {
+          "flags": {
+            "e4_car_cool": false
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to him, and let the court know you did.",
+        "goto": "e4_exit",
+        "effect": {
+          "flags": {
+            "car_used": true,
+            "e4_car_cool": false
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bow, and go back to your own bed for good.",
+        "goto": "e4_exit",
+        "effect": {
+          "flags": {
+            "e4_car_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_exit"
+      ],
+      "row": "e4_tablets_b1",
+      "assume": {
+        "all": [
+          "e4_car_cool"
+        ],
+        "none": [
+          "e4_car_shut"
+        ]
+      }
+    }
+  },
+  "e4_tablets_b1": {
+    "text": "Near midnight a chamberlain knocks: Carlomar cannot sleep and wants someone to talk to who will not ask him for anything. Somebody said your name.\n\nHe sits up in the big bed with a lamp and a fur and talks about horses for an hour. Under the pillow, when he shifts, you see the edge of something flat and wooden, the kind of wax tablet a schoolboy carries. He sees you see it and pushes it back.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "He has been an emperor a year now, and the bed is the same bed. 'Emperor,' he says, to the lamp. 'The word fits like a borrowed cloak.'"
+      },
+      {
+        "if": {
+          "all": [
+            "o_keeper"
+          ]
+        },
+        "text": "You are Keeper of the Elephant, and he asks about Bahlul before he will talk horses: what he eats, whether he minds the cold, whether he lies down to sleep. He listens to the answers with his eyes shut, smiling like a boy."
+      }
+    ],
+    "art": "ob_tablets",
+    "choices": [
+      {
+        "label": "Talk horses with him until he sleeps; ask nothing.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Talk horses with him until he sleeps; ask nothing.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court know where you sat tonight.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_used": true
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court know where you sat tonight.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_used": true
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Plead the hour, and keep to your own bed.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_car_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Plead the hour, and keep to your own bed.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_car_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf2",
+        "e4_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e4_car_cool",
+          "e4_car_shut"
+        ],
+        "vars": {
+          "b_car": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e4_tablets_b2": {
+    "text": "He makes no move to hide the tablet. It lies on the fur beside the stylus, and on the wax a row of letters wobbles across like a line of drunk men.\n\n'Every count in the realm can read now but me,' he says. 'Do not smile.' You do not. 'I have done it every night for twenty years. I can make the letters. I cannot make them stand still. Aelfwin would weep.' He rubs the wax flat with his thumb. 'Nobody knows. Now you do.'",
+    "choices": [
+      {
+        "label": "'Nobody will know from me, lord.'",
+        "goto": "e4_mf2",
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep his secret, and let it raise you.",
+        "goto": "e4_mf2",
+        "effect": {
+          "flags": {
+            "car_used": true
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Pretend you saw nothing, and keep away.",
+        "goto": "e4_mf2",
+        "effect": {
+          "flags": {
+            "e4_car_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf2"
+      ],
+      "row": "e4_tablets_b1",
+      "assume": {
+        "none": [
+          "e4_car_cool",
+          "e4_car_shut"
+        ],
+        "vars": {
+          "b_car": {
+            "eq": 2
+          }
+        }
+      }
+    }
+  },
+  "e4_tablets_peak": {
+    "text": "He sends for you before the lamp is lit, which he has never done. The tablet is on the table, with the stylus laid across it like a sword across a lap.\n\n'Show me the letter,' he says. 'The big one. The A.' His hand is very large around the stylus, and it shakes. 'It shook before,' he says. 'I hid it better. Well? You can write. Everyone can write. Show me, and do not be kind about it.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "There is a crown in a box on the shelf behind him. He does not look at it."
+      }
+    ],
+    "art": "em_car",
+    "choices": [
+      {
+        "label": "Pull your stool round to his side of the table.",
+        "goto": "e4_tablets_hand"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf2",
+        "e4_exit"
+      ],
+      "reads": {
+        "flags": [
+          "car_used"
+        ],
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "row": "e4_tablets_b1",
+      "assume": {
+        "none": [
+          "e4_car_cool",
+          "e4_car_shut",
+          "e4_car_peaked"
+        ],
+        "vars": {
+          "b_car": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e4_tablets_y3": {
+    "text": "He is home from the Old City with a crown he keeps in a box and an elephant he visits every morning, and in the evenings, still, the tablets.\n\nHe writes his name for you, the whole of it, slowly, with his tongue between his teeth like a boy. It is not straight, but it stands still. 'Karlo will be emperor after me,' he says. 'Or Ludwin, God help him. Or nobody. But I will have written my own name, and they cannot take that back with the crown.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "car_letters"
+          ]
+        },
+        "text": "You taught him to write. He knows it, and so, he says, does God, and that is quite enough people."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Sit with him, and set him the next word.",
+        "goto": "e4_exit",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Praise the name, and leave him to it.",
+        "goto": "e4_exit",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_exit"
+      ],
+      "row": "e4_tablets_b1",
+      "assume": {
+        "all": [
+          "e4_car_peaked"
+        ],
+        "none": [
+          "e4_car_shut"
+        ]
+      }
+    }
+  },
+  "e4_tablets_hand": {
+    "text": "You can see what he gets wrong. He grips the stylus like a spear. He starts every letter in a different place. He is nearly sixty and has commanded armies, and he is frightened of a piece of wax.\n\n'Well?' he says. Outside the wind is in the chimney. Nobody in the palace knows where Carlomar is, except you and one chamberlain who would die before he said.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "car_used"
+          ]
+        },
+        "text": "You have used Carlomar's friendship to advance yourself. He has not forgotten it, and his hand stays closed around the stylus."
+      },
+      {
+        "if": {
+          "all": [
+            "car_counsel"
+          ],
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "text": "You once told the king a truth he did not want to hear. He has the look of a man waiting for another one."
+      },
+      {
+        "if": {
+          "all": [
+            "car_counsel"
+          ],
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "You once told the emperor a truth he did not want to hear. He has the look of a man waiting for another one."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Put your hand over his, and teach him the A.",
+        "goto": "e4_tablets_lesson",
+        "if": {
+          "none": [
+            "car_used"
+          ]
+        },
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_letters": true,
+            "e4_car_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Teach him his letters -- but you used his favor to rise."
+      },
+      {
+        "label": "Put your hand over his, and teach him the A.",
+        "goto": "e4_tablets_lesson",
+        "if": {
+          "none": [
+            "car_used"
+          ]
+        },
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_letters": true,
+            "e4_car_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Teach him his letters -- but you used his favor to rise."
+      },
+      {
+        "label": "Keep his secret, and leave his hand alone.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_car_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep his secret, and leave his hand alone.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_car_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e4_tablets_lesson": {
+    "text": "You put your hand over his. It is like holding a sleeping dog's paw. Down, you tell him, and down, and across. The first A falls over to the left. The second wears its crossbar up near the top, like a man with his belt round his chest. He rubs them both out with his thumb and does not swear.\n\nThe third one stands. He looks at it a long time, his hand still under yours. 'Again,' he says. 'Tomorrow.' He does not let go of the stylus until the lamp gutters.",
+    "choices": [
+      {
+        "label": "Leave him the tablet, and go to your bed.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him the tablet, and go to your bed.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        }
+      }
+    ]
+  }
+}

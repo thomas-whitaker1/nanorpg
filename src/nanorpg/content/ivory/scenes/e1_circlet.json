@@ -1,0 +1,148 @@
+{
+  "e1_circlet": {
+    "text": "Carlomar rides back from the Old City for this, as you knew he would. On the morning of the surrender the square before the Longbeard palace is packed to the roofs, and the bells of Pavane are ringing as if for a wedding, because nobody told the ringers to stop.\n\nKing Desmar comes out on foot. Behind him a boy carries a red cushion, and on it the Iron Circlet.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "des_free"
+          ]
+        },
+        "text": "Desira is not in the square. You look for her anyway."
+      }
+    ],
+    "art": "ob_circlet",
+    "choices": [
+      {
+        "label": "Stand in the square and watch it change hands.",
+        "goto": "e1_circlet_square"
+      },
+      {
+        "label": "Go into the treasury with the king's clerks.",
+        "goto": "e1_circlet_treasury"
+      },
+      {
+        "label": "Slip away to Desira's door while the bells ring.",
+        "goto": "e1_circlet_desira",
+        "when": {
+          "all": [
+            "e1_mf3_pavane",
+            "des_free"
+          ]
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_winter_y3"
+      ],
+      "reads": {
+        "flags": [
+          "des_free",
+          "e1_mf3_pavane"
+        ]
+      }
+    }
+  },
+  "e1_circlet_square": {
+    "text": "Desmar is old. You had not expected that. He kneels on the stones in front of the Westrian king's horse with some difficulty, and the boy kneels beside him with the cushion, and for a while nobody does anything at all.\n\nThen Carlomar gets down, lifts the Circlet off the cushion with both hands, looks at it, and puts it on his own head, over his hair, with no bishop and no oil. It sits crooked. He leaves it crooked.\n\n'King of the Longbeards,' says a herald, a beat late, as if he had only just been told.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "w_pavane_peace"
+          ]
+        },
+        "text": "No one in the square is weeping. The bread stalls are open. You did that, and Desira did, and Carlomar knows it."
+      },
+      {
+        "if": {
+          "none": [
+            "w_pavane_peace"
+          ]
+        },
+        "text": "There is a smell of old smoke in the square still, from the breach week. Some of the women at the windows are in black."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Cheer with the square, and mean some of it.",
+        "goto": "e1_winter_y3",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_circlet_treasury": {
+    "text": "The Longbeard treasury is a vaulted room under the palace, cool as a well, and full: chests of coin from three hundred years of kings, cups, reliquaries, a gold hen with chicks, old-empire silver nobody has polished since the old emperors. The king's clerks stand in the doorway and stare.\n\nSomebody has to count it. Somebody has to count it before half of it walks out of the city in the baggage of the men standing in the doorway, staring.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_market"
+          ]
+        },
+        "text": "At Daventer they would have called this a good morning's work. You roll up your sleeves."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Count it all, coin by coin, and seal the tally.",
+        "goto": "e1_winter_y3",
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_circlet_desira": {
+    "text": "Desira is in her father's house, in an empty room, packing her own chest. Her father goes to a monastery in Westria tomorrow; she goes to her aunt's convent. Her brother Adalgar has already gone east, with the men who would not kneel.\n\n'Hollin,' she says. 'I said I would remember the name.' She takes a letter from her sleeve, folded small and sealed with green wax, and holds it a moment before she holds it out. 'Will you carry a letter? You will not read it. That is not a question.'",
+    "choices": [
+      {
+        "label": "Take the letter, and ask where it must go.",
+        "goto": "e1_circlet_road"
+      },
+      {
+        "label": "Refuse her gently, and go back to the square.",
+        "goto": "e1_circlet_square"
+      }
+    ]
+  },
+  "e1_circlet_road": {
+    "text": "It must go to a ferry house on the Athesis, two days east, to a man with one ear. You ride alone. The roads are full of the king's men going home with their plunder and Longbeard men going home without theirs, and nobody looks twice at one more rider.\n\nThe man with one ear reads the seal and not the letter. 'Tell her we have it,' he says. 'Tell her the prince is well.' Then he looks at you, a Westrian, carrying the Longbeard cause in your shirt. 'She trusts you,' he says, as if it were a strange fact about the weather. 'She does not trust anyone.'",
+    "choices": [
+      {
+        "label": "Ride back to Pavane, and tell her it is done.",
+        "goto": "e1_circlet_done",
+        "effect": {
+          "flags": {
+            "des_trust": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_circlet_done": {
+    "text": "The king's clerks are slow with safe-conducts, and Desira is still in her father's house when you ride back, at the window of the empty room, with her chest corded at her feet. She does not turn round at once.\n\n'Well?' she says.\n\nYou tell her: the ferry house, the seal, the prince is well. She does not ask about the man with one ear, or what he said, or whether he read it.\n\n'Thank you, Hollin,' she says at last, to the window. 'You are the first Westrian who has done what I asked without explaining why I should not want it.'",
+    "choices": [
+      {
+        "label": "Ride north with the court for Christmas.",
+        "goto": "e1_winter_y3"
+      }
+    ]
+  }
+}

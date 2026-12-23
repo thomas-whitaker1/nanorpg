@@ -1,0 +1,89 @@
+{
+  "e4_elephant": {
+    "text": "[STUB] e4_elephant: Bahlul the elephant lands at Portus; somebody must walk him north.",
+    "art": "ev_elephant_alps",
+    "choices": [
+      {
+        "label": "Ask to be named Keeper of the Elephant.",
+        "goto": "e4_winter_y3",
+        "if": {
+          "vars": {
+            "court": {
+              "gte": 4
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "e4_mf3_portus"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "o_keeper": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Ask to keep the elephant -- but you have no standing."
+      },
+      {
+        "label": "Ask to be named Keeper of the Elephant.",
+        "goto": "e4_winter_y3",
+        "when": {
+          "all": [
+            "e4_mf3_portus"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "o_keeper": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep the accounts of the Caliph's gifts.",
+        "goto": "e4_winter_y3",
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Learn a few words of his keeper's tongue.",
+        "goto": "e4_winter_y3",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_winter_y3"
+      ],
+      "reads": {
+        "flags": [
+          "e4_mf3_portus"
+        ],
+        "vars": [
+          "court"
+        ]
+      }
+    }
+  }
+}

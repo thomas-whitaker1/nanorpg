@@ -1,0 +1,96 @@
+{
+  "e2_betrothal": {
+    "text": "[STUB] e2_betrothal: Adalric proposes his sister Imma; a dowry, an alliance, a question of consent.",
+    "choices": [
+      {
+        "label": "Marry Imma, with her consent and her brother's.",
+        "goto": "sk_rite_wed",
+        "when": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "sp_imma": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "sk_ret": {
+              "set": 11
+            }
+          }
+        }
+      },
+      {
+        "label": "Take the dowry, then break it off.",
+        "goto": "e2_mf2",
+        "effect": {
+          "flags": {
+            "ada_foe": true,
+            "e2_cloud": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Decline, and learn what the match was for.",
+        "goto": "e2_mf2",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "sk_rite_wed",
+        "e2_mf2"
+      ],
+      "reads": {
+        "flags": [
+          "p_cleric",
+          "sp_ber",
+          "sp_des",
+          "sp_hrod",
+          "sp_imma"
+        ]
+      }
+    }
+  },
+  "e2_betrothal_wed": {
+    "text": "[STUB] e2_betrothal_wed: married to Imma; Adalric your brother-in-law, smiling.",
+    "choices": [
+      {
+        "label": "Take your wife home to Hollin for the winter.",
+        "goto": "e2_mf2",
+        "effect": {
+          "vars": {
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  }
+}

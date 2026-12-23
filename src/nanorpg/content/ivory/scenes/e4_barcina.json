@@ -1,0 +1,216 @@
+{
+  "e4_barcina": {
+    "text": "Barcina sits on its hill above the sea with its old-empire walls patched in three colors of stone, and has been starving politely for a year. The Westrian camp lies around it in the olive groves, and the olives are all eaten.\n\nYou come over the Teeth in June with fresh men, and the road down from the passes is lined with crosses where the camp buries its dead. At the bottom, a young king rides out to meet you on a horse a little too big for him.",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "rot_debt"
+          ]
+        },
+        "text": "Somewhere up there, a few valleys west, is the Thornpass. Nobody in the column sings the Song on this road. They hum it."
+      }
+    ],
+    "art": "pl_teeth",
+    "choices": [
+      {
+        "label": "Ride down to meet the king.",
+        "goto": "e4_barcina_camp"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_winter_y2"
+      ],
+      "reads": {
+        "flags": [
+          "rot_debt"
+        ],
+        "items": [
+          "the oliphant"
+        ]
+      }
+    }
+  },
+  "e4_barcina_camp": {
+    "text": "Ludwin is twenty-two, tall, thin, with his father's pale eyes and none of his father's ease. He has a psalter on his saddle-bow and a monk at his stirrup, Abbot Bennet, who watches you the way a dog watches a stranger near the sheep.\n\n'Barcina is God's, {lord},' Ludwin says. 'And then mine. In that order.' He says it as if he has practiced it, and then looks at you to see whether it was right.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "lud_tutor"
+          ]
+        },
+        "text": "You tutored him when he was a boy-king. He remembers. He comes down off the big horse to embrace you, and Bennet's face goes stiff as a board."
+      },
+      {
+        "if": {
+          "vars": {
+            "b_lud": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "'You came,' he says, lower. 'I asked for you by name. I did not think you would.'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "'Then let us take it for both of you.'",
+        "goto": "e4_barcina_lines"
+      },
+      {
+        "label": "Bow to the king, and ask to see the walls.",
+        "goto": "e4_barcina_lines"
+      }
+    ]
+  },
+  "e4_barcina_lines": {
+    "text": "The siege lines are a year old and smell like it. Inside, the governor of Barcina has eaten his horses and is said to be eating his pride; he has sent out word twice that he might talk, and twice changed his mind.\n\nEvery lord in the camp wants to be the one standing at the gate when it opens. Ludwin wants it most, and says he does not, and prays about it every night in a tent so thin that the whole camp can hear him.",
+    "paragraphs": [
+      {
+        "if": {
+          "items": [
+            "the oliphant"
+          ]
+        },
+        "text": "In your baggage, wrapped in an old cloak, is Rothar's ivory horn. You carried it out of the Thornpass. You have never blown it."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Look for Rothar in the camp.",
+        "goto": "e4_barcina_rothar",
+        "when": {
+          "all": [
+            "rot_debt"
+          ]
+        }
+      },
+      {
+        "label": "Walk the lines alone at night.",
+        "goto": "e4_barcina_night"
+      }
+    ]
+  },
+  "e4_barcina_rothar": {
+    "text": "He is easy to find: follow the noise. Rothar is fifty-two, gray in the beard, lame in one leg from the Thornpass and louder than ever. He has a tent full of Andalori poets who came over the Teeth for his silver and stay, he says, for his conversation.\n\n'Little brother!' He embraces you hard enough to hurt. 'Barcina! Ludwin wants it. I want it. You want it. Whose is it?' He laughs. 'Twenty years of harpers singing me dead. Let us give them something else to sing.'",
+    "choices": [
+      {
+        "label": "Drink with him, and plan the morning.",
+        "goto": "e4_barcina_night"
+      }
+    ]
+  },
+  "e4_barcina_night": {
+    "text": "At the end of the lines, where the hill falls to the sea, the walls come down to a postern gate half buried in rubble. Somebody on the inside has been clearing the rubble at night. You can see the fresh stone.\n\nThe governor means to open. Not to Ludwin, not to the camp: to whoever is standing there when he does. The moon goes in. You have until dawn to decide who that will be.",
+    "choices": [
+      {
+        "label": "Wait by the postern for the dawn.",
+        "goto": "e4_barcina_gate"
+      }
+    ]
+  },
+  "e4_barcina_gate": {
+    "text": "Dawn. The postern grinds open a hand's width, then a man's width, and a thin old man in a good robe comes out with the keys of Barcina on a cord, blinking at the light. Behind you the camp is waking up and beginning to understand.\n\nHe holds the keys out to the first Westrian he sees, which is you.",
+    "art": "em_lud",
+    "choices": [
+      {
+        "label": "Call Rothar up, and go in through the gate together.",
+        "goto": "e4_barcina_together",
+        "when": {
+          "all": [
+            "rot_debt"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Send for Ludwin, and make the old man wait for him.",
+        "goto": "e4_barcina_king",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "b_lud": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Take the keys yourself, and ride in first.",
+        "goto": "e4_barcina_glory",
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sound Rothar's horn under the walls of Barcina.",
+        "goto": "e4_barcina_horn",
+        "when": {
+          "items": [
+            "the oliphant"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e4_barcina_together": {
+    "text": "Rothar comes up the rubble at a limping run with his sword out and nothing to use it on, and you go in through the postern side by side, two old men and a governor, into a city that is too hungry to cheer.\n\nLudwin arrives an hour later with the monks and the banners, and gives thanks very properly, and does not look at either of you. Rothar does not care. 'Two old men and a governor,' he says, delighted. 'That is the song. Write it down before Ludwin's monks get hold of it.'",
+    "choices": [
+      {
+        "label": "Ride home over the Teeth before the snow.",
+        "goto": "e4_winter_y2"
+      }
+    ]
+  },
+  "e4_barcina_king": {
+    "text": "You make the old man wait. He sits on a stone in his good robe with the keys in his lap, and you send a boy running for the king.\n\nLudwin comes on foot, which nobody expected, with his psalter and no sword. He takes the keys and goes down on his knees in the rubble to give thanks, and the whole camp goes down with him. When he gets up there are tears in his eyes. 'Give the victory to whom it is due,' he says to you, quietly. 'If that is me, I will try to deserve it.'",
+    "choices": [
+      {
+        "label": "Ride home over the Teeth before the snow.",
+        "goto": "e4_winter_y2"
+      }
+    ]
+  },
+  "e4_barcina_glory": {
+    "text": "You take the keys. You ride in through the postern with your own men behind you, and it is your name the city hears first and your banner that goes up on the citadel.\n\nLudwin rides in at noon to find it done. He thanks you before the whole camp, very correctly, and then goes to pray. That night Abbot Bennet writes something down in his book, and when you pass his tent he closes it.",
+    "choices": [
+      {
+        "label": "Ride home over the Teeth before the snow.",
+        "goto": "e4_winter_y2"
+      }
+    ]
+  },
+  "e4_barcina_horn": {
+    "text": "You unwrap it on the rubble: old ivory, yellow as teeth, carved with hounds. You have never blown it. Neither did he, in time.\n\nYou blow it now. The sound goes up off the walls and out over the sea and back along the olive groves, and the whole camp stops still. Men who were at the Thornpass take off their helmets. Inside the walls, the governor, hearing it, opens the postern all the way.\n\nLudwin crosses himself. 'That was Rothar's,' he says. 'Everybody knows that horn.'",
+    "choices": [
+      {
+        "label": "Wrap the horn again, and ride home before the snow.",
+        "goto": "e4_winter_y2"
+      }
+    ]
+  }
+}

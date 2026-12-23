@@ -1,0 +1,749 @@
+{
+  "e3_chamber_mend": {
+    "text": "You refused her once. The queen's lady finds you anyway, on the stair, and walks you up without a word.\n\n'You came back,' Fastrine says. 'Most do not. Most go and stand somewhere I cannot see them, and wait to find out what I will do.' She has not moved the cup. 'I have a small errand still. Or you may go, and not come back at all, and I will remember your name.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "text": "Her room at Reginsburg is smaller and hotter than the one at Aquenna, and she coughs before she speaks."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'Give me the errand, lady.'",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_fas_cool": false
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_fas": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Give me the errand, lady.'",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_fas_cool": false
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_fas": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Turn away from her door for good.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_fas_shut": true
+          },
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Turn away from her door for good.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_fas_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf4",
+        "e3_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "row": "e3_chamber_b0",
+      "assume": {
+        "all": [
+          "e3_fas_cool"
+        ],
+        "none": [
+          "e3_fas_shut"
+        ]
+      }
+    }
+  },
+  "e3_chamber_b0": {
+    "text": "The queen's room is small and very warm, hung with Golden silk, and on the table at her elbow stands a covered cup she never drinks from. Fastrine is young and fair and exact in everything.\n\n'Sit, {title}. No, there. Where the light is on your face.' She studies you as if you were a letter in a hand she did not know. 'I have a small errand. It is very small. That is why I trust no one large with it.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "text": "She has been queen for two years. The court still says 'the old queen' when it means Hiltrude, and Fastrine hears it every time."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "She has been queen long enough that the court has stopped saying 'the old queen'. It has learned to say very little at all."
+      },
+      {
+        "if": {
+          "items": [
+            "silk bolt"
+          ]
+        },
+        "text": "In your chest, for years, there has been a bolt of eastern silk from the fair. You brought it tonight. It seems the right moment, or the only one."
+      }
+    ],
+    "art": "em_fas",
+    "choices": [
+      {
+        "label": "'Tell me the errand, lady.'",
+        "goto": "e3_chamber_errand"
+      },
+      {
+        "label": "Lay the bolt of silk on her table.",
+        "goto": "e3_chamber_silk",
+        "when": {
+          "items": [
+            "silk bolt"
+          ]
+        }
+      },
+      {
+        "label": "Refuse her, as courteously as you dare.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_fas_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Refuse her, as courteously as you dare.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_fas_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Refuse her, as courteously as you dare.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_fas_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf3",
+        "e3_mf4",
+        "e3_exit"
+      ],
+      "reads": {
+        "items": [
+          "silk bolt"
+        ],
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e3_fas_cool",
+          "e3_fas_shut"
+        ],
+        "vars": {
+          "e3_fas": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e3_chamber_b1": {
+    "text": "The second time she does not send a page. She sends a lady, who walks you up by a back stair past rooms you did not know the palace had.\n\n'You did me a kindness,' Fastrine says. 'Now sit and read to me.' On the table are letters -- from bishops, from counts, from her own kin across the Rhenus -- in a stack as high as a psalter. She will not let a clerk see them. She wants each one read twice, and at the end of each she asks the same thing: 'Who does he name?'",
+    "choices": [
+      {
+        "label": "Pull the stack toward you, and begin.",
+        "goto": "e3_chamber_letters"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf4"
+      ],
+      "row": "e3_chamber_b0",
+      "assume": {
+        "none": [
+          "e3_fas_cool",
+          "e3_fas_shut"
+        ],
+        "vars": {
+          "e3_fas": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e3_chamber_peak": {
+    "text": "The queen's warm room at Reginsburg is warmer than ever, and she is thinner. The covered cup stands at her elbow. She has a letter in her lap, sealed three times, and she does not hand it to you yet.\n\n'Carry this,' she says. 'Do not open it. Do not lose it. Do not come back without an answer.' Then, softer: 'I am not cruel, {title}. I am cornered. You would know the difference if you had ever been.'",
+    "art": "ob_cup",
+    "choices": [
+      {
+        "label": "Take the letter, and ask nothing.",
+        "goto": "e3_chamber_road"
+      },
+      {
+        "label": "Refuse her -- though no one will shield you from her.",
+        "goto": "e3_chamber_cup",
+        "when": {
+          "vars": {
+            "b_car": {
+              "lt": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Refuse her; the king's favor will shield you.",
+        "goto": "e3_chamber_shield",
+        "when": {
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_exit",
+        "end_e3_cup"
+      ],
+      "reads": {
+        "vars": [
+          "b_car"
+        ]
+      },
+      "row": "e3_chamber_b0",
+      "assume": {
+        "none": [
+          "e3_fas_cool",
+          "e3_fas_shut",
+          "e3_fas_peaked"
+        ],
+        "vars": {
+          "e3_fas": {
+            "gte": 1
+          }
+        }
+      }
+    }
+  },
+  "e3_chamber_errand": {
+    "text": "The errand is a letter, folded small and sealed with plain wax. You are to give it to the Count of the Palace with your own hand, at supper, in front of everyone, and then watch whom he sends for afterward. That is all. She does not say what is in it, and you understand that the letter is not the errand. You are.\n\n'Do not lie to me after,' she says. 'Everyone does, the first time. I can always tell, and it is so tiresome.'",
+    "choices": [
+      {
+        "label": "Do it, and tell her exactly what you saw.",
+        "goto": "e3_chamber_report",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_fas": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Do it, and tell her exactly what you saw.",
+        "goto": "e3_chamber_report",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_fas": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Do it, and tell her exactly what you saw.",
+        "goto": "e3_chamber_report",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_fas": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Give her back the letter, unopened.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_fas_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Give her back the letter, unopened.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_fas_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Give her back the letter, unopened.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_fas_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_chamber_silk": {
+    "text": "She unrolls a forearm of it across the table and turns it to the brazier light, so that the pattern rises out of the weave: birds in roundels, beak to beak, in a red that has come a very long way.\n\n'This is from the fair at Saint Dunis,' she says. 'Someone at court thought I would like it.' A pause, exactly as long as she means it to be. 'They were right.' She does not thank you. She files you, and you can feel it happen, in some drawer of her mind marked useful.",
+    "choices": [
+      {
+        "label": "Bow, and leave the silk with her.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "items": {
+            "remove": [
+              "silk bolt"
+            ]
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_fas": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bow, and leave the silk with her.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "items": {
+            "remove": [
+              "silk bolt"
+            ]
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_fas": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bow, and leave the silk with her.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "items": {
+            "remove": [
+              "silk bolt"
+            ]
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_fas": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_chamber_letters": {
+    "text": "Near the bottom of the stack is a letter from a count of the east march to a bishop, about nothing -- hunting, a dispute over a mill -- and at the end, one line: the prince's friends send their greetings, and hope to see the bishop at Easter.\n\nFastrine has you read that line three times. 'Which prince?' she says softly. 'There are so many. And which friends?' The brazier ticks. 'Give me a name, {title}. Any name. I only want to see whether you will.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "b_hun": {
+              "gte": 1
+            }
+          }
+        },
+        "text": "'You sit with Hunald at his board sometimes,' she adds, as if it were nothing. 'What does he talk about? Do not lie; I already know.'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "Give her a name -- a small one, and a true one.",
+        "goto": "e3_chamber_named",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e3_fas": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'I read letters, lady. I do not name names.'",
+        "goto": "e3_mf4",
+        "effect": {
+          "flags": {
+            "e3_fas_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_chamber_road": {
+    "text": "You carry it out of Reginsburg at night, on a borrowed horse, along the frozen river to a ferry-house where a man with his hood up takes it without a word and hands you another, sealed the same way. You do not ask what either says. Whatever it is, it is the work a dying queen does in the dark so that her daughters will have a roof when she is gone.\n\nWhen you put the answer in her hand she closes her fingers over yours for a moment. They are very cold.",
+    "choices": [
+      {
+        "label": "Go back out into the snow, and say nothing.",
+        "goto": "e3_exit",
+        "effect": {
+          "flags": {
+            "fas_agent": true,
+            "e3_fas_peaked": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_chamber_cup": {
+    "text": "She is not angry. That is the worst of it. She sets the letter aside, lifts the lid of the covered cup, pours, and pushes it across the table to you.\n\n'Drink,' she says. 'It is only wine. Everything in this room is only what it looks like.' Her eyes do not leave yours. No one at Reginsburg would ask where you went tonight, and no one would ask the king to. He does not know your face well enough to miss it.",
+    "choices": [
+      {
+        "label": "Drink it, though you know what she keeps in that cup.",
+        "goto": "end_e3_cup",
+        "effect": {
+          "flags": {
+            "e3_fas_peaked": true
+          }
+        }
+      },
+      {
+        "label": "Push the cup back, and take the letter after all.",
+        "goto": "e3_chamber_road"
+      }
+    ]
+  },
+  "e3_chamber_shield": {
+    "text": "She studies you a long moment, and then she laughs, very softly, and lets the letter fall back into her lap.\n\n'You refused me,' she says. 'How refreshing. And you can afford to: he trusts you. I know exactly how much, to the ounce.' She sets the lid back on the cup. 'Go, then. But you will find the court a colder place than my room, {title}. I will see to it.'\n\nBy morning the whole palace knows you have offended the queen.",
+    "choices": [
+      {
+        "label": "Bow, and go out into the cold.",
+        "goto": "e3_exit",
+        "effect": {
+          "flags": {
+            "e3_cloud": true,
+            "e3_fas_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_chamber_report": {
+    "text": "At supper you put the letter into the hand of the Count of the Palace, in front of everyone. He reads it, smiles, and goes on eating. An hour later he sends for two men: the keeper of the queen's household, and a deacon of the chapel who writes a very fine small hand.\n\nYou climb to her room and tell her exactly that, in that order. Fastrine listens with her eyes shut. 'The deacon,' she says. 'Of course. He copies seals very prettily; I have seen his work on a charter that was never mine.' She opens her eyes. 'You told it plainly. Almost nobody does.'",
+    "choices": [
+      {
+        "label": "Go down from the queen's room.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go down from the queen's room.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go down from the queen's room.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_chamber_named": {
+    "text": "You give her the count's chaplain: a man called Folcrad, who carries the count's letters and drinks in the king's kitchens and talks while he drinks. It is a small name, and a true one. You have heard him yourself.\n\nFastrine writes nothing down. She nods, as if you had passed her the salt.\n\nBy spring Folcrad is gone from the kitchens, and nobody says where. At Easter you hear that he has been given a chapel in the marshes, three weeks from anywhere, where the bishops send the men they have been asked to forget. He is alive. You find you had not been sure he would be.",
+    "choices": [
+      {
+        "label": "Ride to the Mayfield in the spring.",
+        "goto": "e3_mf4"
+      }
+    ]
+  }
+}

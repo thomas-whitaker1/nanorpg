@@ -1,0 +1,271 @@
+{
+  "e4_danes": {
+    "text": "The Fris coast is sand and sky and sheep, and a gray sea that comes in a mile at every tide and goes out again as if it had changed its mind. The villages stand on mounds the people have built up by hand over three hundred years, so the sea cannot reach them.\n\nThe Dene can. Off the coast, most mornings, there are sails.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e4_mf2_north"
+          ],
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "You asked to hold the north while Carlomar goes south. The coast is yours this year, and the letters that say so are in your saddlebag."
+      }
+    ],
+    "art": "ob_longship",
+    "choices": [
+      {
+        "label": "Ride along the dikes to the nearest village.",
+        "goto": "e4_danes_village"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_winter_y2",
+        "e4_winter_y3"
+      ],
+      "reads": {
+        "flags": [
+          "e4_mf2_north"
+        ],
+        "vars": [
+          "e4_yr"
+        ]
+      }
+    }
+  },
+  "e4_danes_village": {
+    "text": "The village on its mound is called Wierum, and its headwoman is a broad, wind-cut woman named Tetta who meets you with her arms folded. The Dene came in the spring, she says. They burned nothing. They took the boats, all nine of them, and rowed them out to their ships, and sent a boy back to say what they would take for them.\n\n'No boats, no fish,' Tetta says. 'No fish, no winter. You understand, {lord}? They do not need to burn us. They only need to wait.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_market"
+          ]
+        },
+        "text": "At Daventer they would call it a fair price. You were raised to know a ransom when you hear one, and this is a cheap one, which is what frightens you."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'Then we will make them stop waiting.'",
+        "goto": "e4_danes_watch"
+      },
+      {
+        "label": "Ask her what the boy said they wanted.",
+        "goto": "e4_danes_wanted"
+      }
+    ]
+  },
+  "e4_danes_watch": {
+    "text": "You keep the watch on the dunes with Tetta's sons and your own men, in a hut of turf with a fire laid ready and a barrel of pitch beside it. Down the coast, every mile or so, there is another hut, and another fire laid ready, and someone like you not sleeping.\n\nNear dawn, the boy who is supposed to be awake shakes you. Out on the flat gray water, three long shapes are coming in on the tide.",
+    "choices": [
+      {
+        "label": "Light the beacon, and go down to the beach.",
+        "goto": "e4_danes_ships"
+      }
+    ]
+  },
+  "e4_danes_ships": {
+    "text": "They come in with the tide and ground on the sand a bowshot off, three longships with their shields along the rails and the dragon heads unshipped, which Tetta says means they have come to talk. Behind them, tied in a line, bobbing, are her nine boats.\n\nA big Dene wades ashore with a spear held flat over his head. Behind you the beacon is burning, and down the coast the next one catches, and the next.",
+    "choices": [
+      {
+        "label": "Ride down the beach at them with every spear you have.",
+        "goto": "e4_danes_fight",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride down the beach at them with every spear you have.",
+        "goto": "e4_danes_fight",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Wade out, and pay what they ask for the boats.",
+        "goto": "e4_danes_boats",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Wade out, and pay what they ask for the boats.",
+        "goto": "e4_danes_boats",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Raise Carlomar's banner, and call the coast to you.",
+        "goto": "e4_danes_command",
+        "when": {
+          "all": [
+            "e4_mf2_north"
+          ],
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "b_car": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e4_danes_fight": {
+    "text": "You do not let him finish talking. You go down the beach at the canter with forty men, and the Dene, who came to bargain, scramble for their ships with the water to their waists.\n\nTwo do not make it. One of your men does not either: a boy from Merle, face down at the tide line with the foam going pink around him. The longships back off on their oars. They cut the fishing boats loose as they go, and the tide brings them in, one by one, all day.",
+    "choices": [
+      {
+        "label": "Hold the dunes until the autumn storms.",
+        "goto": "e4_winter_y2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_danes_seen": true
+          }
+        }
+      },
+      {
+        "label": "Hold the dunes until the autumn storms.",
+        "goto": "e4_winter_y3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_danes_seen": true
+          }
+        }
+      }
+    ]
+  },
+  "e4_danes_boats": {
+    "text": "You wade out to your knees with a purse and a clerk, and the big Dene wades in to his, and you haggle in the sea like two men at a fair. He is called Halfdan. He is courteous, and patient, and has done this before.\n\nThe boats come back. Tetta counts them twice. 'They will be back next year,' she says, 'and want more.' You know. Halfdan knows. But Wierum eats this winter, and the clerk writes down that the coast is quiet, and Carlomar in the south is pleased to hear it.",
+    "choices": [
+      {
+        "label": "Ride south before the storms, lighter in the purse.",
+        "goto": "e4_winter_y2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_danes_seen": true
+          }
+        }
+      },
+      {
+        "label": "Ride south before the storms, lighter in the purse.",
+        "goto": "e4_winter_y3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_danes_seen": true
+          }
+        }
+      }
+    ]
+  },
+  "e4_danes_command": {
+    "text": "You plant Carlomar's banner in the sand, and by noon there are two hundred men on the beach: your own, the next village's, fishermen with boat-hooks, a priest with a cross. By evening there are six hundred. The longships watch from the bar and do not land.\n\nYou spend the rest of the summer building the coast a spine: a beacon every mile, a muster at every church, a boat at every river mouth. When his letter comes it is short. 'Good. Keep it.'",
+    "choices": [
+      {
+        "label": "Hand the beacons to the counts, and ride south.",
+        "goto": "e4_winter_y2",
+        "effect": {
+          "flags": {
+            "e4_danes_seen": true
+          }
+        }
+      }
+    ]
+  },
+  "e4_danes_wanted": {
+    "text": "Tetta unfolds her arms to count on her fingers. 'Salt,' she says. 'Iron, in bars. Forty sheep, live, and the boy said the fat ones. And silver, a pound of it for every boat, weighed on their scales and not on ours.'\n\nShe folds her arms again. 'They have done the sums, {lord}. Nine boats is a winter. They know what a winter is worth to Wierum, down to the last sheep, and they have asked for a little less than that, so that we will pay.'",
+    "choices": [
+      {
+        "label": "Go up to the dunes for the night watch.",
+        "goto": "e4_danes_watch"
+      }
+    ]
+  }
+}

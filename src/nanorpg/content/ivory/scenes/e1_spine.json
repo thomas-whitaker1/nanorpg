@@ -1,0 +1,1043 @@
+{
+  "e1_entry": {
+    "text": "The fifth year, and the roads are open. The host is gathering at Vormatia on the Rhenus, and every man who put his hands between the king's at Easter is expected to be seen there before the grass is long.\n\nYour men unpack your father's mail coat from the straw Reginar packed it in at Hollin. It still smells of him: horse, lamp-oil, the cold iron of the ford chain. You lift it out, and it is heavier than you remember.",
+    "art": "tc_e1",
+    "choices": [
+      {
+        "label": "Ride to the Mayfield.",
+        "goto": "e1_mf1",
+        "effect": {
+          "vars": {
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_mf1": {
+    "text": "The Mayfield of the fifth year is held in a water-meadow outside Vormatia: banners on ash poles, a thousand horses, the smell of trampled mint. The king speaks from the saddle, short and loud. The Sahren have burned a church at Daventer with the priest inside it. This summer the host goes into Sahrland to cut down their holy pillar.\n\n'Who carries it?' he asks the field, and the field roars. Then the clerks go along the lines with their tablets, asking each lord the same question quietly.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_market"
+          ]
+        },
+        "text": "Daventer. You knew that church: you stood at the back of it every feast day of your boyhood with the other counting-house boys, and the priest knew your name. When the field roars, your own throat has closed."
+      }
+    ],
+    "art": "pl_mayfield",
+    "choices": [
+      {
+        "label": "'Put my name down for the host, and near the front.'",
+        "goto": "e1_summer_y1",
+        "effect": {
+          "flags": {
+            "e1_mf1_host": true
+          }
+        }
+      },
+      {
+        "label": "Ask leave to see the fair at Saint Dunis first.",
+        "goto": "e1_summer_y1",
+        "effect": {
+          "flags": {
+            "e1_mf1_fair": true
+          }
+        }
+      },
+      {
+        "label": "Keep your counsel, and let the clerk move on.",
+        "goto": "e1_summer_y1"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_summer_y1"
+      ]
+    }
+  },
+  "e1_summer_y1": {
+    "text": "Summer comes in hot and white with dust. The host rolls east toward Sahrland in a column three days long, and the roads behind it fill with merchants going the other way, to the fair at Saint Dunis. Behind the stables Rothar's men are at the straw men every dawn, shouting.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e1_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      }
+    ],
+    "art": "pl_road",
+    "choices": [
+      {
+        "label": "March with the host on the Irmin-post.",
+        "goto": "e1_irmin",
+        "when": {
+          "none": [
+            "e1_mf1_fair"
+          ]
+        }
+      },
+      {
+        "label": "Ride to the fair at Saint Dunis.",
+        "goto": "e1_fair",
+        "when": {
+          "none": [
+            "e1_mf1_host"
+          ]
+        }
+      },
+      {
+        "label": "Spar with Rothar behind the stables.",
+        "goto": "e1_yard_b0",
+        "when": {
+          "none": [
+            "e1_rot_cool",
+            "e1_rot_shut"
+          ],
+          "vars": {
+            "b_rot": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Spar with Rothar behind the stables.",
+        "goto": "e1_yard_b1",
+        "when": {
+          "none": [
+            "e1_rot_cool",
+            "e1_rot_shut"
+          ],
+          "vars": {
+            "b_rot": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go home to Hollin for the first harvest.",
+        "goto": "e1_hollin"
+      }
+    ]
+  },
+  "e1_winter_y1": {
+    "text": "The host comes home in the first rains with a broken pillar to boast of. Aquenna settles in for the winter: school in the mornings, the baths at dawn, and at the high table a Longbeard queen to whom nobody speaks. Everyone knows what is coming. No one says it in Westrian.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e1_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      },
+      {
+        "if": {
+          "all": [
+            "wid_parley"
+          ]
+        },
+        "text": "You come home with something else: the name of a Sahren priest you let walk away, and a truce branch you have not told the king about."
+      },
+      {
+        "if": {
+          "all": [
+            "e1_mf1_fair"
+          ]
+        },
+        "text": "You missed the pillar. You came home from Saint Dunis with a cloak full of other men's news instead, and you find you know more about the war than the men who fought it."
+      }
+    ],
+    "art": "pl_aquenna",
+    "choices": [
+      {
+        "label": "Stand in the hall when the queen is put aside.",
+        "goto": "e1_repudiation"
+      },
+      {
+        "label": "Keep the winter vigils in the Octagon.",
+        "goto": "e1_chapel"
+      },
+      {
+        "label": "Take a bench at Master Aelfwin's school.",
+        "goto": "e1_school_b0",
+        "when": {
+          "none": [
+            "e1_alf_cool",
+            "e1_alf_shut"
+          ],
+          "vars": {
+            "b_alf": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Take a bench at Master Aelfwin's school.",
+        "goto": "e1_school_b1",
+        "when": {
+          "none": [
+            "e1_alf_cool",
+            "e1_alf_shut"
+          ],
+          "vars": {
+            "b_alf": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go down to the baths before the court is up.",
+        "goto": "e1_baths_b0",
+        "when": {
+          "none": [
+            "e1_hun_cool",
+            "e1_hun_shut"
+          ],
+          "vars": {
+            "b_hun": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Go down to the baths before the court is up.",
+        "goto": "e1_baths_b1",
+        "when": {
+          "none": [
+            "e1_hun_cool",
+            "e1_hun_shut"
+          ],
+          "vars": {
+            "b_hun": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Winter at Hollin, by your father's hearth.",
+        "goto": "e1_hearth"
+      }
+    ]
+  },
+  "e1_mf2": {
+    "text": "The Mayfield of the sixth year. An envoy from the Old City kneels in the mud before Carlomar's horse: King Desmar of the Longbeards has taken the Pontiff's towns and is marching on the city itself. The Sahren war is not finished. Carlomar cannot fight both, and for once he asks his lords which.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "des_free"
+          ]
+        },
+        "text": "Desmar is Desira's father. You stood beside her when she rode out of Aquenna with her head up; the Longbeard envoy has heard of it, and looks for you along the lines."
+      },
+      {
+        "if": {
+          "all": [
+            "des_shamed"
+          ],
+          "none": [
+            "des_reported"
+          ]
+        },
+        "text": "Desmar is Desira's father, and the men around you are laughing about his daughter again. You shamed her too, when she was put aside. It is less funny in the mud."
+      },
+      {
+        "if": {
+          "all": [
+            "des_reported"
+          ]
+        },
+        "text": "Desmar is Desira's father. You carried Desira's letter to the chamberlain instead of to her father; the king heard it over his basin and sent it on. It asked Desmar not to make war on her account. Here is the war, and what was clever at Aquenna is less clever in the mud."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Speak for the Old City and the Pontiff.",
+        "goto": "e1_summer_y2",
+        "effect": {
+          "flags": {
+            "e1_mf2_pope": true
+          }
+        }
+      },
+      {
+        "label": "Speak for finishing the Sahren war first.",
+        "goto": "e1_summer_y2",
+        "effect": {
+          "flags": {
+            "e1_mf2_sahr": true
+          }
+        }
+      },
+      {
+        "label": "Keep your counsel.",
+        "goto": "e1_summer_y2"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_summer_y2"
+      ]
+    }
+  },
+  "e1_summer_y2": {
+    "text": "The host goes south over the mountains toward Pavane, and the dust of it hangs over the passes for a week. A smaller force stays to watch the Sahren frontier, where the beechwoods are full of men who remember the pillar.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e1_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride south to the siege of Pavane.",
+        "goto": "e1_pavane",
+        "when": {
+          "none": [
+            "e1_mf2_sahr"
+          ]
+        }
+      },
+      {
+        "label": "Keep the watch on the Sahren frontier.",
+        "goto": "e1_watch"
+      },
+      {
+        "label": "Find Rothar's horse lines in the camp.",
+        "goto": "e1_yard_mend",
+        "when": {
+          "all": [
+            "e1_rot_cool"
+          ],
+          "none": [
+            "e1_rot_shut"
+          ]
+        }
+      },
+      {
+        "label": "Find Rothar's horse lines in the camp.",
+        "goto": "e1_yard_b0",
+        "when": {
+          "none": [
+            "e1_rot_cool",
+            "e1_rot_shut"
+          ],
+          "vars": {
+            "b_rot": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Find Rothar's horse lines in the camp.",
+        "goto": "e1_yard_b1",
+        "when": {
+          "none": [
+            "e1_rot_cool",
+            "e1_rot_shut"
+          ],
+          "vars": {
+            "b_rot": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Find Rothar's horse lines in the camp.",
+        "goto": "e1_yard_b2",
+        "when": {
+          "none": [
+            "e1_rot_cool",
+            "e1_rot_shut"
+          ],
+          "vars": {
+            "b_rot": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Go home to Hollin while the host is south.",
+        "goto": "e1_hollin"
+      }
+    ]
+  },
+  "e1_winter_y2": {
+    "text": "The court winters at Haristal, the palace on the Mose a day's ride from your own ford. News from the siege comes up the river every week: the walls hold, the camp sickens. In the hall Adalric is telling a story about you, and laughing before the end of it.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e1_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Sit in judgment at the count's court.",
+        "goto": "e1_mallus"
+      },
+      {
+        "label": "Answer Adalric's challenge in the hall.",
+        "goto": "e1_haristal"
+      },
+      {
+        "label": "Ride back to Aquenna for Aelfwin's lessons.",
+        "goto": "e1_school_mend",
+        "when": {
+          "all": [
+            "e1_alf_cool"
+          ],
+          "none": [
+            "e1_alf_shut"
+          ]
+        }
+      },
+      {
+        "label": "Ride back to Aquenna for Aelfwin's lessons.",
+        "goto": "e1_school_b0",
+        "when": {
+          "none": [
+            "e1_alf_cool",
+            "e1_alf_shut"
+          ],
+          "vars": {
+            "b_alf": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride back to Aquenna for Aelfwin's lessons.",
+        "goto": "e1_school_b1",
+        "when": {
+          "none": [
+            "e1_alf_cool",
+            "e1_alf_shut"
+          ],
+          "vars": {
+            "b_alf": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride back to Aquenna for Aelfwin's lessons.",
+        "goto": "e1_school_b2",
+        "when": {
+          "none": [
+            "e1_alf_cool",
+            "e1_alf_shut"
+          ],
+          "vars": {
+            "b_alf": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Aquenna for the baths at dawn.",
+        "goto": "e1_baths_mend",
+        "when": {
+          "all": [
+            "e1_hun_cool"
+          ],
+          "none": [
+            "e1_hun_shut"
+          ]
+        }
+      },
+      {
+        "label": "Ride to Aquenna for the baths at dawn.",
+        "goto": "e1_baths_b0",
+        "when": {
+          "none": [
+            "e1_hun_cool",
+            "e1_hun_shut"
+          ],
+          "vars": {
+            "b_hun": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Aquenna for the baths at dawn.",
+        "goto": "e1_baths_b1",
+        "when": {
+          "none": [
+            "e1_hun_cool",
+            "e1_hun_shut"
+          ],
+          "vars": {
+            "b_hun": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Aquenna for the baths at dawn.",
+        "goto": "e1_baths_b2",
+        "when": {
+          "none": [
+            "e1_hun_cool",
+            "e1_hun_shut"
+          ],
+          "vars": {
+            "b_hun": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Find Ezra's counting-house at Haristal.",
+        "goto": "e1_counting_b0",
+        "when": {
+          "none": [
+            "e1_ezr_cool",
+            "e1_ezr_shut"
+          ],
+          "vars": {
+            "b_ezr": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Find Ezra's counting-house at Haristal.",
+        "goto": "e1_counting_b1",
+        "when": {
+          "none": [
+            "e1_ezr_cool",
+            "e1_ezr_shut"
+          ],
+          "vars": {
+            "b_ezr": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride the day home to Hollin for the winter.",
+        "goto": "e1_hearth"
+      }
+    ]
+  },
+  "e1_mf3": {
+    "text": "The Mayfield of the seventh year is held in the siege lines, in the mud before Pavane. The king means to keep the feast of the apostles in the Old City, at the Fisherman's tomb, and leave the surrender to others -- or to stay and take the Iron Circlet with his own hands. He has not decided. He asks.",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "w_pavane_peace"
+          ]
+        },
+        "text": "Behind its walls the city is starving. Whichever he chooses, it will not last the summer."
+      },
+      {
+        "if": {
+          "all": [
+            "e1_cloud"
+          ]
+        },
+        "text": "You are still under a cloud. Before anything else this spring, there is the matter of the king's pardon."
+      },
+      {
+        "if": {
+          "all": [
+            "w_pavane_peace"
+          ]
+        },
+        "text": "Nobody inside the walls is starving now. Pavane opened its gates at Easter on the terms you carried, Desira's terms, and the bread carts go in over the bridge. Only the Circlet is still to be handed over, and the king has not named the day."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Kneel and ask the king's pardon.",
+        "goto": "e1_mf3_pardon",
+        "when": {
+          "all": [
+            "e1_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e1_cloud": false
+          }
+        }
+      },
+      {
+        "label": "Stand on your pride, and say nothing.",
+        "goto": "e1_summer_y3",
+        "when": {
+          "all": [
+            "e1_cloud"
+          ]
+        }
+      },
+      {
+        "label": "Ride with the king to the Old City.",
+        "goto": "e1_summer_y3",
+        "when": {
+          "none": [
+            "e1_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e1_mf3_rome": true
+          }
+        }
+      },
+      {
+        "label": "Stay at Pavane for the surrender.",
+        "goto": "e1_summer_y3",
+        "when": {
+          "none": [
+            "e1_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e1_mf3_pavane": true
+          }
+        }
+      },
+      {
+        "label": "Keep your counsel.",
+        "goto": "e1_summer_y3",
+        "when": {
+          "none": [
+            "e1_cloud"
+          ]
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_summer_y3"
+      ],
+      "reads": {
+        "flags": [
+          "e1_cloud"
+        ]
+      }
+    }
+  },
+  "e1_summer_y3": {
+    "text": "Pavane opens its gates in the green of early summer, and the Longbeard kingdom is the king's. Half the court is in the Old City, half in Pavane counting what they have won. The roads between are full of mules carrying both.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e1_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      },
+      {
+        "if": {
+          "all": [
+            "w_pavane_peace"
+          ]
+        },
+        "text": "There is no sack. The Longbeard lords come out bareheaded on the terms you carried, and the king's men go in without drawn swords, and in the market the bread stalls open the same morning."
+      },
+      {
+        "if": {
+          "none": [
+            "w_pavane_peace"
+          ]
+        },
+        "text": "The ladders went up at the breach a week before the gates opened, and the city paid for that week in the old way. Nobody in the Old City talks about it."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Kneel at the Fisherman's tomb in the Old City.",
+        "goto": "e1_oldcity",
+        "when": {
+          "none": [
+            "e1_mf3_pavane"
+          ]
+        }
+      },
+      {
+        "label": "See the Iron Circlet carried out of Pavane.",
+        "goto": "e1_circlet",
+        "when": {
+          "none": [
+            "e1_mf3_rome"
+          ]
+        }
+      },
+      {
+        "label": "Find Rothar among the victors at Pavane.",
+        "goto": "e1_yard_mend",
+        "when": {
+          "all": [
+            "e1_rot_cool"
+          ],
+          "none": [
+            "e1_rot_shut"
+          ]
+        }
+      },
+      {
+        "label": "Find Rothar among the victors at Pavane.",
+        "goto": "e1_yard_b0",
+        "when": {
+          "none": [
+            "e1_rot_cool",
+            "e1_rot_shut"
+          ],
+          "vars": {
+            "b_rot": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Find Rothar among the victors at Pavane.",
+        "goto": "e1_yard_b1",
+        "when": {
+          "none": [
+            "e1_rot_cool",
+            "e1_rot_shut"
+          ],
+          "vars": {
+            "b_rot": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Find Rothar among the victors at Pavane.",
+        "goto": "e1_yard_peak",
+        "when": {
+          "none": [
+            "e1_rot_cool",
+            "e1_rot_shut",
+            "e1_rot_peaked"
+          ],
+          "vars": {
+            "b_rot": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Go home to Hollin for the summer.",
+        "goto": "e1_hollin"
+      }
+    ]
+  },
+  "e1_winter_y3": {
+    "text": "The court comes home to Aquenna for Christmas, richer by a kingdom. The Iron Circlet sits on a cushion on the high table where everyone can see it, and the king touches it when he thinks no one is looking.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e1_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Keep Christmas at the king's table.",
+        "goto": "e1_christmas"
+      },
+      {
+        "label": "Go to the school; Aelfwin has new books.",
+        "goto": "e1_school_mend",
+        "when": {
+          "all": [
+            "e1_alf_cool"
+          ],
+          "none": [
+            "e1_alf_shut"
+          ]
+        }
+      },
+      {
+        "label": "Go to the school; Aelfwin has new books.",
+        "goto": "e1_school_b0",
+        "when": {
+          "none": [
+            "e1_alf_cool",
+            "e1_alf_shut"
+          ],
+          "vars": {
+            "b_alf": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Go to the school; Aelfwin has new books.",
+        "goto": "e1_school_b1",
+        "when": {
+          "none": [
+            "e1_alf_cool",
+            "e1_alf_shut"
+          ],
+          "vars": {
+            "b_alf": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go to the school; Aelfwin has new books.",
+        "goto": "e1_school_peak",
+        "when": {
+          "none": [
+            "e1_alf_cool",
+            "e1_alf_shut",
+            "e1_alf_peaked"
+          ],
+          "vars": {
+            "b_alf": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Go down to the baths; Hunald is on the steps.",
+        "goto": "e1_baths_mend",
+        "when": {
+          "all": [
+            "e1_hun_cool"
+          ],
+          "none": [
+            "e1_hun_shut"
+          ]
+        }
+      },
+      {
+        "label": "Go down to the baths; Hunald is on the steps.",
+        "goto": "e1_baths_b0",
+        "when": {
+          "none": [
+            "e1_hun_cool",
+            "e1_hun_shut"
+          ],
+          "vars": {
+            "b_hun": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Go down to the baths; Hunald is on the steps.",
+        "goto": "e1_baths_b1",
+        "when": {
+          "none": [
+            "e1_hun_cool",
+            "e1_hun_shut"
+          ],
+          "vars": {
+            "b_hun": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go down to the baths; Hunald is on the steps.",
+        "goto": "e1_baths_peak",
+        "when": {
+          "none": [
+            "e1_hun_cool",
+            "e1_hun_shut",
+            "e1_hun_peaked"
+          ],
+          "vars": {
+            "b_hun": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Call at Ezra's counting-house by the gate.",
+        "goto": "e1_counting_mend",
+        "when": {
+          "all": [
+            "e1_ezr_cool"
+          ],
+          "none": [
+            "e1_ezr_shut"
+          ]
+        }
+      },
+      {
+        "label": "Call at Ezra's counting-house by the gate.",
+        "goto": "e1_counting_b0",
+        "when": {
+          "none": [
+            "e1_ezr_cool",
+            "e1_ezr_shut"
+          ],
+          "vars": {
+            "b_ezr": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Call at Ezra's counting-house by the gate.",
+        "goto": "e1_counting_b1",
+        "when": {
+          "none": [
+            "e1_ezr_cool",
+            "e1_ezr_shut"
+          ],
+          "vars": {
+            "b_ezr": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Call at Ezra's counting-house by the gate.",
+        "goto": "e1_counting_b2",
+        "when": {
+          "none": [
+            "e1_ezr_cool",
+            "e1_ezr_shut"
+          ],
+          "vars": {
+            "b_ezr": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride home to Hollin until Christmas.",
+        "goto": "e1_hearth"
+      }
+    ]
+  },
+  "e1_exit": {
+    "text": "Christmas of the seventh year. Candles burn in every arch of the Octagon, and the snow outside is blue with dusk. At Twelfth Night the king will hold his reckoning in the great hall, and the deeds of three years will be read aloud, name by name.",
+    "choices": [
+      {
+        "label": "Go into the hall to hear the names read.",
+        "goto": "sk_rk1",
+        "when": {
+          "none": [
+            "e1_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e1_alf_cool": false,
+            "e1_alf_peaked": false,
+            "e1_alf_shut": false,
+            "e1_cloud": false,
+            "e1_ezr_cool": false,
+            "e1_ezr_shut": false,
+            "e1_hearth_paid": false,
+            "e1_hollin_paid": false,
+            "e1_hun_cool": false,
+            "e1_hun_peaked": false,
+            "e1_hun_shut": false,
+            "e1_mf1_fair": false,
+            "e1_mf1_host": false,
+            "e1_mf2_pope": false,
+            "e1_mf2_sahr": false,
+            "e1_mf3_pavane": false,
+            "e1_mf3_rome": false,
+            "e1_rot_cool": false,
+            "e1_rot_peaked": false,
+            "e1_rot_shut": false
+          }
+        }
+      },
+      {
+        "label": "Go into the hall to hear the names read.",
+        "goto": "sk_rk_passed",
+        "when": {
+          "all": [
+            "e1_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e1_alf_cool": false,
+            "e1_alf_peaked": false,
+            "e1_alf_shut": false,
+            "e1_cloud": false,
+            "e1_ezr_cool": false,
+            "e1_ezr_shut": false,
+            "e1_hearth_paid": false,
+            "e1_hollin_paid": false,
+            "e1_hun_cool": false,
+            "e1_hun_peaked": false,
+            "e1_hun_shut": false,
+            "e1_mf1_fair": false,
+            "e1_mf1_host": false,
+            "e1_mf2_pope": false,
+            "e1_mf2_sahr": false,
+            "e1_mf3_pavane": false,
+            "e1_mf3_rome": false,
+            "e1_rot_cool": false,
+            "e1_rot_peaked": false,
+            "e1_rot_shut": false
+          }
+        }
+      }
+    ]
+  },
+  "e1_mf3_pardon": {
+    "text": "You kneel in the mud before his horse, in front of the whole host, which has waited all spring to see it. Carlomar looks down at you for as long as it takes a man to say a paternoster.\n\n'Hollin,' he says. 'You are pardoned. Do not make me say it twice.' Then he rides on down the line, and the host, which had hoped for more, goes back to its breakfast.",
+    "choices": [
+      {
+        "label": "Ride out with the host into the summer.",
+        "goto": "e1_summer_y3"
+      }
+    ]
+  }
+}

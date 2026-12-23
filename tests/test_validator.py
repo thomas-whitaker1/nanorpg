@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from nanorpg.engine.models import Choice, Scene, Story, ValidationError
-from nanorpg.engine.validator import reachable_scenes, validate
+from nanorpg.engine.models import Choice, Problem, Scene, Story, ValidationError
+from nanorpg.engine.validator import reachable_scenes, unreachable, validate
 
 
 def make_story(
@@ -120,3 +120,29 @@ def test_a_lone_problem_is_counted_in_the_singular() -> None:
     message = str(excinfo.value)
     assert "1 problem:" in message
     assert "problems" not in message
+
+
+def test_problems_carry_a_code_and_location() -> None:
+    story = make_story(
+        {"a": Scene("a", "A", (Choice("x", "a"), Choice("y", "gone")), art="pic")},
+        start="nope",
+    )
+    with pytest.raises(ValidationError) as excinfo:
+        validate(story)
+    assert excinfo.value.problems == (
+        Problem("start scene 'nope' does not exist", "missing-start", "nope"),
+        Problem("scene 'a' art 'pic' file not found", "missing-art", "a"),
+        Problem(
+            "scene 'a' choice 1 -> goto 'gone' does not exist",
+            "dangling-goto",
+            "a",
+            1,
+        ),
+    )
+
+
+def test_unreachable_lists_orphan_ids_sorted() -> None:
+    story = make_story(
+        {"a": Scene("a", "A"), "z": Scene("z", "Z"), "m": Scene("m", "M")}
+    )
+    assert unreachable(story) == ["m", "z"]

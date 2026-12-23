@@ -1,0 +1,1714 @@
+{
+  "e5_entry": {
+    "text": "The thirty-ninth year. You are past fifty. The emperor is past sixty, and walks with a stick he pretends is for the dogs. He has three sons living and has decided, at last, what each of them shall have when he is gone.\n\nThe Mayfield is called to Theodonvil on the Mosella -- not your Mose, the other river, two days east -- to hear it.",
+    "art": "tc_e5",
+    "choices": [
+      {
+        "label": "Ride to the Mayfield.",
+        "goto": "e5_mf1",
+        "effect": {
+          "vars": {
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_mf1": {
+    "text": "At Theodonvil the Division of Kingdoms is read out in the hall: Karlo the heartland, Pepric the Longbeards, Ludwin Aquilon and the march. The lords swear to it one by one. Then a second edict is read, more quickly: Sahren families from beyond the Alba are to be moved west and settled among Westrians, by force where needed.",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "lud_guardian",
+            "lud_visited"
+          ],
+          "vars": {
+            "rank": {
+              "gte": 3
+            },
+            "b_lud": {
+              "lt": 2
+            }
+          }
+        },
+        "text": "When his own name is read, Ludwin looks along the benches at his father's great men, one by one, the way a boy reads a list. He stops at you. His clerk writes something down."
+      },
+      {
+        "if": {
+          "all": [
+            "lud_visited"
+          ],
+          "none": [
+            "lud_guardian"
+          ],
+          "vars": {
+            "rank": {
+              "gte": 3
+            },
+            "b_lud": {
+              "lt": 2
+            }
+          }
+        },
+        "text": "You have spent a season at Ludwin's side. When his own name is read he finds you on the benches and gives you a small, correct nod: the nod for a man who came to him once. A courtesy, returned. Beside him his clerk dips his pen all the same."
+      },
+      {
+        "if": {
+          "vars": {
+            "rank": {
+              "gte": 1
+            }
+          }
+        },
+        "text": "An usher you have never seen leads you to your bench and calls you '{lord}' all the way there."
+      }
+    ],
+    "art": "pl_hall",
+    "choices": [
+      {
+        "label": "Ask to oversee the deportations yourself.",
+        "goto": "e5_summer_y1",
+        "effect": {
+          "flags": {
+            "e5_mf1_deport": true
+          }
+        }
+      },
+      {
+        "label": "Speak against the edict in the hall.",
+        "goto": "e5_summer_y1",
+        "effect": {
+          "flags": {
+            "e5_mf1_plea": true
+          }
+        }
+      },
+      {
+        "label": "Keep your counsel.",
+        "goto": "e5_summer_y1"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_summer_y1"
+      ]
+    }
+  },
+  "e5_mf2": {
+    "text": "The forty-third year. The three years since Theodonvil went by in lawsuits and letters: the deportation columns went west every summer, the princes went to their kingdoms, and the emperor's beard went white. Now there are two hundred Dene ships on the Fris coast, and Gudfrith boasting he will be in Aquenna by harvest. The emperor musters the host himself, old as he is -- and he means to take the elephant, so the Dene can see what an emperor is.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e5_cloud"
+          ]
+        },
+        "text": "You are still under a cloud. Before anything else this spring, there is the matter of the emperor's pardon."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Kneel and ask the emperor's pardon.",
+        "goto": "e5_mf2_pardon",
+        "when": {
+          "all": [
+            "e5_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e5_cloud": false
+          }
+        }
+      },
+      {
+        "label": "Stand on your pride, and say nothing.",
+        "goto": "e5_summer_y2",
+        "when": {
+          "all": [
+            "e5_cloud"
+          ]
+        }
+      },
+      {
+        "label": "Ask that the elephant stay behind.",
+        "goto": "e5_summer_y2",
+        "when": {
+          "all": [
+            "o_keeper"
+          ],
+          "none": [
+            "e5_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e5_mf2_bah": true
+          }
+        }
+      },
+      {
+        "label": "Ask for a ship-command against the Dene.",
+        "goto": "e5_summer_y2",
+        "when": {
+          "none": [
+            "e5_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e5_mf2_ships": true
+          }
+        }
+      },
+      {
+        "label": "Keep your counsel.",
+        "goto": "e5_summer_y2",
+        "when": {
+          "none": [
+            "e5_cloud"
+          ]
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_summer_y2"
+      ],
+      "reads": {
+        "flags": [
+          "e5_cloud",
+          "o_keeper"
+        ]
+      }
+    }
+  },
+  "e5_mf3": {
+    "text": "The forty-sixth year. The two years since the Fris coast have gone by in black cloth and requiem masses: Karlo died in the forty-fourth, in his own hall, and Pepric had gone before him. Of the three kings in the Division, one is left: Ludwin, in Aquilon, among his monks. The emperor summons him to Aquenna to be crowned beside him, and sits very still while the letter is read back.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e5_cloud"
+          ]
+        },
+        "text": "You are still under a cloud. Before anything else this spring, there is the matter of the emperor's pardon."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Kneel and ask the emperor's pardon.",
+        "goto": "e5_mf3_pardon",
+        "when": {
+          "all": [
+            "e5_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e5_cloud": false
+          }
+        }
+      },
+      {
+        "label": "Stand on your pride, and say nothing.",
+        "goto": "e5_summer_y3",
+        "when": {
+          "all": [
+            "e5_cloud"
+          ]
+        }
+      },
+      {
+        "label": "Ride south to bring Ludwin home.",
+        "goto": "e5_summer_y3",
+        "when": {
+          "none": [
+            "e5_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e5_mf3_lud": true
+          }
+        }
+      },
+      {
+        "label": "Stay by the emperor.",
+        "goto": "e5_summer_y3",
+        "when": {
+          "none": [
+            "e5_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e5_mf3_car": true
+          }
+        }
+      },
+      {
+        "label": "Keep your counsel.",
+        "goto": "e5_summer_y3",
+        "when": {
+          "none": [
+            "e5_cloud"
+          ]
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_summer_y3"
+      ],
+      "reads": {
+        "flags": [
+          "e5_cloud"
+        ]
+      }
+    }
+  },
+  "e5_summer_y1": {
+    "text": "Summer of the thirty-ninth year. The deportation columns are forming on the Sahren roads, carts and children and soldiers. North, King Gudfrith of the Dene is building a wall across his country and invites the emperor's men to look at it.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e5_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      },
+      {
+        "if": {
+          "all": [
+            "e5_mf1_plea"
+          ]
+        },
+        "text": "You spoke against the edict in the hall at Theodonvil. Nobody answered, and the emperor looked at the floor. The columns are forming anyway, and the officers who form them know your name now, and not kindly."
+      }
+    ],
+    "art": "pl_road",
+    "choices": [
+      {
+        "label": "Ride with the deportation columns.",
+        "goto": "e5_deport"
+      },
+      {
+        "label": "Ride north to the Danwall.",
+        "goto": "e5_danwall"
+      },
+      {
+        "label": "Visit Bahlul at Lippeham.",
+        "goto": "e5_elephant_b1",
+        "when": {
+          "all": [
+            "o_keeper"
+          ],
+          "none": [
+            "e5_bah_cool",
+            "e5_bah_shut"
+          ],
+          "vars": {
+            "e5_bah": {
+              "eq": 0
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e5_bah": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go home to Hollin for the summer.",
+        "goto": "e5_hollin"
+      }
+    ]
+  },
+  "e5_winter_y1": {
+    "text": "Winter at Aquenna. The princes argue over the Division by letter; Ludwin writes to his father every week and is not answered. At Prumia a monk is coughing. In the emperor's rooms the lamp burns all night.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e5_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      },
+      {
+        "if": {
+          "none": [
+            "lud_guardian",
+            "lud_visited"
+          ],
+          "vars": {
+            "rank": {
+              "gte": 3
+            },
+            "b_lud": {
+              "lt": 2
+            }
+          }
+        },
+        "text": "Ludwin asks in every letter which of the old court will stand by him when the time comes. Ennard has seen one of them. Your name is in it, with a mark beside it that is not a cross."
+      },
+      {
+        "if": {
+          "all": [
+            "lud_visited"
+          ],
+          "none": [
+            "lud_guardian"
+          ],
+          "vars": {
+            "rank": {
+              "gte": 3
+            },
+            "b_lud": {
+              "lt": 2
+            }
+          }
+        },
+        "text": "Ennard has seen Ludwin's list of the old court. Beside your name is a small mark for the season you went south. It is not a cross."
+      },
+      {
+        "if": {
+          "all": [
+            "hun_informed"
+          ]
+        },
+        "text": "They say the monk at Prumia is coughing. You informed on him; it is not your place to go, and nobody suggests it."
+      },
+      {
+        "if": {
+          "all": [
+            "ber_east"
+          ]
+        },
+        "text": "Berthild is past fifty, in Theopolis. Her letters still come with every Golden envoy, and still ask whether anyone has dug up the cabbages in her old garden."
+      }
+    ],
+    "art": "pl_aquenna",
+    "choices": [
+      {
+        "label": "Sit in council on the Division.",
+        "goto": "e5_division"
+      },
+      {
+        "label": "Ride to Prumia; Hunald is failing.",
+        "goto": "e5_prumia_b0",
+        "when": {
+          "none": [
+            "hun_informed"
+          ],
+          "vars": {
+            "b_hun": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Prumia; Hunald is failing.",
+        "goto": "e5_prumia_b1",
+        "when": {
+          "none": [
+            "hun_informed"
+          ],
+          "vars": {
+            "b_hun": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Prumia; Hunald is failing.",
+        "goto": "e5_prumia_peak",
+        "when": {
+          "none": [
+            "hun_informed"
+          ],
+          "vars": {
+            "b_hun": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden.",
+        "goto": "e5_garden_b0",
+        "when": {
+          "none": [
+            "e5_ber_cool",
+            "e5_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden.",
+        "goto": "e5_garden_b1",
+        "when": {
+          "none": [
+            "e5_ber_cool",
+            "e5_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden.",
+        "goto": "e5_garden_b2",
+        "when": {
+          "none": [
+            "e5_ber_cool",
+            "e5_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden.",
+        "goto": "e5_garden_peak",
+        "when": {
+          "none": [
+            "e5_ber_cool",
+            "e5_ber_shut",
+            "e5_ber_peaked",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit up with the emperor; he does not sleep.",
+        "goto": "e5_tablets_b1",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "e5_car_cool",
+            "e5_car_shut"
+          ],
+          "vars": {
+            "b_car": {
+              "lte": 1
+            }
+          }
+        },
+        "locked": "Sit up with the emperor; he does not sleep -- but he does not send for you."
+      },
+      {
+        "label": "Sit up with the emperor; he does not sleep.",
+        "goto": "e5_tablets_b2",
+        "when": {
+          "none": [
+            "e5_car_cool",
+            "e5_car_shut"
+          ],
+          "vars": {
+            "b_car": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit up with the emperor; he does not sleep.",
+        "goto": "e5_tablets_peak",
+        "when": {
+          "none": [
+            "e5_car_cool",
+            "e5_car_shut",
+            "e5_car_peaked"
+          ],
+          "vars": {
+            "b_car": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Ludwin in Aquilon.",
+        "goto": "e5_aquilon_b0",
+        "when": {
+          "none": [
+            "e5_lud_cool",
+            "e5_lud_shut"
+          ],
+          "vars": {
+            "b_lud": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Ludwin in Aquilon.",
+        "goto": "e5_aquilon_b1",
+        "when": {
+          "none": [
+            "e5_lud_cool",
+            "e5_lud_shut"
+          ],
+          "vars": {
+            "b_lud": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Ludwin in Aquilon.",
+        "goto": "e5_aquilon_b2",
+        "when": {
+          "none": [
+            "e5_lud_cool",
+            "e5_lud_shut"
+          ],
+          "vars": {
+            "b_lud": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Ludwin in Aquilon.",
+        "goto": "e5_aquilon_peak",
+        "when": {
+          "none": [
+            "e5_lud_cool",
+            "e5_lud_shut",
+            "e5_lud_peaked"
+          ],
+          "vars": {
+            "b_lud": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Winter at Hollin.",
+        "goto": "e5_hearth"
+      }
+    ]
+  },
+  "e5_alms": {
+    "text": "The harvests have failed two years running, and the poor of three counties have walked to Aquenna, because the emperor feeds the poor at his gate and always has. Every morning there are more of them, in the snow outside the palace wall, waiting for the almoner's bread. Every morning there is less bread than there should be.\n\nThe emperor is too ill to see to it. The almoner is too old. Somebody is stealing.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "It is the second hungry winter. Some of the faces at the gate you know from the first, and some you do not see again."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Feed the gate from your own stores.",
+        "goto": "e5_alms_fed"
+      },
+      {
+        "label": "Find out who is stealing the alms.",
+        "goto": "e5_alms_thief"
+      },
+      {
+        "label": "Keep the almonry's accounts, every loaf.",
+        "goto": "e5_alms_books"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf3",
+        "e5_deathbed"
+      ],
+      "reads": {
+        "vars": [
+          "e5_yr"
+        ]
+      }
+    }
+  },
+  "e5_summer_y2": {
+    "text": "Summer of the forty-third year, and the Fris coast is burning. The host marches north in the heat. On the Alba, men are cutting timber for walls.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e5_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      },
+      {
+        "if": {
+          "none": [
+            "e5_mf2_bah"
+          ]
+        },
+        "text": "The elephant sways at the back of the column, and every village on the road comes out to see him."
+      },
+      {
+        "if": {
+          "all": [
+            "e5_mf2_bah"
+          ]
+        },
+        "text": "The elephant is not with them. You asked, at the Mayfield, and for once the emperor listened: Bahlul is at Lippeham, eating apples in the shade."
+      },
+      {
+        "if": {
+          "all": [
+            "e5_mf2_ships"
+          ]
+        },
+        "text": "Your three ships are waiting at the mouth of the Rhenus, new-tarred river boats with their crews asleep under the thwarts. The emperor gave you the command at the Mayfield. Now you will have to sail it."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride with the deportation columns.",
+        "goto": "e5_deport",
+        "when": {
+          "none": [
+            "e5_deport_seen"
+          ]
+        }
+      },
+      {
+        "label": "Raise a fort on the Alba.",
+        "goto": "e5_haemmaburg"
+      },
+      {
+        "label": "March with the host to the Fris coast.",
+        "goto": "e5_fris",
+        "when": {
+          "none": [
+            "e5_mf2_ships"
+          ]
+        }
+      },
+      {
+        "label": "Take your ships north with the host.",
+        "goto": "e5_fris",
+        "when": {
+          "all": [
+            "e5_mf2_ships"
+          ]
+        }
+      },
+      {
+        "label": "Ride to Lippeham to see Bahlul.",
+        "goto": "e5_elephant_mend",
+        "when": {
+          "all": [
+            "e5_bah_cool",
+            "o_keeper"
+          ],
+          "none": [
+            "e5_bah_shut"
+          ]
+        }
+      },
+      {
+        "label": "Ride to Lippeham to see Bahlul.",
+        "goto": "e5_elephant_peak",
+        "when": {
+          "all": [
+            "o_keeper"
+          ],
+          "none": [
+            "e5_bah_cool",
+            "e5_bah_shut",
+            "e5_bah_peaked"
+          ],
+          "vars": {
+            "e5_bah": {
+              "gte": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stay at Hollin while the coast burns.",
+        "goto": "e5_hollin"
+      }
+    ]
+  },
+  "e5_winter_y2": {
+    "text": "A hard winter. Pepric is dead in the Longbeard country; Gudfrith is dead at the hands of his own men. The emperor goes to mass every morning and stays on his knees until someone helps him up.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e5_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      },
+      {
+        "if": {
+          "none": [
+            "lud_guardian",
+            "lud_visited"
+          ],
+          "vars": {
+            "rank": {
+              "gte": 3
+            },
+            "b_lud": {
+              "lt": 2
+            }
+          }
+        },
+        "text": "A monk from Aquilon has been copying the household rolls, and everyone knows whose monk he is. Old men of the court are riding south to pay their respects to Ludwin while the emperor can still protect them. You have not gone."
+      },
+      {
+        "if": {
+          "all": [
+            "lud_visited"
+          ],
+          "none": [
+            "lud_guardian"
+          ],
+          "vars": {
+            "rank": {
+              "gte": 3
+            },
+            "b_lud": {
+              "lt": 2
+            }
+          }
+        },
+        "text": "Ludwin's monk is in the palace again with the household rolls, and the old men of the court ride south to him every winter now. You went once. The ones he calls his friends keep going back."
+      },
+      {
+        "if": {
+          "all": [
+            "ber_east"
+          ]
+        },
+        "text": "This year's letter from Berthild in Theopolis is mostly about her eyes, which are failing, and her lilies, which are not."
+      },
+      {
+        "if": {
+          "none": [
+            "bah_saved",
+            "e5_mf2_bah"
+          ]
+        },
+        "text": "Bahlul is dead. He sank down in the road at Lippeham on the way back from the coast, and the whole column stopped. His grooms sat with him through the night."
+      }
+    ],
+    "choices": [
+      {
+        "label": "See to the pilgrims at your relics.",
+        "goto": "e5_cult",
+        "when": {
+          "count": {
+            "flags": [
+              "o_abbey"
+            ],
+            "items": [
+              "cloak thread",
+              "saints bones"
+            ],
+            "gte": 1
+          }
+        }
+      },
+      {
+        "label": "Bury Bahlul.",
+        "goto": "e5_burial",
+        "when": {
+          "none": [
+            "bah_saved",
+            "e5_mf2_bah"
+          ]
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden in the hard winter.",
+        "goto": "e5_garden_mend",
+        "when": {
+          "all": [
+            "e5_ber_cool"
+          ],
+          "none": [
+            "e5_ber_shut",
+            "ber_east"
+          ]
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden in the hard winter.",
+        "goto": "e5_garden_b0",
+        "when": {
+          "none": [
+            "e5_ber_cool",
+            "e5_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden in the hard winter.",
+        "goto": "e5_garden_b1",
+        "when": {
+          "none": [
+            "e5_ber_cool",
+            "e5_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden in the hard winter.",
+        "goto": "e5_garden_b2",
+        "when": {
+          "none": [
+            "e5_ber_cool",
+            "e5_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden in the hard winter.",
+        "goto": "e5_garden_peak",
+        "when": {
+          "none": [
+            "e5_ber_cool",
+            "e5_ber_shut",
+            "e5_ber_peaked",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden in the hard winter.",
+        "goto": "e5_garden_y2",
+        "when": {
+          "all": [
+            "e5_ber_peaked"
+          ],
+          "none": [
+            "e5_ber_shut",
+            "ber_east"
+          ]
+        }
+      },
+      {
+        "label": "Sit up with the emperor through the long nights.",
+        "goto": "e5_tablets_mend",
+        "when": {
+          "all": [
+            "e5_car_cool"
+          ],
+          "none": [
+            "e5_car_shut"
+          ]
+        }
+      },
+      {
+        "label": "Sit up with the emperor through the long nights.",
+        "goto": "e5_tablets_b1",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "e5_car_cool",
+            "e5_car_shut"
+          ],
+          "vars": {
+            "b_car": {
+              "lte": 1
+            }
+          }
+        },
+        "locked": "Sit up with the emperor through the long nights -- but he does not send for you."
+      },
+      {
+        "label": "Sit up with the emperor through the long nights.",
+        "goto": "e5_tablets_b2",
+        "when": {
+          "none": [
+            "e5_car_cool",
+            "e5_car_shut"
+          ],
+          "vars": {
+            "b_car": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit up with the emperor through the long nights.",
+        "goto": "e5_tablets_peak",
+        "when": {
+          "none": [
+            "e5_car_cool",
+            "e5_car_shut",
+            "e5_car_peaked"
+          ],
+          "vars": {
+            "b_car": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit up with the emperor through the long nights.",
+        "goto": "e5_tablets_y2",
+        "when": {
+          "all": [
+            "e5_car_peaked"
+          ],
+          "none": [
+            "e5_car_shut"
+          ]
+        }
+      },
+      {
+        "label": "Ride to Ludwin; Aquilon is all he has now.",
+        "goto": "e5_aquilon_mend",
+        "when": {
+          "all": [
+            "e5_lud_cool"
+          ],
+          "none": [
+            "e5_lud_shut"
+          ]
+        }
+      },
+      {
+        "label": "Ride to Ludwin; Aquilon is all he has now.",
+        "goto": "e5_aquilon_b0",
+        "when": {
+          "none": [
+            "e5_lud_cool",
+            "e5_lud_shut"
+          ],
+          "vars": {
+            "b_lud": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Ludwin; Aquilon is all he has now.",
+        "goto": "e5_aquilon_b1",
+        "when": {
+          "none": [
+            "e5_lud_cool",
+            "e5_lud_shut"
+          ],
+          "vars": {
+            "b_lud": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Ludwin; Aquilon is all he has now.",
+        "goto": "e5_aquilon_b2",
+        "when": {
+          "none": [
+            "e5_lud_cool",
+            "e5_lud_shut"
+          ],
+          "vars": {
+            "b_lud": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Ludwin; Aquilon is all he has now.",
+        "goto": "e5_aquilon_peak",
+        "when": {
+          "none": [
+            "e5_lud_cool",
+            "e5_lud_shut",
+            "e5_lud_peaked"
+          ],
+          "vars": {
+            "b_lud": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Ludwin; Aquilon is all he has now.",
+        "goto": "e5_aquilon_y2",
+        "when": {
+          "all": [
+            "e5_lud_peaked"
+          ],
+          "none": [
+            "e5_lud_shut"
+          ]
+        }
+      },
+      {
+        "label": "Keep the emperor's alms at the palace gate.",
+        "goto": "e5_alms"
+      },
+      {
+        "label": "Winter at Hollin, by the fire.",
+        "goto": "e5_hearth"
+      }
+    ]
+  },
+  "e5_summer_y3": {
+    "text": "Summer of the forty-sixth year. A coast fleet is being built in the Fris harbors, and the Golden envoys are coming up the river, at last, to call the emperor by his title.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e5_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      },
+      {
+        "if": {
+          "all": [
+            "e5_mf3_lud"
+          ]
+        },
+        "text": "You asked at the Mayfield to bring Ludwin home, and the emperor gave you the escort. The escort leaves for Tolosa when the summer's work is done, and brings him north by the autumn, to be crowned at his father's side."
+      },
+      {
+        "if": {
+          "all": [
+            "e5_mf3_car"
+          ]
+        },
+        "text": "You chose at the Mayfield to stay by the emperor while the others ride south for his son. He does not thank you. He only looks down the table every evening to see that you are still there, and through the first weeks of the summer, every evening, you are."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Take a ship of the new coast fleet.",
+        "goto": "e5_fleet"
+      },
+      {
+        "label": "Sit at the talks with the Golden envoys.",
+        "goto": "e5_peace"
+      },
+      {
+        "label": "Raise a fort on the Alba before the winter.",
+        "goto": "e5_haemmaburg",
+        "when": {
+          "none": [
+            "o_haemmaburg",
+            "e5_haemmaburg_seen"
+          ]
+        }
+      },
+      {
+        "label": "Go home to Hollin for the last summer of the reign.",
+        "goto": "e5_hollin"
+      }
+    ]
+  },
+  "e5_winter_y3": {
+    "text": "The last winter. Ludwin has been crowned or is about to be; the court has begun, very quietly, to face the other way. The emperor hunts once in the autumn, comes home with a fever, and does not hunt again.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e5_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      },
+      {
+        "if": {
+          "none": [
+            "lud_guardian",
+            "lud_visited"
+          ],
+          "vars": {
+            "rank": {
+              "gte": 3
+            },
+            "b_lud": {
+              "lt": 2
+            }
+          }
+        },
+        "text": "Ludwin's list has come north with him. The men who sat with him in Aquilon walk easy in the palace now; the rest smile at him too much. You have never once sat with him, and he has not forgotten it."
+      },
+      {
+        "if": {
+          "all": [
+            "lud_visited"
+          ],
+          "none": [
+            "lud_guardian"
+          ],
+          "vars": {
+            "rank": {
+              "gte": 3
+            },
+            "b_lud": {
+              "lt": 2
+            }
+          }
+        },
+        "text": "Ludwin's list is in the palace now, and so are the men who rode south to him every winter. He greets you by name, pleasantly, the way he greets a man who once brought him a petition."
+      },
+      {
+        "if": {
+          "all": [
+            "ber_east"
+          ]
+        },
+        "text": "Berthild writes from Theopolis that she has heard about her brother Ludwin's list, and thanks God for every mile between them."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Begin the emperor's Life with Ennard.",
+        "goto": "e5_life",
+        "if": {
+          "vars": {
+            "lore": {
+              "gte": 3
+            }
+          }
+        },
+        "locked": "Begin the emperor's Life -- but you cannot write well enough."
+      },
+      {
+        "label": "Stand in the Octagon for Ludwin's crowning.",
+        "goto": "e5_coronation",
+        "when": {
+          "none": [
+            "e5_mf3_car"
+          ]
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden while you still can.",
+        "goto": "e5_garden_mend",
+        "when": {
+          "all": [
+            "e5_ber_cool"
+          ],
+          "none": [
+            "e5_ber_shut",
+            "ber_east"
+          ]
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden while you still can.",
+        "goto": "e5_garden_b0",
+        "when": {
+          "none": [
+            "e5_ber_cool",
+            "e5_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden while you still can.",
+        "goto": "e5_garden_b1",
+        "when": {
+          "none": [
+            "e5_ber_cool",
+            "e5_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden while you still can.",
+        "goto": "e5_garden_peak",
+        "when": {
+          "none": [
+            "e5_ber_cool",
+            "e5_ber_shut",
+            "e5_ber_peaked",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden while you still can.",
+        "goto": "e5_garden_y3",
+        "when": {
+          "all": [
+            "e5_ber_peaked"
+          ],
+          "none": [
+            "e5_ber_shut",
+            "ber_east"
+          ]
+        }
+      },
+      {
+        "label": "Sit up with the emperor; the fever has come.",
+        "goto": "e5_tablets_mend",
+        "when": {
+          "all": [
+            "e5_car_cool"
+          ],
+          "none": [
+            "e5_car_shut"
+          ]
+        }
+      },
+      {
+        "label": "Sit up with the emperor; the fever has come.",
+        "goto": "e5_tablets_b1",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "e5_car_cool",
+            "e5_car_shut"
+          ],
+          "vars": {
+            "b_car": {
+              "lte": 1
+            }
+          }
+        },
+        "locked": "Sit up with the emperor; the fever has come -- but he does not send for you."
+      },
+      {
+        "label": "Sit up with the emperor; the fever has come.",
+        "goto": "e5_tablets_peak",
+        "when": {
+          "none": [
+            "e5_car_cool",
+            "e5_car_shut",
+            "e5_car_peaked"
+          ],
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit up with the emperor; the fever has come.",
+        "goto": "e5_tablets_y3",
+        "when": {
+          "all": [
+            "e5_car_peaked"
+          ],
+          "none": [
+            "e5_car_shut"
+          ]
+        }
+      },
+      {
+        "label": "Sit with Ludwin in his rooms before the crowning.",
+        "goto": "e5_aquilon_mend",
+        "when": {
+          "all": [
+            "e5_lud_cool"
+          ],
+          "none": [
+            "e5_lud_shut"
+          ]
+        }
+      },
+      {
+        "label": "Sit with Ludwin in his rooms before the crowning.",
+        "goto": "e5_aquilon_b0",
+        "when": {
+          "none": [
+            "e5_lud_cool",
+            "e5_lud_shut"
+          ],
+          "vars": {
+            "b_lud": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit with Ludwin in his rooms before the crowning.",
+        "goto": "e5_aquilon_b1",
+        "when": {
+          "none": [
+            "e5_lud_cool",
+            "e5_lud_shut"
+          ],
+          "vars": {
+            "b_lud": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit with Ludwin in his rooms before the crowning.",
+        "goto": "e5_aquilon_peak",
+        "when": {
+          "none": [
+            "e5_lud_cool",
+            "e5_lud_shut",
+            "e5_lud_peaked"
+          ],
+          "vars": {
+            "b_lud": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit with Ludwin in his rooms before the crowning.",
+        "goto": "e5_aquilon_y3",
+        "when": {
+          "all": [
+            "e5_lud_peaked"
+          ],
+          "none": [
+            "e5_lud_shut"
+          ]
+        }
+      },
+      {
+        "label": "Keep the emperor's alms at the palace gate.",
+        "goto": "e5_alms"
+      },
+      {
+        "label": "Winter at Hollin.",
+        "goto": "e5_hearth"
+      }
+    ]
+  },
+  "e5_exit": {
+    "text": "The emperor is dead. The bells of the Octagon ring through the night, and the snow takes the sound and gives nothing back. In the morning they will bury him under the dome he built, and the new reign will begin.",
+    "choices": [
+      {
+        "label": "Go down to the Octagon in the morning.",
+        "goto": "sk_ep_entry",
+        "when": {
+          "none": [
+            "e5_mf2_bah"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e5_bah_cool": false,
+            "e5_bah_peaked": false,
+            "e5_bah_shut": false,
+            "e5_bah_used": false,
+            "e5_ber_cool": false,
+            "e5_ber_peaked": false,
+            "e5_ber_shut": false,
+            "e5_car_cool": false,
+            "e5_car_peaked": false,
+            "e5_car_shut": false,
+            "e5_cloud": false,
+            "e5_deport_seen": false,
+            "e5_haemmaburg_seen": false,
+            "e5_hearth_paid": false,
+            "e5_hollin_paid": false,
+            "e5_lud_cool": false,
+            "e5_lud_peaked": false,
+            "e5_lud_shut": false,
+            "e5_mf1_deport": false,
+            "e5_mf1_plea": false,
+            "e5_mf2_bah": false,
+            "e5_mf2_ships": false,
+            "e5_mf3_car": false,
+            "e5_mf3_lud": false
+          }
+        }
+      },
+      {
+        "label": "Go down to the Octagon in the morning.",
+        "goto": "sk_ep_entry",
+        "when": {
+          "all": [
+            "e5_mf2_bah"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "bah_saved": true,
+            "e5_bah_cool": false,
+            "e5_bah_peaked": false,
+            "e5_bah_shut": false,
+            "e5_bah_used": false,
+            "e5_ber_cool": false,
+            "e5_ber_peaked": false,
+            "e5_ber_shut": false,
+            "e5_car_cool": false,
+            "e5_car_peaked": false,
+            "e5_car_shut": false,
+            "e5_cloud": false,
+            "e5_deport_seen": false,
+            "e5_haemmaburg_seen": false,
+            "e5_hearth_paid": false,
+            "e5_hollin_paid": false,
+            "e5_lud_cool": false,
+            "e5_lud_peaked": false,
+            "e5_lud_shut": false,
+            "e5_mf1_deport": false,
+            "e5_mf1_plea": false,
+            "e5_mf2_bah": false,
+            "e5_mf2_ships": false,
+            "e5_mf3_car": false,
+            "e5_mf3_lud": false
+          }
+        }
+      }
+    ]
+  },
+  "e5_alms_fed": {
+    "text": "You send to Hollin for grain, and when that is gone you send for more, and when Reginar writes that there is no more, you sell a horse and buy it at Aquenna market at a winter price. Every morning at the palace gate you stand with the almoner and hand out bread, a loaf a head, until your hands crack.\n\nYou do not feed everyone. Nobody could. But a woman with a baby comes back every morning, all winter, and in the spring she is still coming, and the baby is fatter. You never learn her name. You find you do not need to.",
+    "choices": [
+      {
+        "label": "Stand at the gate until the spring.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stand at the gate until the spring.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_alms_thief": {
+    "text": "It takes you a week of standing in doorways. The bread leaves the palace ovens in baskets of forty loaves and reaches the gate in baskets of thirty, and in between is a covered passage, and a sub-cellarer called Ruodo with a new cloak and a brother who keeps a bakery in the town.\n\nYou do not go to the emperor. You go to Ruodo, at night, and tell him what you know, and watch him understand it. From the next morning the baskets reach the gate full. Ruodo stays in his post, very helpful, for the rest of his life. A man who owes you that much is worth more than a man hanged.",
+    "choices": [
+      {
+        "label": "Keep Ruodo's secret, and his debt.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Ruodo's secret, and his debt.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_alms_books": {
+    "text": "You take over the almonry's accounts, which nobody has kept since Aelfwin's time, and keep them yourself, in the clean small hand: every sack of grain in, every loaf out, every denier, every day. It is dull work, done by candle in a cold room, and it is the most useful thing you do all winter.\n\nThe leaks show up in the columns like footprints in snow. By the end of it the same grain feeds a third more mouths, and the almoner, who hated you in December, brings you a cake at Easter.",
+    "choices": [
+      {
+        "label": "Close the ledger, and blow out the candle.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Close the ledger, and blow out the candle.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_mf2_pardon": {
+    "text": "He hears you in the yard at Aquenna, between a horse-dealer and a bishop, with the muster rolls on a trestle at his side. You kneel on the cobbles. He lets you stay there long enough for the whole yard to notice, which is the point of a pardon.\n\n'Up,' he says at last. 'I have a war, and I need every man who can still sit a horse. Even you.' He holds out his stick, not his hand, and when you take it he hauls you up harder than an old man should be able to. 'There. Forgiven. Do not make me do it twice; I have not the back for it.'",
+    "choices": [
+      {
+        "label": "Go out to the muster with the rest.",
+        "goto": "e5_summer_y2"
+      }
+    ]
+  },
+  "e5_mf3_pardon": {
+    "text": "He hears petitions from his chair now, with a fur over his knees and Ennard at his elbow to read them out. When your name is read he waves the clerk quiet and studies you on your knees, long and hard, as he would a letter he means to make out without help.\n\n'Come here,' he says. There is no way to do it but on your knees across the floor, so you do it that way. He puts his hand on your head, heavy and hot. 'There. I have not the years left to stay angry with anybody. Go and be useful to me.'",
+    "choices": [
+      {
+        "label": "Get up, and go out into the spring.",
+        "goto": "e5_summer_y3"
+      }
+    ]
+  }
+}

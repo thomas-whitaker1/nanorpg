@@ -218,6 +218,43 @@ def test_mermaid_can_label_nodes_with_scene_text() -> None:
 # --------------------------------------------------------------------------- #
 
 
+def _road() -> Story:
+    """A start, a middle part (m1, m2) and what lies past it."""
+    return make_story(
+        {
+            "a": Scene("a", "A", (Choice("in", "m1"),)),
+            "m1": Scene("m1", "M1", (Choice("on", "m2"), Choice("out", "far"))),
+            "m2": Scene("m2", "M2", (Choice("end", "end"), Choice("back", "a"))),
+            "far": Scene("far", "Far", (Choice("on", "end"),)),
+            "end": Scene("end", "The end."),
+        }
+    )
+
+
+def test_a_part_draws_its_links_out_but_not_what_lies_past() -> None:
+    text = to_dot(_road(), part={"m1", "m2"})
+    assert "outside the part drawn" in text
+    assert '"far" [label="far", style=dotted];' in text
+    assert '"a" [label="a", penwidth=2, style=dotted];' in text
+    assert '"end" [label="end", shape=doubleoctagon, style=dotted];' in text
+    assert '"m1" -> "far"' in text and '"m2" -> "a"' in text
+    # Neither the links into the part nor those past it are drawn.
+    assert '"a" -> "m1"' not in text and '"far" -> "end"' not in text
+    assert "outside the part" not in to_dot(_road())
+
+
+def test_a_mermaid_part_marks_what_lies_outside() -> None:
+    text = to_mermaid(_road(), part={"m1"})
+    assert "outside the part drawn" in text
+    assert "classDef nanoElsewhere" in text
+    # Only m1 and the two scenes it leads to are drawn; the start is not.
+    nodes = [line.strip() for line in text.splitlines() if line.startswith("  n")]
+    assert nodes[:3] == ['n0["far"]', 'n1["m1"]', 'n2["m2"]']
+    assert "class n0 nanoElsewhere;" in text and "class n2 nanoElsewhere;" in text
+    assert " nanoStart;" not in text
+    assert text.count("-->") == 2
+
+
 def test_the_registry_covers_every_advertised_format() -> None:
     assert set(GRAPH_FORMATS) == {"dot", "mermaid"}
     assert DEFAULT_FORMAT in GRAPH_FORMATS

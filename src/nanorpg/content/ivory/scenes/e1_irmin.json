@@ -1,0 +1,345 @@
+{
+  "e1_irmin": {
+    "text": "Sahrland is not what the songs promised. The beechwoods give out into bare hills, and the hills give out into dust. The springs the guides swore by are cracked mud with bird tracks in it. By the third day men are drinking from the horses' buckets, and the horses are drinking nothing.\n\nThe host crawls east toward the Erisberg, where the Sahren keep their holy pillar. Nobody sings any more.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e1_mf1_host"
+          ]
+        },
+        "text": "Your name is down for the front. Rothar's banner hangs limp a mile ahead in the dust, and twice a rider comes back down the column asking for his volunteers."
+      },
+      {
+        "if": {
+          "all": [
+            "bg_warband"
+          ]
+        },
+        "text": "In the warband you learned to march thirsty. Nobody taught you how to watch other men do it."
+      }
+    ],
+    "art": "pl_forest",
+    "choices": [
+      {
+        "label": "Ride out with the scouts to look for water.",
+        "goto": "e1_irmin_scouts"
+      },
+      {
+        "label": "Stay with your men and share out what is left.",
+        "goto": "e1_irmin_spring"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_winter_y1",
+        "end_e1_spear"
+      ],
+      "reads": {
+        "flags": [
+          "e1_mf1_host"
+        ],
+        "vars": [
+          "arms"
+        ]
+      }
+    }
+  },
+  "e1_irmin_scouts": {
+    "text": "Rothar leads the scouts himself, because he cannot bear to ride slowly. He finds you a dry streambed and follows it up into the hills at a canter, talking the whole way: about water he has found in worse places, about a well in the Brezh March that he dug with his own sword.\n\nAt the head of the valley the streambed ends in a rock face. Above it, on the ridge, three Sahren horsemen sit and watch you, not troubling to hide. One of them lifts a hand, almost friendly, and turns his horse away.\n\n'They know where the water is,' Rothar says, and for once he does not laugh.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "b_rot": {
+              "gte": 1
+            }
+          }
+        },
+        "text": "He rides knee to knee with you, as if you had been doing it for years."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride back to the camp with nothing to report.",
+        "goto": "e1_irmin_spring"
+      }
+    ]
+  },
+  "e1_irmin_spring": {
+    "text": "At noon on the fourth day a shout goes up from the foot of the camp, and then another, and then the whole host is running. Water is coming out of the rock below the baggage lines -- a thin brown thread at first, then clear, then enough to fill a helmet, then a pool.\n\nThe chaplains are on their knees in the wet, singing. An old spearman beside you says the dry season always breaks about now, and spits. The king drinks last, from his cupped hands, after the horses.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_cloister"
+          ]
+        },
+        "text": "The monks of Stavel would have a word for this, and a feast day by next year."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Kneel in the mud with the chaplains.",
+        "goto": "e1_irmin_hill"
+      },
+      {
+        "label": "Fill every skin you have, and say nothing.",
+        "goto": "e1_irmin_hill"
+      }
+    ]
+  },
+  "e1_irmin_hill": {
+    "text": "The Erisberg is a bald hill with a ring of earth around its top, and in the middle of the ring stands the Irmin-post: the trunk of a single tree, taller than the Octagon is high, black with age and carved from root to crown. Gold leaf flashes on it where the sun reaches.\n\nIts priests stand at its foot in white wool, and before them a dozen men with shields, who have sworn to die before it falls. Nobody else defends the hill. The Sahren host has melted away into the woods.\n\n'A pillar is wood,' Carlomar says, to no one. 'Wood burns. Gods do not live in wood.' He sends the axemen up.",
+    "choices": [
+      {
+        "label": "Watch the axes go in.",
+        "goto": "e1_irmin_fall"
+      }
+    ]
+  },
+  "e1_irmin_fall": {
+    "text": "It takes the axemen all afternoon. The sound carries for miles. Near sunset the pillar groans, leans, and comes down across the ring with a noise like the end of the world, and a cloud of old dust and gold goes up where it lands.\n\nThe twelve sworn men give one shout and come down the hill together, straight at the king's banner.",
+    "art": "ev_irmin",
+    "choices": [
+      {
+        "label": "Ride down the guard in the van, at Rothar's side.",
+        "goto": "e1_irmin_van",
+        "when": {
+          "all": [
+            "e1_mf1_host"
+          ]
+        }
+      },
+      {
+        "label": "Meet the pillar's guard with the foot.",
+        "goto": "e1_irmin_guard",
+        "when": {
+          "vars": {
+            "arms": {
+              "gte": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Charge the pillar's guard, though you have never fought.",
+        "goto": "e1_irmin_raw",
+        "when": {
+          "vars": {
+            "arms": {
+              "lt": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stand back from the fighting, and look about you.",
+        "goto": "e1_irmin_after"
+      }
+    ]
+  },
+  "e1_irmin_van": {
+    "text": "Rothar does not wait for the order. He goes down the slope at a gallop with the horn bouncing on his hip, and you go with him because there is nowhere else to go.\n\nThe sworn men are brave and on foot. It is over very fast. One of them gets under Rothar's horse with a long knife, and you ride him down without thinking, and then you are at the bottom of the hill with your sword wet and your hand shaking so hard you cannot sheathe it.\n\nRothar leans over and sheathes it for you. 'There,' he says. 'Now you are one of us.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_warband"
+          ]
+        },
+        "text": "The count's warband taught you how to sit a horse in mail. It never taught you this part, and you see now that it could not have."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride back up the hill at Rothar's stirrup.",
+        "goto": "e1_winter_y1",
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_irmin_guard": {
+    "text": "You are in the first rank of the foot when they reach it. Shields meet with a sound like a barn door slammed. The man in front of you is gray-bearded and very strong and is not trying to live; he is trying to reach the banner behind you.\n\nYou hold. That is all you do, all you can remember afterward: you hold, and the man behind you holds you up, and then the gray-bearded man is down and the shouting stops.\n\nThey are all dead, all twelve. They did what they swore. Somebody claps you on the back, and you find you have been cut along the forearm and did not feel it.",
+    "choices": [
+      {
+        "label": "Have the cut bound, and go up to see the pillar.",
+        "goto": "e1_winter_y1",
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_irmin_raw": {
+    "text": "Your father's mail is too big for you across the shoulders, and it drags at you as you run. The sword is the one Reginar found in the chest. You have swung it at straw men. You have never swung it at a man.\n\nHalfway up the slope you see them clearly for the first time: twelve men who have already said goodbye to their wives, coming down at a run, not afraid of anything at all. The men who were beside you have veered off toward the banner. You are alone on the grass.",
+    "choices": [
+      {
+        "label": "Go on up the slope into them, alone. It may kill you.",
+        "goto": "end_e1_spear"
+      },
+      {
+        "label": "Break off, and fall back to the wagons.",
+        "goto": "e1_irmin_gold"
+      }
+    ]
+  },
+  "e1_irmin_after": {
+    "text": "The pillar lies across its ring like a felled giant, and the host pours up the hill around it. Three things are happening at once, and nobody is in charge of any of them.\n\nAt its foot the offerings of a hundred years are spilling out of the broken earth -- arm-rings, cups, gold leaf -- and men are already filling their shirts. Behind the earthwork the bishop's men have the priests on their knees. And along the fallen trunk the carvings are in the light for the first time, and the bishop has said it will all be burned at dark.",
+    "choices": [
+      {
+        "label": "Go to the gold before the host strips it bare.",
+        "goto": "e1_irmin_gold"
+      },
+      {
+        "label": "Go to the priests behind the earthwork.",
+        "goto": "e1_irmin_priests"
+      },
+      {
+        "label": "Go to the carvings while there is light.",
+        "goto": "e1_irmin_carvings"
+      }
+    ]
+  },
+  "e1_irmin_gold": {
+    "text": "The gold is heaped where the roots of the pillar were: arm-rings of twisted wire, a cup with a horse on it, old-empire coins worn smooth as river stones, gold leaf curling off the bark like birch skin. Spearmen are stuffing it into their shirts.\n\nYou put your men around it with drawn swords and send for a clerk. It takes until dark to count. The clerk writes down every ring, and twice he looks at you as if he cannot understand why you did not keep one.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_market"
+          ]
+        },
+        "text": "At Daventer you learned that gold is only weight until somebody writes it down. You make sure somebody does."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Seal the tally for the king's treasury.",
+        "goto": "e1_winter_y1",
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave the clerk to it, and go find the priests.",
+        "goto": "e1_irmin_priests"
+      }
+    ]
+  },
+  "e1_irmin_priests": {
+    "text": "There are four priests, and the bishop's men have them kneeling in the dust behind the earthwork. The eldest, a straight old man with a white beard down to his belt, is called Thancmar; he will not lower his eyes. The youngest is barely older than you.\n\nThe bishop wants them at the new spring by morning, to be baptized in front of the host. The spearmen want something quicker. Thancmar says, in slow, careful Westrian, that he has served the pillar for forty years and will go where it has gone.",
+    "choices": [
+      {
+        "label": "Stand between the bishop's men and the priests.",
+        "goto": "e1_irmin_branch"
+      },
+      {
+        "label": "Leave them to the bishop, and do not ask what follows.",
+        "goto": "e1_irmin_left"
+      }
+    ]
+  },
+  "e1_irmin_branch": {
+    "text": "You argue until the bishop's men are tired of you, and at dusk you walk the four priests out past the pickets yourself. At the edge of the beechwood a man is waiting, alone, with a green branch of ash held up in his hand.\n\nHe is Hessi, he says, sister's son to Widrun, and he has been watching all day. He takes the priests from you one by one and touches each on the forehead. Then he looks at you for a long time.\n\n'Widrun says: you cut down a tree. We have more trees.' He turns the branch in his hand. 'He will want to know your name.'",
+    "choices": [
+      {
+        "label": "Tell him your name, under the branch.",
+        "goto": "e1_irmin_name",
+        "effect": {
+          "flags": {
+            "wid_parley": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_irmin_carvings": {
+    "text": "Up close the pillar is a book nobody in the host can read. Horses run around it in a spiral, root to crown. There are men with branches for arms, a great tree with an eagle in it, a serpent biting its own tail, and runes worn so soft that your fingers read them better than your eyes.\n\nThe bishop's men are already stacking brushwood. You have a wax tablet in your saddlebag and a muster roll with one blank side, and perhaps an hour of light.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_cloister"
+          ]
+        },
+        "text": "At Stavel the old librarian used to say that a burned book is a sin against the dead. You never knew what he meant until now."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Copy them, as fast as your hand will go.",
+        "goto": "e1_winter_y1",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let it burn. Go and see what has become of the priests.",
+        "goto": "e1_irmin_priests"
+      }
+    ]
+  },
+  "e1_irmin_left": {
+    "text": "You walk away, and behind you the bishop's men close in around the four of them.\n\nYou hear the rest afterward, the way a camp hears everything. At first light the three younger priests were taken down to the new spring and baptized in front of the host, with spears at their backs, and given Christian names that nobody wrote down. Thancmar would not go into the water. They took him into the beechwood, and he did not come out of it. Nobody tells it as a story. It is only something that happened behind the earthwork while you were somewhere else.",
+    "choices": [
+      {
+        "label": "Go to the gold, and see it tallied for the king.",
+        "goto": "e1_winter_y1",
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go to the carvings, and copy them while there is light.",
+        "goto": "e1_winter_y1",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_irmin_name": {
+    "text": "You tell him. He says it back to you twice, wrong and then right, and then turns and says it once more, louder, to the beechwood behind him, as if someone in there were writing it down. Perhaps someone is.\n\n'Hessi,' he says, and touches his own chest, though he has told you already. 'Now we each have a name to carry home.' He lowers the branch. The four priests have already gone in among the trees, and a moment later so has he.",
+    "choices": [
+      {
+        "label": "Walk back to the pickets in the dark.",
+        "goto": "e1_winter_y1"
+      }
+    ]
+  }
+}

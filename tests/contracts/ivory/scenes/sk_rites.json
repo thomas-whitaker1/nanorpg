@@ -1,0 +1,372 @@
+{
+  "sk_rite_orders": {
+    "text": "They take your sword-belt at the door. Inside, the bishop who will ordain you sits on a plain chair with a book on his knee and asks you questions in Latin for an hour: the creed, the canons, the hours of the office, what you would say to a dying man. He does not smile at a single answer. At the end he closes the book.\n\n'You will never marry,' he says. 'You will never shed blood. You will belong to the Church before you belong to your lord, or your land, or yourself. Do you understand what you are giving?'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "sk_ret": {
+              "eq": 1
+            }
+          }
+        },
+        "text": "It is Archchaplain Hildeward, in a side chapel of the Octagon, with the snow falling past the window."
+      },
+      {
+        "if": {
+          "vars": {
+            "sk_ret": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "It is Archchaplain Hildeward, and Master Aelfwin stands behind him, pretending not to listen and mouthing your answers."
+      },
+      {
+        "if": {
+          "vars": {
+            "sk_ret": {
+              "eq": 3
+            }
+          }
+        },
+        "text": "It is Archchaplain Hildeward, who has heard Aelfwin speak of you and seems determined to be unimpressed."
+      },
+      {
+        "if": {
+          "vars": {
+            "sk_ret": {
+              "eq": 4
+            }
+          }
+        },
+        "text": "It is Archchaplain Hildeward, older now, who examined half the bishops in the realm in this same chair."
+      },
+      {
+        "if": {
+          "vars": {
+            "sk_ret": {
+              "eq": 5
+            }
+          }
+        },
+        "text": "It is the bishop of the see where your abbey will stand, a cautious man who has been told you are rich."
+      },
+      {
+        "if": {
+          "vars": {
+            "sk_ret": {
+              "eq": 6
+            }
+          }
+        },
+        "text": "It is the abbot of Saint Mardo at Turonne, and old Aelfwin sits wrapped in blankets by the fire, listening."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'I understand it, and I give it.'",
+        "goto": "sk_rite_orders_vow"
+      },
+      {
+        "label": "'No. But I mean to learn.'",
+        "goto": "sk_rite_orders_vow"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_chapel_vows",
+        "e1_school_vows",
+        "e2_school_vows",
+        "e3_school_vows",
+        "e3_abbey_vows",
+        "e4_turonne_vows"
+      ],
+      "reads": {
+        "flags": [
+          "sp_ber",
+          "sp_des",
+          "sp_hrod",
+          "sp_imma"
+        ],
+        "vars": [
+          "sk_ret"
+        ]
+      },
+      "assume": {
+        "none": [
+          "sp_imma",
+          "sp_hrod",
+          "sp_des",
+          "sp_ber"
+        ],
+        "vars": {
+          "sk_ret": {
+            "gte": 1,
+            "lte": 6
+          }
+        }
+      }
+    }
+  },
+  "sk_rite_orders_vow": {
+    "text": "You lie face down on the stone floor with your arms out, as the dead lie, while the litany of the saints goes over you like water: name after name, and after each name the answer, pray for him. The floor is very cold. You can hear your own heart.\n\nThen hands on your head, heavy and dry, and the stole laid across your left shoulder, and the bishop's voice saying the words that cannot be unsaid.",
+    "choices": [
+      {
+        "label": "Rise, a deacon.",
+        "goto": "sk_rite_orders_end",
+        "when": {
+          "none": [
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "p_cleric": true
+          }
+        }
+      }
+    ]
+  },
+  "sk_rite_orders_end": {
+    "text": "They put the book of the gospels into your hands, and at the mass you read it aloud for the first time, with the bishop murmuring the words a half-beat ahead of you as if you were a child at a psalm. Then you hold the chalice while he says the words over it. The bread is bread and then it is not. Your hands shake. Nobody seems to mind.\n\nAfterward, outside, the world looks exactly the same, and you do not.",
+    "choices": [
+      {
+        "label": "Go out into the world again.",
+        "goto": "e1_chapel_vows",
+        "when": {
+          "vars": {
+            "sk_ret": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go out into the world again.",
+        "goto": "e1_school_vows",
+        "when": {
+          "vars": {
+            "sk_ret": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Go out into the world again.",
+        "goto": "e2_school_vows",
+        "when": {
+          "vars": {
+            "sk_ret": {
+              "eq": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Go out into the world again.",
+        "goto": "e3_school_vows",
+        "when": {
+          "vars": {
+            "sk_ret": {
+              "eq": 4
+            }
+          }
+        }
+      },
+      {
+        "label": "Go out into the world again.",
+        "goto": "e3_abbey_vows",
+        "when": {
+          "vars": {
+            "sk_ret": {
+              "eq": 5
+            }
+          }
+        }
+      },
+      {
+        "label": "Go out into the world again.",
+        "goto": "e4_turonne_vows",
+        "when": {
+          "vars": {
+            "sk_ret": {
+              "eq": 6
+            }
+          }
+        }
+      }
+    ]
+  },
+  "sk_rite_wed": {
+    "text": "The vows are old and short. You say them, and she says them, and the priest wraps the end of his stole around your two right hands. A ring. A blessing. It is over sooner than seems right for something that will last so long.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "sp_imma"
+          ]
+        },
+        "text": "First the contract: Imma reads every line herself before her brother signs, and strikes out a clause he thought she would not notice. Then the church door, the old way, with the whole household on the steps and the children of Hollin throwing grain."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_hrod"
+          ]
+        },
+        "text": "Hrodwyn's terms are short: her people keep their land, their names and their dead, and she keeps her own horse. You marry at the edge of the clearing, her people and yours at one fire. The priest says his words, and then her people say theirs. Both, or neither."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_des"
+          ]
+        },
+        "text": "Desira reads the contract in three languages, corrects your Latin, and asks, very quietly, whether you are sure. You marry in the chapel of her convent, with the nuns for witnesses and nobody from court."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_ber"
+          ]
+        },
+        "text": "There is no contract and no parchment: only Berthild in a plain cloak in a chapel at night, a priest paid to forget your faces, and two witnesses -- Ennard the Small, sworn to silence, and her old nurse, who weeps the whole time and will not say why. Her father must never know."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Kiss your wife, in front of everyone.",
+        "goto": "sk_rite_wed_night"
+      },
+      {
+        "label": "Kiss her hand, as the custom is, and nothing more.",
+        "goto": "sk_rite_wed_night"
+      },
+      {
+        "label": "'I mean every word,' you tell her, not the priest.",
+        "goto": "sk_rite_wed_night"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_betrothal_wed",
+        "e2_clearing_wed",
+        "e3_adalgar_wed",
+        "e4_garden_wed",
+        "e5_garden_wed"
+      ],
+      "reads": {
+        "vars": [
+          "sk_ret"
+        ]
+      },
+      "assume": {
+        "vars": {
+          "sk_ret": {
+            "gte": 11,
+            "lte": 15
+          }
+        }
+      }
+    }
+  },
+  "sk_rite_wed_night": {
+    "text": "Afterward there is food and drink, and people who wish you well, and some who only say so. Your wife eats almost nothing and watches the room.\n\nAt last the door. Behind it, the two of you, and a candle, and the rest of your lives. The door closes.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "sp_imma"
+          ]
+        },
+        "text": "Adalric makes the longest speech, all about family, and kisses his sister on both cheeks. She wipes them afterward when she thinks he cannot see."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_hrod"
+          ]
+        },
+        "text": "Hrodwyn's people sit at one end of the hall and yours at the other, and by midnight they are arm in arm, singing different songs at the same time."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_des"
+          ]
+        },
+        "text": "Nobody from the court comes. Desira says she prefers it, and for once you believe her."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_ber"
+          ]
+        },
+        "text": "The feast is a jug of wine in the gatehouse with Ennard and the nurse, and bread, and laughter you both have to smother in your sleeves."
+      }
+    ],
+    "choices": [
+      {
+        "label": "In the morning, go on.",
+        "goto": "e2_betrothal_wed",
+        "when": {
+          "vars": {
+            "sk_ret": {
+              "eq": 11
+            }
+          }
+        }
+      },
+      {
+        "label": "In the morning, go on.",
+        "goto": "e2_clearing_wed",
+        "when": {
+          "vars": {
+            "sk_ret": {
+              "eq": 12
+            }
+          }
+        }
+      },
+      {
+        "label": "In the morning, go on.",
+        "goto": "e3_adalgar_wed",
+        "when": {
+          "vars": {
+            "sk_ret": {
+              "eq": 13
+            }
+          }
+        }
+      },
+      {
+        "label": "In the morning, go on.",
+        "goto": "e4_garden_wed",
+        "when": {
+          "vars": {
+            "sk_ret": {
+              "eq": 14
+            }
+          }
+        }
+      },
+      {
+        "label": "In the morning, go on.",
+        "goto": "e5_garden_wed",
+        "when": {
+          "vars": {
+            "sk_ret": {
+              "eq": 15
+            }
+          }
+        }
+      }
+    ]
+  }
+}

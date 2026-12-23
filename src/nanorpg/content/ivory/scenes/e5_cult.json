@@ -1,0 +1,161 @@
+{
+  "e5_cult": {
+    "text": "In the hard winter of the forty-third year the pilgrims begin to come to your relics. First a few, then dozens, then more than the barns will hold, because word has gone round the whole Mose valley that a child of Merle was cured of the falling sickness after her mother prayed there.\n\nYour steward writes to you at Aquenna in a shaking hand that the hay is eaten and the well is dry and there is a lame man asleep in your bed. Please come.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "o_abbey"
+          ]
+        },
+        "text": "You founded an abbey, and it is to the abbey church that they come, so that the monks have had to give up the guest-house and sleep in the cow byre."
+      },
+      {
+        "if": {
+          "items": [
+            "cloak thread"
+          ]
+        },
+        "text": "In the reliquary over the altar lies a thread of Saint Corvin's cloak, which has been with you since you were young, in a box of beech no bigger than your thumb."
+      },
+      {
+        "if": {
+          "items": [
+            "saints bones"
+          ]
+        },
+        "text": "Beside it, in a lead casket, lie the martyr bones of doubtful origin that have followed you about for thirty years. You have never been sure whose they are. The pilgrims are perfectly sure."
+      }
+    ],
+    "art": "ob_relic",
+    "choices": [
+      {
+        "label": "Hear the mother who says her child was cured.",
+        "goto": "e5_cult_witness"
+      },
+      {
+        "label": "Go out to the pilgrims at the gate.",
+        "goto": "e5_cult_gate"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf3"
+      ],
+      "reads": {
+        "vars": [
+          "faith"
+        ]
+      }
+    }
+  },
+  "e5_cult_shrine": {
+    "text": "You write to the bishop, and the bishop comes, through the snow, grumbling, with two canons and a notary. He hears the mother. He examines the child, who shows him her teeth. He prays a long time in front of your relics with his eyes shut, and then he blesses the altar and gives you leave to keep a feast there every year, with candles and a procession.\n\nBy spring there is a hostel for the pilgrims, and a well with a stone curb, and a woman selling candles at the door. Liob of Merle carries the first candle in the first procession, and does not fall.",
+    "choices": [
+      {
+        "label": "Walk behind the procession to the spring Mayfield.",
+        "goto": "e5_mf3"
+      }
+    ]
+  },
+  "e5_cult_record": {
+    "text": "You write it all down, that winter, in the small clean hand: every pilgrim who says they were healed, what of, and how, and how long after. Liob of Merle, and eleven others. Beside each you write what you saw yourself, and what you only heard, and what you doubt.\n\nIt is a strange book when it is done: half wonder, half ledger. The bishop will not like it and the pilgrims will not read it. You think it may be the most honest thing you have ever written, and you put it in the chest with your father's seal.",
+    "paragraphs": [
+      {
+        "if": {
+          "any": [
+            "o_master",
+            "alf_heir"
+          ]
+        },
+        "text": "Aelfwin would have liked it. He would have corrected your Latin, and liked it."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Close the book, and ride to the Mayfield.",
+        "goto": "e5_mf3"
+      }
+    ]
+  },
+  "e5_cult_tokens": {
+    "text": "The pilgrims want something to take home, and if you do not sell it to them, the peddlers at the gate will sell them worse. So you have tokens made: little lead badges stamped with the saint, honest weight, honestly blessed, a denier each, and the money goes to the hostel and the road and, if you are honest, a little to you.\n\nBy spring there are tokens from your relics on hats in Aquenna, and Fris fishermen wear them for luck at sea. The bishop says it is unseemly. He says so wearing one.",
+    "choices": [
+      {
+        "label": "Count the takings, and ride to the Mayfield.",
+        "goto": "e5_mf3"
+      }
+    ]
+  },
+  "e5_cult_witness": {
+    "text": "The mother is called Adda, from Merle, one of your own hamlets. The child is Liob, seven, with a pinched brown face. She had the falling sickness, Adda says, since she was born: fits every week, her tongue bitten through. In the autumn they came and prayed. Since then, nothing. Not one fit, in eleven weeks.\n\nLiob stands very still while her mother talks, the way children do when they have been told a great many times to stand still. Then she asks if she can see the saint.",
+    "choices": [
+      {
+        "label": "Make it a shrine.",
+        "goto": "e5_cult_shrine",
+        "if": {
+          "vars": {
+            "faith": {
+              "gte": 5
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "o_shrine": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Make it a shrine -- but no bishop would bless it."
+      },
+      {
+        "label": "Write down the miracle, and what you doubt.",
+        "goto": "e5_cult_record",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go out to the pilgrims at the gate.",
+        "goto": "e5_cult_gate"
+      }
+    ]
+  },
+  "e5_cult_gate": {
+    "text": "At the gate there are perhaps two hundred pilgrims in the snow: the sick on litters, the lame on sticks, the merely curious with bread in their pockets. Peddlers have come with them, as peddlers do, selling bits of rag they swear touched the reliquary and holy water from a ditch.\n\nA man with a tray of tin crosses asks you, very respectfully, how much you would take for the right to sell at your door.",
+    "choices": [
+      {
+        "label": "Sell pilgrim tokens at the gate yourself.",
+        "goto": "e5_cult_tokens",
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go back in, and hear the mother of the child.",
+        "goto": "e5_cult_witness"
+      }
+    ]
+  }
+}

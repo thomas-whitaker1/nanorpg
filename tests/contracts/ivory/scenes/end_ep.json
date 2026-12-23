@@ -1,0 +1,1233 @@
+{
+  "sk_mill": {
+    "text": "You stand on the mill bridge with the water going under you, loud and brown. It would be easy. Write one letter to Aquenna: Hollin is grateful for the emperor's favor and will not trouble him again. Then stay. Mend the race. Judge the tenants. Grow old here, where your father did, and never put your hands between anyone's again.\n\nNobody would stop you. That is the frightening part.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "rank": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "You hold a great deal now. Somebody else would have to hold it."
+      },
+      {
+        "if": {
+          "any": [
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "text": "{wife} would come. You know that without asking."
+      }
+    ],
+    "art": "pl_hollin",
+    "choices": [
+      {
+        "label": "Write the letter. Stay at the mill.",
+        "goto": "end_sk_mill"
+      },
+      {
+        "label": "Not yet. Not this year.",
+        "goto": "e1_hollin",
+        "when": {
+          "vars": {
+            "sk_ret": {
+              "eq": 21
+            }
+          }
+        }
+      },
+      {
+        "label": "Not yet. Not this year.",
+        "goto": "e1_hearth",
+        "when": {
+          "vars": {
+            "sk_ret": {
+              "eq": 22
+            }
+          }
+        }
+      },
+      {
+        "label": "Not yet. Not this year.",
+        "goto": "e2_hollin",
+        "when": {
+          "vars": {
+            "sk_ret": {
+              "eq": 23
+            }
+          }
+        }
+      },
+      {
+        "label": "Not yet. Not this year.",
+        "goto": "e2_hearth",
+        "when": {
+          "vars": {
+            "sk_ret": {
+              "eq": 24
+            }
+          }
+        }
+      },
+      {
+        "label": "Not yet. Not this year.",
+        "goto": "e3_hollin",
+        "when": {
+          "vars": {
+            "sk_ret": {
+              "eq": 25
+            }
+          }
+        }
+      },
+      {
+        "label": "Not yet. Not this year.",
+        "goto": "e3_hearth",
+        "when": {
+          "vars": {
+            "sk_ret": {
+              "eq": 26
+            }
+          }
+        }
+      },
+      {
+        "label": "Not yet. Not this year.",
+        "goto": "e4_hollin",
+        "when": {
+          "vars": {
+            "sk_ret": {
+              "eq": 27
+            }
+          }
+        }
+      },
+      {
+        "label": "Not yet. Not this year.",
+        "goto": "e4_hearth",
+        "when": {
+          "vars": {
+            "sk_ret": {
+              "eq": 28
+            }
+          }
+        }
+      },
+      {
+        "label": "Not yet. Not this year.",
+        "goto": "e5_hollin",
+        "when": {
+          "vars": {
+            "sk_ret": {
+              "eq": 29
+            }
+          }
+        }
+      },
+      {
+        "label": "Not yet. Not this year.",
+        "goto": "e5_hearth",
+        "when": {
+          "vars": {
+            "sk_ret": {
+              "eq": 30
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_hollin",
+        "e1_hearth",
+        "e2_hollin",
+        "e2_hearth",
+        "e3_hollin",
+        "e3_hearth",
+        "e4_hollin",
+        "e4_hearth",
+        "e5_hollin",
+        "e5_hearth"
+      ],
+      "reads": {
+        "vars": [
+          "sk_ret"
+        ]
+      },
+      "assume": {
+        "vars": {
+          "sk_ret": {
+            "gte": 21,
+            "lte": 30
+          }
+        }
+      }
+    }
+  },
+  "end_ep_hollin": {
+    "text": "Home\n\nYou ride home to Hollin in the spring, slowly, the way old men ride, stopping wherever there is a bench in the sun. Nobody stops you. Nobody, you realize at about the third bench, is going to stop you ever again.\n\nThe ford is low and clear over its stones. The mill wheel is turning; somebody's grandson is shouting at somebody else's geese. They come down to the water to meet you, the people of Hollin and Ascwic and Merle, the way they came down when you rode away at eighteen, and the oldest of them remember that day and tell you so, at length, getting it wrong.\n\nYou do not do much, after. You judge the tenants. You mend the race. You walk up the rise in the evenings to where your father is buried, and sit by him, and tell him about the emperor, who turned out to be a man after all. Sometimes in the morning you wake with your hands held palm to palm, as if someone had just let go of them. Then the mill starts, and you get up.",
+    "paragraphs": [
+      {
+        "if": {
+          "any": [
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "text": "{wife} comes with you, and says the hall needs a new roof, and is right."
+      },
+      {
+        "if": {
+          "all": [
+            "p_promise"
+          ]
+        },
+        "text": "The mill is turning. You told Reginar to keep it turning, at the ford, forty-two years ago, and he did, and then his son did."
+      },
+      {
+        "if": {
+          "all": [
+            "p_knelt"
+          ]
+        },
+        "text": "You kneel at your father's grave and say goodbye to him properly, as you did at eighteen. It takes less time than it did. He would approve."
+      }
+    ],
+    "art": "pl_hollin"
+  },
+  "end_ep_pontiff": {
+    "text": "The Fisherman's Ring\n\nThe Pontiff Leontius dies in the Old City two winters after the emperor, and the clergy of the city, who have been murdering each other's candidates for a generation, cannot agree on anyone they have not already tried to kill. Someone remembers the Westrian archbishop who stood by the old Pontiff when it was dangerous to stand anywhere. A letter goes north.\n\nYou are sixty-two when they lead you up the steps of the Basilica of the Fisherman, the same steps where you once saw an emperor kneel, and put a ring on your hand with a fisherman cut into the stone. The Romans cheer, because Romans cheer. Half of them will want you dead within the year.\n\nYou do not live long, as Pontiffs go. Long enough to write to Ludwin, as one old man to a frightened young one, and to be answered. Long enough to stand at a window over the river at evening and wonder how a boy from a mill on the Mose came to be the bishop of the world, and to decide, at last, that it does not matter how. Only what you do with your hands.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "leo_shield"
+          ]
+        },
+        "text": "The Romans remember the riot, and the Westrian who put his body between the old Pontiff and the stones. It keeps you alive longer than prayer."
+      },
+      {
+        "if": {
+          "all": [
+            "leo_secret"
+          ]
+        },
+        "text": "You know what the old Pontiff's enemies knew, and say nothing. It is the most papal thing about you."
+      }
+    ],
+    "art": "pl_basilica"
+  },
+  "end_ep_saint": {
+    "text": "Saint of Hollin\n\nThe pilgrims began coming before you were old: a few at first, to the relics in your chapel, then more, then a road's worth, with an inn at the ford and a woman selling candles at the door of the saint whose bones you keep. You never quite decided whether you believed in the bones. You decided, a long time ago, that you believed in the pilgrims.\n\nIn your last years you sit in the porch of the church at Hollin and listen to them: a blind woman from Daventer, a Sahren boy with a withered arm, a count who will not say what he did. You do not heal anyone. You listen, and you pray, and you tell them the truth, which is that you do not know.\n\nYou die in the porch on a feast day, in the sun, with a pilgrim's hand in yours. Within a year they are praying at your grave as well as at the relics. Within ten, the children of Hollin are told that a saint was born at the mill, and that his father was a hard man who owed the emperor a horse. It is not a bad thing to be remembered as.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "o_abbey"
+          ]
+        },
+        "text": "The monks of your abbey write your Life within the decade, and put in three miracles you are fairly sure did not happen."
+      }
+    ],
+    "art": "ob_relic"
+  },
+  "end_ep_tablets": {
+    "text": "The Emperor's Hand\n\nAfter the funeral the chamberlain brings you a bundle wrapped in linen. 'He left orders,' the man says, embarrassed. 'For you. No one else was to touch it.' Inside are the wax tablets the emperor kept under his pillow for forty years, scored and smoothed and scored again, and on the last one, in big careful letters like a child's, your name.\n\nYou are the only man alive who knows that the emperor of the West learned to write in his old age, at night, from you, and cried with rage the first time he spelled his own name right. You never tell anyone. It was not yours to tell.\n\nLudwin gives you his sons to teach. They are stupid in the ordinary ways and clever in the ordinary ways, and you teach them their letters on their grandfather's tablets without saying whose they were. One of them, the youngest, asks you one day why the wax is worn so deep on the left side, as if someone had pressed too hard. You tell him some men have to press hard to make a mark at all.",
+    "paragraphs": [
+      {
+        "if": {
+          "items": [
+            "wax tablets"
+          ]
+        },
+        "text": "You keep the tablets on your table until you die. Nobody ever smooths the last one."
+      }
+    ],
+    "art": "ob_tablets"
+  },
+  "end_ep_life": {
+    "text": "The Author of the Life\n\nYou finish it in three years, with Ennard the Small at the next desk correcting your Latin and eating your figs: the Life of the Emperor Carlomar, in thirty-three chapters, after the manner of the old Roman lives of the Caesars. His wars, his laws, his wives, his children, his height, his habit of eating roast meat off the spit and listening to histories at dinner. His tears for the Pontiff. His laugh.\n\nYou leave things out. Everyone who writes a life leaves things out. You leave out the nights, and what he said at Vardun, and the boy with the crooked back. You put in the elephant. You make him a little taller than he was, and then cross it out, and then put it back.\n\nThe Life is copied in every abbey in the realm within ten years. Schoolboys learn their Latin from it. Long after Hollin and its mill and its ford have changed their names, men who have never heard of you will know the emperor the way you chose to show him. It is the last oath you swear him, and the one you keep best.",
+    "paragraphs": [
+      {
+        "if": {
+          "items": [
+            "gospel book"
+          ]
+        },
+        "text": "You bind the first copy in the boards of your scriptorium's gospel book, and give it to Ludwin, who reads it in one night and does not speak for a day."
+      },
+      {
+        "if": {
+          "all": [
+            "car_letters"
+          ]
+        },
+        "text": "You do not say, anywhere in it, that he learned to write. You think about it on every page."
+      }
+    ],
+    "art": "ob_scroll"
+  },
+  "end_ep_kingmaker": {
+    "text": "The Crooked Crown\n\nHunald is fifty-four when you bring him out of Prumia, gray and crooked and laughing at the sight of a horse. Ludwin's purge has made enemies faster than Ludwin can count them, and the Longbeard lords want a king who is not a monk and not a boy. They want a son of Carlomar. They have, it turns out, always had one.\n\nYou arrange it the way he taught you to play tafl, forty years ago on the steps of the baths: slowly, one piece at a time, never moving the king until the board is ready. A letter here. A marriage there. A count persuaded that he thought of it himself.\n\nThey crown Hunald at Pavane with the Iron Circlet, a crooked king for a crooked kingdom, and he wears it as if it were a joke he alone understood. Afterward, in the palace, he sets up the old board between you and moves the king one square to the edge. 'The king in the center cannot move far,' he says. 'I was never in the center.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "lud_guardian"
+          ]
+        },
+        "text": "Ludwin, whose guardian you were meant to be, writes to you in a fury. You keep the letter. It is the most honest one he ever sent you."
+      }
+    ],
+    "art": "ob_tafl"
+  },
+  "end_ep_horn": {
+    "text": "Letters from the Golden City\n\nKallinos's letter is short, for him: three pages. His empress is long fallen, his new masters are fools, and the Golden court needs a man who knows the West and is owed nothing by it. He has a house for you by the sea wall in Theopolis, with a garden. He would, he writes, consider it a kindness to himself.\n\nYou go. You are sixty, and you have never seen the other Rome. It is everything Ezra promised and worse: a city of a hundred churches and a thousand informers, where every courtesy is a question and every question has a price. You are good at it. You were always good at it.\n\nFor eleven years you write letters west, to Ludwin and his ministers, about the Golden court, and letters east, to the Golden court, about Ludwin. Both sides pay you. Both sides believe you are theirs. On summer evenings Kallinos comes to your garden with a jug of terrible Westrian beer, and drinks it with theatrical suffering, and the two of you watch the ships come in from everywhere in the world.",
+    "paragraphs": [
+      {
+        "if": {
+          "any": [
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "text": "{wife} comes with you, complains about the beer, and learns Greek faster than you do."
+      }
+    ],
+    "art": "pl_theopolis"
+  },
+  "end_ep_longbeard": {
+    "text": "Regent of the Iron Circlet\n\nThe Longbeard kingdom has a boy-king, Bernhar, Pepric's son, eleven years old and frightened of his uncle Ludwin. It needs a regent who knows its lords, its law and its grief. It needs someone the Longbeards trust and the West cannot easily refuse. Ludwin, who would rather send a monk, finds he cannot refuse you either.\n\nYou ride south over the mountains for the last time and take the Iron Circlet out of its chest in Pavane, where you once saw it carried out the other way, and hold it over a boy's head while the bishops sing. It is lighter than it looks. Most crowns are.\n\nYou rule his kingdom for six years, carefully, the way you would want your own sons' kingdom ruled. You teach him his law, and the names of his grandfather's dead, and how to sit very still while men lie to him. When he comes of age you give him back the circlet and the kingdom, both whole, and go home. It is the only thing you ever held that you did not want to keep.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "sp_des"
+          ]
+        },
+        "text": "Desira comes with you to Pavane, to the palace where she was a princess, and walks through its rooms in silence for a whole day."
+      },
+      {
+        "if": {
+          "all": [
+            "des_trust"
+          ],
+          "none": [
+            "sp_des"
+          ]
+        },
+        "text": "Desira writes from her convent to say that her father would have hated you, and that she is glad."
+      }
+    ],
+    "art": "ob_circlet"
+  },
+  "end_ep_alba": {
+    "text": "Lord of the Alba\n\nHaemmaburg is a ringfort of oak on a bend of the Alba, a church, a market, a quay, and three hundred people who do not agree about anything, half of them Sahren. You go there to die and instead, to your surprise, you live: ten more years, in a hall that smells of river and pine smoke, holding the far edge of the world for an emperor who has never seen it.\n\nThe Danes come up the river twice. Twice the fort holds. The Sahren families who were moved west in the deportations drift back east, one by one, and you let them settle in the clearings under the walls, and nobody in Aquenna asks. Their children learn Westrian and Latin and their grandmothers' songs.\n\nAt the end you are buried on the bank, facing the river, by two priests and a Sahren elder who argue over the words and then say both. The town outlives you, and the empire, and the name of the emperor who sent you. It is the only thing you made that is still standing.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "wid_godson"
+          ]
+        },
+        "text": "Your godson's grandsons hold the north gate. They call you grandfather in their own tongue, which is not quite right, and you let them."
+      },
+      {
+        "if": {
+          "all": [
+            "wid_parley"
+          ],
+          "none": [
+            "wid_godson"
+          ]
+        },
+        "text": "The Sahren elders remember a Westrian who once came to them under a truce branch. It is why they let you build here at all."
+      }
+    ],
+    "art": "pl_haemmaburg"
+  },
+  "end_ep_kella": {
+    "text": "The Garden at Kella\n\nLudwin sends his sisters to convents, as everyone knew he would. Berthild goes to Kella, on the river below the old Roman town, with her women and her books and a boy whom the nuns are told is her ward.\n\nYou follow her a month later, an old lord retiring to the convent's guesthouse for his health, and nobody asks, or everybody knows and nobody minds. The abbess is Berthild's aunt. She gives you the garden.\n\nIt is a small walled garden with a lily bed and a bench and a pear tree that never fruits. You sit there in the afternoons, the two of you, married all these years and never once in public, and read poetry to each other, and argue about it, and watch the boy -- your son, whom you may never call your son -- climb the wall to steal pears from next door. She is still quicker than you. She still quotes poets you have not read. Once, in the autumn, she says your Christian name aloud in the garden, and the boy looks round.",
+    "art": "pl_garden"
+  },
+  "end_ep_merchant": {
+    "text": "Merchant of Two Seas\n\nEzra is too old to travel, but his son Yosef is not, and has never seen the Round City either. You go together, in the spring, in a ship of your own: down the Rhodanus to Arlesse, across the Middle Sea to the Golden City, and on by the caravan roads Ezra used to describe at dinner with his hands, measuring the distances in languages.\n\nYou are sixty, and richer than most of the counts you served beside, and you have never been happier. The charter you won for Ezra's people lies in a cedar box in the counting-house at Arlesse, taken out for visitors. Your money is in ships on two seas and caravans on three roads. Some of it goes to the slave market at Qordessa, in the square below the great mosque, where Danish raiders sell what they take in the north. The first man you buy back is Ebbo, a fisherman's son from the Fris coast, and he goes home to his father's boat.\n\nYou send Ezra a letter from every city, correcting his geography. He writes back correcting yours. The letters, collected, fill a chest. Yosef's children will read them, one day, and want to go.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ezr_east"
+          ]
+        },
+        "text": "In the Round City you walk again through the House of Wisdom, where you once walked beside Ezra and an elephant, and the old translators remember you."
+      },
+      {
+        "if": {
+          "any": [
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "text": "{wife} comes too, and keeps the accounts, and is better at it than either of you."
+      }
+    ],
+    "art": "pl_e2_arlesse"
+  },
+  "end_ep_keeper": {
+    "text": "The Elephant's Friend\n\nBahlul is very old for an elephant, the Caliph's people said, and very old for anything in this climate. He lives in a long stable at Lippeham with a brazier at each end and a monk to keep them burning, and he knows your step on the stones before you are through the door.\n\nYou retire there. Nobody quite says that is what you are doing. You take a house by the stable and walk him in the water-meadows in the mornings, the two of you, slow as each other, with the village children following at a safe distance and arguing about whether he can understand Westrian. (He can understand 'apple'.)\n\nHe dies in his sleep in a warm spring, years after every learned man said he must, and you sit with him through the last night with your hand on his great dry flank. They bury him by the river. You plant a fig tree on the grave, against all advice, and it lives.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ezr_east"
+          ]
+        },
+        "text": "Ezra comes, the last spring, to see him. Bahlul knows his voice across the meadow and comes trumpeting, and Ezra weeps."
+      }
+    ],
+    "art": "ob_elephant"
+  },
+  "end_ep_hermit": {
+    "text": "The Hermit of the Thornpass\n\nYou ride south over the Teeth one last time with two servants and a mule, and Rothar's horn in a bag on your saddle. At the top of the pass, where the sky narrows to a gray ribbon and the beech scrub closes in, you stop.\n\nThere is a cairn there now, and a little stone chapel the Eskari built for their own dead and let the Westrians share. You take a cell behind it. You send the servants home. You keep the chapel, and bury travelers who die in the snow, and feed the ones who do not, and the shepherds bring you cheese and do not ask your name.\n\nOnce a year, on the day of the Thornpass, you climb to the top of the rocks and take the oliphant out of its bag. Rothar never blew it. He said a man who calls for help is a man who needed it. You put it to your lips and blow, and the sound goes out over three valleys, too late, as it always will be, and comes back to you off the mountains, and you listen until it is gone.",
+    "paragraphs": [
+      {
+        "if": {
+          "any": [
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "text": "{wife} lets you go. She has known for years that you would, and packs the bag herself."
+      }
+    ],
+    "art": "ob_oliphant"
+  },
+  "end_sk_mill": {
+    "text": "The Miller of Hollin\n\nThe letter goes to Aquenna with the next carter, and nobody answers it, which is the answer. You stay.\n\nThe court forgets you faster than you would have believed. Within a year your name is a thing men say when they mean someone who might have been something. Within ten, the clerks who copy the rolls have stopped writing it. The emperor's wars go on without you, and his reckonings, and whatever else the years bring, and you hear about them late, from peddlers, and mostly get them wrong.\n\nYou learn the mill instead: the stones, the race, the sluice, the way the wheel talks to you when the water is too high. You judge your tenants at the hall door and mostly get that right. The seasons go round like the wheel.\n\nAnd sometimes, in spring, when the roads are open and the riders go by on the far bank toward Aquenna in their good cloaks, you stand on the mill bridge with flour on your hands and watch them out of sight, and are not sorry, and are not sure.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "rank": {
+              "gte": 1
+            }
+          }
+        },
+        "text": "Your title goes back to the crown with your letter. You find you do not miss the word."
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "You read the gospel in your father's chapel for the tenants and their geese, and it is the best congregation you ever had."
+      },
+      {
+        "if": {
+          "any": [
+            "sp_imma",
+            "sp_hrod",
+            "sp_des"
+          ]
+        },
+        "text": "{wife} learns the mill faster than you did, and tells you so."
+      },
+      {
+        "if": {
+          "none": [
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "text": "You marry late, a miller's widow from Ascwic who laughs at your Latin, and the ford has children enough."
+      }
+    ],
+    "art": "pl_hollin"
+  },
+  "end_ep_count": {
+    "text": "Count of Hesbin\n\nThe new reign keeps you, as it keeps most counts: a county is a machine for raising men and judging quarrels, and yours runs. Ludwin's monks inspect your court and find it lettered, and your chapel and find it devout, and go away disappointed.\n\nYou go home to Hesbin, which is Hollin and thirty manors around it, and judge your neighbors at the mallus under the lime tree, as your father never did, as whoever comes after you will. The quarrels are the same quarrels: a boundary stone, a drowned cow, a marriage that should not have happened. You have heard them all before. You listen anyway. Judge them as you would want to be judged, the emperor told you once. You have tried.\n\nYou die in your own bed in your seventieth year, which is more than most counts can say. They bury you above the ford beside your father. The stone says Count of Hesbin, which would have astonished him, and under it, at your request, the mill-wheel and the waves.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "arms": {
+              "gte": 4
+            }
+          }
+        },
+        "text": "Your county's levy was first to the muster every spring. The shield-wall remembers you, and so do the widows."
+      },
+      {
+        "if": {
+          "vars": {
+            "court": {
+              "gte": 4
+            },
+            "arms": {
+              "lt": 4
+            }
+          }
+        },
+        "text": "At the high table you could make the emperor laugh, and did, and more than once it got Hesbin what it needed."
+      },
+      {
+        "if": {
+          "vars": {
+            "faith": {
+              "gte": 4
+            },
+            "arms": {
+              "lt": 4
+            },
+            "court": {
+              "lt": 4
+            }
+          }
+        },
+        "text": "You kept your county's altars lit and its priests lettered, and the bishop's visitors found nothing to report."
+      },
+      {
+        "if": {
+          "vars": {
+            "lore": {
+              "gte": 4
+            },
+            "arms": {
+              "lt": 4
+            },
+            "court": {
+              "lt": 4
+            },
+            "faith": {
+              "lt": 4
+            }
+          }
+        },
+        "text": "Your judgments at the mallus were written down, and read, and quoted back to you by men who had lost."
+      },
+      {
+        "if": {
+          "vars": {
+            "wealth": {
+              "gte": 4
+            },
+            "arms": {
+              "lt": 4
+            },
+            "court": {
+              "lt": 4
+            },
+            "faith": {
+              "lt": 4
+            },
+            "lore": {
+              "lt": 4
+            }
+          }
+        },
+        "text": "Your county's mills and tolls ran full, and in the hungry winters its people ate."
+      },
+      {
+        "if": {
+          "vars": {
+            "guile": {
+              "gte": 4
+            },
+            "arms": {
+              "lt": 4
+            },
+            "court": {
+              "lt": 4
+            },
+            "faith": {
+              "lt": 4
+            },
+            "lore": {
+              "lt": 4
+            },
+            "wealth": {
+              "lt": 4
+            }
+          }
+        },
+        "text": "You knew things about your neighbors that kept the peace in Hesbin for twenty years."
+      }
+    ],
+    "art": "hr_hollin"
+  },
+  "end_ep_abbot": {
+    "text": "Abbot\n\nThe new emperor loves monks, and you are one, more or less; your abbey sings well and copies well and its boys are the best in the palace school. Ludwin's reformers come with their new rule and their strict faces, and you feed them, and listen, and change almost nothing, and they go away thinking they have won.\n\nYou grow old in the cloister. You learn the names of all eighty brothers, and then the names of the ones who replace them. You sit in the chapter house every morning and hear their faults confessed -- a broken jug, a word in anger, a dream -- and give them penances that would have made the young Hollin laugh.\n\nIn your last winter you copy a psalter with your own hand, slowly, the way Aelfwin taught the whole realm to write, and finish it the week before you die. The brothers put it on the altar. It has a mistake on the third page that you never corrected, on purpose, so that God would know a man made it.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "faith": {
+              "gte": 4
+            }
+          }
+        },
+        "text": "Your monks sang the hours as if they meant them, because you did."
+      },
+      {
+        "if": {
+          "vars": {
+            "arms": {
+              "gte": 4
+            },
+            "faith": {
+              "lt": 4
+            }
+          }
+        },
+        "text": "You came to the cloister from the shield-wall, and the abbey's forest was free of thieves without anyone asking how."
+      },
+      {
+        "if": {
+          "vars": {
+            "court": {
+              "gte": 4
+            },
+            "faith": {
+              "lt": 4
+            },
+            "arms": {
+              "lt": 4
+            }
+          }
+        },
+        "text": "Your guest-house kept the best table on the Mose, and the court rode out of its way to eat at it."
+      },
+      {
+        "if": {
+          "vars": {
+            "lore": {
+              "gte": 4
+            },
+            "faith": {
+              "lt": 4
+            },
+            "arms": {
+              "lt": 4
+            },
+            "court": {
+              "lt": 4
+            }
+          }
+        },
+        "text": "Your scriptorium's books went to every school in the realm, corrected in your hand."
+      },
+      {
+        "if": {
+          "vars": {
+            "wealth": {
+              "gte": 4
+            },
+            "faith": {
+              "lt": 4
+            },
+            "arms": {
+              "lt": 4
+            },
+            "court": {
+              "lt": 4
+            },
+            "lore": {
+              "lt": 4
+            }
+          }
+        },
+        "text": "The abbey's mill and vineyards paid for a new church, and nobody had to sell a relic."
+      },
+      {
+        "if": {
+          "vars": {
+            "guile": {
+              "gte": 4
+            },
+            "faith": {
+              "lt": 4
+            },
+            "arms": {
+              "lt": 4
+            },
+            "court": {
+              "lt": 4
+            },
+            "lore": {
+              "lt": 4
+            },
+            "wealth": {
+              "lt": 4
+            }
+          }
+        },
+        "text": "Your monks never learned how you always knew what they had done, and behaved accordingly."
+      }
+    ],
+    "art": "pl_abbey"
+  },
+  "end_ep_margrave": {
+    "text": "Margrave of the March\n\nThe new reign has no use for you at court, and you have no use for its court. You go back to the frontier, to the Sahren March, to the line of forts and fords between the empire and the forest, and hold it, as you have held it for years, as the emperor told you to: better than Rothar held his.\n\nIt is a hard, simple life. Raids in summer, councils in winter, a hall full of smoke and dogs and men who call you by your first name. The Sahren chieftains come in under truce to argue about grazing, and you argue back in their own tongue, badly, and they respect you for the effort and not the grammar.\n\nYou die in the saddle, almost: a fall on the ice by the Alba ford in your sixty-eighth winter. They carry you home on a shield, the old way, and the whole march turns out to watch you pass, Westrian and Sahren together, in the snow, in silence. Nobody blows a horn. You would have hated that.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "arms": {
+              "gte": 6
+            }
+          }
+        },
+        "text": "The march held, all your years, and the songs say so."
+      }
+    ],
+    "art": "pl_forest"
+  },
+  "end_ep_palatine": {
+    "text": "Count Palatine\n\nLudwin keeps you as Count Palatine for three years, because there is nobody else who knows where all the petitions go, and then replaces you with a monk who does not. You hand over the chain of office with good grace and a list of every liar in the realm, annotated. The monk reads it and turns pale.\n\nYou retire to Hollin and are not left alone. Counts ride in to ask how the old emperor would have decided. Widows ride in with cases the new court will not hear. You sit in your father's chair and hear them, unofficially, for nothing, and your judgments are obeyed more faithfully than the court's, which is either a compliment or a scandal, depending on who you ask.\n\nYou die at seventy-one in the middle of a case: a dispute over a bee-swarm that has settled on the wrong side of a boundary. Your steward finishes the judgment for you. He gets it right. You taught him.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "court": {
+              "gte": 6
+            }
+          }
+        },
+        "text": "Every petition in the realm passed your door, and you always knew which petitioners to keep waiting."
+      },
+      {
+        "if": {
+          "vars": {
+            "lore": {
+              "gte": 6
+            },
+            "court": {
+              "lt": 6
+            }
+          }
+        },
+        "text": "Your judgments are copied into the law books, with your name in the margin."
+      }
+    ],
+    "art": "pl_hall"
+  },
+  "end_ep_chamberlain": {
+    "text": "Keys of the Treasury\n\nThe new emperor's monks come to the treasury with their lists and find it in order: every denier counted, every cup weighed, every debt of the old reign written down in your hand. They were hoping for a scandal. They have to settle for an audit.\n\nLudwin keeps you on longer than he means to, because you are the only man who knows where the money is, and then lets you go with a gift you do not need. You give the last small key back to him yourself. He weighs it in his hand. 'My father said gold talks,' he says. 'What did it tell you?' You tell him: that men are braver about money than about anything else, and more frightened, and that it is always worth watching their hands.\n\nYou go home rich, and die richer, and leave most of it to the school at Aquenna, where they still pay a master out of your bequest to teach boys to count.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "wealth": {
+              "gte": 6
+            }
+          }
+        },
+        "text": "The treasury was full when you held its keys, and honest, which was rarer."
+      },
+      {
+        "if": {
+          "vars": {
+            "guile": {
+              "gte": 6
+            },
+            "wealth": {
+              "lt": 6
+            }
+          }
+        },
+        "text": "You knew what every cup in the treasury had cost, and who had paid, and you never said."
+      }
+    ],
+    "art": "pl_counting"
+  },
+  "end_ep_bishop": {
+    "text": "Bishop\n\nYour see on the Mose has a finished cathedral now, its clergy are lettered, and the new emperor, who loves bishops almost as much as monks, leaves you exactly where you are. You are the only great man of the old reign who sleeps well after the funeral.\n\nYou spend your last years doing what a bishop is for, which turns out to be mostly walking: from parish to parish, confirming children, consecrating altars, settling quarrels about tithes, sitting in the houses of the dying. You learn the names of the priests of every village in your diocese, and the names of their concubines, and say nothing about either.\n\nYou die on a visitation, in a village church in the rain, having confirmed forty children that morning. The last of them, a small girl with mud to her knees, is the one who runs for help. Years later she will tell her own children that a bishop blessed her, and died, and that his hands were warm.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "faith": {
+              "gte": 6
+            }
+          }
+        },
+        "text": "The bishops of three provinces asked your counsel, and once the Pontiff quoted you, slightly wrong."
+      },
+      {
+        "if": {
+          "vars": {
+            "arms": {
+              "gte": 6
+            },
+            "faith": {
+              "lt": 6
+            }
+          }
+        },
+        "text": "You came to the altar from the march, and your see kept the only garrison on the Mose that went to mass."
+      },
+      {
+        "if": {
+          "vars": {
+            "court": {
+              "gte": 6
+            },
+            "faith": {
+              "lt": 6
+            },
+            "arms": {
+              "lt": 6
+            }
+          }
+        },
+        "text": "You ran your see the way you once ran the court: everyone was heard, and everyone waited."
+      },
+      {
+        "if": {
+          "vars": {
+            "lore": {
+              "gte": 6
+            },
+            "faith": {
+              "lt": 6
+            },
+            "arms": {
+              "lt": 6
+            },
+            "court": {
+              "lt": 6
+            }
+          }
+        },
+        "text": "Your clergy were the best lettered in the realm. You examined every one of them yourself."
+      },
+      {
+        "if": {
+          "vars": {
+            "wealth": {
+              "gte": 6
+            },
+            "faith": {
+              "lt": 6
+            },
+            "arms": {
+              "lt": 6
+            },
+            "court": {
+              "lt": 6
+            },
+            "lore": {
+              "lt": 6
+            }
+          }
+        },
+        "text": "Your cathedral was finished in your lifetime, which no bishop on the Mose had managed in a century."
+      },
+      {
+        "if": {
+          "vars": {
+            "guile": {
+              "gte": 6
+            },
+            "faith": {
+              "lt": 6
+            },
+            "arms": {
+              "lt": 6
+            },
+            "court": {
+              "lt": 6
+            },
+            "lore": {
+              "lt": 6
+            },
+            "wealth": {
+              "lt": 6
+            }
+          }
+        },
+        "text": "Your archdeacons learned early that you knew everything, and never learned how."
+      }
+    ]
+  },
+  "end_ep_prefect": {
+    "text": "Prefect of Baiaria\n\nBaiaria is far from Aquenna, and the new emperor has a long list and a short attention span. By the time his monks reach the Danuvius you have been prefect for fifteen years, and the Baiarians, who hated you for six of them, have decided you are theirs.\n\nYou rule it as the old emperor ruled the whole realm: on horseback, in person, never more than a month in one place. You hold the eastern frontier against the remnants of the Avri and the Plain beyond them. You hold the mountain passes against whoever is trying to cross them this year. You hold your tongue in letters to Aquenna.\n\nAt seventy you are still prefect, still riding, still holding court under the old ducal oak at Reginsburg where Tassilan once held his. Nobody remembers to replace you. When you die the Baiarians bury you in their cathedral, and carve on the stone a title the emperor never gave you: Duke. You would have laughed. Then you would have let it stand.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "arms": {
+              "gte": 8
+            }
+          }
+        },
+        "text": "Men still speak of you in the same breath as Rothar, and mean it."
+      },
+      {
+        "if": {
+          "vars": {
+            "wealth": {
+              "gte": 8
+            },
+            "arms": {
+              "lt": 8
+            }
+          }
+        },
+        "text": "Baiaria paid its dues under you for the first time in living memory, and grumbled, and grew rich."
+      }
+    ]
+  },
+  "end_ep_chancellor": {
+    "text": "The Chancellor's Seal\n\nLudwin takes the great seal from you on his first day, as everyone knew he would, and gives it to his own man, a monk from Aquilon with clean hands and no friends. On his second day he sends for you, because the monk cannot find the treaties. On his third he sends for you again.\n\nYou never hold the seal again, but for five years you sit in a small room beside the chancery, unofficially, and every charter of the new reign passes under your eye before it is sealed. You change a word here. You strike a clause there. The new emperor's laws come out sounding, faintly, like the old emperor's, and nobody can say why.\n\nWhen you die the chancery clerks close the office for a day without being told to. Your desk is kept as you left it, with your pen and your knife and the last charter half read, until a new chancellor, a generation on, has it cleared away, and finds your notes in the margins, and keeps them.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "court": {
+              "gte": 8
+            }
+          }
+        },
+        "text": "Three emperors' courts were arranged around your opinion of them."
+      },
+      {
+        "if": {
+          "vars": {
+            "lore": {
+              "gte": 8
+            },
+            "court": {
+              "lt": 8
+            }
+          }
+        },
+        "text": "Half the realm's charters were sealed in your hand, and the other half copied them."
+      },
+      {
+        "if": {
+          "vars": {
+            "guile": {
+              "gte": 8
+            },
+            "court": {
+              "lt": 8
+            },
+            "lore": {
+              "lt": 8
+            }
+          }
+        },
+        "text": "You knew where the knives were, all your life, and kept them sheathed."
+      }
+    ],
+    "art": "ob_seal"
+  },
+  "end_ep_archbishop": {
+    "text": "Archbishop\n\nThe new emperor needs his archbishops more than his counts: they crown him, they absolve him, they tell the realm that God approves of what he is doing. Ludwin does not like you, quite, but he cannot do without you, and he is wise enough to know it.\n\nYou wear the pallium for twelve more years. You hold synods. You rebuild your cathedral in stone, with an eight-sided chapel at the east end that everyone recognizes. You crown Ludwin's queen. You bury Ludwin's enemies, and some of his friends. You write to the Pontiff as a brother and to the bishops of your province as a father, and keep them in order by remembering everything any of them has ever done.\n\nWhen you die the bells of twelve dioceses ring for a day. You are buried in your own cathedral under a plain stone, at your own command, with the mill-wheel of Hollin cut small in one corner, where only someone who knew to look for it would find it.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "faith": {
+              "gte": 8
+            }
+          }
+        },
+        "text": "The Pontiff wrote to you as a brother, and once, privately, as a son."
+      }
+    ]
+  },
+  "end_ep_guardian": {
+    "text": "Guardian of the Realm\n\nYou become Ludwin's guardian at sixty, which is absurd: he is a grown man and an emperor. But he is frightened, and devout, and surrounded by monks who tell him to purge everything his father loved, and he needs someone who loved his father to tell him which things to keep.\n\nSo you stand at his right hand. You argue with his monks and mostly win. You save the old emperor's daughters from the worst of the convents, and his old companions from the worst of the exiles, and his laws from the worst of the reforms. You make Ludwin laugh, once a month, on purpose, because his father would have wanted him to.\n\nYou are not thanked, much. Guardians never are. But when you die, at seventy-three, the emperor of the West sits by your bed all night and holds your hands between his, as his father once held yours, and you go out of the world the way you came into it: sworn.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "arms": {
+              "gte": 8
+            }
+          }
+        },
+        "text": "The old soldiers trust the new emperor because you stand beside him, and that is worth a march."
+      },
+      {
+        "if": {
+          "vars": {
+            "court": {
+              "gte": 8
+            },
+            "arms": {
+              "lt": 8
+            }
+          }
+        },
+        "text": "You teach Ludwin to read a hall the way his father could. He is a slow pupil, and you are patient."
+      },
+      {
+        "if": {
+          "vars": {
+            "lore": {
+              "gte": 8
+            },
+            "arms": {
+              "lt": 8
+            },
+            "court": {
+              "lt": 8
+            }
+          }
+        },
+        "text": "You draft his first edicts yourself, and he seals them without changing a word."
+      },
+      {
+        "if": {
+          "vars": {
+            "wealth": {
+              "gte": 8
+            },
+            "arms": {
+              "lt": 8
+            },
+            "court": {
+              "lt": 8
+            },
+            "lore": {
+              "lt": 8
+            }
+          }
+        },
+        "text": "You keep the treasury out of his monks' hands, which is the hardest thing you ever did."
+      },
+      {
+        "if": {
+          "vars": {
+            "guile": {
+              "gte": 8
+            },
+            "arms": {
+              "lt": 8
+            },
+            "court": {
+              "lt": 8
+            },
+            "lore": {
+              "lt": 8
+            },
+            "wealth": {
+              "lt": 8
+            }
+          }
+        },
+        "text": "You know which of his new friends are lying to him, and you tell him, one at a time."
+      }
+    ],
+    "art": "em_lud"
+  },
+  "end_ep_archchaplain": {
+    "text": "Archchaplain of the Octagon\n\nLudwin makes you Archchaplain, keeper of the palace clergy and of the chapel where his father lies, and gives you the key to the chest that holds Saint Corvin's cloak. It is the highest office in the Church that a Westrian can hold without leaving Westria, and the closest to the emperor's conscience that any man can stand.\n\nYou say mass every morning in the Octagon, over the tomb, in the room where you swore your oath. You hear the young emperor's confession and keep it. You stop him from burning two books and one man. You fail to stop him from sending his sisters away, and confess that, too, to your own confessor, every Lent, until you die.\n\nThey bury you in the gallery, near the stone throne, in the light of the high windows. Pilgrims who come to see the old emperor's tomb are told that the priest above it was his friend. It is the only title on the stone.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "faith": {
+              "gte": 8
+            }
+          }
+        },
+        "text": "The bishops of the realm come to you before they go to him, and he knows it, and is glad."
+      }
+    ],
+    "art": "ob_relic"
+  },
+  "end_ep_purged": {
+    "text": "The New Broom\n\nLudwin reads the whole page before he speaks, and when he does it is very polite. Your offices are ended. Your lands are confirmed to your heirs, which is generous. You will retire to them, which is not a request. You were his father's man, and his father is dead, and the new reign wants a clean house.\n\nYou ride home to Hollin in a week with your servants and your papers and the realm's gratitude, expressed in a charter in a monk's careful hand. On the road you pass the new men riding the other way to take up your offices: young, earnest, frightened of you. You nod to each of them. They will learn.\n\nAt home you sit by the ford and watch the mill and read the letters that still come, from men who want to know how the old emperor would have decided. You answer every one. You are no longer anything. You find, after a while, that you do not mind as much as you expected, and then that you do not mind at all.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "arms": {
+              "gte": 6
+            }
+          }
+        },
+        "text": "Old soldiers ride out to Hollin to see you, and tell you the new emperor will want you back when the Danes come."
+      },
+      {
+        "if": {
+          "vars": {
+            "court": {
+              "gte": 6
+            },
+            "arms": {
+              "lt": 6
+            }
+          }
+        },
+        "text": "Half the court writes to you within the year, carefully, in case."
+      },
+      {
+        "if": {
+          "vars": {
+            "faith": {
+              "gte": 6
+            },
+            "arms": {
+              "lt": 6
+            },
+            "court": {
+              "lt": 6
+            }
+          }
+        },
+        "text": "The bishops who owe you their sees send you their prayers, which is all they dare to send."
+      },
+      {
+        "if": {
+          "vars": {
+            "lore": {
+              "gte": 6
+            },
+            "arms": {
+              "lt": 6
+            },
+            "court": {
+              "lt": 6
+            },
+            "faith": {
+              "lt": 6
+            }
+          }
+        },
+        "text": "Your books go to Ludwin's monks, who use them, and do not say whose they were."
+      },
+      {
+        "if": {
+          "vars": {
+            "wealth": {
+              "gte": 6
+            },
+            "arms": {
+              "lt": 6
+            },
+            "court": {
+              "lt": 6
+            },
+            "faith": {
+              "lt": 6
+            },
+            "lore": {
+              "lt": 6
+            }
+          }
+        },
+        "text": "Your money, which the monks never found, goes home with you, and Hollin has a new roof by autumn."
+      },
+      {
+        "if": {
+          "vars": {
+            "guile": {
+              "gte": 6
+            },
+            "arms": {
+              "lt": 6
+            },
+            "court": {
+              "lt": 6
+            },
+            "faith": {
+              "lt": 6
+            },
+            "lore": {
+              "lt": 6
+            },
+            "wealth": {
+              "lt": 6
+            }
+          }
+        },
+        "text": "You know three things about Ludwin's new men that would end them. You keep all three, and sleep well."
+      }
+    ],
+    "art": "hr_banner"
+  },
+  "end_ep_lord": {
+    "text": "Lord of Hollin and the Ford\n\nThe new reign has no particular opinion of you, which is its own kind of mercy. Your office goes to a younger man with friends among the monks, and you go home.\n\nHollin has not changed, or has changed so slowly that it amounts to the same thing: a new wheel on the mill, a new roof on the hall, new faces on the old benches. You are its lord, as your father was, and his. You judge its quarrels and mend its race and argue with its priest, and on feast days you sit at the high table in your father's chair and tell the young men about the old emperor, until they make excuses to leave.\n\nYou rose, once, as far as a man from a mill could reasonably expect. It seemed a great deal at the time. From the rise above the ford, in the evening, with the water going by, it seems like a great deal still.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "t_castellan"
+          ]
+        },
+        "text": "The new castellan counts your salt pork and your arrows twice, and finds them right."
+      },
+      {
+        "if": {
+          "all": [
+            "t_steward"
+          ]
+        },
+        "text": "You hand the white staff to a monk from Aquilon who does not know where the candles are kept."
+      },
+      {
+        "if": {
+          "all": [
+            "t_notary"
+          ]
+        },
+        "text": "You leave your parchment knife on the long table for whoever comes next, and your seal ring in your pocket."
+      },
+      {
+        "if": {
+          "all": [
+            "t_advocate"
+          ]
+        },
+        "text": "The abbey in the hills sends you off with a gilt cup and visible relief."
+      },
+      {
+        "if": {
+          "all": [
+            "t_reeve"
+          ]
+        },
+        "text": "You give the new reeve the keys to the three locks, and the names of the men who count the counters."
+      }
+    ],
+    "art": "pl_hollin"
+  },
+  "end_ep_deacon": {
+    "text": "The Deacon of Aquenna\n\nThe new emperor's reformers find nothing to reform in you. You are a deacon of the Octagon, as you have been for most of your life; you read the gospel on feast days in a voice that has gone thin and true with age, and carry the emperor's alms to the poor at the gate, and know the name of every beggar in Aquenna.\n\nAmbitious men pass you on the stairs on their way up. You let them. You have seen where the stairs go.\n\nYou die in your seventies in a small room above the atrium, with a window onto the dome. The beggars of Aquenna come to your funeral in a body, which the new court finds embarrassing and the old Archchaplain, who is older than you, finds entirely correct. He says the mass himself. When he reaches the gospel he stops, and a boy deacon of twelve steps up to read it in your place, terrified, and gets it right."
+  },
+  "end_ep_vassal": {
+    "text": "The Oath Kept\n\nNobody ever made you anything. Forty-two years in the emperor's service, and you are still what you were the morning you knelt in the Octagon with your hands between the emperor's: the holder of Hollin, a mill, a ford and three hamlets, who owes the crown forty days' service and has always paid it.\n\nYou did not rise. You did not fall. You did not betray anyone, which, looking around the funeral at the men who did rise, is rarer than it sounds. The new reign looks you over, finds nothing it wants, and lets you go. You ride home.\n\nThat night at Hollin you take your father's seal out of the chest -- the mill-wheel over the waves, the edges worn soft -- and turn it over in your fingers, and think about the oath, the whole of it, word by word. You kept it. Every word. You find, to your surprise, that you are proud of that, and that there is no one left alive who would understand why, except perhaps the man who took it, who is under the dome in Aquenna, and knew.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_paused"
+          ]
+        },
+        "text": "You paused, once, with your hands between his. He liked you for it. You think now that it was the most honest breath you ever took."
+      }
+    ],
+    "art": "ob_seal"
+  }
+}

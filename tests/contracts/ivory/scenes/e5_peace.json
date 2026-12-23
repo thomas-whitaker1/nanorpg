@@ -1,0 +1,87 @@
+{
+  "e5_peace": {
+    "text": "[STUB] e5_peace: the Golden envoys come to recognize the title at last.",
+    "art": "hr_golden",
+    "choices": [
+      {
+        "label": "Sit at the talks for the emperor.",
+        "goto": "e5_winter_y3",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Read what the envoys leave unsaid.",
+        "goto": "e5_winter_y3",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Broker the recognition through Kallinos.",
+        "goto": "e5_winter_y3",
+        "if": {
+          "vars": {
+            "court": {
+              "gte": 5
+            }
+          }
+        },
+        "when": {
+          "all": [
+            "kal_asset"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "b_car": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Broker the peace -- but you have not the standing."
+      },
+      {
+        "label": "Let Kallinos's masters pay you for it.",
+        "goto": "e5_winter_y3",
+        "when": {
+          "all": [
+            "kal_owner"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_winter_y3"
+      ],
+      "reads": {
+        "flags": [
+          "kal_asset",
+          "kal_owner"
+        ],
+        "vars": [
+          "court"
+        ]
+      }
+    }
+  }
+}

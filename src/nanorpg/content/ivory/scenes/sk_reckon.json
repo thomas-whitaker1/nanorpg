@@ -1,0 +1,4356 @@
+{
+  "sk_rk1": {
+    "text": "The reckoning is held in the great hall at Aquenna on Twelfth Night, with the Iron Circlet on its cushion beside the king's chair. The chamberlain reads the deeds of three years from a long roll, name by name: who fought at the Irmin-post, who sat in the mud before Pavane, who stood in the hall when the queen was put aside.\n\nWhen your name comes the chamberlain reads it as he reads every other, and the king looks up.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "w_pavane_peace"
+          ]
+        },
+        "text": "The roll says Pavane opened its gates without a sack, and does not say how. Several men look at you."
+      },
+      {
+        "if": {
+          "all": [
+            "des_free"
+          ]
+        },
+        "text": "A Longbeard lady in the gallery, someone's widow, nods to you when the queen's name is passed over in silence."
+      },
+      {
+        "if": {
+          "all": [
+            "des_shamed"
+          ],
+          "none": [
+            "des_reported"
+          ]
+        },
+        "text": "When the roll reaches the repudiation, someone behind you laughs the way you laughed. It sounds worse from outside."
+      },
+      {
+        "if": {
+          "all": [
+            "des_reported"
+          ]
+        },
+        "text": "When the roll reaches the repudiation the chamberlain reads it in the same flat voice as the rest, and does not look your way. It was into his hand that you put her letter."
+      },
+      {
+        "if": {
+          "all": [
+            "wid_parley"
+          ]
+        },
+        "text": "The roll says the frontier was quiet in places. It does not say under whose truce branch."
+      },
+      {
+        "if": {
+          "all": [
+            "ada_foe"
+          ]
+        },
+        "text": "Adalric watches you from beside the throne, and smiles when your name is read, the way a man smiles at a hound he means to buy and break."
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "You stand among the clergy now, in black, and the counts look past you as though you were already furniture of the Church."
+      },
+      {
+        "if": {
+          "all": [
+            "p_silent"
+          ]
+        },
+        "text": "The king looks at you as he did on the morning you bowed and said nothing at all, as if he were still deciding whether he liked it. He did."
+      }
+    ],
+    "art": "pl_hall",
+    "choices": [
+      {
+        "label": "Kneel when your name is called.",
+        "goto": "sk_rk1_menu"
+      }
+    ]
+  },
+  "sk_rk1_menu": {
+    "text": "The king comes down from his chair for every man on the roll, which takes all evening and which he will not leave to anyone else. When he reaches you he stops and looks you over, the way he looks over a new wall: what it is made of, and what it will bear.\n\n'Well, {title},' he says. 'What shall I make of you?'",
+    "choices": [
+      {
+        "label": "Kneel for a castle to keep: the sword has earned it.",
+        "goto": "sk_inv_castellan",
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "arms": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Steward of the household: the hall knows you.",
+        "goto": "sk_inv_steward",
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "court": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Steward: you know where the keys are kept.",
+        "goto": "sk_inv_steward",
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "guile": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Notary: your hand is the clerks' envy.",
+        "goto": "sk_inv_notary",
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "lore": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Reeve of the fisc: you can count.",
+        "goto": "sk_inv_reeve",
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "wealth": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Advocate of an abbey: the monks ask for you.",
+        "goto": "sk_inv_advocate",
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "faith": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Deacon of the Octagon.",
+        "goto": "sk_inv_deacon",
+        "when": {
+          "all": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "faith": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Bow, and let the honors pass to others.",
+        "goto": "sk_ch1"
+      }
+    ]
+  },
+  "sk_rk2": {
+    "text": "The reckoning of the eleventh year is held at Aquenna before Lent, in a hall hung with black for the Thornpass. The chamberlain reads the names of the dead first: Egard the seneschal, Anshelm the Count Palatine, and the long list of the rearguard. Then he rolls the parchment on and reads the deeds of the living.\n\nThe king listens with his chin on his fist. He looks ten years older than at the oath.",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "rot_debt"
+          ]
+        },
+        "text": "Rothar's name is read among the dead, and the hall is quiet for a long breath. Someone has already set the Song to a tune."
+      },
+      {
+        "if": {
+          "all": [
+            "rot_debt"
+          ]
+        },
+        "text": "Rothar's name is read among the living, with yours beside it, and he stands up and bellows so the chamberlain has to wait. The king lets him. Then, when he can be heard: 'He came home with his horn on his hip. Write down whose doing that was.'"
+      },
+      {
+        "if": {
+          "items": [
+            "the oliphant"
+          ]
+        },
+        "text": "You have his horn at home in a chest. You have not told anyone how heavy it is."
+      },
+      {
+        "if": {
+          "all": [
+            "car_counsel"
+          ]
+        },
+        "text": "When the roll reaches the Thornpass the king looks for you, once. You told him a truth he did not want. He has not forgotten it."
+      },
+      {
+        "if": {
+          "all": [
+            "o_settler"
+          ]
+        },
+        "text": "The roll names your clearing on the frontier: a new place, with a palisade and a name of its own."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_imma"
+          ]
+        },
+        "text": "Imma sits with the ladies, Adalric's sister and your wife, and does not look at her brother."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_hrod"
+          ]
+        },
+        "text": "Hrodwyn sits with the ladies in a Sahren cloak and stares down anyone who stares at her."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Kneel when your name is called.",
+        "goto": "sk_rk2_menu",
+        "when": {
+          "none": [
+            "p_cleric"
+          ]
+        }
+      },
+      {
+        "label": "Kneel when your name is called.",
+        "goto": "sk_rk2_menu",
+        "when": {
+          "all": [
+            "p_cleric"
+          ],
+          "none": [
+            "t_castellan",
+            "t_steward",
+            "t_notary",
+            "t_advocate",
+            "t_reeve",
+            "t_count",
+            "t_margrave",
+            "t_palatine",
+            "t_chamberlain"
+          ]
+        }
+      },
+      {
+        "label": "Kneel when your name is called.",
+        "goto": "sk_cloth",
+        "when": {
+          "all": [
+            "p_cleric"
+          ],
+          "any": [
+            "t_castellan",
+            "t_steward",
+            "t_notary",
+            "t_advocate",
+            "t_reeve",
+            "t_count",
+            "t_margrave",
+            "t_palatine",
+            "t_chamberlain"
+          ]
+        }
+      }
+    ]
+  },
+  "sk_rk2_menu": {
+    "text": "The king goes down the line of the living himself, slowly, a hand on each man's shoulder. The black hangings stir in the draft from the door. When he reaches you he is quiet for a moment, as if he were counting.\n\n'{title},' he says. 'You came back from the eleventh year. Not everyone did. What shall I make of you?'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "rank": {
+              "eq": 1
+            },
+            "b_car": {
+              "lt": 1
+            }
+          }
+        },
+        "text": "He knows your deeds from the roll, and not otherwise. In all these years you have never once been near enough for your face to stick, and counties go to men he has looked in the eye."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Kneel for a castle to keep: the sword has earned it.",
+        "goto": "sk_inv_castellan",
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "arms": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Steward of the household: the hall knows you.",
+        "goto": "sk_inv_steward",
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "court": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Steward: you know where the keys are kept.",
+        "goto": "sk_inv_steward",
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "guile": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Notary: your hand is the clerks' envy.",
+        "goto": "sk_inv_notary",
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "lore": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Reeve of the fisc: you can count.",
+        "goto": "sk_inv_reeve",
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "wealth": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Advocate of an abbey: the monks ask for you.",
+        "goto": "sk_inv_advocate",
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "faith": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Deacon of the Octagon.",
+        "goto": "sk_inv_deacon",
+        "when": {
+          "all": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "faith": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Count: for the shield-wall.",
+        "goto": "sk_inv_count",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 1
+            },
+            "arms": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Count, for the shield-wall -- but he does not know your face."
+      },
+      {
+        "label": "Kneel as Count: for the hall and the high table.",
+        "goto": "sk_inv_count",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 1
+            },
+            "court": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Count, for the hall -- but he does not know your face."
+      },
+      {
+        "label": "Kneel as Count: for the altars you have served.",
+        "goto": "sk_inv_count",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 1
+            },
+            "faith": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Count, for the altars -- but he does not know your face."
+      },
+      {
+        "label": "Kneel as Count: for the law you can read.",
+        "goto": "sk_inv_count",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 1
+            },
+            "lore": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Count, for the law -- but he does not know your face."
+      },
+      {
+        "label": "Kneel as Count: for the coffers you have filled.",
+        "goto": "sk_inv_count",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 1
+            },
+            "wealth": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Count, for the coffers -- but he does not know your face."
+      },
+      {
+        "label": "Kneel as Count: for what you know and do not say.",
+        "goto": "sk_inv_count",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 1
+            },
+            "guile": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Count, for what you know -- but he does not know your face."
+      },
+      {
+        "label": "Kneel as Abbot of a royal house.",
+        "goto": "sk_inv_abbot",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "all": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 1
+            },
+            "faith": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Abbot of a royal house -- but he does not know your face."
+      },
+      {
+        "label": "Bow, and let the honors pass to others.",
+        "goto": "sk_ch2"
+      }
+    ]
+  },
+  "sk_rk3": {
+    "text": "The reckoning of the twenty-fifth year is held at Aquenna in the spring, after the winter at Reginsburg that no one will talk about. The roll is long: Vardun, the font at Attiny, Tassilan's trial, the Ring and its wagons of gold. The chamberlain reads steadily, and the court listens for the names that are not there.\n\nThe king's beard is gray. He sits very upright, and does not look at his eldest son's empty place.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "w_vardun_mercy"
+          ]
+        },
+        "text": "When the roll reaches Vardun it says only that the prisoners went home. Men who expected another sentence look at the floor."
+      },
+      {
+        "if": {
+          "none": [
+            "w_vardun_mercy"
+          ]
+        },
+        "text": "When the roll reaches Vardun the chamberlain reads the number and nothing else, and goes on quickly."
+      },
+      {
+        "if": {
+          "all": [
+            "hun_informed"
+          ]
+        },
+        "text": "Fardo the Longbeard stands near you, the other man who informed. Neither of you looks at the other."
+      },
+      {
+        "if": {
+          "all": [
+            "hun_spared"
+          ]
+        },
+        "text": "At Prumia, Hunald is alive, because you asked. The king has not decided whether to thank you."
+      },
+      {
+        "if": {
+          "all": [
+            "wid_godson"
+          ]
+        },
+        "text": "Your godson Widrun sends a gift from beyond the Alba: a white horse, which the court finds very funny and you do not."
+      },
+      {
+        "if": {
+          "all": [
+            "ber_east"
+          ]
+        },
+        "text": "Berthild is not in the hall. She has been in Theopolis these ten years, a Golden bride, and you will not see her again."
+      },
+      {
+        "if": {
+          "all": [
+            "alf_heir"
+          ]
+        },
+        "text": "Master Aelfwin has sent a letter from Turonne to be read at the reckoning. It names you, and the clerks sit up."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Kneel when your name is called.",
+        "goto": "sk_rk3_menu",
+        "when": {
+          "none": [
+            "p_cleric"
+          ]
+        }
+      },
+      {
+        "label": "Kneel when your name is called.",
+        "goto": "sk_rk3_menu",
+        "when": {
+          "all": [
+            "p_cleric"
+          ],
+          "none": [
+            "t_castellan",
+            "t_steward",
+            "t_notary",
+            "t_advocate",
+            "t_reeve",
+            "t_count",
+            "t_margrave",
+            "t_palatine",
+            "t_chamberlain"
+          ]
+        }
+      },
+      {
+        "label": "Kneel when your name is called.",
+        "goto": "sk_cloth",
+        "when": {
+          "all": [
+            "p_cleric"
+          ],
+          "any": [
+            "t_castellan",
+            "t_steward",
+            "t_notary",
+            "t_advocate",
+            "t_reeve",
+            "t_count",
+            "t_margrave",
+            "t_palatine",
+            "t_chamberlain"
+          ]
+        }
+      }
+    ]
+  },
+  "sk_rk3_menu": {
+    "text": "This time the king does not come down. He has the men brought up to him one at a time and talks to each of them low, so that the hall has to guess. When it is your turn he leans forward with his elbows on his knees.\n\n'Twenty years since you swore, {title},' he says. 'What shall I make of you?'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "rank": {
+              "eq": 1
+            },
+            "b_car": {
+              "lt": 1
+            }
+          }
+        },
+        "text": "He knows your deeds from the roll, and not otherwise. In all these years you have never once been near enough for your face to stick, and counties go to men he has looked in the eye."
+      },
+      {
+        "if": {
+          "vars": {
+            "rank": {
+              "eq": 2
+            },
+            "b_car": {
+              "lt": 2
+            }
+          }
+        },
+        "text": "He knows you. But trust, with Carlomar, is built in private, one hard hour at a time, and the two of you have not had enough of those hours. The great offices go to men who have."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Kneel for a castle to keep: the sword has earned it.",
+        "goto": "sk_inv_castellan",
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "arms": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Steward of the household: the hall knows you.",
+        "goto": "sk_inv_steward",
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "court": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Steward: you know where the keys are kept.",
+        "goto": "sk_inv_steward",
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "guile": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Notary: your hand is the clerks' envy.",
+        "goto": "sk_inv_notary",
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "lore": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Reeve of the fisc: you can count.",
+        "goto": "sk_inv_reeve",
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "wealth": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Advocate of an abbey: the monks ask for you.",
+        "goto": "sk_inv_advocate",
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "faith": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Deacon of the Octagon.",
+        "goto": "sk_inv_deacon",
+        "when": {
+          "all": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "faith": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Count: for the shield-wall.",
+        "goto": "sk_inv_count",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 1
+            },
+            "arms": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Count, for the shield-wall -- but he does not know your face."
+      },
+      {
+        "label": "Kneel as Count: for the hall and the high table.",
+        "goto": "sk_inv_count",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 1
+            },
+            "court": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Count, for the hall -- but he does not know your face."
+      },
+      {
+        "label": "Kneel as Count: for the altars you have served.",
+        "goto": "sk_inv_count",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 1
+            },
+            "faith": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Count, for the altars -- but he does not know your face."
+      },
+      {
+        "label": "Kneel as Count: for the law you can read.",
+        "goto": "sk_inv_count",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 1
+            },
+            "lore": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Count, for the law -- but he does not know your face."
+      },
+      {
+        "label": "Kneel as Count: for the coffers you have filled.",
+        "goto": "sk_inv_count",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 1
+            },
+            "wealth": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Count, for the coffers -- but he does not know your face."
+      },
+      {
+        "label": "Kneel as Count: for what you know and do not say.",
+        "goto": "sk_inv_count",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 1
+            },
+            "guile": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Count, for what you know -- but he does not know your face."
+      },
+      {
+        "label": "Kneel as Abbot of a royal house.",
+        "goto": "sk_inv_abbot",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "all": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 1
+            },
+            "faith": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Abbot of a royal house -- but he does not know your face."
+      },
+      {
+        "label": "Kneel as Margrave of the Sahren March.",
+        "goto": "sk_inv_margrave",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 2
+            },
+            "arms": {
+              "gte": 6
+            }
+          }
+        },
+        "locked": "Margrave of the March -- but he does not trust you yet."
+      },
+      {
+        "label": "Kneel as Count Palatine: the king's own court.",
+        "goto": "sk_inv_palatine",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 2
+            },
+            "court": {
+              "gte": 6
+            }
+          }
+        },
+        "locked": "Count Palatine, for the court -- but he does not trust you yet."
+      },
+      {
+        "label": "Kneel as Count Palatine: the king's own judge.",
+        "goto": "sk_inv_palatine",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 2
+            },
+            "lore": {
+              "gte": 6
+            }
+          }
+        },
+        "locked": "Count Palatine, for the law -- but he does not trust you yet."
+      },
+      {
+        "label": "Kneel as Chamberlain: the treasury keys.",
+        "goto": "sk_inv_chamberlain",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 2
+            },
+            "wealth": {
+              "gte": 6
+            }
+          }
+        },
+        "locked": "Chamberlain, for the treasury -- but he does not trust you yet."
+      },
+      {
+        "label": "Kneel as Chamberlain: the keys, and the secrets.",
+        "goto": "sk_inv_chamberlain",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 2
+            },
+            "guile": {
+              "gte": 6
+            }
+          }
+        },
+        "locked": "Chamberlain, for the secrets -- but he does not trust you yet."
+      },
+      {
+        "label": "Kneel as Bishop.",
+        "goto": "sk_inv_bishop",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        },
+        "when": {
+          "all": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 2
+            },
+            "faith": {
+              "gte": 6
+            }
+          }
+        },
+        "locked": "Bishop -- but he does not trust you yet."
+      },
+      {
+        "label": "Bow, and let the honors pass to others.",
+        "goto": "sk_ch3"
+      }
+    ]
+  },
+  "sk_rk4": {
+    "text": "The reckoning of the thirty-fifth year is held in the hall at Aquenna under a new ceiling painted with the crowning, the emperor in gold among the saints. The deeds of three years are read: the Pontiff's flight, the Christmas in the Old City, the road to the Round City, the general oath.\n\nThe emperor -- the Emperor, now; the clerks have learned to write it with a capital -- listens with his eyes shut. Outside, in the stable yard, an elephant is complaining about the cold.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "leo_shield"
+          ]
+        },
+        "text": "When the roll reaches the riot in the Old City, the Pontiff's letter is read out after it: your name, and the word 'shield'."
+      },
+      {
+        "if": {
+          "all": [
+            "leo_secret"
+          ]
+        },
+        "text": "When the roll reaches the Pontiff's trial you keep your face very still. You know what the letters said."
+      },
+      {
+        "if": {
+          "all": [
+            "o_keeper"
+          ]
+        },
+        "text": "The roll names you Keeper of the Elephant, and the court laughs, and then sees the emperor is not laughing."
+      },
+      {
+        "if": {
+          "all": [
+            "kal_asset"
+          ]
+        },
+        "text": "Kallinos is in the gallery among the Golden envoys, and gives you the smallest nod. He is yours, now, in a way the roll does not mention."
+      },
+      {
+        "if": {
+          "all": [
+            "kal_owner"
+          ]
+        },
+        "text": "Kallinos is in the gallery among the Golden envoys. There is gold of his in your strongroom, and he knows exactly how much."
+      },
+      {
+        "if": {
+          "all": [
+            "alf_heir"
+          ]
+        },
+        "text": "Master Aelfwin is dead at Turonne, and his school is yours. The roll says so in his own words, from his will."
+      },
+      {
+        "if": {
+          "all": [
+            "car_letters"
+          ]
+        },
+        "text": "The emperor signs the roll at the end with a slow, careful monogram. Only you know who taught him the strokes."
+      }
+    ],
+    "art": "pl_hall",
+    "choices": [
+      {
+        "label": "Kneel when your name is called.",
+        "goto": "sk_rk4_menu",
+        "when": {
+          "none": [
+            "p_cleric"
+          ]
+        }
+      },
+      {
+        "label": "Kneel when your name is called.",
+        "goto": "sk_rk4_menu",
+        "when": {
+          "all": [
+            "p_cleric"
+          ],
+          "none": [
+            "t_castellan",
+            "t_steward",
+            "t_notary",
+            "t_advocate",
+            "t_reeve",
+            "t_count",
+            "t_margrave",
+            "t_palatine",
+            "t_chamberlain"
+          ]
+        }
+      },
+      {
+        "label": "Kneel when your name is called.",
+        "goto": "sk_cloth",
+        "when": {
+          "all": [
+            "p_cleric"
+          ],
+          "any": [
+            "t_castellan",
+            "t_steward",
+            "t_notary",
+            "t_advocate",
+            "t_reeve",
+            "t_count",
+            "t_margrave",
+            "t_palatine",
+            "t_chamberlain"
+          ]
+        }
+      }
+    ]
+  },
+  "sk_rk4_menu": {
+    "text": "The emperor stays in his chair. Coming down the steps costs him something now, and he will not pay it in front of the Golden envoys. The names are called; he lifts a hand, or does not. At yours the hand lifts and beckons, and you climb the steps to him.\n\n'Well, {title},' he says. 'What is left to make of you?'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "rank": {
+              "eq": 1
+            },
+            "b_car": {
+              "lt": 1
+            }
+          }
+        },
+        "text": "He knows your deeds from the roll, and not otherwise. In all these years you have never once been near enough for your face to stick, and counties go to men he has looked in the eye."
+      },
+      {
+        "if": {
+          "vars": {
+            "rank": {
+              "eq": 2
+            },
+            "b_car": {
+              "lt": 2
+            }
+          }
+        },
+        "text": "He knows you. But trust, with Carlomar, is built in private, one hard hour at a time, and the two of you have not had enough of those hours. The great offices go to men who have."
+      },
+      {
+        "if": {
+          "vars": {
+            "rank": {
+              "eq": 3
+            },
+            "b_car": {
+              "lt": 2
+            }
+          }
+        },
+        "text": "He has never trusted you with anything of his own, and the highest offices go only to men he trusts."
+      },
+      {
+        "if": {
+          "none": [
+            "o_settler",
+            "o_missus",
+            "rot_debt",
+            "o_master",
+            "o_ear",
+            "o_abbey",
+            "leo_shield",
+            "leo_secret"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 3
+            }
+          }
+        },
+        "text": "And the highest offices go to men who already carry a charge of his: a missus's warrant, a master's chair, a settlement of your own, a place at his ear, an abbey, the Pontiff's gratitude, a margrave who owes you his life. You carry none."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Kneel for a castle to keep: the sword has earned it.",
+        "goto": "sk_inv_castellan",
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "arms": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Steward of the household: the hall knows you.",
+        "goto": "sk_inv_steward",
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "court": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Steward: you know where the keys are kept.",
+        "goto": "sk_inv_steward",
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "guile": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Notary: your hand is the clerks' envy.",
+        "goto": "sk_inv_notary",
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "lore": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Reeve of the fisc: you can count.",
+        "goto": "sk_inv_reeve",
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "wealth": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Advocate of an abbey: the monks ask for you.",
+        "goto": "sk_inv_advocate",
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "faith": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Deacon of the Octagon.",
+        "goto": "sk_inv_deacon",
+        "when": {
+          "all": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 0
+            },
+            "faith": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel as Count: for the shield-wall.",
+        "goto": "sk_inv_count",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 1
+            },
+            "arms": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Count, for the shield-wall -- but he does not know your face."
+      },
+      {
+        "label": "Kneel as Count: for the hall and the high table.",
+        "goto": "sk_inv_count",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 1
+            },
+            "court": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Count, for the hall -- but he does not know your face."
+      },
+      {
+        "label": "Kneel as Count: for the altars you have served.",
+        "goto": "sk_inv_count",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 1
+            },
+            "faith": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Count, for the altars -- but he does not know your face."
+      },
+      {
+        "label": "Kneel as Count: for the law you can read.",
+        "goto": "sk_inv_count",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 1
+            },
+            "lore": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Count, for the law -- but he does not know your face."
+      },
+      {
+        "label": "Kneel as Count: for the coffers you have filled.",
+        "goto": "sk_inv_count",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 1
+            },
+            "wealth": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Count, for the coffers -- but he does not know your face."
+      },
+      {
+        "label": "Kneel as Count: for what you know and do not say.",
+        "goto": "sk_inv_count",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 1
+            },
+            "guile": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Count, for what you know -- but he does not know your face."
+      },
+      {
+        "label": "Kneel as Abbot of a royal house.",
+        "goto": "sk_inv_abbot",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "all": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 1
+            },
+            "faith": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Abbot of a royal house -- but he does not know your face."
+      },
+      {
+        "label": "Kneel as Margrave of the Sahren March.",
+        "goto": "sk_inv_margrave",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 2
+            },
+            "arms": {
+              "gte": 6
+            }
+          }
+        },
+        "locked": "Margrave of the March -- but he does not trust you yet."
+      },
+      {
+        "label": "Kneel as Count Palatine: the emperor's own court.",
+        "goto": "sk_inv_palatine",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 2
+            },
+            "court": {
+              "gte": 6
+            }
+          }
+        },
+        "locked": "Count Palatine, for the court -- but he does not trust you yet."
+      },
+      {
+        "label": "Kneel as Count Palatine: the emperor's own judge.",
+        "goto": "sk_inv_palatine",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 2
+            },
+            "lore": {
+              "gte": 6
+            }
+          }
+        },
+        "locked": "Count Palatine, for the law -- but he does not trust you yet."
+      },
+      {
+        "label": "Kneel as Chamberlain: the treasury keys.",
+        "goto": "sk_inv_chamberlain",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 2
+            },
+            "wealth": {
+              "gte": 6
+            }
+          }
+        },
+        "locked": "Chamberlain, for the treasury -- but he does not trust you yet."
+      },
+      {
+        "label": "Kneel as Chamberlain: the keys, and the secrets.",
+        "goto": "sk_inv_chamberlain",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 2
+            },
+            "guile": {
+              "gte": 6
+            }
+          }
+        },
+        "locked": "Chamberlain, for the secrets -- but he does not trust you yet."
+      },
+      {
+        "label": "Kneel as Bishop.",
+        "goto": "sk_inv_bishop",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        },
+        "when": {
+          "all": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 2
+            },
+            "faith": {
+              "gte": 6
+            }
+          }
+        },
+        "locked": "Bishop -- but he does not trust you yet."
+      },
+      {
+        "label": "Kneel as Prefect of Baiaria: the sword of the east.",
+        "goto": "sk_inv_prefect",
+        "if": {
+          "any": [
+            "o_settler",
+            "o_missus",
+            "rot_debt"
+          ],
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 3
+            },
+            "arms": {
+              "gte": 8
+            }
+          }
+        },
+        "locked": "Prefect, for the sword -- not without his trust and a charge."
+      },
+      {
+        "label": "Kneel as Prefect of Baiaria: the purse of the east.",
+        "goto": "sk_inv_prefect",
+        "if": {
+          "any": [
+            "o_settler",
+            "o_missus",
+            "rot_debt"
+          ],
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 3
+            },
+            "wealth": {
+              "gte": 8
+            }
+          }
+        },
+        "locked": "Prefect, for the purse -- not without his trust and a charge."
+      },
+      {
+        "label": "Kneel as Chancellor: the seal, for the hall.",
+        "goto": "sk_inv_chancellor",
+        "if": {
+          "any": [
+            "o_missus",
+            "o_master",
+            "o_ear"
+          ],
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 3
+            },
+            "court": {
+              "gte": 8
+            }
+          }
+        },
+        "locked": "Chancellor, for the hall -- not without his trust and a charge."
+      },
+      {
+        "label": "Kneel as Chancellor: the seal, for the pen.",
+        "goto": "sk_inv_chancellor",
+        "if": {
+          "any": [
+            "o_missus",
+            "o_master",
+            "o_ear"
+          ],
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 3
+            },
+            "lore": {
+              "gte": 8
+            }
+          }
+        },
+        "locked": "Chancellor, for the pen -- not without his trust and a charge."
+      },
+      {
+        "label": "Kneel as Chancellor: the seal, for the shadows.",
+        "goto": "sk_inv_chancellor",
+        "if": {
+          "any": [
+            "o_missus",
+            "o_master",
+            "o_ear"
+          ],
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 3
+            },
+            "guile": {
+              "gte": 8
+            }
+          }
+        },
+        "locked": "Chancellor, for the shadows -- not without his trust and a charge."
+      },
+      {
+        "label": "Kneel as Archbishop.",
+        "goto": "sk_inv_archbishop",
+        "if": {
+          "any": [
+            "o_abbey",
+            "leo_shield",
+            "leo_secret"
+          ],
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        },
+        "when": {
+          "all": [
+            "p_cleric"
+          ],
+          "vars": {
+            "rank": {
+              "eq": 3
+            },
+            "faith": {
+              "gte": 8
+            }
+          }
+        },
+        "locked": "Archbishop -- not without his trust and a charge."
+      },
+      {
+        "label": "Bow, and let the honors pass to others.",
+        "goto": "sk_ch4"
+      }
+    ]
+  },
+  "sk_cloth": {
+    "text": "Before the honors, a smaller matter. You are in holy orders now, and a man in holy orders cannot carry a count's sword or a reeve's scales. Archchaplain Hildeward comes down from the gallery with a folded vestment over his arm and the air of a man settling an account that has been open too long.\n\nCarlomar watches you unbuckle the belt of office and hand it to a page. 'The Church will give you back what I gave you,' he says. 'Different clothes. The same work.'",
+    "choices": [
+      {
+        "label": "Take the Church's title in place of the world's.",
+        "goto": "sk_cloth_post",
+        "when": {
+          "all": [
+            "t_castellan"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": true,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          }
+        }
+      },
+      {
+        "label": "Take the Church's title in place of the world's.",
+        "goto": "sk_cloth_post",
+        "when": {
+          "all": [
+            "t_steward"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": true,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          }
+        }
+      },
+      {
+        "label": "Take the Church's title in place of the world's.",
+        "goto": "sk_cloth_post",
+        "when": {
+          "all": [
+            "t_notary"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": true,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          }
+        }
+      },
+      {
+        "label": "Take the Church's title in place of the world's.",
+        "goto": "sk_cloth_post",
+        "when": {
+          "all": [
+            "t_advocate"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": true,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          }
+        }
+      },
+      {
+        "label": "Take the Church's title in place of the world's.",
+        "goto": "sk_cloth_post",
+        "when": {
+          "all": [
+            "t_reeve"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": true,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          }
+        }
+      },
+      {
+        "label": "Take the Church's title in place of the world's.",
+        "goto": "sk_cloth_post",
+        "when": {
+          "all": [
+            "t_count"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": true,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          }
+        }
+      },
+      {
+        "label": "Take the Church's title in place of the world's.",
+        "goto": "sk_cloth_post",
+        "when": {
+          "all": [
+            "t_margrave"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": true,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          }
+        }
+      },
+      {
+        "label": "Take the Church's title in place of the world's.",
+        "goto": "sk_cloth_post",
+        "when": {
+          "all": [
+            "t_palatine"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": true,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          }
+        }
+      },
+      {
+        "label": "Take the Church's title in place of the world's.",
+        "goto": "sk_cloth_post",
+        "when": {
+          "all": [
+            "t_chamberlain"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": true,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "sk_rk2_menu",
+        "sk_rk3_menu",
+        "sk_rk4_menu"
+      ],
+      "reads": {
+        "flags": [
+          "t_advocate",
+          "t_castellan",
+          "t_chamberlain",
+          "t_count",
+          "t_margrave",
+          "t_notary",
+          "t_palatine",
+          "t_reeve",
+          "t_steward"
+        ],
+        "vars": [
+          "era"
+        ]
+      },
+      "assume": {
+        "all": [
+          "p_cleric"
+        ],
+        "any": [
+          "t_castellan",
+          "t_steward",
+          "t_notary",
+          "t_advocate",
+          "t_reeve",
+          "t_count",
+          "t_margrave",
+          "t_palatine",
+          "t_chamberlain"
+        ]
+      }
+    }
+  },
+  "sk_cloth_post": {
+    "text": "Hildeward settles the stole on your shoulders and steps back. The clerks amend the roll with a scratch of the pen, and the reckoning goes on.",
+    "choices": [
+      {
+        "label": "Stand among the clergy and wait for your name.",
+        "goto": "sk_rk2_menu",
+        "when": {
+          "vars": {
+            "era": {
+              "lte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Stand among the clergy and wait for your name.",
+        "goto": "sk_rk3_menu",
+        "when": {
+          "vars": {
+            "era": {
+              "eq": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Stand among the clergy and wait for your name.",
+        "goto": "sk_rk4_menu",
+        "when": {
+          "vars": {
+            "era": {
+              "gte": 4
+            }
+          }
+        }
+      }
+    ]
+  },
+  "sk_inv_castellan": {
+    "text": "The chamberlain hands you a ring of iron keys as long as your forearm: a timber castle on a river crossing, its garrison, its well, its stores of salt pork and arrows. Carlomar closes your fingers over the keys himself.\n\n'Keep it,' he says. 'That is the whole of the office. Keep it when the Sahren come, keep it when the bishop wants it, keep it when I am dead and my sons want it back.' He lets go. 'Castellan.'",
+    "choices": [
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch1",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": true,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "lte": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch2",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": true,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch3",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": true,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "eq": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch4",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": true,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "gte": 4
+            }
+          }
+        }
+      }
+    ]
+  },
+  "sk_inv_steward": {
+    "text": "The office is a white staff and a room behind the hall where the household's whole life is kept on tally sticks: candles, linen, horses, the cook's quarrels, the queen's debts. The old steward hands you the staff with visible relief.\n\n'You will know everyone's business,' Carlomar says, 'and they will all be polite to you. Do not mistake the one for the other.' He touches the staff. 'Steward.'",
+    "choices": [
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch1",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": true,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "lte": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch2",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": true,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch3",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": true,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "eq": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch4",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": true,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "gte": 4
+            }
+          }
+        }
+      }
+    ]
+  },
+  "sk_inv_notary": {
+    "text": "They give you a seat at the long table where the clerks write the crown's letters, a knife for scraping parchment, and a ring with a small seal that is not your father's. Everything the crown commands will pass under your pen before it is true.\n\nCarlomar watches you take the knife. 'Write what I say,' he says, 'and not what I meant. If I meant something else, come and tell me.' A pause. 'Notary.'",
+    "choices": [
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch1",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": true,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "lte": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch2",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": true,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch3",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": true,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "eq": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch4",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": true,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "gte": 4
+            }
+          }
+        }
+      }
+    ]
+  },
+  "sk_inv_advocate": {
+    "text": "An abbey in the hills has asked for you by name: a lay lord to stand for it in the count's court, to keep its tenants from its neighbors and its neighbors from its forests, and to take a tithe of the fines for the trouble. The abbot gives you a gilt rod.\n\n'Protect them,' Carlomar says, 'and do not rob them more than is customary.' Laughter. He does not laugh. 'Advocate.'",
+    "choices": [
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch1",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": true,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "lte": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch2",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": true,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch3",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": true,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "eq": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch4",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": true,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "gte": 4
+            }
+          }
+        }
+      }
+    ]
+  },
+  "sk_inv_reeve": {
+    "text": "The office is a set of scales, a chest with three locks, and the crown's own estates along the Mose: their mills, their tolls, their fishponds and their thieves. Every penny that should come to the crown from them will now come through your hands, or you will explain why not.\n\n'Count it twice,' Carlomar says. 'Then count the men who count it.' He gives you the key to the first lock. 'Reeve.'",
+    "art": "pl_counting",
+    "choices": [
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch1",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": true,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "lte": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch2",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": true,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch3",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": true,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "eq": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch4",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": true,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "gte": 4
+            }
+          }
+        }
+      }
+    ]
+  },
+  "sk_inv_deacon": {
+    "text": "Archchaplain Hildeward ties the stole of the Octagon at your hip, the one Carlomar's own deacon wears. You will serve at its altar, read the gospel aloud on feast days, and carry his alms to the poor at the gate -- and stand, in his chapel, closer to him than most counts ever do.\n\n'A deacon,' Hildeward says, 'is a man who has stopped arguing with God and started carrying His bags.' Carlomar laughs, which Hildeward did not intend. 'Deacon,' he says.",
+    "choices": [
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch1",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": true,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "lte": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch2",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": true,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch3",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": true,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "eq": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch4",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": true,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "gte": 4
+            }
+          }
+        }
+      }
+    ]
+  },
+  "sk_inv_count": {
+    "text": "The county of Hesbin: your own Hollin and thirty manors around it, the mallus court, the tolls, the duty to raise its men when the crown calls. You are given a sword with a silvered hilt, and the old count's banner is lowered so yours can go up.\n\n'You will judge them now,' Carlomar says. 'Your neighbors. Men older than you. Judge them as you would want to be judged by me, and we will both sleep.' He grips your shoulder. 'Count.'",
+    "art": "hr_hollin",
+    "choices": [
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch2",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": true,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "lte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch3",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": true,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "eq": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch4",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": true,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "gte": 4
+            }
+          }
+        }
+      }
+    ]
+  },
+  "sk_inv_abbot": {
+    "text": "A royal abbey on the Mose, eighty monks and its own mill, needs a father. The monks have elected you, at the court's suggestion, and Hildeward gives you the crozier: a plain staff of ash with a curled ivory head.\n\n'They will obey you,' Carlomar says, 'which is the dangerous part. Make them sing well and copy well, and send me their best boys for the school.' He bows his head for your blessing, which no one expected. 'Father Abbot.'",
+    "choices": [
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch2",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": true,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "lte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch3",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": true,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "eq": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch4",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": true,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "gte": 4
+            }
+          }
+        }
+      }
+    ]
+  },
+  "sk_inv_margrave": {
+    "text": "The Sahren March: the whole frontier from the Alba to the hills, its forts, its fords, its settlers and the forest full of men who remember the Irmin-post. A margrave is a count who may make war without asking first. Carlomar gives you a banner and a horn.",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "rot_debt"
+          ]
+        },
+        "text": "'Rothar held a march,' he says. 'Hold yours better.'"
+      },
+      {
+        "if": {
+          "all": [
+            "rot_debt"
+          ]
+        },
+        "text": "'Rothar holds a march,' he says, 'and never lets anyone forget it. Hold yours, and let him do the talking.'"
+      },
+      {
+        "if": {},
+        "text": "He looks at you for a long moment. 'You may never be called to court again, out there. Some men would count that a mercy. Margrave.'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch3",
+        "when": {
+          "vars": {
+            "era": {
+              "lte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": true,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch4",
+        "when": {
+          "vars": {
+            "era": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": true,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "sk_inv_palatine": {
+    "text": "The Count Palatine hears every case that comes to the palace court and decides which ones Carlomar must hear himself. You will sit at his right hand in the hall, every petition in the realm passing through your rooms first.\n\n'Most of them will lie to you,' he says. 'The ones who lie well are the ones I want to know about.' He puts the chain of office over your head himself. 'Count Palatine.'",
+    "choices": [
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch3",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": true,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "lte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch4",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": true,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "gte": 4
+            }
+          }
+        }
+      }
+    ]
+  },
+  "sk_inv_chamberlain": {
+    "text": "The treasury of the realm sits in a stone room under the hall: chests of deniers, cups from Pavane and Sahrland, bales of silk, the jewels the queens wear and the ones they are not allowed to. The Chamberlain holds every key and knows every debt. The keys are heavier than they look.\n\n'Gold talks,' Carlomar says. 'Listen to what it tells you about the men who carry it.' He gives you the last key, the small one. 'Chamberlain.'",
+    "choices": [
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch3",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": true,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "lte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch4",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": true,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "gte": 4
+            }
+          }
+        }
+      }
+    ]
+  },
+  "sk_inv_bishop": {
+    "text": "The Pontiff's letter is read aloud and the bishops lay their hands on your head one after another, a weight of old palms. They give you a ring, a crozier, a see on the Mose with its cathedral half built and its clergy half lettered.\n\n'A bishop answers to God and to me,' Carlomar says afterwards, 'in that order, mostly.' He kisses your ring, which makes the bishops murmur. 'Your Grace.'",
+    "choices": [
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch3",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": true,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "lte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch4",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": true,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "era": {
+              "gte": 4
+            }
+          }
+        }
+      }
+    ]
+  },
+  "sk_inv_prefect": {
+    "text": "Baiaria: the old duchy of Tassilan, from the mountains to the Danuvius, its people, its law, its eastern frontier facing the Plain. A prefect rules it in the crown's name, with his own seal and his own army. It is as close to a kingdom as a man who is not a son can come.\n\n'Do not grow to like it too much,' Carlomar says. 'Tassilan did.' He smiles, and does not quite mean it. 'Prefect.'",
+    "choices": [
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch4",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": true,
+            "t_chancellor": false,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "sk_inv_chancellor": {
+    "text": "The great seal of the realm lives in a locked box, and the Chancellor carries the key. Every charter, every edict, every letter to the Pontiff and the Caliph and the Basilissa is sealed by your hand or not at all. The clerks of the whole realm answer to you.\n\n'Everything I say becomes true when you seal it,' Carlomar says. 'Be careful what you let me say.' He gives you the key on a cord. 'Chancellor.'",
+    "art": "ob_seal",
+    "choices": [
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch4",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": true,
+            "t_archbishop": false
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "sk_inv_archbishop": {
+    "text": "The pallium comes from the Old City in a box of cedar: a band of white lamb's wool with black crosses, to be worn over the shoulders by a metropolitan and no one else. Twelve bishops will answer to you. Your lord himself will take the sacrament from your hands.\n\n'I have made a great many men,' Carlomar says, 'and I am not sure I have ever made one of these.' He kneels for your blessing in front of the whole court. 'Your Grace.'",
+    "choices": [
+      {
+        "label": "Rise, and take your place among the honored.",
+        "goto": "sk_ch4",
+        "effect": {
+          "flags": {
+            "t_vassal": false,
+            "t_castellan": false,
+            "t_steward": false,
+            "t_notary": false,
+            "t_advocate": false,
+            "t_reeve": false,
+            "t_deacon": false,
+            "t_count": false,
+            "t_abbot": false,
+            "t_margrave": false,
+            "t_palatine": false,
+            "t_chamberlain": false,
+            "t_bishop": false,
+            "t_prefect": false,
+            "t_chancellor": false,
+            "t_archbishop": true
+          },
+          "vars": {
+            "rank": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "sk_rk_passed": {
+    "text": "The chamberlain reads the deeds of the years, name by name: what was done, and who did it, and you listen for yours. It does not come. He reads the deeds of men who did less than you and men who did more, and rolls the parchment on past where your name should be, and nobody looks at you, which is how you know they all know. You can guess why. The cloud you have carried this year has not lifted, and somebody has spent the winter making sure Carlomar remembers it.\n\nAt the end Carlomar's cup goes round. It reaches you last. He does not look up while you drink.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "w_pavane_peace"
+          ],
+          "vars": {
+            "era": {
+              "lte": 1
+            }
+          }
+        },
+        "text": "The roll says Pavane opened its gates without a sack, and does not say how. Several men look at you."
+      },
+      {
+        "if": {
+          "all": [
+            "des_free"
+          ],
+          "vars": {
+            "era": {
+              "lte": 1
+            }
+          }
+        },
+        "text": "A Longbeard lady in the gallery, someone's widow, nods to you when the queen's name is passed over in silence."
+      },
+      {
+        "if": {
+          "all": [
+            "des_shamed"
+          ],
+          "none": [
+            "des_reported"
+          ],
+          "vars": {
+            "era": {
+              "lte": 1
+            }
+          }
+        },
+        "text": "When the roll reaches the repudiation, someone behind you laughs the way you laughed. It sounds worse from outside."
+      },
+      {
+        "if": {
+          "all": [
+            "des_reported"
+          ],
+          "vars": {
+            "era": {
+              "lte": 1
+            }
+          }
+        },
+        "text": "When the roll reaches the repudiation the chamberlain reads it in the same flat voice as the rest, and does not look your way. It was into his hand that you put her letter."
+      },
+      {
+        "if": {
+          "all": [
+            "wid_parley"
+          ],
+          "vars": {
+            "era": {
+              "lte": 1
+            }
+          }
+        },
+        "text": "The roll says the frontier was quiet in places. It does not say under whose truce branch."
+      },
+      {
+        "if": {
+          "all": [
+            "ada_foe"
+          ],
+          "vars": {
+            "era": {
+              "lte": 1
+            }
+          }
+        },
+        "text": "Adalric watches you from beside the throne, and smiles when your name is read, the way a man smiles at a hound he means to buy and break."
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ],
+          "vars": {
+            "era": {
+              "lte": 1
+            }
+          }
+        },
+        "text": "You stand among the clergy now, in black, and the counts look past you as though you were already furniture of the Church."
+      },
+      {
+        "if": {
+          "none": [
+            "rot_debt"
+          ],
+          "vars": {
+            "era": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "Rothar's name is read among the dead, and the hall is quiet for a long breath. Someone has already set the Song to a tune."
+      },
+      {
+        "if": {
+          "all": [
+            "rot_debt"
+          ],
+          "vars": {
+            "era": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "Rothar's name is read among the living, and he stands up and bellows so the chamberlain has to wait. The king lets him. 'Somebody brought him home,' Carlomar says, to the hall and not to you. 'I know who.' He does not say the name."
+      },
+      {
+        "if": {
+          "items": [
+            "the oliphant"
+          ],
+          "vars": {
+            "era": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "You have his horn at home in a chest. You have not told anyone how heavy it is."
+      },
+      {
+        "if": {
+          "all": [
+            "car_counsel"
+          ],
+          "vars": {
+            "era": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "When the roll reaches the Thornpass the king looks for you, once. You told him a truth he did not want. He has not forgotten it."
+      },
+      {
+        "if": {
+          "all": [
+            "o_settler"
+          ],
+          "vars": {
+            "era": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "The roll names your clearing on the frontier: a new place, with a palisade and a name of its own."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_imma"
+          ],
+          "vars": {
+            "era": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "Imma sits with the ladies, Adalric's sister and your wife, and does not look at her brother."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_hrod"
+          ],
+          "vars": {
+            "era": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "Hrodwyn sits with the ladies in a Sahren cloak and stares down anyone who stares at her."
+      },
+      {
+        "if": {
+          "all": [
+            "w_vardun_mercy"
+          ],
+          "vars": {
+            "era": {
+              "eq": 3
+            }
+          }
+        },
+        "text": "When the roll reaches Vardun it says only that the prisoners went home. Men who expected another sentence look at the floor."
+      },
+      {
+        "if": {
+          "none": [
+            "w_vardun_mercy"
+          ],
+          "vars": {
+            "era": {
+              "eq": 3
+            }
+          }
+        },
+        "text": "When the roll reaches Vardun the chamberlain reads the number and nothing else, and goes on quickly."
+      },
+      {
+        "if": {
+          "all": [
+            "hun_informed"
+          ],
+          "vars": {
+            "era": {
+              "eq": 3
+            }
+          }
+        },
+        "text": "Fardo the Longbeard stands near you, the other man who informed. Neither of you looks at the other."
+      },
+      {
+        "if": {
+          "all": [
+            "hun_spared"
+          ],
+          "vars": {
+            "era": {
+              "eq": 3
+            }
+          }
+        },
+        "text": "At Prumia, Hunald is alive, because you asked. The king has not decided whether to thank you."
+      },
+      {
+        "if": {
+          "all": [
+            "wid_godson"
+          ],
+          "vars": {
+            "era": {
+              "eq": 3
+            }
+          }
+        },
+        "text": "Your godson Widrun sends a gift from beyond the Alba: a white horse, which the court finds very funny and you do not."
+      },
+      {
+        "if": {
+          "all": [
+            "ber_east"
+          ],
+          "vars": {
+            "era": {
+              "eq": 3
+            }
+          }
+        },
+        "text": "Berthild is not in the hall. She has been in Theopolis these ten years, a Golden bride, and you will not see her again."
+      },
+      {
+        "if": {
+          "all": [
+            "alf_heir"
+          ],
+          "vars": {
+            "era": {
+              "eq": 3
+            }
+          }
+        },
+        "text": "Master Aelfwin has sent a letter from Turonne to be read at the reckoning. It names you, and the clerks sit up."
+      },
+      {
+        "if": {
+          "all": [
+            "leo_shield"
+          ],
+          "vars": {
+            "era": {
+              "gte": 4
+            }
+          }
+        },
+        "text": "When the roll reaches the riot in the Old City, the Pontiff's letter is read out after it: your name, and the word 'shield'."
+      },
+      {
+        "if": {
+          "all": [
+            "leo_secret"
+          ],
+          "vars": {
+            "era": {
+              "gte": 4
+            }
+          }
+        },
+        "text": "When the roll reaches the Pontiff's trial you keep your face very still. You know what the letters said."
+      },
+      {
+        "if": {
+          "all": [
+            "o_keeper"
+          ],
+          "vars": {
+            "era": {
+              "gte": 4
+            }
+          }
+        },
+        "text": "The roll names you Keeper of the Elephant, and the court laughs, and then sees the emperor is not laughing."
+      },
+      {
+        "if": {
+          "all": [
+            "kal_asset"
+          ],
+          "vars": {
+            "era": {
+              "gte": 4
+            }
+          }
+        },
+        "text": "Kallinos is in the gallery among the Golden envoys, and gives you the smallest nod. He is yours, now, in a way the roll does not mention."
+      },
+      {
+        "if": {
+          "all": [
+            "kal_owner"
+          ],
+          "vars": {
+            "era": {
+              "gte": 4
+            }
+          }
+        },
+        "text": "Kallinos is in the gallery among the Golden envoys. There is gold of his in your strongroom, and he knows exactly how much."
+      },
+      {
+        "if": {
+          "all": [
+            "alf_heir"
+          ],
+          "vars": {
+            "era": {
+              "gte": 4
+            }
+          }
+        },
+        "text": "Master Aelfwin is dead at Turonne, and his school is yours. The roll says so in his own words, from his will."
+      },
+      {
+        "if": {
+          "all": [
+            "car_letters"
+          ],
+          "vars": {
+            "era": {
+              "gte": 4
+            }
+          }
+        },
+        "text": "The emperor signs the roll at the end with a slow, careful monogram. Only you know who taught him the strokes."
+      }
+    ],
+    "art": "ev_reckoning",
+    "choices": [
+      {
+        "label": "Drink, and say nothing.",
+        "goto": "sk_ch1",
+        "when": {
+          "vars": {
+            "era": {
+              "lte": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Drink, and say nothing.",
+        "goto": "sk_ch2",
+        "when": {
+          "vars": {
+            "era": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Drink, and say nothing.",
+        "goto": "sk_ch3",
+        "when": {
+          "vars": {
+            "era": {
+              "eq": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Drink, and say nothing.",
+        "goto": "sk_ch4",
+        "when": {
+          "vars": {
+            "era": {
+              "gte": 4
+            }
+          }
+        }
+      }
+    ]
+  }
+}

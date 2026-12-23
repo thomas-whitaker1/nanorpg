@@ -1,0 +1,1121 @@
+{
+  "e4_prumia_mend": {
+    "text": "Brother Hunald is in the abbey garden at Prumia, digging, badly. He leans on the spade when he sees you and does not stop leaning on it.\n\n'You kept me at arm's length,' he says. 'I noticed. I notice everything; it is all I have left to do. I thought: there goes the last man who visited the crooked monk.' He tips his head. 'And here he is again. Your move. You always take too long.'",
+    "choices": [
+      {
+        "label": "Take the spade, and dig the row for him.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_cool": false
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Take the spade, and dig the row for him.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_cool": false
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to him, and let the court hear of it.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true,
+            "e4_hun_cool": false
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to him, and let the court hear of it.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true,
+            "e4_hun_cool": false
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to his digging, and do not come back.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_shut": true
+          },
+          "vars": {
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to his digging, and do not come back.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf3",
+        "e4_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "row": "e4_prumia_b0",
+      "assume": {
+        "all": [
+          "e4_hun_cool"
+        ],
+        "none": [
+          "e4_hun_shut"
+        ]
+      }
+    }
+  },
+  "e4_prumia_b0": {
+    "text": "The abbey at Prumia is a morning off the Aquenna road, where the pilgrims stop to sleep in rows along the aisle. The monks have put Carlomar's eldest son in a cell over the bakehouse, because it is warm, and because it is the farthest from the gate.\n\nHunald is tonsured now, his crooked back turned to the window. He looks up from a board scratched into the table with a knife. 'Brother Hunald,' he says. 'It sounds like a joke. It is a joke. Sit. Do you still play?'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "hun_plot"
+          ]
+        },
+        "text": "You swore yourself to his plot once, at Reginsburg. He does not mention it. He moves a piece and watches your hands."
+      }
+    ],
+    "art": "pl_abbey",
+    "choices": [
+      {
+        "label": "Sit, and play him on the scratched board.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit, and play him on the scratched board.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit, and play him on the scratched board.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see you visiting Carlomar's son.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see you visiting Carlomar's son.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see you visiting Carlomar's son.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bless him, and keep Hunald at arm's length.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bless him, and keep Hunald at arm's length.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bless him, and keep Hunald at arm's length.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf2",
+        "e4_mf3",
+        "e4_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e4_hun_cool",
+          "e4_hun_shut"
+        ],
+        "vars": {
+          "b_hun": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e4_prumia_b1": {
+    "text": "He plays faster than he used to, and worse, and laughs when he loses. 'They shaved the top of my head,' he says. 'The crook they left. The abbot says it is my cross. I tell him it is my back, and that I know the difference, having carried it.'\n\nHe says your name: your Christian name, the one your mother used and nobody at court ever has. It is strange to hear it in his mouth. He seems to like saying it.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "fas_agent"
+          ]
+        },
+        "text": "'The queen used to smile at me,' he says, apropos of nothing. 'You did her secret work. I know. I knew then.' He moves a piece. 'She is dead. So, nearly, am I. It is your move.'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "'Again. And this time try to win.'",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Again. And this time try to win.'",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Again. And this time try to win.'",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the prince's friendship carry you upward.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the prince's friendship carry you upward.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the prince's friendship carry you upward.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make your excuses before the bell for vespers.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make your excuses before the bell for vespers.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make your excuses before the bell for vespers.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf2",
+        "e4_mf3",
+        "e4_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "row": "e4_prumia_b0",
+      "assume": {
+        "none": [
+          "e4_hun_cool",
+          "e4_hun_shut"
+        ],
+        "vars": {
+          "b_hun": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e4_prumia_b2": {
+    "text": "Snow on the bakehouse roof. Hunald has a brazier this winter, which he says the abbot gave him out of charity and which he suspects his father paid for.\n\n'Do I repent?' he says, though you did not ask. 'I repent being caught. If they offered me the circlet tomorrow I would take it with both hands. You know that. You are the only one who comes, and so you are the only one I tell.' He pushes the board aside. 'It is a dangerous thing to be, my friend. The only one.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "hun_spared"
+          ]
+        },
+        "text": "You pleaded for his life once. He has never thanked you, and you have begun to understand that he never will, and that this is how he does it."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'I will keep coming. Set up the board.'",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'I will keep coming. Set up the board.'",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let his trust carry you upward, quietly.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let his trust carry you upward, quietly.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Repent the rest too, brother. Then I will come.'",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Repent the rest too, brother. Then I will come.'",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf2",
+        "e4_mf3"
+      ],
+      "reads": {
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "row": "e4_prumia_b0",
+      "assume": {
+        "none": [
+          "e4_hun_cool",
+          "e4_hun_shut"
+        ],
+        "vars": {
+          "b_hun": {
+            "eq": 2
+          }
+        }
+      }
+    }
+  },
+  "e4_prumia_peak": {
+    "text": "He is waiting at the gate, which the monks do not allow, with a bundle under his habit and the look of a boy who has read a thing he should not have.\n\n'You came,' he says, and uses your name. 'Nobody else does. Walk with me.' In the orchard, out of earshot of the porter, he gives you the bundle: letters, a dozen of them, sealed with a plain ring. 'Carry these out for me. No, do not read them.' A breath. 'Yes, read them. You will anyway.'",
+    "art": "em_hun",
+    "choices": [
+      {
+        "label": "Break the first seal, there in the orchard.",
+        "goto": "e4_prumia_letters"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf2",
+        "e4_mf3",
+        "e4_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "row": "e4_prumia_b0",
+      "assume": {
+        "none": [
+          "e4_hun_cool",
+          "e4_hun_shut",
+          "e4_hun_peaked"
+        ],
+        "vars": {
+          "b_hun": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e4_prumia_y2": {
+    "text": "With the court in the Old City, Prumia is the quietest place in Westria, and Hunald is almost happy. He has started a chronicle of the abbey, in which every abbot is a fool and every miracle has a dry explanation.\n\n'They are crowning him,' he says, 'at Christmas, in the Old City. Emperor.' He moves a piece. 'The king in the center cannot move far. That is the whole game. They have just made the board bigger.'",
+    "choices": [
+      {
+        "label": "Spend the winter at the board with him.",
+        "goto": "e4_mf3",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Pray for him in the abbey church, and go.",
+        "goto": "e4_mf3",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf3"
+      ],
+      "row": "e4_prumia_b0",
+      "assume": {
+        "all": [
+          "e4_hun_peaked"
+        ],
+        "none": [
+          "e4_hun_shut"
+        ]
+      }
+    }
+  },
+  "e4_prumia_y3": {
+    "text": "Hunald asked for you this year. He has never asked for anything. When you come he is embarrassed by it, and so rude for an hour that the porter apologizes for him.\n\n'There is to be an oath,' he says at last. 'Every free man over twelve, to the emperor. The abbot says I must swear it too.' He looks at his hands. 'I will. I swore to him once already, at seven, and meant it. Sit with me while I decide whether I mean it again.'",
+    "choices": [
+      {
+        "label": "Sit with him until he decides.",
+        "goto": "e4_prumia_decides",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Swear your own oath in his chapel, beside him.",
+        "goto": "e4_exit",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_exit"
+      ],
+      "row": "e4_prumia_b0",
+      "assume": {
+        "all": [
+          "e4_hun_peaked"
+        ],
+        "none": [
+          "e4_hun_shut"
+        ]
+      }
+    }
+  },
+  "e4_prumia_letters": {
+    "text": "They are to men in the Longbeard kingdom and in Baiaria, and one to Theopolis. They do not plot anything. They only ask after people's health, and mention, in passing, that Carlomar is old, and that the eldest son of a king is still the eldest son, whatever is on top of his head.\n\n'They are nothing,' Hunald says. 'They are the most dangerous nothing I have ever written. Carry them, or do not. I will know which by spring.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "hun_plot"
+          ]
+        },
+        "text": "You swore yourself to his plot once. The hand is the same hand. So, you notice, is the ring."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Carry his letters out of Prumia in your saddlebag.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_peaked": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Carry his letters out of Prumia in your saddlebag.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_peaked": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Carry his letters out of Prumia in your saddlebag.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_peaked": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Burn his letters, and tell him you did.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_peaked": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Burn his letters, and tell him you did.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_peaked": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Burn his letters, and tell him you did.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_peaked": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e4_prumia_decides": {
+    "text": "He decides at compline, in the middle of a game, with a piece in his hand. 'I will swear,' he says. 'Not because I mean it. Because my father will have the rolls read to him, and listen for my name, and I want him to hear it there and not know what it means.'\n\nHe puts the piece down. It is a bad move. He makes it anyway. In the morning he swears before the abbot in a clear voice, and does not look at you once.",
+    "choices": [
+      {
+        "label": "Ride back to Aquenna.",
+        "goto": "e4_exit"
+      }
+    ]
+  }
+}

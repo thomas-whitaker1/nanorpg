@@ -182,6 +182,46 @@ def test_locked_hints_render_below_choices() -> None:
     assert "- The east door is barred." in out
 
 
+_LONG = "Offer the trainer silver, " + "and then a little more silver, " * 3 + "twice."
+
+
+def test_long_choice_labels_wrap_under_their_first_word() -> None:
+    scene = Scene("a", "A hall.", tuple(Choice(_LONG, "b") for _ in range(10)))
+    lines = render(scene).splitlines()
+    assert max(map(len, lines)) <= 70
+    start = next(i for i, line in enumerate(lines) if line.startswith("    1) Offer"))
+    assert lines[start + 1].startswith("       ")
+    assert lines[start + 1][7] != " "
+    # A two-digit number hangs one column deeper.
+    tenth = next(i for i, line in enumerate(lines) if line.startswith("    10) Offer"))
+    assert lines[tenth + 1].startswith("        ")
+    assert lines[tenth + 1][8] != " "
+    # Nothing is lost in the wrap.
+    assert " ".join(_LONG.split()) in " ".join(" ".join(lines).split())
+
+
+def test_wrapped_choice_styles_only_its_number() -> None:
+    out = render(Scene("a", "A hall.", (Choice(_LONG, "b"),)), color=True)
+    assert "    \033[1m\033[32m1)\033[0m Offer the trainer" in out
+
+
+def test_empty_choice_label_still_shows_its_number() -> None:
+    out = render(Scene("a", "A hall.", (Choice("", "b"),)))
+    assert "    1) \n" in out
+
+
+def test_long_locked_hints_and_menu_options_wrap() -> None:
+    buf = io.StringIO()
+    renderer = Renderer(buf, color=False, clear=False)
+    renderer.render_scene("Title", Scene("a", "A.", ()), None, [], locked=[_LONG])
+    renderer.render_menu("Pick", [_LONG], hint="(pick one)")
+    lines = buf.getvalue().splitlines()
+    assert max(map(len, lines)) <= 70
+    hint = next(i for i, line in enumerate(lines) if line.startswith("    - Offer"))
+    assert lines[hint + 1].startswith("      ")
+    assert lines[hint + 1][6] != " "
+
+
 def test_header_lines_render_under_the_title_rule() -> None:
     scene = Scene("a", "A hall.", (Choice("go north", "b"),))
     buf = io.StringIO()

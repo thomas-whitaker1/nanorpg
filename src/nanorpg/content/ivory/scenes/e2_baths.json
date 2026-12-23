@@ -1,0 +1,237 @@
+{
+  "e2_baths_b0": {
+    "text": "Snow on the roof of the baths, and steam coming up through it in a dozen places, as if the building were thinking. The water is nearly empty this winter. The king does not swim while the court is mourning.\n\nOn the steps sits Hunald, eighteen now, the crook in his back more pronounced under a good wool cloak. The tafl board is across his knees. The pieces are still in their bag.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "b_hun": {
+              "lt": 1
+            }
+          }
+        },
+        "text": "He looks up at you without much interest. 'Hollin. Sit, if you like. Everyone else has found somewhere better to be.'"
+      }
+    ],
+    "art": "em_hun",
+    "choices": [
+      {
+        "label": "Sit down on the step below him.",
+        "goto": "e2_baths_b0_name"
+      },
+      {
+        "label": "'You have not set up the board.'",
+        "goto": "e2_baths_b0_name"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_exit"
+      ],
+      "assume": {
+        "vars": {
+          "b_hun": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e2_baths_b1": {
+    "text": "Hunald is on the bath steps, as he always is, the board on his knees and the pieces set up. He has been playing himself. He is losing.\n\n'Hollin.' He does not look up. 'Sit. Your move -- you are the defenders. You always take too long. Kings take too long.' He pushes the board down a step so it sits between you, in the steam.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "hun_used"
+          ]
+        },
+        "text": "You have used Hunald's friendship to advance yourself. He knows. He says nothing about it, which in Hunald is a form of saying it."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Play, and take as long as you like.",
+        "goto": "e2_baths_b1_game"
+      },
+      {
+        "label": "Play fast, to annoy him.",
+        "goto": "e2_baths_b1_game"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_exit"
+      ],
+      "row": "e2_baths_b0",
+      "assume": {
+        "vars": {
+          "b_hun": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e2_baths_peak": {
+    "text": "Late, after the court has gone up, Hunald is still on the steps. The lamps have been put out. Only the water gives any light, a faint gray off the steam.\n\n'Hollin,' he says. 'Stay a while. I am not good company tonight, and I would like some anyway.' The board is beside him, folded shut.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "hun_used"
+          ]
+        },
+        "text": "You have used his friendship to advance yourself. Tonight, for once, he does not seem to be keeping count."
+      }
+    ],
+    "art": "em_hun",
+    "choices": [
+      {
+        "label": "Sit down beside him in the dark.",
+        "goto": "e2_baths_peak_dark"
+      },
+      {
+        "label": "'I am never good company. Move over.'",
+        "goto": "e2_baths_peak_dark"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_exit"
+      ],
+      "row": "e2_baths_b0",
+      "assume": {
+        "vars": {
+          "b_hun": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e2_baths_b0_name": {
+    "text": "'They christened the twins this morning,' he says. 'Did you hear? Ludwin, and the little one.' He turns the bag of pieces over in his hands. 'The little one they called Hunald.'\n\nHe smiles, which is worse than if he had not. 'So now there are two of us, and the court must tell us apart somehow. I am to be called something else, I expect. Crooked, perhaps. It has the merit of being accurate.'",
+    "choices": [
+      {
+        "label": "Take the bag from him, and set up the pieces.",
+        "goto": "e2_exit",
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk him into the hall on your arm, where all can see.",
+        "goto": "e2_exit",
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Say something kind, and go and hear what the court says.",
+        "goto": "e2_exit",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_baths_b1_game": {
+    "text": "Halfway through the game he says, conversationally, 'They gave my name to the baby. Did you hear?' and takes two of your men.\n\n'The king in the center cannot move far,' he says. 'That is the whole game. Everyone thinks the king is the strong piece. The king is the piece everyone else is for.' He looks at the board, not at you. 'I read a thing once that I should not have. I have been thinking about it all winter. Do not ask.'",
+    "choices": [
+      {
+        "label": "Do not ask. Finish the game.",
+        "goto": "e2_exit",
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see the king's son is your friend.",
+        "goto": "e2_exit",
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Concede the game, and remember what he said.",
+        "goto": "e2_exit",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_baths_peak_dark": {
+    "text": "For a while he talks about nothing: Engilbert's terrible verses, the cook's feud with the chaplain. Then he stops.\n\n'I went to the font this morning,' he says. 'I wanted to see him. He is very small and very red and he has my name. My father held him up to the whole Octagon and said it, my name, and nobody looked at me.' His voice does not change at all. 'I have been crooked all my life. Today was the first day it hurt.'",
+    "choices": [
+      {
+        "label": "Let him say all of it, however long it takes.",
+        "goto": "e2_baths_dark_all",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Open the board, and play him until he forgets.",
+        "goto": "e2_exit",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_baths_dark_all": {
+    "text": "So he tells you all of it. The Octagon full to the dome. His father lifting the small one over the font, and Hildeward saying the name into the dark of the roof, his name, as if it had never been used. The court turning to look at the baby, and not turning back.\n\n'I stood behind a pillar,' he says. 'It is a good pillar. I have been standing behind it all day.' He talks until the steam stops rising off the water. At the end he says, 'Thank you. Never do that again,' and means both.",
+    "choices": [
+      {
+        "label": "Go up to bed at last.",
+        "goto": "e2_exit"
+      }
+    ]
+  }
+}

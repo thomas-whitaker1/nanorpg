@@ -1,0 +1,330 @@
+{
+  "e5_prumia_b0": {
+    "text": "Prumia sits in its beech woods off the Aquenna road, with a north aisle full of sleeping pilgrims. In the infirmary a monk with a crooked back sits up in bed with a tafl board on his knees and no one to play.\n\nBrother Hunald, who was the emperor's eldest son, looks at you without much interest. 'You were at court,' he says. 'Everyone was at court. I was at court myself, once. Then they gave me a haircut and a cell over the bakehouse, and now a better bed, nearer God.' He coughs, a long wet cough, and moves a piece on the board against himself.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "fas_agent"
+          ]
+        },
+        "text": "'You did the old queen's errands,' he says, as if remarking on the weather. 'I always knew. Fastrine had a soft voice and a long list. Did she keep you on it?'"
+      }
+    ],
+    "art": "pl_abbey",
+    "choices": [
+      {
+        "label": "Pull up a stool, and watch him play against himself.",
+        "goto": "e5_mf2",
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him what he knows of the court, while he can tell it.",
+        "goto": "e5_mf2",
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to the infirmarer and the monks.",
+        "goto": "e5_mf2",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2"
+      ],
+      "assume": {
+        "vars": {
+          "b_hun": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e5_prumia_b1": {
+    "text": "The infirmary is cold, and smells of camphor and old wool. Hunald is sitting up in bed in his black habit with the tafl board on his knees, and when he sees you he says your name -- your own Christian name, which nobody else uses -- as if you had come yesterday.\n\n'There you are,' he says, as if you had stepped out to fetch the wine. He is coughing worse than they told you. 'The abbot asks me every Sunday whether I repent. I tell him I am considering it. It gives us both something to look forward to. Sit, if you are staying. If you are not staying, do not sit. I cannot bear people who sit for a moment.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "hun_plot"
+          ]
+        },
+        "text": "You swore yourself to Hunald's plot, once, at Reginsburg. He has not forgotten. 'My fellow conspirator,' he says, and laughs until he coughs."
+      },
+      {
+        "if": {
+          "all": [
+            "hun_spared"
+          ]
+        },
+        "text": "You pleaded for Hunald's life. He knows it; the whole court knows it. Fourteen years on he still has not thanked you, and he keeps the stool by his bed for no one else."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Sit down, and stay the whole afternoon.",
+        "goto": "e5_mf2",
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him what he knows, while he can still tell it.",
+        "goto": "e5_prumia_knows",
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to the monks of Prumia.",
+        "goto": "e5_mf2",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit, and take the other side of the board.",
+        "goto": "e5_prumia_b1_game"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2"
+      ],
+      "row": "e5_prumia_b0",
+      "assume": {
+        "vars": {
+          "b_hun": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e5_prumia_peak": {
+    "text": "They have moved him to a cell of his own, which in an abbey means they expect him to die. He is thinner than a man can be and still sit up, and he is sitting up, with the tafl board on the blanket, the pieces set out for a game nobody is playing.\n\n'Good,' he says, and calls you by your own name, as he always has in this place. 'I hoped it would be you. I have two things left to do, and I am not sure there is time for both.' He holds up one finger. 'Hear my confession. All of it. It will take a while.' A second finger. 'Or carry a letter for me, to a brother who does not write.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "hun_plot"
+          ]
+        },
+        "text": "You swore yourself to Hunald's plot, once, at Reginsburg. He has not forgotten. 'My fellow conspirator,' he says, and laughs until he coughs."
+      },
+      {
+        "if": {
+          "all": [
+            "hun_spared"
+          ]
+        },
+        "text": "You pleaded for Hunald's life. He knows it; the whole court knows it. Fourteen years on he still has not thanked you, and he keeps the stool by his bed for no one else."
+      },
+      {
+        "if": {
+          "all": [
+            "fas_agent"
+          ]
+        },
+        "text": "'You did the old queen's errands,' he says, as if remarking on the weather. 'I always knew. Fastrine had a soft voice and a long list. Did she keep you on it?'"
+      }
+    ],
+    "art": "ob_tafl",
+    "choices": [
+      {
+        "label": "'Tell me all of it. I have all night.'",
+        "goto": "e5_prumia_confess"
+      },
+      {
+        "label": "'Write your letter. I will carry it.'",
+        "goto": "e5_prumia_letter"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2"
+      ],
+      "row": "e5_prumia_b0",
+      "assume": {
+        "vars": {
+          "b_hun": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e5_prumia_b1_game": {
+    "text": "He plays the king's side, as he always did, and keeps it in the center. 'Still there,' he says, tapping it. 'Still not moving. I used to think that was the king's weakness. I begin to think it was the point.' He takes one of yours. 'Three kings in the Division, and not one of them crooked. Unnatural.'\n\nHe wins, of course. He was always going to win. He sets the pieces up again with hands that shake, and does not ask for another game, and does not let you go.",
+    "paragraphs": [],
+    "choices": [
+      {
+        "label": "Set up the board again, and play until compline.",
+        "goto": "e5_mf2",
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him, between moves, what he knows of his brothers.",
+        "goto": "e5_mf2",
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to his board and the monks.",
+        "goto": "e5_mf2",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_prumia_confess": {
+    "text": "You are not his priest, and he does not want a priest. He wants a witness. So you sit on the end of his bed all night while he tells it -- the draft of the succession he read at thirteen, the men at Reginsburg, the queen's smile, the morning they shaved his head -- and you do not interrupt, and you do not absolve him, because you cannot.\n\nNear dawn he stops. 'I am not sorry,' he says. 'Write that down, if anyone asks you what I confessed. I would still have taken it -- the crown, the crook, the whole board.' He sleeps then, like a child, with his mouth open.",
+    "paragraphs": [],
+    "choices": [
+      {
+        "label": "Leave him sleeping, and ride for the Mayfield.",
+        "goto": "e5_mf2",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_prumia_letter": {
+    "text": "He writes it himself, propped on pillows, in the small clean hand Aelfwin flogged into all of them, and it takes him the whole afternoon. He will not let you read it. Then he will. Then he snatches it back and seals it.\n\n'Carry this to my brother in Aquilon,' he says. 'Read it on the road if you like. Everyone reads my letters. I have stopped putting anything in them I would mind.' It says, in eleven lines, that Ludwin will be a better emperor than their father and a worse man, and that he should keep one friend who is not a monk, and that Hunald forgives him for being born.",
+    "choices": [
+      {
+        "label": "Ride south with the letter in your shirt.",
+        "goto": "e5_prumia_deliver",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_prumia_deliver": {
+    "text": "Tolosa is three weeks south, and the letter rides in your shirt the whole way. Ludwin receives you between two offices, in a cold parlor with a crucifix and a brazier, and reads it standing up. Then he reads it again, sitting down.\n\nHe does not ask how his brother is. He does not ask what else Hunald said. He folds the eleven lines very small and puts them in his psalter, at a page he seems to choose, and closes the book on them. 'Thank you, {lord},' he says, and that is all: no word for his brother, nothing you could carry back to Prumia.",
+    "choices": [
+      {
+        "label": "Ride north for the Mayfield.",
+        "goto": "e5_mf2"
+      }
+    ]
+  },
+  "e5_prumia_knows": {
+    "text": "He knows everything, and he enjoys the telling. Which count at Aquenna keeps his sisters' letters, and which sister writes them. How much Karlo owes the Fris wool-merchants. What Pepric's Longbeard lords call him when he leaves the room. Which of Ludwin's monks reports to Abbot Bennet, and which to somebody else.\n\n'My brothers,' he says, and moves a piece on the board. 'Karlo is brave and stupid, which is what Father wanted. Pepric is clever and ill, which is what God wanted. Ludwin is good.' He coughs for a long time. 'Write that one down. It is the most dangerous of the three.'",
+    "choices": [
+      {
+        "label": "Ride for the Mayfield.",
+        "goto": "e5_mf2"
+      }
+    ]
+  }
+}

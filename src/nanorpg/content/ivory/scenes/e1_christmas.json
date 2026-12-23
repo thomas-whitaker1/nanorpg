@@ -1,0 +1,124 @@
+{
+  "e1_christmas": {
+    "text": "Christmas at Aquenna, and the great hall is hung with green. There are three hundred at table, a boar on a board carried by four men, Fris glass, Longbeard wine. On a red cushion before the king's place sits the Iron Circlet of the Longbeards: a plain band of iron under gold and gems, said to be beaten from a nail of the Cross.\n\nThe steward is seating the hall by rank. He has a place for you.",
+    "choices": [
+      {
+        "label": "Take the seat the steward has kept at the high table.",
+        "goto": "e1_christmas_high"
+      },
+      {
+        "label": "Go down to the low end, where Hunald sits alone.",
+        "goto": "e1_christmas_low"
+      },
+      {
+        "label": "Go to the king first, before the feast begins.",
+        "goto": "e1_christmas_kneel"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_exit"
+      ]
+    }
+  },
+  "e1_christmas_high": {
+    "text": "The high table is all noise and candlelight. You are put between a bishop and a count's widow, and across from Adalric, and you find, to your surprise, that you can do this: the toasts, the riddles, the story about the bear at Saint Dunis, told so that the bishop laughs and the widow pretends not to.\n\nAt the end of it the king raises his cup down the table to you, once, and the whole high table sees him do it.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ada_foe"
+          ]
+        },
+        "text": "Adalric smiles at you all night across the boar. You and he are open enemies now, and everyone at the table knows it, and enjoys it."
+      },
+      {
+        "if": {
+          "all": [
+            "bg_court"
+          ]
+        },
+        "text": "You were raised among the queen's pages, and served at tables like this one. It is very strange to be sitting down."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Drink to the king, and to the Circlet.",
+        "goto": "e1_exit",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_christmas_low": {
+    "text": "Hunald is at the end of the last bench, near the door, where the draft comes in. He has the tafl board out on the table among the bones.\n\n'You are at the wrong end,' he says, not looking up. 'The Circlet is up there. Everyone is up there.' Then: 'Adalric is golden. I am crooked. We are both cousins of something.' He pushes the board across. 'Sit, then, since you are here.'\n\nYou play all through the feast. From the low end the Circlet is only a glint in the candlelight, and nobody looks your way at all.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "b_hun": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "Halfway through the second game he says, very quietly, 'Thank you,' and then takes your king so that you will not answer."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Play until the candles gutter.",
+        "goto": "e1_exit",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "b_hun": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_christmas_kneel": {
+    "text": "The king is alone in a side room off the hall, before the feast, with the Circlet in his hands. He is turning it over. He looks up when you come in and does not tell you to go.\n\n'Iron,' he says. 'Under the gold. They say it is a nail from the Cross.' He weighs it. 'It is heavier than it looks. Everything they give you is.' Then he holds it out, a little, as if to see what you will say -- the way men at court are always waiting to see what you will say.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_silent"
+          ]
+        },
+        "text": "You said nothing at your oath, either, when he gave you his word. He seems to remember."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Kneel, and say nothing clever at all.",
+        "goto": "e1_christmas_rise"
+      }
+    ]
+  },
+  "e1_christmas_rise": {
+    "text": "He looks down at you for a while. Then he laughs, not loudly, and puts the Circlet back on its cushion.\n\n'Get up,' he says. 'Kneeling is for God and for me, and I am tired.' He puts a hand on your shoulder as you rise, heavy as a yoke, and leaves it there a moment longer than he needs to. 'Everyone in that hall has something clever to say to me tonight. You will be the only one who did not. I will remember it.'\n\nThe trumpets go for the feast. He goes out to it.",
+    "choices": [
+      {
+        "label": "Follow him out into the noise.",
+        "goto": "e1_exit",
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  }
+}

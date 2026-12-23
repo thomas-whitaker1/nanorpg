@@ -1,0 +1,440 @@
+{
+  "e5_fris": {
+    "text": "The host goes north along the dikes in the heat, ten thousand men and their horses and the dust of them, and the Fris country burns ahead of it. You smell it a day before you see it: thatch and tar and wet ash. Fishermen's wives stand at the roadside with what they carried out -- a kettle, a net, a goat on a string -- and watch the emperor ride past as if he were weather.\n\nSomewhere ahead, on the sand, two hundred Dene ships are waiting for the tide.",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "e5_mf2_bah"
+          ]
+        },
+        "text": "At the back of the column Bahlul walks in his own dust, slower every day. His grooms soak his feet in the ditches at every halt, and do not look at each other."
+      },
+      {
+        "if": {
+          "all": [
+            "e5_mf2_bah"
+          ]
+        },
+        "text": "Every village on the road comes out to see the emperor's elephant, and finds only the emperor. He has noticed."
+      },
+      {
+        "if": {
+          "all": [
+            "rot_debt"
+          ]
+        },
+        "text": "At the Rhenus a rider caught up with the column from the Teeth March: Rothar is coming north with his own men, and will be on the coast, he says, before the Dene have finished breakfast."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride ahead with the scouts to the dunes.",
+        "goto": "e5_fris_dunes"
+      },
+      {
+        "label": "Keep your place at the emperor's stirrup.",
+        "goto": "e5_fris_stirrup"
+      },
+      {
+        "label": "Walk back down the column to Bahlul.",
+        "goto": "e5_fris_column",
+        "when": {
+          "none": [
+            "e5_mf2_bah"
+          ]
+        }
+      },
+      {
+        "label": "Fall back to the burned villages and their people.",
+        "goto": "e5_fris_terp"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_winter_y2",
+        "end_e5_saltsea"
+      ],
+      "reads": {
+        "flags": [
+          "e5_mf2_bah",
+          "e5_mf2_ships",
+          "rot_debt"
+        ],
+        "items": [
+          "the oliphant"
+        ],
+        "vars": [
+          "arms"
+        ]
+      }
+    }
+  },
+  "e5_fris_stirrup": {
+    "text": "The emperor rides at the head of the column with his stick across his saddle-bow like a lance. He is sixty-eight. In the mornings two grooms lift him into the saddle, and he swears at them in three languages and lets them.\n\n'Gudfrith says he will be in Aquenna by harvest,' he says. 'He has never seen Aquenna. He has heard it has a gold roof. It does not. I should like to show him.' He holds out his rein hand and looks at it. 'My hand shakes. It shook before. I hid it better.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e5_mf2_bah"
+          ]
+        },
+        "text": "'Where is my elephant, {title}?' He does not look at you. 'I wanted the Dene to see him. You asked me at the Mayfield to leave him in the shade like an old woman, and I said yes. Tell me why I said yes.'"
+      },
+      {
+        "if": {
+          "all": [
+            "car_counsel"
+          ]
+        },
+        "text": "'You never did learn to flatter me,' he says, after a mile. 'If you have something hard to say, this is the road for it.'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "'Because he would have died on this road, lord.'",
+        "goto": "e5_fris_answer",
+        "when": {
+          "all": [
+            "e5_mf2_bah"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "bah_saved": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride on beside him to the dunes.",
+        "goto": "e5_fris_dunes"
+      },
+      {
+        "label": "Turn back to the burned villages on the road.",
+        "goto": "e5_fris_terp"
+      }
+    ]
+  },
+  "e5_fris_answer": {
+    "text": "He rides a long way without speaking. Then he laughs, the old laugh, the one that fills a hall, and the men behind him look up startled.\n\n'Good,' he says. 'Somebody in this host still tells me the truth, and it is the man who keeps my elephant. Then you will answer for him. If he dies in his shade at Lippeham, I will want to know why; if he lives, I will want to know that too.' He sends you back to the baggage to keep the camp while the young men go down to the dunes, and that night, for the first time in a month, he sleeps.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "o_keeper"
+          ]
+        },
+        "text": "You are Keeper of the Elephant. It is the first time the emperor has said the word as if it were an office."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride for Lippeham when the Dene have gone.",
+        "goto": "e5_winter_y2"
+      }
+    ]
+  },
+  "e5_fris_column": {
+    "text": "Bahlul walks at the very back of the column, behind the baggage, in a cloud of his own dust. He has walked from the Round City to Aquenna, and from Aquenna to the edge of the sea, and nobody has ever asked him.\n\nHassan, his groom, walks beside him, as he has every mile for ten years. He shows you the cracks in the great feet, packed with grease and road dirt. 'He does not want the apples any more,' Hassan says. 'That is how I know.' The trunk finds your pocket anyway, out of habit, and finds nothing there.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "o_keeper"
+          ]
+        },
+        "text": "You are Keeper of the Elephant. Every mile he walks, he walks on your word; you did not ask at the Mayfield that he stay behind."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Go up the column and speak to the emperor.",
+        "goto": "e5_fris_stirrup"
+      },
+      {
+        "label": "Leave Hassan your own fodder and ride for the coast.",
+        "goto": "e5_fris_dunes"
+      }
+    ]
+  },
+  "e5_fris_terp": {
+    "text": "The villages stand on their mounds above the salt meadows, the way the Fris have always built against the sea, and the Dene have burned every one. On the nearest terp a fisherman called Tade is digging in the ashes of his house for the iron pot, with his daughter Gesa holding the spade handle steady for him. She is about ten. She has a cut on her chin that someone has cleaned.\n\n'They came on the morning tide,' Tade says. 'They will come again on the next one. They always want the second look.' He goes on digging.",
+    "art": "pl_fris",
+    "choices": [
+      {
+        "label": "Lead the fisher families inland before the tide.",
+        "goto": "e5_fris_inland",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave them to the priests, and ride for the dunes.",
+        "goto": "e5_fris_dunes"
+      }
+    ]
+  },
+  "e5_fris_inland": {
+    "text": "You take forty families off the terps with what they can carry, and walk them across the dikes to the minster at Dorstad, a day inland, with your own men carrying the old and the sick across their saddles. Tade the fisherman carries the iron pot he dug out of his own ashes, and his daughter Gesa rides your horse and is sick on it, and apologizes to it.\n\nBehind you the smoke goes up from the coast all afternoon. You do not see the fighting. You hear afterward that the Dene came back on the next tide, as the fishermen knew they would, and found the terps empty. At the minster the monks say a mass of thanks, and the fishermen stand at the back in their wet boots and do not know the words.",
+    "choices": [
+      {
+        "label": "Ride south when the host turns for home.",
+        "goto": "e5_winter_y2"
+      }
+    ]
+  },
+  "e5_fris_dunes": {
+    "text": "From the dunes you see them come in on the tide: forty longships, dragon prows first, shields hung along every rail, oars rising together like the legs of one animal. They run up on the sand, and the men come over the sides into the surf before the keels have stopped.\n\nBehind you the host is still coming up the road in its dust.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "rot_debt"
+          ]
+        },
+        "text": "A horn blows on your left, a cracked old blast, and a hundred riders come over the dune-crest with Rothar in front: white-bearded, enormous, roaring. Rothar lived through the Thornpass, and owes you his life. And he has ridden from the Teeth March to say so."
+      },
+      {
+        "if": {
+          "items": [
+            "the oliphant"
+          ]
+        },
+        "text": "Rothar's cracked horn hangs at your saddle, as it has on every campaign since you carried it out of the pass. Nobody has blown it since he did."
+      },
+      {
+        "if": {
+          "all": [
+            "e5_mf2_ships"
+          ]
+        },
+        "text": "Behind the spit, in the river mouth, your three ships wait with their rowers on the benches, all of them looking up at you."
+      },
+      {
+        "if": {
+          "none": [
+            "e5_mf2_bah"
+          ]
+        },
+        "text": "On the road south the column halted, and halted again, for something at the back of it, and nobody told the emperor why."
+      }
+    ],
+    "art": "ev_fris",
+    "choices": [
+      {
+        "label": "Hold the dunes against the landing.",
+        "goto": "e5_fris_hold",
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hold the dunes with Rothar beside you.",
+        "goto": "e5_fris_rothar",
+        "when": {
+          "all": [
+            "rot_debt"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sound the oliphant on the dunes.",
+        "goto": "e5_fris_horn",
+        "when": {
+          "items": [
+            "the oliphant"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Take your ships out against the longships.",
+        "goto": "e5_fris_ships",
+        "when": {
+          "all": [
+            "e5_mf2_ships"
+          ]
+        }
+      },
+      {
+        "label": "Get the fisher families off the coast and inland.",
+        "goto": "e5_fris_inland",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_fris_hold": {
+    "text": "You hold the line of the dunes on foot, because horses are no use in sand. It is the oldest kind of fighting there is: shield against shield, push and hold, the sand sliding away under you at every step. A Dene with a gray beard and a gold ring in it fights in front of you for an hour, and you never learn his name.\n\nBy evening the tide turns, and the Dene go back to their ships the way they came, carrying their dead. The emperor rides along the line in the dusk and touches the shoulder of every tenth man, and one of them is you.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e5_mf2_ships"
+          ]
+        },
+        "text": "Your ships never left the river mouth. You fought on the sand like everyone else, and your rowers with you."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride south with the host.",
+        "goto": "e5_winter_y2"
+      }
+    ]
+  },
+  "e5_fris_rothar": {
+    "text": "You fight on the dunes with Rothar at your shoulder, as you did when you were young, and he is slower than he was and twice as loud. Twice the shield-wall gives, and twice he walks into the gap as if it were a doorway in his own hall.\n\nAt dusk the Dene take to their ships. Rothar sits down in the sand, puffing like a bellows, and laughs until he coughs. 'Hold the dunes,' he says. 'I have held worse places with worse men. Not many.' He looks at you sidelong. 'Nobody will sing about this either. Good. It was a good fight. You look terrible. Sit.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "b_rot": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "'Little brother,' he adds, and pats the sand beside him, as if you might have forgotten where it was."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Sit down beside him in the sand.",
+        "goto": "e5_winter_y2"
+      }
+    ]
+  },
+  "e5_fris_horn": {
+    "text": "You set the oliphant to your mouth on the crest of the dune and blow.\n\nIt is louder than anything you have heard in your life. It goes out over the beach and the surf and the longships and comes back off the sea, and the Dene on the sand stop and look up, and behind you on the road ten thousand men hear it and begin to run. Thirty years ago a man would not blow it in a narrow pass, for pride. You blow it until your lips bleed.\n\nThe host comes over the dunes at the run. By dusk the Dene are back in their ships. That night a harper in the camp sings the Song of the Thornpass, and nobody tells him to stop.",
+    "paragraphs": [],
+    "choices": [
+      {
+        "label": "Wrap the horn in its cloth and ride south.",
+        "goto": "e5_winter_y2"
+      }
+    ]
+  },
+  "e5_fris_ships": {
+    "text": "Your three ships slide out of the river mouth on the ebb. They are broad river boats with a steering oar and a sail, built for wool and wine, not war; the Dene longships are twice as fast and lie half as deep. But one of them has run onto the sandbar at the turn of the tide and sits there heeled over, its crew hacking at the mud with their oars.\n\nBoarding a ship is not like storming a wall. A man who falls between two hulls does not come up again.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "arms": {
+              "gte": 5
+            }
+          }
+        },
+        "text": "Your rowers are old soldiers who have learned the oar. They have done harder things than this, and they are watching you to see whether you know it."
+      },
+      {
+        "if": {
+          "vars": {
+            "arms": {
+              "lt": 5
+            }
+          }
+        },
+        "text": "Your rowers are millers' sons from the Mose who have never held a sword on a moving deck. They will follow you over the side. That is the trouble."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Board the Dene ship and take it.",
+        "goto": "e5_fris_board",
+        "when": {
+          "vars": {
+            "arms": {
+              "gte": 5
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Board the Dene ship, though your men are green.",
+        "goto": "end_e5_saltsea",
+        "when": {
+          "vars": {
+            "arms": {
+              "lt": 5
+            }
+          }
+        }
+      },
+      {
+        "label": "Beach your ships and fight on the sand with everyone.",
+        "goto": "e5_fris_hold",
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_fris_board": {
+    "text": "You lay your bow against the stranded longship's rail and go over it first, with your old soldiers behind you. The fight on the deck is short and ugly and very wet. Then the Dene go over the far side into the shallows and wade for the beach, and you let them go; a crew without a ship is just forty tired men.\n\nIn the hold, under the sealskins, are a church's silver cups and a bishop's crozier from some Fris minster, and a chest of coin. You send the cups and the crozier home to the bishop. The ship you keep, and the coin, and the emperor, when he hears, laughs for a long time.",
+    "paragraphs": [],
+    "choices": [
+      {
+        "label": "Sail her home up the Rhenus in triumph.",
+        "goto": "e5_winter_y2"
+      }
+    ]
+  }
+}

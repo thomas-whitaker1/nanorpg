@@ -1,0 +1,1151 @@
+{
+  "e5_garden_mend": {
+    "text": "[STUB] e5_garden_mend: you refused Berthild last time; a chance to mend it.",
+    "choices": [
+      {
+        "label": "Make it up to Berthild; ask nothing.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": false
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to Berthild; ask nothing.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": false
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to Berthild, and let it carry you.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true,
+            "e5_ber_cool": false
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to Berthild, and let it carry you.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true,
+            "e5_ber_cool": false
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Turn away from Berthild for good.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_shut": true
+          },
+          "vars": {
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Turn away from Berthild for good.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf3",
+        "e5_deathbed"
+      ],
+      "reads": {
+        "vars": [
+          "e5_yr"
+        ]
+      },
+      "row": "e5_garden_b0",
+      "assume": {
+        "all": [
+          "e5_ber_cool"
+        ],
+        "none": [
+          "e5_ber_shut"
+        ]
+      }
+    }
+  },
+  "e5_garden_b0": {
+    "text": "[STUB] e5_garden_b0: Berthild, rung 0 -- Berthild's household before Ludwin's purge.",
+    "art": "pl_garden",
+    "choices": [
+      {
+        "label": "Spend the season with Berthild; ask nothing.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season with Berthild; ask nothing.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season with Berthild; ask nothing.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see the princess smile at you.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see the princess smile at you.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see the princess smile at you.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild at arm's length.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild at arm's length.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild at arm's length.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2",
+        "e5_mf3",
+        "e5_deathbed"
+      ],
+      "reads": {
+        "vars": [
+          "e5_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e5_ber_cool",
+          "e5_ber_shut"
+        ],
+        "vars": {
+          "b_ber": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e5_garden_b1": {
+    "text": "[STUB] e5_garden_b1: Berthild, rung 1 -- Berthild's household before Ludwin's purge.",
+    "choices": [
+      {
+        "label": "Spend the season with Berthild; ask nothing.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season with Berthild; ask nothing.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season with Berthild; ask nothing.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the princess's favor carry you upward.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the princess's favor carry you upward.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the princess's favor carry you upward.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild at arm's length.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild at arm's length.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild at arm's length.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2",
+        "e5_mf3",
+        "e5_deathbed"
+      ],
+      "reads": {
+        "vars": [
+          "e5_yr"
+        ]
+      },
+      "row": "e5_garden_b0",
+      "assume": {
+        "none": [
+          "e5_ber_cool",
+          "e5_ber_shut"
+        ],
+        "vars": {
+          "b_ber": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e5_garden_b2": {
+    "text": "[STUB] e5_garden_b2: Berthild, rung 2 -- Berthild's household before Ludwin's purge.",
+    "choices": [
+      {
+        "label": "Spend the season with Berthild; ask nothing.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season with Berthild; ask nothing.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the princess's favor carry you upward.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the princess's favor carry you upward.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild at arm's length.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild at arm's length.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2",
+        "e5_mf3"
+      ],
+      "reads": {
+        "vars": [
+          "e5_yr"
+        ]
+      },
+      "row": "e5_garden_b0",
+      "assume": {
+        "none": [
+          "e5_ber_cool",
+          "e5_ber_shut"
+        ],
+        "vars": {
+          "b_ber": {
+            "eq": 2
+          }
+        }
+      }
+    }
+  },
+  "e5_garden_peak": {
+    "text": "[STUB] e5_garden_peak: the peak with Berthild -- Berthild's household before Ludwin's purge.",
+    "art": "em_ber",
+    "choices": [
+      {
+        "label": "Plan her escape to Kella.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Plan her escape to Kella.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Plan her escape to Kella.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_ber_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Marry her, in secret, before the purge.",
+        "goto": "sk_rite_wed",
+        "when": {
+          "all": [
+            "ber_lover"
+          ],
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "sp_ber": true,
+            "e5_ber_peaked": true
+          },
+          "vars": {
+            "sk_ret": {
+              "set": 15
+            }
+          }
+        }
+      },
+      {
+        "label": "Bargain with Ludwin's monks for her household.",
+        "goto": "e5_mf2",
+        "effect": {
+          "flags": {
+            "e5_ber_peaked": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bargain with Ludwin's monks for her household.",
+        "goto": "e5_mf3",
+        "effect": {
+          "flags": {
+            "e5_ber_peaked": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Bargain with Ludwin's monks for her household.",
+        "goto": "e5_deathbed",
+        "effect": {
+          "flags": {
+            "e5_ber_peaked": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2",
+        "e5_mf3",
+        "e5_deathbed",
+        "sk_rite_wed"
+      ],
+      "reads": {
+        "flags": [
+          "ber_lover",
+          "p_cleric",
+          "sp_ber",
+          "sp_des",
+          "sp_hrod",
+          "sp_imma"
+        ],
+        "vars": [
+          "e5_yr"
+        ]
+      },
+      "row": "e5_garden_b0",
+      "assume": {
+        "none": [
+          "e5_ber_cool",
+          "e5_ber_shut",
+          "e5_ber_peaked"
+        ],
+        "vars": {
+          "b_ber": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e5_garden_y2": {
+    "text": "[STUB] e5_garden_y2: year 2 with Berthild, after the peak.",
+    "choices": [
+      {
+        "label": "Spend the season with Berthild, as old friends do.",
+        "goto": "e5_mf3",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season near Berthild, on your own affairs.",
+        "goto": "e5_mf3",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf3"
+      ],
+      "row": "e5_garden_b0",
+      "assume": {
+        "all": [
+          "e5_ber_peaked"
+        ],
+        "none": [
+          "e5_ber_shut"
+        ]
+      }
+    }
+  },
+  "e5_garden_y3": {
+    "text": "[STUB] e5_garden_y3: year 3 with Berthild, after the peak.",
+    "choices": [
+      {
+        "label": "Spend the season with Berthild, as old friends do.",
+        "goto": "e5_deathbed",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season near Berthild, on your own affairs.",
+        "goto": "e5_deathbed",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_deathbed"
+      ],
+      "row": "e5_garden_b0",
+      "assume": {
+        "all": [
+          "e5_ber_peaked"
+        ],
+        "none": [
+          "e5_ber_shut"
+        ]
+      }
+    }
+  },
+  "e5_garden_wed": {
+    "text": "[STUB] e5_garden_wed: secretly married to Berthild at last.",
+    "choices": [
+      {
+        "label": "Go back to court as if nothing happened.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go back to court as if nothing happened.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go back to court as if nothing happened.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        }
+      }
+    ]
+  }
+}

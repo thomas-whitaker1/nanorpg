@@ -1,0 +1,216 @@
+{
+  "e1_hollin": {
+    "text": "Hollin in summer: the mill wheel turning, the ford low and clear over its stones, the barley standing in the strips above Ascwic. Reginar walks the bounds with you and names every tenant's trouble before you can ask.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e1_hollin_paid"
+          ]
+        },
+        "text": "The second summer there is less to mend and more to sit through: a boundary stone in Merle, the widow's geese in the barley again. Reginar enjoys it more than you do."
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "The priest at Merle calls you 'brother' now, with relief, and asks you to read the gospel at the harvest mass."
+      }
+    ],
+    "art": "pl_hollin",
+    "choices": [
+      {
+        "label": "Walk the bounds with Reginar, and see what needs doing.",
+        "goto": "e1_hollin_bounds",
+        "when": {
+          "none": [
+            "e1_hollin_paid"
+          ]
+        }
+      },
+      {
+        "label": "Let the summer pass quietly at home.",
+        "goto": "e1_hollin_quiet",
+        "when": {
+          "all": [
+            "e1_hollin_paid"
+          ]
+        }
+      },
+      {
+        "label": "Leave court forever, and stay at the mill.",
+        "goto": "sk_mill",
+        "effect": {
+          "vars": {
+            "sk_ret": {
+              "set": 21
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_winter_y1",
+        "e1_winter_y2",
+        "e1_winter_y3",
+        "sk_mill"
+      ],
+      "reads": {
+        "flags": [
+          "e1_hollin_paid"
+        ],
+        "vars": [
+          "e1_yr"
+        ]
+      }
+    }
+  },
+  "e1_hollin_bounds": {
+    "text": "Everything needs doing. The mill-race has silted where the spring flood came over the bank, and the wheel turns slow and sulky in it. The barley above Ascwic is ready and there are not enough hands to cut it, because the hands went to the war. At Merle the boundary stone between two cousins has walked ten paces in the night, as boundary stones do.\n\nReginar has a list. He has had it since the spring, and has been adding to it, and reads it to you in the mill house by the light of the open door.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_promise"
+          ]
+        },
+        "text": "The wheel is turning, though. You asked him at the ford to keep it turning, and he has, slow and sulky or not. He does not mention it. He does not need to."
+      },
+      {
+        "if": {
+          "all": [
+            "p_ledger"
+          ]
+        },
+        "text": "You know half the list before he reads it. He notices, and reads faster."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Bring in the harvest and mend the mill-race.",
+        "goto": "e1_winter_y1",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bring in the harvest and mend the mill-race.",
+        "goto": "e1_winter_y2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bring in the harvest and mend the mill-race.",
+        "goto": "e1_winter_y3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave court forever, and stay at the mill.",
+        "goto": "sk_mill",
+        "effect": {
+          "vars": {
+            "sk_ret": {
+              "set": 21
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_hollin_quiet": {
+    "text": "So you let it pass, and find you do not mind. You fish the ford in the evenings with the miller's boy, who talks the whole time and catches everything. You sit on the bench outside the mill house while Reginar does the accounts aloud, to himself, and argues with them.\n\nOne evening you climb the rise above the ford to your father's grave. The grass has come over it. From up there you can see the whole of Hollin, all three hamlets, the smoke going straight up, and the mill wheel turning in the low sun.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_knelt"
+          ]
+        },
+        "text": "You knelt here once, the morning you left, and said goodbye to him properly. It is easier, the second time, to say nothing."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Go back to court when the leaves turn.",
+        "goto": "e1_winter_y2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Go back to court when the leaves turn.",
+        "goto": "e1_winter_y3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave court forever, and stay at the mill.",
+        "goto": "sk_mill",
+        "effect": {
+          "vars": {
+            "sk_ret": {
+              "set": 21
+            }
+          }
+        }
+      }
+    ]
+  }
+}

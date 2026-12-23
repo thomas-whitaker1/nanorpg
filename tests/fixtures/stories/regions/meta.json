@@ -1,0 +1,9 @@
+{
+  "title": "The Fair at Hollin",
+  "start": "gate",
+  "check": "regions",
+  "initial": {"flags": ["t_squire"]},
+  "groups": {
+    "title": {"flags": ["t_squire", "t_knight"], "exactly_one": true}
+  }
+}

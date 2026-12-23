@@ -1,0 +1,116 @@
+{
+  "e2_hollin": {
+    "text": "Hollin in summer. The mill has a new wheel; the old one leans against the barn where the children climb it. Reginar is grayer, and has opinions about the war that he keeps for the tenants.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e2_hollin_paid"
+          ]
+        },
+        "text": "There is nothing this summer that Reginar cannot do without you, and he lets you see it. You mend a fence yourself, badly, for something to do."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_imma"
+          ]
+        },
+        "text": "Imma has the mill accounts by heart and has found two mistakes in Reginar's hand, which he forgives her, nearly."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_hrod"
+          ]
+        },
+        "text": "Hrodwyn rides the bounds with you bareback. The tenants of Ascwic come out to stare, and then to ask her about their horses."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Bring in the harvest and mend the mill-race.",
+        "goto": "e2_winter_y1",
+        "when": {
+          "none": [
+            "e2_hollin_paid"
+          ],
+          "vars": {
+            "e2_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bring in the harvest and mend the mill-race.",
+        "goto": "e2_winter_y2",
+        "when": {
+          "none": [
+            "e2_hollin_paid"
+          ],
+          "vars": {
+            "e2_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the summer pass quietly at home.",
+        "goto": "e2_winter_y2",
+        "when": {
+          "all": [
+            "e2_hollin_paid"
+          ]
+        }
+      },
+      {
+        "label": "Leave court forever, and stay at the mill.",
+        "goto": "sk_mill",
+        "effect": {
+          "vars": {
+            "sk_ret": {
+              "set": 23
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_winter_y1",
+        "e2_winter_y2",
+        "sk_mill"
+      ],
+      "reads": {
+        "flags": [
+          "e2_hollin_paid"
+        ],
+        "vars": [
+          "e2_yr"
+        ]
+      }
+    }
+  }
+}

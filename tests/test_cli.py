@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from nanorpg.cli import main
+from nanorpg.cli import _state_budget, main
 
 
 def _write_min_story(root: Path) -> Path:
@@ -641,6 +641,44 @@ def test_check_max_states_caps_the_walk(
     code = main(["--story", str(tmp_path), "--check", "--max-states", "3"])
     assert code == 0
     assert "may be incomplete" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    ("value", "message"),
+    [
+        ("0", "must be at least 1, got '0'"),
+        ("0k", "must be at least 1, got '0k'"),
+        ("many", "expected a number of states such as 500000, 500k or 2M"),
+        ("5G", "(got '5G')"),
+        ("-3", "(got '-3')"),
+        ("1.5", "'1.5' is not a whole number of states"),
+        ("1.2345k", "'1.2345k' is not a whole number of states"),
+    ],
+)
+def test_max_states_must_be_a_positive_int(
+    value: str, message: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    with pytest.raises(SystemExit) as exc:
+        main(["--check", "--max-states", value])
+    assert exc.value.code == 2
+    assert message in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    ("text", "states"),
+    [
+        ("3", 3),
+        ("500k", 500_000),
+        ("500K", 500_000),
+        ("2M", 2_000_000),
+        ("2m", 2_000_000),
+        ("1.5M", 1_500_000),
+        ("1.1m", 1_100_000),
+        (" 7k ", 7_000),
+    ],
+)
+def test_max_states_accepts_k_and_m_suffixes(text: str, states: int) -> None:
+    assert _state_budget(text) == states
 
 
 def test_check_unfinishable_story_exits_one(

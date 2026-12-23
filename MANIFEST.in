@@ -1,0 +1,5 @@
+# The authoring docs and the hook that copies them into the wheel (see _build_hooks.py).
+include _build_hooks.py
+include docs/STORY_FORMAT.md
+include docs/AUTHORING.md
+include setup.py

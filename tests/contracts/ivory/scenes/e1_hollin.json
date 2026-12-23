@@ -1,0 +1,153 @@
+{
+  "e1_hollin": {
+    "text": "Hollin in summer: the mill wheel turning, the ford low and clear over its stones, the barley standing in the strips above Ascwic. Reginar walks the bounds with you and names every tenant's trouble before you can ask.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e1_hollin_paid"
+          ]
+        },
+        "text": "The second summer there is less to mend and more to sit through: a boundary stone in Merle, the widow's geese in the barley again. Reginar enjoys it more than you do."
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "The priest at Merle calls you 'brother' now, with relief, and asks you to read the gospel at the harvest mass."
+      }
+    ],
+    "art": "pl_hollin",
+    "choices": [
+      {
+        "label": "Bring in the harvest and mend the mill-race.",
+        "goto": "e1_winter_y1",
+        "when": {
+          "none": [
+            "e1_hollin_paid"
+          ],
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bring in the harvest and mend the mill-race.",
+        "goto": "e1_winter_y2",
+        "when": {
+          "none": [
+            "e1_hollin_paid"
+          ],
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bring in the harvest and mend the mill-race.",
+        "goto": "e1_winter_y3",
+        "when": {
+          "none": [
+            "e1_hollin_paid"
+          ],
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the summer pass quietly at home.",
+        "goto": "e1_winter_y2",
+        "when": {
+          "all": [
+            "e1_hollin_paid"
+          ],
+          "vars": {
+            "e1_yr": {
+              "lte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the summer pass quietly at home.",
+        "goto": "e1_winter_y3",
+        "when": {
+          "all": [
+            "e1_hollin_paid"
+          ],
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave court forever, and stay at the mill.",
+        "goto": "sk_mill",
+        "effect": {
+          "vars": {
+            "sk_ret": {
+              "set": 21
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_winter_y1",
+        "e1_winter_y2",
+        "e1_winter_y3",
+        "sk_mill"
+      ],
+      "reads": {
+        "flags": [
+          "e1_hollin_paid"
+        ],
+        "vars": [
+          "e1_yr"
+        ]
+      }
+    }
+  }
+}

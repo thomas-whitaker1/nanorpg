@@ -1,0 +1,61 @@
+{
+  "e3_alra": {
+    "text": "[STUB] e3_alra: the Alra after Vardun -- whatever was decided there.",
+    "art": "pl_forest",
+    "choices": [
+      {
+        "label": "Bury the dead at Vardun.",
+        "goto": "e3_winter_y1",
+        "when": {
+          "none": [
+            "w_vardun_mercy"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "See the freed men home through hostile country.",
+        "goto": "e3_winter_y1",
+        "when": {
+          "all": [
+            "w_vardun_mercy"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Write down their names.",
+        "goto": "e3_winter_y1",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_winter_y1"
+      ],
+      "reads": {
+        "flags": [
+          "w_vardun_mercy"
+        ]
+      }
+    }
+  }
+}

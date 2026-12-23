@@ -1,0 +1,422 @@
+{
+  "e5_hollin": {
+    "text": "Hollin in summer. Reginar is past seventy and nearly blind, and still knows every tally stick by the notches under his thumb. His grandson reads them out to him anyway. The mill wheel is the third in your lifetime.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e5_hollin_paid"
+          ]
+        },
+        "text": "A long, quiet summer. You walk up the rise to your father's grave most evenings, and tell him about the emperor."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_imma"
+          ]
+        },
+        "text": "Every evening Imma reads the mill accounts aloud to Reginar, slowly, and he stops her with one raised finger whenever a figure is wrong. In thirty years she has never caught him out. He has caught her twice, and still mentions it."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_hrod"
+          ]
+        },
+        "text": "Once each summer Hrodwyn rides the bounds with you at a walk, naming every field as you pass it, as if she means to leave the names to you."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_des"
+          ]
+        },
+        "text": "Desira walks the ford on your arm at evening. Pavane is a lifetime behind her, in a language nobody at Hollin speaks. 'Nothing at all,' she says of Hollin, as she always has, and then, 'I am glad of it.'"
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "The chapel your father built has a new altar cloth, and you read the gospel in it every feast day, in a voice that has gone thin and true."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Bring in the harvest and mend the mill-race.",
+        "goto": "e5_winter_y1",
+        "when": {
+          "none": [
+            "e5_hollin_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bring in the harvest and mend the mill-race.",
+        "goto": "e5_winter_y2",
+        "when": {
+          "none": [
+            "e5_hollin_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bring in the harvest and mend the mill-race.",
+        "goto": "e5_winter_y3",
+        "when": {
+          "none": [
+            "e5_hollin_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the summer pass quietly at home.",
+        "goto": "e5_winter_y2",
+        "when": {
+          "all": [
+            "e5_hollin_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the summer pass quietly at home.",
+        "goto": "e5_winter_y3",
+        "when": {
+          "all": [
+            "e5_hollin_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk up the rise to your father's grave.",
+        "goto": "e5_hollin_grave"
+      },
+      {
+        "label": "Go down to the mill, where Reginar sits.",
+        "goto": "e5_hollin_mill"
+      },
+      {
+        "label": "Leave court forever, and stay at the mill.",
+        "goto": "sk_mill",
+        "effect": {
+          "vars": {
+            "sk_ret": {
+              "set": 29
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_winter_y1",
+        "e5_winter_y2",
+        "e5_winter_y3",
+        "sk_mill"
+      ],
+      "reads": {
+        "flags": [
+          "e5_hollin_paid"
+        ],
+        "vars": [
+          "e5_yr"
+        ]
+      }
+    }
+  },
+  "e5_hollin_grave": {
+    "text": "The grave is on the rise above the ford, where your father used to stand of an evening and find fault with the mill. The stone has sunk at one corner and the lettering is soft with moss. Somebody has been keeping the grass short: Reginar's grandson, it turns out, every Saturday, because his grandfather told him to once and nobody has told him to stop.\n\nYou sit on the stone, which your father would not have liked, and look down at the mill, which is turning.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_knelt"
+          ]
+        },
+        "text": "You knelt here once, at eighteen, to say goodbye to him properly. Your knees will not let you kneel now. You tell him so, and that you are sorry, and that it was not your fault, which is the kind of thing he used to say."
+      },
+      {
+        "if": {
+          "all": [
+            "p_promise"
+          ]
+        },
+        "text": "'Keep the mill turning for me,' you told Reginar at the ford, the morning you rode to your oath. He has, and his son after him. The wheel goes round below you, the third one in your lifetime, and does not know it was a promise."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Go down and help bring the harvest in.",
+        "goto": "e5_winter_y1",
+        "when": {
+          "none": [
+            "e5_hollin_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go down and help bring the harvest in.",
+        "goto": "e5_winter_y2",
+        "when": {
+          "none": [
+            "e5_hollin_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go down and help bring the harvest in.",
+        "goto": "e5_winter_y3",
+        "when": {
+          "none": [
+            "e5_hollin_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit on the rise until the light goes.",
+        "goto": "e5_winter_y2",
+        "when": {
+          "all": [
+            "e5_hollin_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit on the rise until the light goes.",
+        "goto": "e5_winter_y3",
+        "when": {
+          "all": [
+            "e5_hollin_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_hollin_mill": {
+    "text": "Reginar sits on a stool by the mill door in the sun, with a blanket on his knees and his eyes shut, listening to the wheel. He says he can tell from the sound when the race wants clearing, and he is always right, and the miller hates it.\n\n'{Lord},' he says, before you have said a word. 'You walk like your father now. Heavier on the left.' He holds out his hand without looking, and you put the tally sticks in it, and he runs his thumb along the notches and tells you the whole year.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_ledger"
+          ]
+        },
+        "text": "'You had the debts by heart, once, before your oath,' he says. 'Every one. I thought: this one will do.' He does not say whether you did."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Clear the race with the miller, as Reginar says.",
+        "goto": "e5_winter_y1",
+        "when": {
+          "none": [
+            "e5_hollin_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Clear the race with the miller, as Reginar says.",
+        "goto": "e5_winter_y2",
+        "when": {
+          "none": [
+            "e5_hollin_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Clear the race with the miller, as Reginar says.",
+        "goto": "e5_winter_y3",
+        "when": {
+          "none": [
+            "e5_hollin_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit in the sun by the mill door with him.",
+        "goto": "e5_winter_y2",
+        "when": {
+          "all": [
+            "e5_hollin_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit in the sun by the mill door with him.",
+        "goto": "e5_winter_y3",
+        "when": {
+          "all": [
+            "e5_hollin_paid"
+          ],
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        }
+      }
+    ]
+  }
+}

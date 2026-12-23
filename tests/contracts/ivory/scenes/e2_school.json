@@ -1,0 +1,702 @@
+{
+  "e2_school_mend": {
+    "text": "[STUB] e2_school_mend: you refused Aelfwin last time; a chance to mend it.",
+    "choices": [
+      {
+        "label": "Make it up to Aelfwin; ask nothing.",
+        "goto": "e2_exit",
+        "effect": {
+          "flags": {
+            "e2_alf_cool": false
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to Aelfwin, and let it carry you.",
+        "goto": "e2_exit",
+        "effect": {
+          "flags": {
+            "alf_used": true,
+            "e2_alf_cool": false
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Turn away from Aelfwin for good.",
+        "goto": "e2_exit",
+        "effect": {
+          "flags": {
+            "e2_alf_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_exit"
+      ],
+      "row": "e2_school_b0",
+      "assume": {
+        "all": [
+          "e2_alf_cool"
+        ],
+        "none": [
+          "e2_alf_shut"
+        ]
+      }
+    }
+  },
+  "e2_school_b0": {
+    "text": "[STUB] e2_school_b0: Aelfwin, rung 0 -- the school; Aelfwin's letter to the king against forced baptism.",
+    "art": "em_alf",
+    "choices": [
+      {
+        "label": "Spend the season at Aelfwin's benches; ask nothing.",
+        "goto": "e2_mf2",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season at Aelfwin's benches; ask nothing.",
+        "goto": "e2_exit",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make sure the court sees Aelfwin's new pupil.",
+        "goto": "e2_mf2",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make sure the court sees Aelfwin's new pupil.",
+        "goto": "e2_exit",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Aelfwin at arm's length.",
+        "goto": "e2_mf2",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Aelfwin at arm's length.",
+        "goto": "e2_exit",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_mf2",
+        "e2_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e2_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e2_alf_cool",
+          "e2_alf_shut"
+        ],
+        "vars": {
+          "b_alf": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e2_school_b1": {
+    "text": "[STUB] e2_school_b1: Aelfwin, rung 1 -- the school; Aelfwin's letter to the king against forced baptism.",
+    "choices": [
+      {
+        "label": "Spend the season at Aelfwin's benches; ask nothing.",
+        "goto": "e2_mf2",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season at Aelfwin's benches; ask nothing.",
+        "goto": "e2_exit",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let Aelfwin's good word carry you upward.",
+        "goto": "e2_mf2",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let Aelfwin's good word carry you upward.",
+        "goto": "e2_exit",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Aelfwin at arm's length.",
+        "goto": "e2_mf2",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Aelfwin at arm's length.",
+        "goto": "e2_exit",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_mf2",
+        "e2_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e2_yr"
+        ]
+      },
+      "row": "e2_school_b0",
+      "assume": {
+        "none": [
+          "e2_alf_cool",
+          "e2_alf_shut"
+        ],
+        "vars": {
+          "b_alf": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e2_school_b2": {
+    "text": "[STUB] e2_school_b2: Aelfwin, rung 2 -- the school; Aelfwin's letter to the king against forced baptism.",
+    "choices": [
+      {
+        "label": "Spend the season at Aelfwin's benches; ask nothing.",
+        "goto": "e2_mf2",
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let Aelfwin's good word carry you upward.",
+        "goto": "e2_mf2",
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Aelfwin at arm's length.",
+        "goto": "e2_mf2",
+        "effect": {
+          "flags": {
+            "e2_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_mf2"
+      ],
+      "row": "e2_school_b0",
+      "assume": {
+        "none": [
+          "e2_alf_cool",
+          "e2_alf_shut"
+        ],
+        "vars": {
+          "b_alf": {
+            "eq": 2
+          }
+        }
+      }
+    }
+  },
+  "e2_school_peak": {
+    "text": "[STUB] e2_school_peak: the peak with Aelfwin -- the school; Aelfwin's letter to the king against forced baptism.",
+    "art": "em_alf",
+    "choices": [
+      {
+        "label": "Keep his letter against forced baptism.",
+        "goto": "e2_mf2",
+        "effect": {
+          "flags": {
+            "alf_letter": true,
+            "e2_alf_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "if": {
+          "none": [
+            "alf_used"
+          ]
+        },
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "locked": "Keep his letter -- but you used his friendship to rise."
+      },
+      {
+        "label": "Keep his letter against forced baptism.",
+        "goto": "e2_exit",
+        "effect": {
+          "flags": {
+            "alf_letter": true,
+            "e2_alf_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        },
+        "if": {
+          "none": [
+            "alf_used"
+          ]
+        },
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "locked": "Keep his letter -- but you used his friendship to rise."
+      },
+      {
+        "label": "Burn the letter, as he asked.",
+        "goto": "e2_mf2",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_alf_peaked": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Burn the letter, as he asked.",
+        "goto": "e2_exit",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_alf_peaked": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him to present you for holy orders.",
+        "goto": "sk_rite_orders",
+        "when": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e2_alf_peaked": true
+          },
+          "vars": {
+            "sk_ret": {
+              "set": 3
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_mf2",
+        "e2_exit",
+        "sk_rite_orders"
+      ],
+      "reads": {
+        "flags": [
+          "alf_used",
+          "p_cleric",
+          "sp_ber",
+          "sp_des",
+          "sp_hrod",
+          "sp_imma"
+        ],
+        "vars": [
+          "e2_yr"
+        ]
+      },
+      "row": "e2_school_b0",
+      "assume": {
+        "none": [
+          "e2_alf_cool",
+          "e2_alf_shut",
+          "e2_alf_peaked"
+        ],
+        "vars": {
+          "b_alf": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e2_school_y2": {
+    "text": "[STUB] e2_school_y2: year 2 with Aelfwin, after the peak.",
+    "choices": [
+      {
+        "label": "Spend the season with Aelfwin, as old friends do.",
+        "goto": "e2_exit",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season near Aelfwin, on your own affairs.",
+        "goto": "e2_exit",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_exit"
+      ],
+      "row": "e2_school_b0",
+      "assume": {
+        "all": [
+          "e2_alf_peaked"
+        ],
+        "none": [
+          "e2_alf_shut"
+        ]
+      }
+    }
+  },
+  "e2_school_vows": {
+    "text": "[STUB] e2_school_vows: ordained from the school.",
+    "choices": [
+      {
+        "label": "Go back to the school, a priest.",
+        "goto": "e2_mf2",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go back to the school, a priest.",
+        "goto": "e2_exit",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "gte": 2
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,883 @@
+{
+  "e1_yard_mend": {
+    "text": "Rothar sees you coming across the yard and makes a great show of not seeing you. He spars with his men, loudly. He tells a story about a man who was too grand to fight with him, and his men laugh in the right places.\n\nWhen he finally has to look at you he folds his arms. 'Well,' he says. 'Hollin. Have you come to stand at a distance and admire me again?'\n\nHe is not angry. He is hurt, which with Rothar is louder.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "His horse lines run along the one dry ridge in the siege camp, and between the pickets his men have stamped out a yard in the mud, with straw men on lances."
+      },
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "He has taken a Longbeard lord's courtyard inside Pavane, fountain and all, and turned it into a yard. The fountain has a straw man in it."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Pick up a blunt sword and hold it out, hilt first.",
+        "goto": "e1_winter_y2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_rot_cool": false
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Pick up a blunt sword and hold it out, hilt first.",
+        "goto": "e1_winter_y3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_rot_cool": false
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to him where the whole court can see.",
+        "goto": "e1_winter_y2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true,
+            "e1_rot_cool": false
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to him where the whole court can see.",
+        "goto": "e1_winter_y3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true,
+            "e1_rot_cool": false
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Turn on your heel. You will not beg his favor.",
+        "goto": "e1_winter_y2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_rot_shut": true
+          }
+        }
+      },
+      {
+        "label": "Turn on your heel. You will not beg his favor.",
+        "goto": "e1_winter_y3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_rot_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_winter_y2",
+        "e1_winter_y3"
+      ],
+      "reads": {
+        "vars": [
+          "e1_yr"
+        ]
+      },
+      "row": "e1_yard_b0",
+      "assume": {
+        "all": [
+          "e1_rot_cool"
+        ],
+        "none": [
+          "e1_rot_shut"
+        ]
+      }
+    }
+  },
+  "e1_yard_b0": {
+    "text": "Rothar -- margrave of the Brezh March, the loudest man at court, and by his own account its best sword -- is fighting three of his own men at once with a blunt sword, and losing on purpose, and enjoying it. When he sees you watching he throws the sword at your feet.\n\n'You,' he says. 'Pick it up. Everyone stands about looking at me. Nobody ever picks it up.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "text": "The yard is a square of beaten earth behind the king's stables, with straw men on posts and a water trough nobody is allowed to drink from."
+      },
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "His horse lines run along the one dry ridge in the siege camp, and between the pickets his men have stamped out a yard in the mud, with straw men on lances."
+      },
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "He has taken a Longbeard lord's courtyard inside Pavane, fountain and all, and turned it into a yard. The fountain has a straw man in it."
+      }
+    ],
+    "art": "em_rot",
+    "choices": [
+      {
+        "label": "Pick up the sword.",
+        "goto": "e1_yard_spar"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_winter_y1",
+        "e1_winter_y2",
+        "e1_winter_y3"
+      ],
+      "reads": {
+        "vars": [
+          "e1_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e1_rot_cool",
+          "e1_rot_shut"
+        ],
+        "vars": {
+          "b_rot": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e1_yard_b1": {
+    "text": "Rothar greets you with a shout across the yard and a blunt sword thrown end over end, which you catch, mostly. He is in a good humor. He has had a letter from a harper in the Brezh March who wants to make a song of him, and he reads it to you twice while you spar, and the second time he reads it, it is longer.\n\n'I will pay for the songs myself,' he says, ducking. 'It is cheaper than waiting.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "text": "The yard is a square of beaten earth behind the king's stables, with straw men on posts and a water trough nobody is allowed to drink from."
+      },
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "His horse lines run along the one dry ridge in the siege camp, and between the pickets his men have stamped out a yard in the mud, with straw men on lances."
+      },
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "He has taken a Longbeard lord's courtyard inside Pavane, fountain and all, and turned it into a yard. The fountain has a straw man in it."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ask him to teach you the trick with the shield rim.",
+        "goto": "e1_yard_lesson"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_winter_y1",
+        "e1_winter_y2",
+        "e1_winter_y3"
+      ],
+      "reads": {
+        "vars": [
+          "e1_yr"
+        ]
+      },
+      "row": "e1_yard_b0",
+      "assume": {
+        "none": [
+          "e1_rot_cool",
+          "e1_rot_shut"
+        ],
+        "vars": {
+          "b_rot": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e1_yard_b2": {
+    "text": "The siege camp is a place of narrow ways between earthworks, and you notice for the first time that Rothar does not like them. He rides the long way round to avoid the covered trench to the river. He laughs when you ask.\n\nThat night you share a fire at his horse lines and he drinks more than usual, and talks about the Brezh March, where the sky is wide and you can see a man coming for half a day. Then he stops in the middle of a sentence.\n\n'Do not look at me like that,' he says, and laughs, and reaches for the jug. 'It is the March. Too much sky. It makes a man talk.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "His horse lines run along the one dry ridge in the siege camp, and between the pickets his men have stamped out a yard in the mud, with straw men on lances."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Say nothing. Pass him the wine.",
+        "goto": "e1_yard_fire"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_winter_y2"
+      ],
+      "row": "e1_yard_b0",
+      "assume": {
+        "none": [
+          "e1_rot_cool",
+          "e1_rot_shut"
+        ],
+        "vars": {
+          "b_rot": {
+            "eq": 2
+          }
+        }
+      }
+    }
+  },
+  "e1_yard_peak": {
+    "text": "Rothar is waiting for you with a sword that is not blunt: a long blade with a gilt hilt, a Longbeard lord's, taken in the city. He holds it out across both palms the way the king holds out his hands.\n\n'I have watched you,' he says. 'You fight like a clerk still. But you always get up.' He clears his throat, and the whole yard pretends not to hear. 'Little brother. Take it.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "He has taken a Longbeard lord's courtyard inside Pavane, fountain and all, and turned it into a yard. The fountain has a straw man in it."
+      },
+      {
+        "if": {
+          "all": [
+            "rot_used"
+          ]
+        },
+        "text": "You have used Rothar's friendship to advance yourself; he knows it, and he has decided, it seems, not to mind."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Close your hands on the hilt.",
+        "goto": "e1_yard_brother"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_winter_y3"
+      ],
+      "row": "e1_yard_b0",
+      "assume": {
+        "none": [
+          "e1_rot_cool",
+          "e1_rot_shut",
+          "e1_rot_peaked"
+        ],
+        "vars": {
+          "b_rot": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e1_yard_spar": {
+    "text": "He puts you on your back in the dust four times in a row. The fifth time you nearly touch him, and he laughs so loudly that men come out of the stables to see.\n\n'You fight like a clerk,' he says, hauling you up by the wrist. 'A brave clerk. Again.' He holds the Brezh March, and he says so twice before the bell for supper, and he does not seem to notice that he has asked nothing about you at all. Then, at the trough, he does: where you are from, what your father was like, whether you sing.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_warband"
+          ]
+        },
+        "text": "'Warband,' he says, after the third fall. 'I can tell. They teach you to stand like a door. Doors fall over.'"
+      },
+      {
+        "if": {
+          "all": [
+            "bg_cloister"
+          ]
+        },
+        "text": "'Monks,' he says, after the third fall, delighted. 'They raised you with monks. You say sorry when you hit me.'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "'Again. And this time do not go easy on me.'",
+        "goto": "e1_winter_y1",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Again. And this time do not go easy on me.'",
+        "goto": "e1_winter_y2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Again. And this time do not go easy on me.'",
+        "goto": "e1_winter_y3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Walk in to supper with me. Let them see us.'",
+        "goto": "e1_winter_y1",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Walk in to supper with me. Let them see us.'",
+        "goto": "e1_winter_y2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Walk in to supper with me. Let them see us.'",
+        "goto": "e1_winter_y3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hand back the sword and go find better company.",
+        "goto": "e1_winter_y1",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_rot_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hand back the sword and go find better company.",
+        "goto": "e1_winter_y2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_rot_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hand back the sword and go find better company.",
+        "goto": "e1_winter_y3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_rot_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_yard_lesson": {
+    "text": "The trick is to hook the other man's shield with the rim of your own and pull, so that for one breath his body is open. Rothar shows it to you slowly, then fast, then so fast you cannot see it, and then makes you do it to him until you can.\n\nWhen you finally get it he is so pleased he forgets to be modest about having taught it. 'I learned that from a Brezhen,' he says, 'who I then killed with it. Do not tell anyone the first part.'\n\nAt the gate a herald is waiting with the king's summons for the margrave. Rothar looks from him to you.",
+    "choices": [
+      {
+        "label": "'Go on. I will be here tomorrow, practicing.'",
+        "goto": "e1_winter_y1",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Go on. I will be here tomorrow, practicing.'",
+        "goto": "e1_winter_y2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Go on. I will be here tomorrow, practicing.'",
+        "goto": "e1_winter_y3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go in at the herald's heels, as Rothar's pupil.",
+        "goto": "e1_winter_y1",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go in at the herald's heels, as Rothar's pupil.",
+        "goto": "e1_winter_y2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go in at the herald's heels, as Rothar's pupil.",
+        "goto": "e1_winter_y3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let him go. You have had enough of his songs.",
+        "goto": "e1_winter_y1",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_rot_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let him go. You have had enough of his songs.",
+        "goto": "e1_winter_y2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_rot_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let him go. You have had enough of his songs.",
+        "goto": "e1_winter_y3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_rot_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_yard_fire": {
+    "text": "He drinks it, and looks into the fire, and the horn lies across his knees like a sleeping dog. He turns it in his hands. It is carved with hounds running round and round it, after something they never catch.\n\n'My father gave me this,' he says, 'and said: never blow it unless you must. So I never have. A man who calls for help is a man who needed it.' He grins at you suddenly, the old grin. 'You will not tell anyone I was maudlin.'\n\nIn the morning the whole camp will know you sat at his fire. Everyone wants to.",
+    "choices": [
+      {
+        "label": "'I will not tell anyone. Go to sleep, Rothar.'",
+        "goto": "e1_winter_y2",
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the camp know whose fire you sat at.",
+        "goto": "e1_winter_y2",
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave before he says anything else he will regret.",
+        "goto": "e1_winter_y2",
+        "effect": {
+          "flags": {
+            "e1_rot_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_yard_brother": {
+    "text": "That night he takes you round every fire in the Longbeard city and introduces you to men you already know as his little brother, and makes each of them drink to it, and gets very drunk, and sings. He has a terrible voice. He knows it and sings louder.\n\nNear dawn, sitting on the rim of the fountain with his boots in the water, he says: 'When they make the song, you will be in it. Second verse. Third at the latest.'\n\nThe gilt sword lies across your knees. Your own men are watching from the gate, and they could use a teacher.",
+    "choices": [
+      {
+        "label": "'Little brother,' you say back. Keep the sword.",
+        "goto": "e1_yard_sword",
+        "effect": {
+          "flags": {
+            "e1_rot_peaked": true
+          },
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Laugh, and ask him to train your men instead.",
+        "goto": "e1_winter_y3",
+        "effect": {
+          "flags": {
+            "e1_rot_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_yard_sword": {
+    "text": "Rothar will not let you wear it badly. In the morning, drunk still or drunk again, he makes you walk the length of the courtyard with the gilt sword on your hip while he shouts. Too low: you will trip on the stairs at court. Too high: you look like a Fris. Hand off the hilt unless you mean it. Your men watch from the gate and learn more than you do.\n\n'There,' he says at last, and straightens the belt himself. 'Now you look like somebody's brother.'",
+    "choices": [
+      {
+        "label": "Ride home with the court for Christmas.",
+        "goto": "e1_winter_y3"
+      }
+    ]
+  }
+}

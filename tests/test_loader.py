@@ -197,6 +197,29 @@ def test_missing_meta_raises(tmp_path: Path) -> None:
         load_story(tmp_path)
 
 
+def test_an_unreadable_meta_is_a_content_error_not_a_traceback(
+    tmp_path: Path,
+) -> None:
+    # Reading a directory raises PermissionError on Windows and
+    # IsADirectoryError on POSIX; either is a broken story, not a crash.
+    (tmp_path / "scenes").mkdir()
+    (tmp_path / "scenes" / "s.json").write_text(
+        '{"a": {"text": "A"}}', encoding="utf-8"
+    )
+    (tmp_path / "meta.json").mkdir()
+    with pytest.raises(ContentError, match=r"could not read meta\.json in "):
+        load_story(tmp_path)
+
+
+def test_directories_named_like_content_files_are_skipped(tmp_path: Path) -> None:
+    root = write_story(tmp_path, {"s.json": {"a": {"text": "A"}}})
+    (root / "scenes" / "folder.json").mkdir()
+    (root / "art" / "folder.txt").mkdir()
+    story = load_story(root)
+    assert list(story.scenes) == ["a"]
+    assert story.art == {}
+
+
 def test_invalid_json_names_the_file(tmp_path: Path) -> None:
     (tmp_path / "scenes").mkdir()
     (tmp_path / "scenes" / "broken.json").write_text("{ not json", encoding="utf-8")
@@ -309,6 +332,42 @@ def test_missing_scenes_directory_raises(tmp_path: Path) -> None:
     )
     with pytest.raises(ContentError, match=r"scenes directory not found"):
         load_story(tmp_path)
+
+
+def test_every_content_problem_is_reported_at_once(tmp_path: Path) -> None:
+    root = write_story(
+        tmp_path,
+        {
+            "a.json": {
+                "a": {"text": "A", "choices": [{"label": "x"}, {"goto": "a"}]},
+                "b": {"txt": "B"},
+            },
+            "c.json": {"a": {"text": "again"}},
+        },
+    )
+    (root / "scenes" / "d.json").write_text("{ not json", encoding="utf-8")
+    with pytest.raises(ContentError) as excinfo:
+        load_story(root)
+    err = excinfo.value
+    assert str(err).startswith("story content has 5 problems:\n  - ")
+    located = [(p.code, p.scene, p.choice) for p in err.problems]
+    assert located == [
+        ("invalid-content", "a", 0),  # both bad choices of one scene ...
+        ("invalid-content", "a", 1),
+        ("invalid-content", "b", None),  # ... the next scene ...
+        ("duplicate-scene", "a", None),  # ... the next file ...
+        ("invalid-content", None, None),  # ... and a file that is not JSON.
+    ]
+    assert "scene 'a' choice 1: choice is missing required field 'label'" in str(err)
+    assert "d.json: invalid JSON" in str(err)
+
+
+def test_a_lone_content_problem_keeps_its_own_message(tmp_path: Path) -> None:
+    root = write_story(tmp_path, {"s.json": {"a": {"text": 5}}})
+    with pytest.raises(ContentError) as excinfo:
+        load_story(root)
+    assert str(excinfo.value) == "scene 'a' 'text' must be a string (got 5)"
+    assert excinfo.value.problems[0].scene == "a"
 
 
 def test_no_scene_files_raises(tmp_path: Path) -> None:

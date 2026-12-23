@@ -1,0 +1,394 @@
+{
+  "e4_crowning": {
+    "text": "The court comes down into the Old City at Advent with the first rain, three thousand people and their horses, and the city takes them in the way a beggar takes a coat: gratefully, and checking the pockets.\n\nThe king lodges by the Basilica of the Fisherman, outside the walls. He wears the long tunic of the Old City here, at the Pontiff's asking, and plain shoes, and looks like a big man dressed up by his daughters.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e4_mf2_proc"
+          ]
+        },
+        "text": "You asked for a place in the procession, and have one: close behind the king, where the rain off his cloak reaches you first."
+      }
+    ],
+    "art": "pl_basilica",
+    "choices": [
+      {
+        "label": "Walk the old city with the court.",
+        "goto": "e4_crowning_city"
+      },
+      {
+        "label": "Go up to the Basilica, and see it again.",
+        "goto": "e4_crowning_city"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf3"
+      ],
+      "reads": {
+        "flags": [
+          "car_counsel",
+          "e4_mf2_proc",
+          "leo_secret"
+        ],
+        "items": [
+          "avri gold",
+          "ivory diptych"
+        ]
+      }
+    }
+  },
+  "e4_crowning_city": {
+    "text": "The Old City is too big for its people. Cows graze in the old forum among columns nobody remembers raising. Monks have built a chapel into a bath-house wall. Everywhere there is marble going for lime, and a man with a cart waiting for it.\n\nAdalric walks beside you, in city shoes he has already learned to wear well. 'Do you know what they are saying?' he asks. 'That the throne in Theopolis is held by a woman, so the throne of the old emperors is empty. Empty. Imagine a chair that size with nobody in it.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ada_foe"
+          ]
+        },
+        "text": "You and Adalric are open enemies, and both of you know it. In the Old City, among strangers, he walks beside you anyway: an enemy is at least someone he knows."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'Nobody has offered our master a chair.'",
+        "goto": "e4_crowning_purge"
+      },
+      {
+        "label": "'Who is saying it, cousin?'",
+        "goto": "e4_crowning_purge"
+      }
+    ]
+  },
+  "e4_crowning_purge": {
+    "text": "Two days before Christmas the Pontiff Leontius climbs into the pulpit of the Basilica with the gospels in his hands and swears, before the king and the clergy of the city, that he is innocent of every charge. It is called a purgation. No one is asked to believe it. No one stands up to say they do not.\n\nHis scars are white now. He reads the oath in a strong voice, and when he comes down he looks at the king the way a man looks at a bridge he has just crossed.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "leo_shield"
+          ]
+        },
+        "text": "On the way down he passes you, and touches your arm. You shielded him in the riot; he has not let a day go by without remembering it."
+      },
+      {
+        "if": {
+          "all": [
+            "leo_secret"
+          ]
+        },
+        "text": "You know the charges against him were partly true. You watch his hands on the gospels, and they do not shake."
+      },
+      {
+        "if": {
+          "all": [
+            "e4_cloud"
+          ]
+        },
+        "text": "You sided with his accusers, two summers ago. Somewhere in the crowd one of them is standing very still."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Go to the Christmas Eve feast.",
+        "goto": "e4_crowning_eve"
+      }
+    ]
+  },
+  "e4_crowning_eve": {
+    "text": "The Christmas Eve feast is in the old Lateran hall, under a ceiling of gold that leaks. The king eats little and watches the Pontiff's people go in and out of a side door. Someone has been seen carrying a box the size of a man's head.\n\n'Tomorrow,' Adalric says, to nobody, 'is going to be a very long mass.' The candles gutter. Through the open doors you can hear the city getting ready to sing.",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "ber_east"
+          ]
+        },
+        "text": "Berthild's sisters have come south. Berthild has not: she stayed at Aquenna with a cold nobody believes in, and Adalric, who has been courting her all autumn, keeps looking at the door as if she might change her mind."
+      },
+      {
+        "if": {
+          "all": [
+            "ber_east"
+          ]
+        },
+        "text": "The Golden envoys at the low table drink to Berthild in Theopolis. Her father does not lift his cup."
+      },
+      {
+        "if": {
+          "all": [
+            "rot_debt"
+          ]
+        },
+        "text": "Rothar is back from Barcina, three benches down, louder than the singer, telling it his way."
+      },
+      {
+        "if": {
+          "none": [
+            "rot_debt"
+          ]
+        },
+        "text": "A harper sings the Song of the Thornpass, and the city's people, who have never heard of Rothar, weep anyway."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Go to the king tonight with another hard truth.",
+        "goto": "e4_crowning_cost",
+        "when": {
+          "all": [
+            "car_counsel"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Send the Avri cup to the sacristy, for the altar.",
+        "goto": "e4_crowning_cup",
+        "when": {
+          "items": [
+            "avri gold"
+          ]
+        },
+        "effect": {
+          "items": {
+            "remove": [
+              "avri gold"
+            ]
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "wealth": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Send Berthild the Golden ivory as your Christmas gift.",
+        "goto": "e4_crowning_ivory",
+        "when": {
+          "items": [
+            "ivory diptych"
+          ]
+        },
+        "effect": {
+          "items": {
+            "remove": [
+              "ivory diptych"
+            ]
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave the feast early; tomorrow will be long.",
+        "goto": "e4_crowning_mass"
+      }
+    ]
+  },
+  "e4_crowning_cost": {
+    "text": "He is alone in a bare room the old emperors built, with one lamp and a brazier. He does not ask why you have come. He knows. 'Say it,' he says.\n\nSo you say it. That the Golden Empire will call it theft. That a crown a Pontiff gives, a Pontiff may say he can take back. That his sons will fight over a title he cannot divide. He hears you out with his chin on his fist.\n\n'You have done this to me before,' he says at last. 'This one is worse.' He does not send you away.",
+    "choices": [
+      {
+        "label": "Sit with him until the bells begin.",
+        "goto": "e4_crowning_watch"
+      }
+    ]
+  },
+  "e4_crowning_cup": {
+    "text": "The cup is a wide, shallow thing of red gold from the Ring, with horsemen running round the rim after something they never catch. The sacristan of the Basilica turns it in his hands, weighs it with his eyes, and sets it on the altar cloth for the morning.\n\nAdalric sees it go past and smiles. 'So that is where some of it went,' he says. 'I did wonder. Gold does wander, I find, when nobody is counting it.'",
+    "choices": [
+      {
+        "label": "'Some of it fell on an altar. Where did yours fall?'",
+        "goto": "e4_crowning_watch"
+      },
+      {
+        "label": "Say nothing, and let him wonder what you know.",
+        "goto": "e4_crowning_watch"
+      }
+    ]
+  },
+  "e4_crowning_ivory": {
+    "text": "The ivory is two carved leaves, hinged, slightly open: an empress on one, a city of domes on the other. It has come a long way to be given away.",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "ber_east"
+          ]
+        },
+        "text": "You give it from the feast to a rider going north, with no letter. Her answer comes back before Epiphany, in her quick hand. 'This was meant to make me want to go east,' she writes. 'It is the most beautiful thing I own. I am staying.'"
+      },
+      {
+        "if": {
+          "all": [
+            "ber_east"
+          ]
+        },
+        "text": "Berthild is in Theopolis and cannot have it at the feast, so you give it to a Golden courier going home: back to the city it shows, to the woman who went there. Her answer comes in the spring. 'You sent me my own window,' she writes."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Go to your bed; tomorrow will be long.",
+        "goto": "e4_crowning_watch"
+      }
+    ]
+  },
+  "e4_crowning_watch": {
+    "text": "Christmas morning. The Basilica is full to the doors, and the doors are open, and the square is full too. You are near the back among the Westrian counts, and you see it over a sea of heads: the king at prayer before the Fisherman's tomb, and Leontius rising behind him with something gold in both hands.\n\nIt is on Carlomar's head before he has finished getting up. The city's people roar their acclamation -- life and victory, crowned by God, great and peaceful emperor -- three times, as if they had practiced it all week, which they have.",
+    "art": "ev_crowning",
+    "choices": [
+      {
+        "label": "Shout it with them, the third time.",
+        "goto": "e4_crowning_after"
+      }
+    ]
+  },
+  "e4_crowning_mass": {
+    "text": "Christmas morning. The emperor kneels at the tomb of the Fisherman to pray, and when he rises the Pontiff is standing over him with a crown. Before he can turn, it is on his head.\n\nThe city's people shout as if they had rehearsed: life and victory to Carlomar, crowned by God, great and peaceful emperor. The whole Basilica turns to see what you, and every Westrian in it, will do.",
+    "art": "ev_crowning",
+    "choices": [
+      {
+        "label": "Kneel to the new emperor with the rest.",
+        "goto": "e4_crowning_after",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Take up the sword, and carry it before him.",
+        "goto": "e4_crowning_after",
+        "when": {
+          "all": [
+            "e4_mf2_proc"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "b_car": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the Pontiff see that you know what was true.",
+        "goto": "e4_crowning_leo",
+        "when": {
+          "all": [
+            "leo_secret"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stand at the back, and watch the city watch him.",
+        "goto": "e4_crowning_after",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e4_crowning_leo": {
+    "text": "In the procession out, Leontius passes within a yard of you. You do not bow quite as low as the others. You let him see your face, and let him see that you have read the letters.\n\nHe understands at once. There is a little pause in his step, no more. That evening a chaplain finds you with a gift from the Pontiff's own chapel, a silver box with nothing in it, and the message that His Holiness hopes you will always be his friend.",
+    "choices": [
+      {
+        "label": "Keep the box. Keep the letters too.",
+        "goto": "e4_crowning_after"
+      }
+    ]
+  },
+  "e4_crowning_after": {
+    "text": "Afterward, in the sacristy, the emperor sits with the crown in his lap and turns it in his big hands as if it were a horse's hoof that needed looking at.\n\n'They put a crown on me in a church,' he says to the room. 'I did not ask for it. I did not refuse it.' He sets it on the table. 'Emperor. The word fits like a borrowed cloak.' Then he goes out to the feast, and laughs at it, and the whole hall laughs with him.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "wid_godson"
+          ]
+        },
+        "text": "Among the lords at the feast is Widrun of the Sahren, baptized and gray, in a Westrian cloak. You stood godfather to him. He lifts his cup to you across the hall and says nothing, which from Widrun is a speech."
+      },
+      {
+        "if": {
+          "all": [
+            "hun_spared"
+          ]
+        },
+        "text": "No one mentions the emperor's eldest son. You pleaded for his life once; you think of him at Prumia tonight, with his crooked back to the wall."
+      },
+      {
+        "if": {
+          "all": [
+            "fas_agent"
+          ]
+        },
+        "text": "The emperor drinks to the dead queens, all of them. You did the queen's secret work once. You drink too."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride north with the court in the spring.",
+        "goto": "e4_mf3"
+      }
+    ]
+  }
+}

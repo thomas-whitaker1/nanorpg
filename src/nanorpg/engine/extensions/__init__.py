@@ -1,8 +1,8 @@
 """Opt-in engine extensions: player commands and lifecycle-aware addons.
 
 Two extension points live here. A :class:`Command` is a stateless reaction to a
-typed word (reset, save, load, help); an :class:`Addon` is a cohesive feature
-that may also hold state and observe the loop (undo). :data:`DEFAULT_COMMANDS`
+typed word (reset, save, load, inventory, help); an :class:`Addon` is a cohesive
+feature that may also hold state and observe the loop (undo). :data:`DEFAULT_COMMANDS`
 and :func:`default_addons` reproduce the engine's built-in behavior; a game can
 be handed any subset (or none) to opt features in or out without touching the
 loop. See :mod:`nanorpg.engine.extensions.base` and
@@ -24,6 +24,7 @@ from nanorpg.engine.extensions.base import (
     help_text,
 )
 from nanorpg.engine.extensions.help import HELP
+from nanorpg.engine.extensions.inventory import INVENTORY
 from nanorpg.engine.extensions.locked import LockedHintsAddon
 from nanorpg.engine.extensions.reset import RESET
 from nanorpg.engine.extensions.save_load import LOAD, SAVE
@@ -34,7 +35,7 @@ from nanorpg.engine.models import AddonSpec, ContentError
 #: The commands enabled by default (excluding any an addon contributes, such as
 #: undo's ``back``). The order here is the order they appear in the ``help``
 #: listing, ahead of addon-contributed commands.
-DEFAULT_COMMANDS: tuple[Command, ...] = (RESET, SAVE, LOAD, HELP)
+DEFAULT_COMMANDS: tuple[Command, ...] = (RESET, SAVE, LOAD, INVENTORY, HELP)
 
 #: The engine's addon catalog: the name a story may declare in ``meta.json`` ->
 #: the addon class. This is the registry that turns inert :class:`AddonSpec`
@@ -52,10 +53,19 @@ def build_addons(specs: Sequence[AddonSpec]) -> tuple[Addon, ...]:
     Each spec's name is looked up in :data:`ADDON_REGISTRY` and the addon parses
     its own options. An unrecognized name -- a story requiring an addon this
     engine build does not provide -- raises a :class:`ContentError` naming the
-    available addons, as does any addon that rejects its options.
+    available addons, as does any addon that rejects its options, and so does a
+    name declared twice -- two undo addons would claim the same command, and two
+    status bars would draw the HUD twice.
     """
     addons: list[Addon] = []
+    seen: set[str] = set()
     for spec in specs:
+        if spec.name in seen:
+            raise ContentError(
+                f"meta.json declares addon {spec.name!r} more than once; "
+                "list each addon a single time"
+            )
+        seen.add(spec.name)
         factory = ADDON_REGISTRY.get(spec.name)
         if factory is None:
             available = ", ".join(sorted(ADDON_REGISTRY))
@@ -85,6 +95,7 @@ __all__ = [
     "ADDON_REGISTRY",
     "DEFAULT_COMMANDS",
     "HELP",
+    "INVENTORY",
     "LOAD",
     "QUIT",
     "QUIT_WORDS",

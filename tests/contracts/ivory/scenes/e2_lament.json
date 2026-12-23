@@ -1,0 +1,184 @@
+{
+  "e2_lament": {
+    "text": "Every night this winter the king goes into the Octagon after compline and sits on the step below the altar in the dark, alone. The guards stand outside and pretend he is asleep. The court pretends with them.\n\nTonight the chamberlain comes to you, white-faced, and says the king has asked for you by name. Nobody knows why. You go in. Carlomar does not look around. 'Hollin,' he says. 'Sit. Not there. Here, where I can hear you.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "car_counsel"
+          ]
+        },
+        "text": "You once told the king a truth he did not want to hear. Perhaps that is why it is you he has sent for."
+      },
+      {
+        "if": {
+          "all": [
+            "rot_debt"
+          ]
+        },
+        "text": "Rothar lived through the Thornpass, and owes you his life. Even here, through the chapel doors, you can hear him in the hall, telling it his way."
+      }
+    ],
+    "art": "em_car",
+    "choices": [
+      {
+        "label": "Sit on the step beside him.",
+        "goto": "e2_lament_chapel"
+      },
+      {
+        "label": "Kneel, and wait for him to speak.",
+        "goto": "e2_lament_chapel"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_exit"
+      ],
+      "reads": {
+        "flags": [
+          "car_counsel"
+        ]
+      }
+    }
+  },
+  "e2_lament_chapel": {
+    "text": "'They are making a song,' he says. 'Engilbert. The harpers. It has an Andalori king in it who was never there, and a traitor who was never born, and the whole rearguard dying beautifully. They sang me twelve verses at supper. Everyone wept. I did not.'\n\nHe turns his head. In the dark his face is just the pale eyes. 'If I wanted a song I would hire a harper. I want to know what to do with it. Say something true, Hollin. Everyone else is being kind.'",
+    "paragraphs": [
+      {
+        "if": {
+          "items": [
+            "the oliphant"
+          ]
+        },
+        "text": "His eyes go to your belt, where on feast days you have taken to wearing a split ivory horn. He does not say anything about it."
+      },
+      {
+        "if": {
+          "all": [
+            "ada_foe",
+            "car_counsel"
+          ]
+        },
+        "text": "Then, still looking at you, he says it again, quietly: 'A traitor who was never born.' He says no name."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'Let me write the Song, lord. And get it right.'",
+        "goto": "e2_lament_song"
+      },
+      {
+        "label": "'Have every name read at a mass. Every one.'",
+        "goto": "e2_lament_mass"
+      },
+      {
+        "label": "'Let the Song tell the truth: that it was you.'",
+        "goto": "e2_lament_blame",
+        "when": {
+          "none": [
+            "car_counsel"
+          ]
+        }
+      }
+    ]
+  },
+  "e2_lament_song": {
+    "text": "You sit up three nights with Engilbert in the poet's room over the bakehouse, which is the only warm room in Aquenna, and you take his Andalori king out, and his traitor, and most of his beautiful dying.\n\nWhat is left is shorter, and harder to sing. A narrow place. Stones. A horn. Egard's chalk board. The names of the forty men from the march, which do not scan, so you put them in a list at the end and let the harper speak them.\n\nEngilbert reads it and says it will never be popular.",
+    "choices": [
+      {
+        "label": "Give it to the harpers anyway.",
+        "goto": "e2_exit",
+        "effect": {
+          "flags": {
+            "rot_song": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Give it to the king first.",
+        "goto": "e2_exit",
+        "effect": {
+          "flags": {
+            "rot_song": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_lament_mass": {
+    "text": "The king looks at you for a long time. Then he calls the chamberlain and says, 'Hildeward. Tomorrow. All of them.'\n\nIt takes the archchaplain most of a day to gather the names: from the march, from the baggage, from the carters and the cooks and the boys who held the horses, from Egard's own lists, which were found in the brambles with his board. Nobody has ever asked for the carters before.",
+    "choices": [
+      {
+        "label": "Stand at the back while the names are read.",
+        "goto": "e2_lament_names"
+      },
+      {
+        "label": "Read the names of the carters yourself.",
+        "goto": "e2_lament_names"
+      }
+    ]
+  },
+  "e2_lament_names": {
+    "text": "The mass lasts until dark. The Octagon is full to the gallery, and outside in the atrium the people of the town stand in the snow to hear it. Hildeward reads the names, one after another, the seneschal and the Count Palatine and Hatto the cook and Gerold who held the horses, all in the same voice.\n\nThe king stands through all of it, bareheaded, and does not sit until the last name. Afterward he passes you on the steps and stops, and grips your shoulder once, hard, and goes on without a word.",
+    "choices": [
+      {
+        "label": "Stay in the Octagon until the candles are out.",
+        "goto": "e2_lament_candles",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_lament_blame": {
+    "text": "He is silent so long that you think you have finished yourself.\n\n'Say it again,' he says, very quietly. 'Slowly.'\n\nSo you do. It was his plan to go south on a stranger's word. It was his order to pull down the walls of a town that had fed him. It was his pride that put the treasure at the back with the men he could best spare. The Eskari did not need a traitor. They needed a reason, and he gave them one.\n\nWhen you have finished he says: 'Write that. Make it rhyme. Then sing it to me.'",
+    "choices": [
+      {
+        "label": "Write it, and bring it to him.",
+        "goto": "e2_lament_sing"
+      }
+    ]
+  },
+  "e2_lament_sing": {
+    "text": "You sing it to him in the empty Octagon three nights later, badly, because you are not a harper. It has no Andalori king in it. It has a Westrian king who wanted a city and paid for it with other men.\n\nHe listens to the end with his eyes shut. Then he takes the parchment from you, folds it in four, and puts it inside his tunic, against his chest.\n\n'Nobody else will sing that one,' he says. 'Good. It is mine.' At the door he turns. 'Hollin. Tell me another truth, one day. Not soon.'",
+    "choices": [
+      {
+        "label": "Bow, and leave him the song.",
+        "goto": "e2_exit",
+        "effect": {
+          "flags": {
+            "car_counsel": true
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_lament_candles": {
+    "text": "The people go out. The monks go out. The sacristan puts out the candles one by one, from the door inward, and leaves you the last two on the altar.\n\nIn the dark the names are still in the air: the cook, the boy who held the horses, the carters nobody had asked for before. You say some of them again under your breath, to be sure you have them.\n\nNear midnight the door opens. The king has come back for his cloak, which he left on the step. He sees you, and stands a while, and goes out without it.",
+    "choices": [
+      {
+        "label": "Go out into the snow.",
+        "goto": "e2_exit"
+      }
+    ]
+  }
+}

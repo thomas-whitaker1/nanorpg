@@ -1,0 +1,216 @@
+{
+  "e3_alra": {
+    "text": "North of Lippespring the road runs beside the Alra, a slow river the color of strong beer, between alder banks and the first of the pine forest. The villages along it are very quiet. Women stop at the wells to watch you pass, and do not go back to drawing water until you have gone.\n\nNobody here says the word Vardun. They do not need to. It is a day downriver, and everyone on this road is either going there or coming back.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "o_settler"
+          ]
+        },
+        "text": "Your clearing on the frontier is three days east. Some of the families there have cousins on this river, and you have brought their letters."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_hrod"
+          ]
+        },
+        "text": "Hrodwyn did not ask to come. She told you the names of three villages and the words to say at their gates, and then she went out to the horses so that you would not see her face."
+      }
+    ],
+    "art": "pl_forest",
+    "choices": [
+      {
+        "label": "Ride on to the water-meadows at Vardun.",
+        "goto": "e3_alra_meadow",
+        "when": {
+          "none": [
+            "w_vardun_mercy"
+          ]
+        }
+      },
+      {
+        "label": "Ride on after the men who went home from Vardun.",
+        "goto": "e3_alra_freed",
+        "when": {
+          "all": [
+            "w_vardun_mercy"
+          ]
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_winter_y1"
+      ],
+      "reads": {
+        "flags": [
+          "w_vardun_mercy"
+        ]
+      }
+    }
+  },
+  "e3_alra_meadow": {
+    "text": "The water-meadows at Vardun are green again. That is the first thing, and the worst. There is nothing to see but turned earth in long rows by the river, and a dozen monks from a cell upstream digging more, and the river going past it all at its own pace.\n\nA Sahren woman walks between the rows with a basket she has forgotten she is carrying. Her name is Hathumod, she tells you, when you ask. Her son was Liudolf. He had a scar through one eyebrow from a fall off a hayrick, and he was nineteen. She has been walking the rows for six days. She does not expect to find him. She only wants someone to have looked.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e3_mf1_plea"
+          ]
+        },
+        "text": "You asked for mercy in the tent at Lippespring and were not heard. It does not feel like an excuse here. It does not feel like anything."
+      },
+      {
+        "if": {
+          "all": [
+            "e3_mf1_hard"
+          ]
+        },
+        "text": "You counseled severity in the tent at Lippespring. The law took its course; this is its course. Hathumod does not know whose counsel it was. You find that is not a mercy."
+      },
+      {
+        "if": {
+          "none": [
+            "e3_mf1_plea",
+            "e3_mf1_hard"
+          ]
+        },
+        "text": "You kept silent in the tent at Lippespring. Standing here, you find you remember exactly how the silence felt, and what you were thinking about instead."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Take a spade from the monks, and dig.",
+        "goto": "e3_alra_grave",
+        "when": {
+          "none": [
+            "w_vardun_mercy"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit with her, and write down the names she knows.",
+        "goto": "e3_alra_names",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_alra_freed": {
+    "text": "You catch them up at a ford: forty men from Vardun walking home, thin, barefoot, with the king's pardon on a single sheet of parchment that none of them can read. Westrian garrisons along the river would hang them again on a rumor. Some Sahren villages would spit on them for coming home alive.\n\nTheir leader is a gray man called Abbo, who was a smith at a village called Hrothfeld before the war, and means to be one again. 'Three more days,' he says, 'past two forts and a village that hates us. We have the parchment.' He turns it over. 'Which way up does it go?'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "wid_parley"
+          ]
+        },
+        "text": "An old man among them knows you from under a truce branch, and tells the others, and something in the way they stand changes."
+      },
+      {
+        "if": {
+          "all": [
+            "alf_letter"
+          ]
+        },
+        "text": "Aelfwin wrote to you once that the young would have to undo what the old were doing. You did not think it would be so soon, or look so much like forty tired men at a ford."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride with them past the forts, as far as Hrothfeld.",
+        "goto": "e3_alra_road",
+        "when": {
+          "all": [
+            "w_vardun_mercy"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Write their names under the pardon before they scatter.",
+        "goto": "e3_alra_names",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_alra_grave": {
+    "text": "You dig until your hands blister through and then you dig with the blisters. The monks do not talk. One of them, very young, sings under his breath -- the psalm for the dead, over and over, the same eight lines -- and after a while you find you are singing it too.\n\nHathumod does not find her son. In the evening she comes and stands at the end of your row, and thanks you in Sahren, with great formality, as if you had done her a service at a feast. Then she walks back north up the river road with the basket still on her arm.",
+    "choices": [
+      {
+        "label": "Ride south to Aquenna in the first frost.",
+        "goto": "e3_winter_y1"
+      }
+    ]
+  },
+  "e3_alra_road": {
+    "text": "You ride at the head of them with your seal on your cloak and the pardon in your fist. At the first fort the captain wants to argue. You let him read the parchment, slowly, until he would rather let them pass than admit he cannot.\n\nThe village is harder. Men come out with spears and stand across the road, and Abbo walks up to them alone and talks for an hour in a voice you cannot hear. In the end they let the forty through, and do not look at them.\n\nAt Hrothfeld a woman runs out of a burned house and stops dead. Abbo sits down in the road. You turn your horse and ride away before anyone can thank you.",
+    "choices": [
+      {
+        "label": "Ride south to Aquenna in the first frost.",
+        "goto": "e3_winter_y1"
+      }
+    ]
+  },
+  "e3_alra_names": {
+    "text": "You buy a quire of parchment from the monks and write until your hand cramps on the pen. A name, a village, a father's name, and one thing about each man that somebody remembered: a scar, a dog, a song he sang badly.\n\nFour thousand five hundred is a number. A number is easy to carry. Names are not, and you carry them home in your saddlebag like a weight of stones.",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "w_vardun_mercy"
+          ]
+        },
+        "text": "Hathumod gives you Liudolf's first, and then the names of every boy from her village, and then the names of boys from villages she has only heard of. She does not cry. She spells them for you. By the first frost you have three hundred and twelve."
+      },
+      {
+        "if": {
+          "all": [
+            "w_vardun_mercy"
+          ]
+        },
+        "text": "They are the names of living men. You write them under the king's pardon, so that no garrison can say it does not know who is meant. Abbo makes his mark last, and blows on it to dry it."
+      },
+      {
+        "if": {
+          "all": [
+            "bg_cloister"
+          ]
+        },
+        "text": "The monks of Stavel kept a book of the dead and read it aloud each year. You did not understand, as a boy, why it mattered that it was read. You do now."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride south to Aquenna with the names.",
+        "goto": "e3_winter_y1"
+      }
+    ]
+  }
+}

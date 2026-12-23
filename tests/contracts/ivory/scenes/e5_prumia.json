@@ -1,0 +1,181 @@
+{
+  "e5_prumia_b0": {
+    "text": "[STUB] e5_prumia_b0: Hunald, rung 0 -- Hunald failing at Prumia.",
+    "art": "pl_abbey",
+    "choices": [
+      {
+        "label": "Sit with him; ask nothing.",
+        "goto": "e5_mf2",
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him what he knows, while he can still tell it.",
+        "goto": "e5_mf2",
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to the monks of Prumia.",
+        "goto": "e5_mf2",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2"
+      ],
+      "assume": {
+        "vars": {
+          "b_hun": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e5_prumia_b1": {
+    "text": "[STUB] e5_prumia_b1: Hunald, rung 1 -- Hunald failing at Prumia.",
+    "choices": [
+      {
+        "label": "Sit with him; ask nothing.",
+        "goto": "e5_mf2",
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him what he knows, while he can still tell it.",
+        "goto": "e5_mf2",
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to the monks of Prumia.",
+        "goto": "e5_mf2",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2"
+      ],
+      "row": "e5_prumia_b0",
+      "assume": {
+        "vars": {
+          "b_hun": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e5_prumia_peak": {
+    "text": "[STUB] e5_prumia_peak: the peak with Hunald -- Hunald failing at Prumia.",
+    "art": "pl_abbey",
+    "choices": [
+      {
+        "label": "Hear his last confession.",
+        "goto": "e5_mf2",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Carry his last letter to Ludwin.",
+        "goto": "e5_mf2",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2"
+      ],
+      "row": "e5_prumia_b0",
+      "assume": {
+        "vars": {
+          "b_hun": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  }
+}

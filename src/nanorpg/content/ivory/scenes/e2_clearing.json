@@ -1,0 +1,172 @@
+{
+  "e2_clearing": {
+    "text": "Two days north of Padrabrunn the road gives out, and the king's foresters are cutting clearings out of the oakwood for anyone who will hold them. You ride into yours at noon: twenty acres of stumps and smoke, a stream, a half-built palisade, and a charter on your saddle that says it is yours.\n\nThere are already cattle grazing on it. Sahren cattle, small and black, and three Sahren boys with sticks who watch you come and do not move them.",
+    "art": "pl_forest",
+    "choices": [
+      {
+        "label": "Ride up to the boys and ask whose cattle these are.",
+        "goto": "e2_clearing_hrod"
+      },
+      {
+        "label": "Dismount, and walk the bounds of the charter.",
+        "goto": "e2_clearing_hrod"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_winter_y1",
+        "sk_rite_wed"
+      ],
+      "reads": {
+        "flags": [
+          "p_cleric",
+          "sp_ber",
+          "sp_des",
+          "sp_hrod",
+          "sp_imma"
+        ]
+      }
+    }
+  },
+  "e2_clearing_wed": {
+    "text": "The fire in the clearing is as tall as a man, and on one side of it sit your people from Hollin, stiff in their best wool, and on the other Hrodwyn's, in theirs. For a long time nobody crosses. Then Reginar's nephew, who is a fool, asks one of her cousins to wrestle, and loses, and is helped up laughing, and after that it is a wedding.\n\nHrodwyn sits beside you with her torque catching the firelight. 'Well, husband,' she says. 'Now we hold it together. Try not to make me regret the bargain.'",
+    "choices": [
+      {
+        "label": "Ride back to court with your wife.",
+        "goto": "e2_winter_y1"
+      }
+    ]
+  },
+  "e2_clearing_hrod": {
+    "text": "The cattle are Hrodwyn's, and so, she says, is the grazing, and has been since before there was a king to give it to you. She has ridden down from her hall with a dozen spears to say so. She does not raise her voice. She does not need to.\n\n'Your king cuts the wood and calls it his,' she says. 'My people have summered here for twenty lifetimes. We will be here when your palisade is moss. So. What will you do with my field, Westrian?'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "wid_parley"
+          ]
+        },
+        "text": "You have met Widrun's people under a truce branch. She knows it; she looks at you as if you were a coin of uncertain metal."
+      },
+      {
+        "if": {
+          "all": [
+            "e2_mf1_plea"
+          ]
+        },
+        "text": "Word of the springs has reached her: the Westrian at the Mayfield who asked that nobody be driven into the river. 'You are the one,' she says. It is not quite a compliment."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'Settle it. I will bring my own tenants up from Hollin.'",
+        "goto": "e2_clearing_tenants"
+      },
+      {
+        "label": "'Hold it. Whoever wants it can come through me.'",
+        "goto": "e2_clearing_raid"
+      },
+      {
+        "label": "'Tell me what you would have me do with it.'",
+        "goto": "e2_clearing_terms",
+        "when": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        }
+      }
+    ]
+  },
+  "e2_clearing_tenants": {
+    "text": "You send to Hollin, and by midsummer six families come up the road behind Reginar's nephew with their pigs and plows and grumbling: younger sons and widows who had no land of their own and now have stumps.\n\nThey build in a hurry, and they build well. Hrodwyn's cattle go elsewhere, in the end, a little farther into the forest each week. You do not see her again. You hear she rode past once at dusk, looked at the new thatch, and rode on without a word.",
+    "choices": [
+      {
+        "label": "Leave them the charter, and ride back to court.",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "flags": {
+            "o_settler": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_clearing_raid": {
+    "text": "You keep twenty men and send the rest home. All summer you finish the palisade and sleep in your mail.\n\nThey come in the dark of the moon: not Hrodwyn's people, who keep their distance and watch, but young men from farther east who have heard there is a Westrian alone in the forest with horses. Thirty of them, with torches. They come over the half-built wall at the stream, where the ground is soft.",
+    "choices": [
+      {
+        "label": "Meet them at the stream with every man you have.",
+        "goto": "e2_clearing_dawn"
+      },
+      {
+        "label": "Let them in, and close the gate behind them.",
+        "goto": "e2_clearing_dawn"
+      }
+    ]
+  },
+  "e2_clearing_dawn": {
+    "text": "By dawn it is over. Two of your men are hurt and one of theirs is dead in the stream, a boy no older than the ones who herded the cattle. The rest have gone back into the trees, without the horses.\n\nIn the morning Hrodwyn rides down with her spears, looks at the burned stretch of palisade, the boy in the water, and you. She has his body carried home to his mother. To you she says only: 'You held it. Now we will see if you can keep it.'",
+    "choices": [
+      {
+        "label": "Rebuild the wall, and hold the clearing till autumn.",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_clearing_terms": {
+    "text": "Hrodwyn considers you for a long moment. Then she gets down from her horse and sits on a stump as if it were a chair in a hall.\n\n'My terms,' she says. 'The field is yours and mine. My cattle graze it in summer, your plows turn it in spring. And so that neither of us forgets the bargain, you marry me. My father is dead, my brothers are dead, and my people need a Westrian at their table who is not a priest or a spear. Your priest may say his words. Then my people will say theirs. Both, or neither.'",
+    "choices": [
+      {
+        "label": "Take her hand, on her terms: both, or neither.",
+        "goto": "sk_rite_wed",
+        "when": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "o_settler": true,
+            "sp_hrod": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "sk_ret": {
+              "set": 12
+            }
+          }
+        }
+      },
+      {
+        "label": "'I cannot marry a field. I will bring my own people.'",
+        "goto": "e2_clearing_tenants"
+      },
+      {
+        "label": "'No bargain. I will hold it, and you may watch.'",
+        "goto": "e2_clearing_raid"
+      }
+    ]
+  }
+}

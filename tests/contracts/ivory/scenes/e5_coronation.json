@@ -1,0 +1,59 @@
+{
+  "e5_coronation": {
+    "text": "[STUB] e5_coronation: Ludwin crowned co-emperor in the Octagon by his father's own hands.",
+    "art": "pl_octagon_in",
+    "choices": [
+      {
+        "label": "Stand at Ludwin's side.",
+        "goto": "e5_deathbed",
+        "when": {
+          "all": [
+            "e5_mf3_lud"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "b_lud": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stand with the lords.",
+        "goto": "e5_deathbed",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Pray in the gallery.",
+        "goto": "e5_deathbed",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_deathbed"
+      ],
+      "reads": {
+        "flags": [
+          "e5_mf3_lud"
+        ]
+      }
+    }
+  }
+}

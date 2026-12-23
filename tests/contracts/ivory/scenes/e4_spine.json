@@ -1,0 +1,1841 @@
+{
+  "e4_entry": {
+    "text": "The thirty-second year. The king is past fifty and has stopped pretending the cold does not hurt him. He spends the winters in the hot springs now and the summers on horseback, and in both he talks about the Old City as if it owed him something.\n\nThe Mayfield is at Padrabrunn again, and the springs that were a wound twenty years ago are a pilgrimage.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "t_margrave"
+          ]
+        },
+        "text": "You come down from the Sahren March with your own war-band and a winter's worth of complaints about the forest."
+      },
+      {
+        "if": {
+          "all": [
+            "t_palatine"
+          ]
+        },
+        "text": "Your rooms are full of petitions before you have unpacked, and half of them are about the Pontiff."
+      },
+      {
+        "if": {
+          "all": [
+            "t_chamberlain"
+          ]
+        },
+        "text": "The treasury keys are on your belt. You hear them in your sleep."
+      },
+      {
+        "if": {
+          "all": [
+            "t_bishop"
+          ]
+        },
+        "text": "Your see has given you a mitre, a cathedral half built, and clergy who think you should be at home finishing it."
+      }
+    ],
+    "art": "tc_e4",
+    "choices": [
+      {
+        "label": "Ride to the Mayfield.",
+        "goto": "e4_mf1",
+        "effect": {
+          "vars": {
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e4_mf1": {
+    "text": "At Padrabrunn the Pontiff Leontius arrives from the Old City with scars on his face and a story: his enemies tried to put out his eyes and cut out his tongue, and God restored both. The same week his accusers' letters arrive, sealed, listing what they say he did. The king reads neither out loud.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "rank": {
+              "gte": 1
+            }
+          }
+        },
+        "text": "The clerks know you without asking now. '{title},' they say, and write before you answer."
+      }
+    ],
+    "art": "pl_mayfield",
+    "choices": [
+      {
+        "label": "Swear for the Pontiff, with your men behind you.",
+        "goto": "e4_summer_y1",
+        "effect": {
+          "flags": {
+            "e4_mf1_leo": true
+          }
+        }
+      },
+      {
+        "label": "Ask to read the accusers' letters.",
+        "goto": "e4_mf1_letters_read",
+        "effect": {
+          "flags": {
+            "e4_mf1_letters": true
+          }
+        }
+      },
+      {
+        "label": "Keep your counsel.",
+        "goto": "e4_summer_y1"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_summer_y1"
+      ]
+    }
+  },
+  "e4_mf2": {
+    "text": "The Mayfield of the thirty-third year. The king will go south in the autumn and winter in the Old City, at the Pontiff's invitation, and no one is quite saying why. The Dene have been seen off the Fris coast again, and someone must hold the north while he is gone.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e4_cloud"
+          ]
+        },
+        "text": "You are still under a cloud. Before anything else this spring, there is the matter of the king's pardon."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Kneel and ask the king's pardon.",
+        "goto": "e4_mf2_pardon",
+        "when": {
+          "all": [
+            "e4_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e4_cloud": false
+          }
+        }
+      },
+      {
+        "label": "Stand on your pride, and say nothing.",
+        "goto": "e4_summer_y2",
+        "when": {
+          "all": [
+            "e4_cloud"
+          ]
+        }
+      },
+      {
+        "label": "Ask a place in the procession to the Old City.",
+        "goto": "e4_summer_y2",
+        "when": {
+          "none": [
+            "e4_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e4_mf2_proc": true
+          }
+        }
+      },
+      {
+        "label": "Ask leave to hold the north.",
+        "goto": "e4_summer_y2",
+        "when": {
+          "none": [
+            "e4_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e4_mf2_north": true
+          }
+        }
+      },
+      {
+        "label": "Keep your counsel.",
+        "goto": "e4_summer_y2",
+        "when": {
+          "none": [
+            "e4_cloud"
+          ]
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_summer_y2"
+      ],
+      "reads": {
+        "flags": [
+          "e4_cloud"
+        ]
+      }
+    }
+  },
+  "e4_mf3": {
+    "text": "The thirty-fifth year. Every free man over twelve must swear again to the emperor -- now an emperor -- and the clerks are drawing up the rolls county by county. And at Portus, below the Old City, a ship has landed an elephant.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e4_cloud"
+          ]
+        },
+        "text": "You are still under a cloud. Before anything else this spring, there is the matter of the emperor's pardon."
+      },
+      {
+        "if": {
+          "all": [
+            "ezr_east"
+          ]
+        },
+        "text": "You traveled with Ezra to the Round City, and the elephant is not news to you. The court looks at you as if you had brought him home in your saddlebag."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Kneel and ask the emperor's pardon.",
+        "goto": "e4_mf3_pardon",
+        "when": {
+          "all": [
+            "e4_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e4_cloud": false
+          }
+        }
+      },
+      {
+        "label": "Stand on your pride, and say nothing.",
+        "goto": "e4_summer_y3",
+        "when": {
+          "all": [
+            "e4_cloud"
+          ]
+        }
+      },
+      {
+        "label": "Swear first, before the whole hall.",
+        "goto": "e4_mf3_sworn",
+        "when": {
+          "none": [
+            "e4_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e4_mf3_oath": true
+          }
+        }
+      },
+      {
+        "label": "Ride to Portus to meet the elephant.",
+        "goto": "e4_summer_y3",
+        "when": {
+          "none": [
+            "e4_cloud",
+            "ezr_east"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e4_mf3_portus": true
+          }
+        }
+      },
+      {
+        "label": "Keep your counsel.",
+        "goto": "e4_summer_y3",
+        "when": {
+          "none": [
+            "e4_cloud"
+          ]
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_summer_y3"
+      ],
+      "reads": {
+        "flags": [
+          "e4_cloud",
+          "ezr_east"
+        ]
+      }
+    }
+  },
+  "e4_summer_y1": {
+    "text": "Summer of the thirty-second year. The Pontiff must be taken home to the Old City with an escort large enough to frighten his enemies. Ezra is going further: east, to the Round City, with letters for the Caliph. At the Golden embassy Kallinos has unpacked his silver and is giving dinners.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e4_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      },
+      {
+        "if": {
+          "items": [
+            "letter of credit"
+          ]
+        },
+        "text": "Ezra's letter of credit from Padrabrunn is still in your chest, still good, he says, at every table between Arlesse and the Round City."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride with the Pontiff's escort to the Old City.",
+        "goto": "e4_pontiff"
+      },
+      {
+        "label": "Go east with Ezra's embassy to the Caliph.",
+        "goto": "e4_east",
+        "when": {
+          "all": [
+            "ezr_partner"
+          ]
+        }
+      },
+      {
+        "label": "Go east with Ezra's embassy to the Caliph.",
+        "goto": "e4_east",
+        "if": {
+          "vars": {
+            "b_ezr": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "ezr_partner"
+          ]
+        },
+        "locked": "Go east with Ezra -- but he does not know you well enough to take you so far."
+      },
+      {
+        "label": "Found a scriptorium at Hollin.",
+        "goto": "e4_scriptorium"
+      },
+      {
+        "label": "Dine at the Golden embassy.",
+        "goto": "e4_embassy_b0",
+        "when": {
+          "none": [
+            "e4_kal_cool",
+            "e4_kal_shut"
+          ],
+          "vars": {
+            "e4_kal": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Go home to Hollin for the summer.",
+        "goto": "e4_hollin"
+      }
+    ]
+  },
+  "e4_winter_y1": {
+    "text": "Winter at Aquenna. The king sleeps badly and keeps a lamp lit; the chamberlains say he has something under his pillow. At Turonne an old man is writing letters to everyone he ever taught. At Prumia a monk with a crooked back is not writing to anyone.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e4_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      },
+      {
+        "if": {
+          "all": [
+            "hun_informed"
+          ]
+        },
+        "text": "At Prumia the abbot has orders that you are not to be admitted. You informed on Hunald; the orders suit you both."
+      },
+      {
+        "if": {
+          "all": [
+            "ber_east"
+          ]
+        },
+        "text": "Berthild writes from Theopolis twice a year. Her garden here has been given to someone else, who grows cabbages in it."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride to Turonne to sit with Master Aelfwin.",
+        "goto": "e4_turonne_b0",
+        "when": {
+          "none": [
+            "e4_alf_cool",
+            "e4_alf_shut"
+          ],
+          "vars": {
+            "b_alf": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Turonne to sit with Master Aelfwin.",
+        "goto": "e4_turonne_b1",
+        "when": {
+          "none": [
+            "e4_alf_cool",
+            "e4_alf_shut"
+          ],
+          "vars": {
+            "b_alf": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Turonne to sit with Master Aelfwin.",
+        "goto": "e4_turonne_b2",
+        "when": {
+          "none": [
+            "e4_alf_cool",
+            "e4_alf_shut"
+          ],
+          "vars": {
+            "b_alf": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Turonne to sit with Master Aelfwin.",
+        "goto": "e4_turonne_peak",
+        "when": {
+          "none": [
+            "e4_alf_cool",
+            "e4_alf_shut",
+            "e4_alf_peaked"
+          ],
+          "vars": {
+            "b_alf": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden.",
+        "goto": "e4_garden_b0",
+        "when": {
+          "none": [
+            "e4_ber_cool",
+            "e4_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden.",
+        "goto": "e4_garden_b1",
+        "when": {
+          "none": [
+            "e4_ber_cool",
+            "e4_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden.",
+        "goto": "e4_garden_b2",
+        "when": {
+          "none": [
+            "e4_ber_cool",
+            "e4_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden.",
+        "goto": "e4_garden_peak",
+        "when": {
+          "none": [
+            "e4_ber_cool",
+            "e4_ber_shut",
+            "e4_ber_peaked",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Prumia to see Brother Hunald.",
+        "goto": "e4_prumia_b0",
+        "when": {
+          "none": [
+            "e4_hun_cool",
+            "e4_hun_shut",
+            "hun_informed"
+          ],
+          "vars": {
+            "b_hun": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Prumia to see Brother Hunald.",
+        "goto": "e4_prumia_b1",
+        "when": {
+          "none": [
+            "e4_hun_cool",
+            "e4_hun_shut",
+            "hun_informed"
+          ],
+          "vars": {
+            "b_hun": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Prumia to see Brother Hunald.",
+        "goto": "e4_prumia_b2",
+        "when": {
+          "none": [
+            "e4_hun_cool",
+            "e4_hun_shut",
+            "hun_informed"
+          ],
+          "vars": {
+            "b_hun": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Prumia to see Brother Hunald.",
+        "goto": "e4_prumia_peak",
+        "when": {
+          "none": [
+            "e4_hun_cool",
+            "e4_hun_shut",
+            "e4_hun_peaked",
+            "hun_informed"
+          ],
+          "vars": {
+            "b_hun": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit up with the king when the lamp is lit.",
+        "goto": "e4_tablets_b1",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "e4_car_cool",
+            "e4_car_shut"
+          ],
+          "vars": {
+            "b_car": {
+              "lte": 1
+            }
+          }
+        },
+        "locked": "Sit up with the king when the lamp is lit -- but he does not send for you."
+      },
+      {
+        "label": "Sit up with the king when the lamp is lit.",
+        "goto": "e4_tablets_b2",
+        "when": {
+          "none": [
+            "e4_car_cool",
+            "e4_car_shut"
+          ],
+          "vars": {
+            "b_car": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit up with the king when the lamp is lit.",
+        "goto": "e4_tablets_peak",
+        "when": {
+          "none": [
+            "e4_car_cool",
+            "e4_car_shut",
+            "e4_car_peaked"
+          ],
+          "vars": {
+            "b_car": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit among the judges at the winter court.",
+        "goto": "e4_court"
+      },
+      {
+        "label": "Winter at Hollin.",
+        "goto": "e4_hearth"
+      }
+    ]
+  },
+  "e4_court": {
+    "text": "The winter court sits in the great hall at Aquenna from Martinmas to Lent, six days a week, with a brazier at each end and the petitioners packed between them on the floor. Every county in Westria sends its quarrels here in the end: land, wergild, stolen cattle, a bishop and a count who both claim the same mill.\n\nYou sit among the judges on the long bench, under the king's empty chair, with a clerk at your elbow and a cushion that does not help.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "The king is in the Old City this winter, and the court sits without him. The petitioners keep looking at the empty chair as if he might come in late."
+      },
+      {
+        "if": {
+          "vars": {
+            "rank": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "The clerk gives you the cases the other judges will not touch. '{Lord},' he says, apologetically, 'they asked for you.'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "Hear the first case of the morning.",
+        "goto": "e4_court_case"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf2",
+        "e4_mf3"
+      ],
+      "reads": {
+        "vars": [
+          "e4_yr"
+        ]
+      }
+    }
+  },
+  "e4_summer_y2": {
+    "text": "Summer of the thirty-third year. The young king Ludwin is besieging Barcina beyond the Teeth and asking for help. Off the Fris coast, Dene sails. The Golden embassy is still giving dinners.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e4_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      },
+      {
+        "if": {
+          "none": [
+            "lud_guardian",
+            "lud_visited"
+          ],
+          "vars": {
+            "rank": {
+              "gte": 3
+            },
+            "b_lud": {
+              "lt": 2
+            }
+          }
+        },
+        "text": "Ludwin has asked for the great lords of his father's court by name. Yours is on his list. His monks are writing down who comes to Barcina, and who finds a reason not to."
+      },
+      {
+        "if": {
+          "all": [
+            "lud_visited"
+          ],
+          "none": [
+            "lud_guardian"
+          ],
+          "vars": {
+            "rank": {
+              "gte": 3
+            },
+            "b_lud": {
+              "lt": 2
+            }
+          }
+        },
+        "text": "You have spent a season at Ludwin's side. His monks wrote it down, and they have gone on counting since. One season, in their books, is a visit and not a friendship, and your name is still among the great men he wants to see at Barcina this year."
+      },
+      {
+        "if": {
+          "all": [
+            "e4_mf2_north"
+          ]
+        },
+        "text": "You asked to hold the north, and the king gave it you: Barcina is for other men this year. Your summer is the coast."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride north to watch the coast for the Dene.",
+        "goto": "e4_danes"
+      },
+      {
+        "label": "Ride south to Barcina with Ludwin.",
+        "goto": "e4_barcina",
+        "when": {
+          "none": [
+            "e4_mf2_north"
+          ]
+        }
+      },
+      {
+        "label": "Dine with Kallinos; he is still giving dinners.",
+        "goto": "e4_embassy_mend",
+        "when": {
+          "all": [
+            "e4_kal_cool"
+          ],
+          "none": [
+            "e4_kal_shut"
+          ]
+        }
+      },
+      {
+        "label": "Dine with Kallinos; he is still giving dinners.",
+        "goto": "e4_embassy_b0",
+        "when": {
+          "none": [
+            "e4_kal_cool",
+            "e4_kal_shut"
+          ],
+          "vars": {
+            "e4_kal": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Dine with Kallinos; he is still giving dinners.",
+        "goto": "e4_embassy_b1",
+        "when": {
+          "none": [
+            "e4_kal_cool",
+            "e4_kal_shut"
+          ],
+          "vars": {
+            "e4_kal": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go home to Hollin for the summer.",
+        "goto": "e4_hollin"
+      }
+    ]
+  },
+  "e4_winter_y2": {
+    "text": "The court goes south to the Old City for Christmas, and the whole of Westria seems to go with it. Those who stay behind keep a quieter winter, and wait for the news.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e4_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      },
+      {
+        "if": {
+          "all": [
+            "hun_informed"
+          ]
+        },
+        "text": "Someone asks whether you will ride to Prumia. Someone else answers for you, quickly, and the talk moves on."
+      },
+      {
+        "if": {
+          "all": [
+            "ber_east"
+          ]
+        },
+        "text": "A letter from Berthild comes up from Theopolis at Christmas. She has learned Greek well enough to be rude in it, and sends you a sample."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Winter in the Old City for the Christmas mass.",
+        "goto": "e4_crowning",
+        "when": {
+          "none": [
+            "e4_mf2_north"
+          ]
+        }
+      },
+      {
+        "label": "Ride to Turonne; Aelfwin is failing.",
+        "goto": "e4_turonne_mend",
+        "when": {
+          "all": [
+            "e4_alf_cool"
+          ],
+          "none": [
+            "e4_alf_shut"
+          ]
+        }
+      },
+      {
+        "label": "Ride to Turonne; Aelfwin is failing.",
+        "goto": "e4_turonne_b0",
+        "when": {
+          "none": [
+            "e4_alf_cool",
+            "e4_alf_shut"
+          ],
+          "vars": {
+            "b_alf": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Turonne; Aelfwin is failing.",
+        "goto": "e4_turonne_b1",
+        "when": {
+          "none": [
+            "e4_alf_cool",
+            "e4_alf_shut"
+          ],
+          "vars": {
+            "b_alf": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Turonne; Aelfwin is failing.",
+        "goto": "e4_turonne_b2",
+        "when": {
+          "none": [
+            "e4_alf_cool",
+            "e4_alf_shut"
+          ],
+          "vars": {
+            "b_alf": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Turonne; Aelfwin is failing.",
+        "goto": "e4_turonne_peak",
+        "when": {
+          "none": [
+            "e4_alf_cool",
+            "e4_alf_shut",
+            "e4_alf_peaked"
+          ],
+          "vars": {
+            "b_alf": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Turonne; Aelfwin is failing.",
+        "goto": "e4_turonne_y2",
+        "when": {
+          "all": [
+            "e4_alf_peaked"
+          ],
+          "none": [
+            "e4_alf_shut"
+          ]
+        }
+      },
+      {
+        "label": "Keep Berthild company while the court is in the Old City.",
+        "goto": "e4_garden_mend",
+        "when": {
+          "all": [
+            "e4_ber_cool"
+          ],
+          "none": [
+            "e4_ber_shut",
+            "ber_east"
+          ]
+        }
+      },
+      {
+        "label": "Keep Berthild company while the court is in the Old City.",
+        "goto": "e4_garden_b0",
+        "when": {
+          "none": [
+            "e4_ber_cool",
+            "e4_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild company while the court is in the Old City.",
+        "goto": "e4_garden_b1",
+        "when": {
+          "none": [
+            "e4_ber_cool",
+            "e4_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild company while the court is in the Old City.",
+        "goto": "e4_garden_b2",
+        "when": {
+          "none": [
+            "e4_ber_cool",
+            "e4_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild company while the court is in the Old City.",
+        "goto": "e4_garden_peak",
+        "when": {
+          "none": [
+            "e4_ber_cool",
+            "e4_ber_shut",
+            "e4_ber_peaked",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild company while the court is in the Old City.",
+        "goto": "e4_garden_y2",
+        "when": {
+          "all": [
+            "e4_ber_peaked"
+          ],
+          "none": [
+            "e4_ber_shut",
+            "ber_east"
+          ]
+        }
+      },
+      {
+        "label": "Ride to Prumia while the court is away.",
+        "goto": "e4_prumia_mend",
+        "when": {
+          "all": [
+            "e4_hun_cool"
+          ],
+          "none": [
+            "e4_hun_shut",
+            "hun_informed"
+          ]
+        }
+      },
+      {
+        "label": "Ride to Prumia while the court is away.",
+        "goto": "e4_prumia_b0",
+        "when": {
+          "none": [
+            "e4_hun_cool",
+            "e4_hun_shut",
+            "hun_informed"
+          ],
+          "vars": {
+            "b_hun": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Prumia while the court is away.",
+        "goto": "e4_prumia_b1",
+        "when": {
+          "none": [
+            "e4_hun_cool",
+            "e4_hun_shut",
+            "hun_informed"
+          ],
+          "vars": {
+            "b_hun": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Prumia while the court is away.",
+        "goto": "e4_prumia_b2",
+        "when": {
+          "none": [
+            "e4_hun_cool",
+            "e4_hun_shut",
+            "hun_informed"
+          ],
+          "vars": {
+            "b_hun": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Prumia while the court is away.",
+        "goto": "e4_prumia_peak",
+        "when": {
+          "none": [
+            "e4_hun_cool",
+            "e4_hun_shut",
+            "e4_hun_peaked",
+            "hun_informed"
+          ],
+          "vars": {
+            "b_hun": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Prumia while the court is away.",
+        "goto": "e4_prumia_y2",
+        "when": {
+          "all": [
+            "e4_hun_peaked"
+          ],
+          "none": [
+            "e4_hun_shut",
+            "hun_informed"
+          ]
+        }
+      },
+      {
+        "label": "Sit among the judges at the winter court.",
+        "goto": "e4_court"
+      },
+      {
+        "label": "Winter at Hollin while the court is in the Old City.",
+        "goto": "e4_hearth"
+      }
+    ]
+  },
+  "e4_summer_y3": {
+    "text": "Summer of the thirty-fifth year, the year of the elephant. Bahlul is walking north from Portus at the pace of a slow cart, and every town he passes empties into the road to see him. The Dene are still off the coast.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e4_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      },
+      {
+        "if": {
+          "all": [
+            "ezr_east"
+          ]
+        },
+        "text": "You traveled with Ezra to the Round City. He walks at Bahlul's trunk on the road north, and a letter comes from him at every town, correcting the road-books."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride north to watch the coast for the Dene.",
+        "goto": "e4_danes",
+        "when": {
+          "none": [
+            "e4_danes_seen"
+          ]
+        }
+      },
+      {
+        "label": "Ride to Portus to meet the elephant.",
+        "goto": "e4_elephant",
+        "when": {
+          "none": [
+            "ezr_east"
+          ]
+        }
+      },
+      {
+        "label": "Dine at the Golden embassy, before it closes.",
+        "goto": "e4_embassy_mend",
+        "when": {
+          "all": [
+            "e4_kal_cool"
+          ],
+          "none": [
+            "e4_kal_shut"
+          ]
+        }
+      },
+      {
+        "label": "Dine at the Golden embassy, before it closes.",
+        "goto": "e4_embassy_b0",
+        "when": {
+          "none": [
+            "e4_kal_cool",
+            "e4_kal_shut"
+          ],
+          "vars": {
+            "e4_kal": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Dine at the Golden embassy, before it closes.",
+        "goto": "e4_embassy_peak",
+        "when": {
+          "none": [
+            "e4_kal_cool",
+            "e4_kal_shut",
+            "e4_kal_peaked"
+          ],
+          "vars": {
+            "e4_kal": {
+              "gte": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go home to Hollin for the summer.",
+        "goto": "e4_hollin"
+      }
+    ]
+  },
+  "e4_winter_y3": {
+    "text": "Winter, and the oath-rolls are coming in from every county. Kallinos has a letter from his empress he will show only to the emperor. At Turonne the old man has stopped writing letters.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e4_cloud"
+          ]
+        },
+        "text": "Men find somewhere else to stand when you pass."
+      },
+      {
+        "if": {
+          "all": [
+            "hun_informed"
+          ]
+        },
+        "text": "A letter comes from Prumia for half the court, in a crooked hand. None for you, and you did not expect one."
+      },
+      {
+        "if": {
+          "all": [
+            "ber_east"
+          ]
+        },
+        "text": "Berthild's letters from Theopolis are shorter now, and come in the spring, and say less than they used to. You read them twice anyway."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Hear the Basilissa's proposal.",
+        "goto": "e4_proposal"
+      },
+      {
+        "label": "Swear the general oath.",
+        "goto": "e4_oath",
+        "when": {
+          "none": [
+            "e4_mf3_oath"
+          ]
+        }
+      },
+      {
+        "label": "Carry the oath you swore first out to the counties.",
+        "goto": "e4_oath",
+        "when": {
+          "all": [
+            "e4_mf3_oath"
+          ]
+        }
+      },
+      {
+        "label": "Ride to Turonne for the last time.",
+        "goto": "e4_turonne_mend",
+        "when": {
+          "all": [
+            "e4_alf_cool"
+          ],
+          "none": [
+            "e4_alf_shut"
+          ]
+        }
+      },
+      {
+        "label": "Ride to Turonne for the last time.",
+        "goto": "e4_turonne_b0",
+        "when": {
+          "none": [
+            "e4_alf_cool",
+            "e4_alf_shut"
+          ],
+          "vars": {
+            "b_alf": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Turonne for the last time.",
+        "goto": "e4_turonne_b1",
+        "when": {
+          "none": [
+            "e4_alf_cool",
+            "e4_alf_shut"
+          ],
+          "vars": {
+            "b_alf": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Turonne for the last time.",
+        "goto": "e4_turonne_peak",
+        "when": {
+          "none": [
+            "e4_alf_cool",
+            "e4_alf_shut",
+            "e4_alf_peaked"
+          ],
+          "vars": {
+            "b_alf": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Turonne for the last time.",
+        "goto": "e4_turonne_y3",
+        "when": {
+          "all": [
+            "e4_alf_peaked"
+          ],
+          "none": [
+            "e4_alf_shut"
+          ]
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden.",
+        "goto": "e4_garden_mend",
+        "when": {
+          "all": [
+            "e4_ber_cool"
+          ],
+          "none": [
+            "e4_ber_shut",
+            "ber_east"
+          ]
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden.",
+        "goto": "e4_garden_b0",
+        "when": {
+          "none": [
+            "e4_ber_cool",
+            "e4_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden.",
+        "goto": "e4_garden_b1",
+        "when": {
+          "none": [
+            "e4_ber_cool",
+            "e4_ber_shut",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden.",
+        "goto": "e4_garden_peak",
+        "when": {
+          "none": [
+            "e4_ber_cool",
+            "e4_ber_shut",
+            "e4_ber_peaked",
+            "ber_east"
+          ],
+          "vars": {
+            "b_ber": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk in Berthild's garden.",
+        "goto": "e4_garden_y3",
+        "when": {
+          "all": [
+            "e4_ber_peaked"
+          ],
+          "none": [
+            "e4_ber_shut",
+            "ber_east"
+          ]
+        }
+      },
+      {
+        "label": "Ride to Prumia; Hunald has asked for you.",
+        "goto": "e4_prumia_mend",
+        "when": {
+          "all": [
+            "e4_hun_cool"
+          ],
+          "none": [
+            "e4_hun_shut",
+            "hun_informed"
+          ]
+        }
+      },
+      {
+        "label": "Ride to Prumia; Hunald has asked for you.",
+        "goto": "e4_prumia_b0",
+        "when": {
+          "none": [
+            "e4_hun_cool",
+            "e4_hun_shut",
+            "hun_informed"
+          ],
+          "vars": {
+            "b_hun": {
+              "eq": 0
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Prumia; Hunald has asked for you.",
+        "goto": "e4_prumia_b1",
+        "when": {
+          "none": [
+            "e4_hun_cool",
+            "e4_hun_shut",
+            "hun_informed"
+          ],
+          "vars": {
+            "b_hun": {
+              "eq": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Prumia; Hunald has asked for you.",
+        "goto": "e4_prumia_peak",
+        "when": {
+          "none": [
+            "e4_hun_cool",
+            "e4_hun_shut",
+            "e4_hun_peaked",
+            "hun_informed"
+          ],
+          "vars": {
+            "b_hun": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride to Prumia; Hunald has asked for you.",
+        "goto": "e4_prumia_y3",
+        "when": {
+          "all": [
+            "e4_hun_peaked"
+          ],
+          "none": [
+            "e4_hun_shut",
+            "hun_informed"
+          ]
+        }
+      },
+      {
+        "label": "Sit up with the emperor; he is home again.",
+        "goto": "e4_tablets_mend",
+        "when": {
+          "all": [
+            "e4_car_cool"
+          ],
+          "none": [
+            "e4_car_shut"
+          ]
+        }
+      },
+      {
+        "label": "Sit up with the emperor; he is home again.",
+        "goto": "e4_tablets_b1",
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "e4_car_cool",
+            "e4_car_shut"
+          ],
+          "vars": {
+            "b_car": {
+              "lte": 1
+            }
+          }
+        },
+        "locked": "Sit up with the emperor; he is home again -- but he does not send for you."
+      },
+      {
+        "label": "Sit up with the emperor; he is home again.",
+        "goto": "e4_tablets_peak",
+        "when": {
+          "none": [
+            "e4_car_cool",
+            "e4_car_shut",
+            "e4_car_peaked"
+          ],
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit up with the emperor; he is home again.",
+        "goto": "e4_tablets_y3",
+        "when": {
+          "all": [
+            "e4_car_peaked"
+          ],
+          "none": [
+            "e4_car_shut"
+          ]
+        }
+      },
+      {
+        "label": "Winter at Hollin, and let the oath-rolls come to you.",
+        "goto": "e4_hearth"
+      }
+    ]
+  },
+  "e4_exit": {
+    "text": "The thirty-fifth year ends with every county sworn and an elephant asleep in the palace stables at Aquenna. In the spring the emperor will hold his reckoning, and the names will be read.",
+    "choices": [
+      {
+        "label": "Go into the hall to hear the names read.",
+        "goto": "sk_rk4",
+        "when": {
+          "none": [
+            "e4_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e4_alf_cool": false,
+            "e4_alf_peaked": false,
+            "e4_alf_shut": false,
+            "e4_ber_cool": false,
+            "e4_ber_peaked": false,
+            "e4_ber_shut": false,
+            "e4_car_cool": false,
+            "e4_car_peaked": false,
+            "e4_car_shut": false,
+            "e4_cloud": false,
+            "e4_danes_seen": false,
+            "e4_hearth_paid": false,
+            "e4_hollin_paid": false,
+            "e4_hun_cool": false,
+            "e4_hun_peaked": false,
+            "e4_hun_shut": false,
+            "e4_kal_cool": false,
+            "e4_kal_peaked": false,
+            "e4_kal_shut": false,
+            "e4_kal_used": false,
+            "e4_mf1_leo": false,
+            "e4_mf1_letters": false,
+            "e4_mf2_north": false,
+            "e4_mf2_proc": false,
+            "e4_mf3_oath": false,
+            "e4_mf3_portus": false,
+            "e4_pontiff_men": false
+          }
+        }
+      },
+      {
+        "label": "Go into the hall to hear the names read.",
+        "goto": "sk_rk_passed",
+        "when": {
+          "all": [
+            "e4_cloud"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e4_alf_cool": false,
+            "e4_alf_peaked": false,
+            "e4_alf_shut": false,
+            "e4_ber_cool": false,
+            "e4_ber_peaked": false,
+            "e4_ber_shut": false,
+            "e4_car_cool": false,
+            "e4_car_peaked": false,
+            "e4_car_shut": false,
+            "e4_cloud": false,
+            "e4_danes_seen": false,
+            "e4_hearth_paid": false,
+            "e4_hollin_paid": false,
+            "e4_hun_cool": false,
+            "e4_hun_peaked": false,
+            "e4_hun_shut": false,
+            "e4_kal_cool": false,
+            "e4_kal_peaked": false,
+            "e4_kal_shut": false,
+            "e4_kal_used": false,
+            "e4_mf1_leo": false,
+            "e4_mf1_letters": false,
+            "e4_mf2_north": false,
+            "e4_mf2_proc": false,
+            "e4_mf3_oath": false,
+            "e4_mf3_portus": false,
+            "e4_pontiff_men": false
+          }
+        }
+      }
+    ]
+  },
+  "e4_court_case": {
+    "text": "A Sahren widow named Reinhild, in a gray shawl, with her son of twelve. Her husband held land on the Lupia of the king, for service. He died; a Westrian count's steward took the land back for the service owed and gave it to a man of his own.\n\nBy Sahren custom a widow keeps her husband's land for her son. By the king's written law, land held for service goes back when the service fails. Both are true. The steward smirks. The boy does not take his eyes off you.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "w_vardun_mercy"
+          ]
+        },
+        "text": "Her husband was one of the prisoners spared at Vardun, she says. He lived another seventeen years because of it. She says it as if it were a debt someone still owes her."
+      },
+      {
+        "if": {
+          "all": [
+            "wid_godson"
+          ]
+        },
+        "text": "When she hears your name she looks up sharply. You stood godfather to Widrun; on the Lupia, that is still remembered, one way or the other."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Give her the land by the custom of her people.",
+        "goto": "e4_court_custom",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Judge by the written law, and cite the edict.",
+        "goto": "e4_court_law",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hear her out, and every case no one else will hear.",
+        "goto": "e4_court_back",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e4_court_custom": {
+    "text": "You give Reinhild the land for her son, by the custom of her people, and tell the steward that the king's law was written to keep the Sahren on the land, not to take it from them. The other judges look at each other, and then, one by one, nod.\n\nThe steward goes out red. The widow does not thank you; she takes her son by the shoulder and walks out as if she had expected nothing else. By spring three more Sahren widows have brought cases to the winter court, and asked for you.",
+    "choices": [
+      {
+        "label": "Hear cases until Lent, and ride to the Mayfield.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hear cases until Lent, and ride to the Mayfield.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e4_court_law": {
+    "text": "You give judgment by the written law. You read the edict aloud, in Latin and then in Westrian and then, through a clerk, in Sahren: land held for service returns when the service fails. Then you read the next clause, which the steward did not expect: the lord who takes it back owes the widow her dower in silver.\n\nNobody is happy. Everybody pays. The clerks copy your judgment into the book of the court, and the next winter it is cited back to you, by a man you have never met.",
+    "choices": [
+      {
+        "label": "Hear cases until Lent, and ride to the Mayfield.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hear cases until Lent, and ride to the Mayfield.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e4_court_back": {
+    "text": "At the back of the hall, behind the counts' men and the stewards, are the people nobody calls: freedmen, a leper with a bell, a girl whose father sold her betrothal twice, an old soldier who has been waiting since Michaelmas to say that he was never paid for the Thornpass.\n\nYou hear them all, one by one, through the short afternoons. Most of them you cannot help. Some of them you can. All of them, afterward, know someone listened.",
+    "choices": [
+      {
+        "label": "Hear them until Lent, and ride to the Mayfield.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hear them until Lent, and ride to the Mayfield.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e4_mf1_letters_read": {
+    "text": "A clerk brings the letters to a window seat in the gallery and stands over you while you read, as if you might eat them. There are nine, in two hands. Leontius sold the bishopric of a town you have never heard of. He swore on the relics to a bargain and broke it inside the month. He keeps a woman at a farm outside the walls.\n\nThe first two charges come with dates, and the names of witnesses. The third comes with relish, and nothing else. You hand them back in order.",
+    "choices": [
+      {
+        "label": "Give back the letters, and go out to the field.",
+        "goto": "e4_summer_y1"
+      }
+    ]
+  },
+  "e4_mf2_pardon": {
+    "text": "You kneel on the trodden grass in front of the whole Mayfield and say it plainly: you were wrong, and you ask his pardon. Carlomar lets you stay down long enough for everyone to count.\n\nThen he leans out of his chair and hauls you up by the shoulder, the way he would pull a man out of a ditch. 'Done,' he says. 'Do not make me do it twice.' The clerks write nothing down. By evening men are standing next to you again, and talking about the weather.",
+    "choices": [
+      {
+        "label": "Go out into the summer.",
+        "goto": "e4_summer_y2"
+      }
+    ]
+  },
+  "e4_mf3_pardon": {
+    "text": "The hall is full for the oath, and you kneel before it begins, at the foot of the dais, with the new crown above you on a head that has not yet got used to it.\n\nThe emperor looks down at you for a long moment. 'They told me you would come,' he says. 'Adalric bet against it.' He gives you his hand to kiss, which he has done for no one else this spring, and turns back to the clerks as if nothing had happened. When you get up, Adalric is paying someone.",
+    "choices": [
+      {
+        "label": "Go out into the summer.",
+        "goto": "e4_summer_y3"
+      }
+    ]
+  },
+  "e4_mf3_sworn": {
+    "text": "You go up first, before the counts have finished arguing about the order, and the hall goes quiet the way a church does.\n\nYou kneel, put your hands between the emperor's, and say the words the clerks wrote out: faithful, as a man ought rightly to be to his lord, without fraud and without malice. His hands are dry and very large, and close round yours a moment longer than the oath requires. Behind you the counts stop arguing, and form a line.",
+    "choices": [
+      {
+        "label": "Stand, and let the next man kneel.",
+        "goto": "e4_summer_y3"
+      }
+    ]
+  }
+}

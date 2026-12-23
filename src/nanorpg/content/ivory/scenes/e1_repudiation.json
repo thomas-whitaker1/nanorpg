@@ -1,0 +1,190 @@
+{
+  "e1_repudiation": {
+    "text": "The night before the court sits, a Longbeard maid finds you in the colonnade. She has been looking, she says, for a lord who belongs to nobody yet. She holds out a letter folded small and sealed with green wax.\n\n'For the Pavane road,' she says. 'From the queen. Tomorrow she will not be the queen, and nobody will carry anything for her.'",
+    "art": "em_des",
+    "choices": [
+      {
+        "label": "Take the letter, and ask what is in it.",
+        "goto": "e1_repudiation_letters"
+      },
+      {
+        "label": "Send the maid away. Go to the hall in the morning.",
+        "goto": "e1_repudiation_hall"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_mf2"
+      ],
+      "reads": {
+        "vars": [
+          "court"
+        ]
+      }
+    }
+  },
+  "e1_repudiation_letters": {
+    "text": "The maid does not know what is in it. She knows only that it is for King Desmar, the queen's father, and that the queen wrote it at night with her own hand and wept once, briefly, as if ashamed of it.\n\nThe seal is soft enough to lift with a warm knife. The king's chamberlain would give a great deal to know what a Longbeard princess writes to her father on the night before she is put aside. So, perhaps, would the king.",
+    "choices": [
+      {
+        "label": "Take it to the king's chamberlain, seal unbroken.",
+        "goto": "e1_repudiation_report"
+      },
+      {
+        "label": "Put it inside your shirt and say nothing to anyone.",
+        "goto": "e1_repudiation_shirt"
+      }
+    ]
+  },
+  "e1_repudiation_report": {
+    "text": "The chamberlain lifts the seal with a warm knife, reads, and takes you straight to the king, who is being shaved. The letter is read aloud to him over the basin. It asks King Desmar not to make war on her account. That is all it asks.\n\nCarlomar listens with his chin in the air and the razor at his throat. 'Good,' he says, when it is done. 'Seal it again. Send it on.' Then, to you: 'You did right. Do not expect her to think so.'\n\nBy noon the whole court knows who carried the queen's letter to the king, and the Longbeard maid will not look at you.",
+    "choices": [
+      {
+        "label": "Go down to the hall with the king's men.",
+        "goto": "e1_repudiation_witness",
+        "effect": {
+          "flags": {
+            "des_shamed": true,
+            "des_free": false,
+            "des_reported": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "b_car": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_repudiation_hall": {
+    "text": "The great hall is full by mid-morning. The king sits at the high table with his bishops, and the queen sits beside him for the last time, very straight, in her Longbeard crown of plaited gold.\n\nA bishop reads the finding in Latin. A marriage within the forbidden degrees, it says; never valid; dissolved. The queen does not move. When he is done, Adalric, at the lower table, says something in Latin about Longbeard brides and empty cradles, just loud enough, and the laughter goes round the hall like wind through barley.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_court"
+          ]
+        },
+        "text": "You were raised among the queen's pages. You have heard this laughter before, from the other side, and you know it is never about what it says it is about."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Laugh with the hall.",
+        "goto": "e1_repudiation_laugh"
+      },
+      {
+        "label": "Get up, and go and stand beside her chair.",
+        "goto": "e1_repudiation_stand"
+      }
+    ]
+  },
+  "e1_repudiation_laugh": {
+    "text": "You laugh. It is easy; everyone is doing it; Adalric catches your eye down the table and lifts his cup an inch.\n\nThe queen turns her head and looks along the lower tables until she finds the faces that are laughing, one by one, as if she were counting them. She stops at yours.\n\n'Laugh, then,' she says, in clear and flawless Westrian, into the silence she has made. 'I have been laughed at in four languages. Yours is the clumsiest.' Then she rises, and nobody laughs at all.",
+    "choices": [
+      {
+        "label": "Drink, and let Adalric fill your cup.",
+        "goto": "e1_mf2",
+        "effect": {
+          "flags": {
+            "des_shamed": true,
+            "des_free": false
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_repudiation_stand": {
+    "text": "It is a long walk. You can hear your own boots. The laughter falters as you pass and dies behind you, table by table, until you are standing at the high table beside the chair of a woman who is no longer queen, and the hall is silent, and the king is looking at you with no expression at all.\n\nDesira does not turn her head. 'You may stand beside me,' she says quietly. 'It will cost you. I cannot pay it back.'",
+    "choices": [
+      {
+        "label": "Stay where you are until the hall empties.",
+        "goto": "e1_mf2",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e1_des": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Clear her a way to the gate, on her own terms.",
+        "goto": "e1_repudiation_gate",
+        "if": {
+          "vars": {
+            "court": {
+              "gte": 1
+            }
+          }
+        },
+        "locked": "See her out with honor -- but no one would follow you."
+      }
+    ]
+  },
+  "e1_repudiation_gate": {
+    "text": "She has asked for one thing, and it is not a litter. 'I will ride out,' she says. 'On my own horse. Through the front gate.'\n\nIt takes you all evening and every friend you have at court: the marshal for the horse, the chamberlain for the gate, three counts to ride before her so that it is an escort and not an expulsion. At first light she comes down the steps in her riding cloak with her head up, and the court lines the yard because you have made it impossible not to.\n\nAt the gate she looks down at you. 'Hollin,' she says. 'I will remember the name.'",
+    "choices": [
+      {
+        "label": "Hold her stirrup, and watch her ride for Pavane.",
+        "goto": "e1_mf2",
+        "effect": {
+          "flags": {
+            "des_free": true,
+            "des_shamed": false
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e1_des": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_repudiation_witness": {
+    "text": "The king's men stand along the wall of the great hall, and you stand among them. From there you see all of it: the bishops at the high table, the finding read out in Latin, the queen beside the king for the last time, not moving. At the lower table Adalric leans to say something, sees the guards, and thinks better of it. Nobody laughs today.\n\nWhen it is done she comes down the hall, past the wall, and stops at you. She does not speak. Someone has told her who carried her letter. Now she has seen his face.",
+    "choices": [
+      {
+        "label": "Ride for the Mayfield when the spring comes.",
+        "goto": "e1_mf2"
+      }
+    ]
+  },
+  "e1_repudiation_shirt": {
+    "text": "You do not sleep much. The letter lies against your ribs all night, and in the morning the green wax has left a small round mark on your skin. You never lift the seal. You take it to no one.\n\nAt first light the maid is back in the colonnade, gray in the face, waiting for nobody. You put the letter into her hand without a word. She looks at it, and then at you, and folds it away into her sleeve. Then the bell rings for the court, and she goes one way and you the other.",
+    "choices": [
+      {
+        "label": "Go into the hall when the bell rings.",
+        "goto": "e1_repudiation_hall"
+      }
+    ]
+  }
+}

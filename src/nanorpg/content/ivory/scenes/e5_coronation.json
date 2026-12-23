@@ -1,0 +1,106 @@
+{
+  "e5_coronation": {
+    "text": "The Octagon is packed to the gallery, as it was on the morning of your oath. The emperor comes in leaning on his stick and on his son, both in gold, and the crowd goes quiet the way a forest goes quiet. On the altar, under the dome, a second crown is waiting.\n\nLudwin is thirty-five, and pale, and keeps wetting his lips. His father is seventy-one and has not been able to kneel since the autumn.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e5_mf3_lud"
+          ]
+        },
+        "text": "You rode south in the spring to bring him home. All the way north he asked you what his father would say to him. You did not know. You still do not."
+      }
+    ],
+    "art": "pl_octagon_in",
+    "choices": [
+      {
+        "label": "Stand at Ludwin's side, where he asked you.",
+        "goto": "e5_coronation_side",
+        "when": {
+          "all": [
+            "e5_mf3_lud"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "b_lud": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stand with the lords in the nave.",
+        "goto": "e5_coronation_lords",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Climb to the gallery, and pray.",
+        "goto": "e5_coronation_gallery",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_deathbed"
+      ],
+      "reads": {
+        "flags": [
+          "e5_mf3_lud"
+        ]
+      }
+    }
+  },
+  "e5_coronation_side": {
+    "text": "You rode south to bring him home, and so you stand where he asked you to: one step behind him at the altar, on his left, where a man stands to hold a horse.\n\nWhen his father says, 'Take it,' Ludwin does not move, and you see his hands shaking at his sides. You say nothing; you only shift your weight, so that he hears you there. Then he steps up and lifts the crown off the altar himself and puts it on his own head, and turns, white as milk. Afterward, in the sacristy, he takes it off and holds it out to you. 'The crown is heavier than the sword was,' he says. 'Hold it a moment. I need both hands to shake.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "lud_tutor"
+          ]
+        },
+        "text": "You tutored Ludwin when he was a boy-king. He looks around at you once, at the altar steps, the way he used to look around from the fat pony."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Hold it until he is ready.",
+        "goto": "e5_deathbed"
+      }
+    ]
+  },
+  "e5_coronation_lords": {
+    "text": "You stand with the lords in the nave, in your best furs, and see it the way the chronicles will tell it: the old emperor in gold at the altar, leaning on his stick; the crown on the altar, not in his hands; and his voice, still big, filling the dome. 'Take it,' he tells his son. 'From God, not from any man. Not from me. Take it.'\n\nLudwin takes it. The lords shout. You shout with them, and find that your eyes are wet, and that you are not sure for which of them.",
+    "choices": [
+      {
+        "label": "Shout with the lords, and go out into the cold.",
+        "goto": "e5_deathbed"
+      }
+    ]
+  },
+  "e5_coronation_gallery": {
+    "text": "You climb to the gallery and kneel by the stone throne, out of the crowd, and pray through the whole of it -- for the old man below, who cannot stand without his stick, and for the young one, who cannot stand without his father.\n\nFrom up here the crowning is very small: two men at an altar, one gold head and one gray, and a crown passing between them that neither of them is holding. When it is done the son puts out his hand to steady the father, and the father, for once in his life, lets him.",
+    "choices": [
+      {
+        "label": "Stay on your knees until the chapel empties.",
+        "goto": "e5_deathbed"
+      }
+    ]
+  }
+}

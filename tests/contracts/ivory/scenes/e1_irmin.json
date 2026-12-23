@@ -1,0 +1,106 @@
+{
+  "e1_irmin": {
+    "text": "[STUB] e1_irmin: the host marches on the Irmin-post through the dry Sahren hills; a spring breaks from the rock; the pillar comes down. Rothar rides in the van; Widrun's priests are people with names.",
+    "art": "ev_irmin",
+    "choices": [
+      {
+        "label": "Ride in the van at Rothar's side.",
+        "goto": "e1_winter_y1",
+        "when": {
+          "all": [
+            "e1_mf1_host"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Charge the pillar's guard.",
+        "goto": "e1_winter_y1",
+        "when": {
+          "vars": {
+            "arms": {
+              "gte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Charge the pillar's guard, though you have never fought.",
+        "goto": "end_e1_spear",
+        "when": {
+          "vars": {
+            "arms": {
+              "lt": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Guard the gold heaped about the pillar.",
+        "goto": "e1_winter_y1",
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spare the priests; meet Widrun's envoy under truce.",
+        "goto": "e1_winter_y1",
+        "effect": {
+          "flags": {
+            "wid_parley": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Copy the carvings before they burn.",
+        "goto": "e1_winter_y1",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_winter_y1",
+        "end_e1_spear"
+      ],
+      "reads": {
+        "flags": [
+          "e1_mf1_host"
+        ],
+        "vars": [
+          "arms"
+        ]
+      }
+    }
+  }
+}

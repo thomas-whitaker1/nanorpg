@@ -1,0 +1,270 @@
+{
+  "e3_adalgar": {
+    "text": "You ride south over the mountains and down through Pavane, which has a Westrian king now -- Carlomar's son Pepric, a boy with a Longbeard crown too big for him -- and on toward the sea. The roads are full of rumor. Golden ships have been seen off the coast for a week, standing in and standing out. Adalgar, the old king's son, is aboard them, come home from Theopolis with the Golden empress's money to take his father's kingdom back.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "w_pavane_peace"
+          ]
+        },
+        "text": "Pavane's walls are whole and its markets loud. It opened its gates without a sack, fourteen years ago, and the Longbeards here have kept something like good grace about it since."
+      },
+      {
+        "if": {
+          "none": [
+            "w_pavane_peace"
+          ]
+        },
+        "text": "Pavane's walls still show the breaches of the siege, patched in new stone that does not match the old. Nobody in the streets smiles at a Westrian rider."
+      },
+      {
+        "if": {
+          "all": [
+            "e3_mf3_coast"
+          ]
+        },
+        "text": "You carry the king's letter giving you the coast, sealed in green wax. You asked for it at the Mayfield. Now you will have to use it."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride on to the coast, where the ships are.",
+        "goto": "e3_adalgar_shore"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_winter_y3",
+        "sk_rite_wed"
+      ],
+      "reads": {
+        "flags": [
+          "des_free",
+          "des_trust",
+          "e3_mf3_coast",
+          "p_cleric",
+          "sp_ber",
+          "sp_des",
+          "sp_hrod",
+          "sp_imma"
+        ]
+      }
+    }
+  },
+  "e3_adalgar_wed": {
+    "text": "In the morning the Golden ships are gone. Adalgar has no sister to crown and no cause to sell, and the navarch has no reason left to stay. Desira watches the sails from the convent garden with her hand in yours and does not weep, which she says she gave up at Aquenna.\n\nThe king will hear of it within the month. A lord who marries a repudiated queen marries her whole history, and the court will have opinions. Desira has already written to three of them.",
+    "choices": [
+      {
+        "label": "Bring your wife north before the king hears.",
+        "goto": "e3_winter_y3"
+      }
+    ]
+  },
+  "e3_adalgar_shore": {
+    "text": "From the headland you can count them: eleven Golden ships with their oars shipped, riding at anchor off a fishing beach, and boats going in. Duke Grimwald, the Longbeard who holds this coast for the king and hates the pretender more than any Westrian could, has two hundred men in the pines and no plan.\n\nThe fishermen say the pretender's sister has been on this coast all summer, in the convent above the harbor, and has refused to go down to her brother's ships.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "des_free"
+          ]
+        },
+        "text": "Desira. You helped her leave Aquenna with her dignity, long ago."
+      },
+      {
+        "if": {
+          "all": [
+            "des_trust"
+          ]
+        },
+        "text": "She trusted you with her brother's cause, once. You wonder what she thinks of it now, with his ships in sight."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Go down with Grimwald's men and meet the landing.",
+        "goto": "e3_adalgar_beach"
+      },
+      {
+        "label": "Row out under a green branch to the Golden ships.",
+        "goto": "e3_adalgar_galley"
+      },
+      {
+        "label": "Show Grimwald the king's letter, and take command.",
+        "goto": "e3_adalgar_command",
+        "when": {
+          "all": [
+            "e3_mf3_coast"
+          ]
+        }
+      },
+      {
+        "label": "Climb to the convent above the harbor.",
+        "goto": "e3_adalgar_desira",
+        "when": {
+          "any": [
+            "des_free",
+            "des_trust"
+          ]
+        }
+      }
+    ]
+  },
+  "e3_adalgar_beach": {
+    "text": "They land at dawn in the surf, Golden-paid soldiers in scale coats, and you meet them at the waterline with Grimwald's Longbeards. It is a wet, slow, savage business, men fighting knee-deep with the sea dragging at their feet. A Golden sergeant goes down beside you and the sea rolls him over and over, gently, as if it had all the time in the world.\n\nBy noon the boats are pulling back to the ships with fewer men than came. Grimwald embraces you on the sand. He smells of salt and blood and garlic.",
+    "choices": [
+      {
+        "label": "Wash the salt out of your wounds, and watch the sea.",
+        "goto": "e3_adalgar_sails",
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_adalgar_galley": {
+    "text": "The flagship's captain is a navarch from the islands, in a silk tunic and an iron cap, who receives you under an awning and gives you watered wine. He answers every question with a question. Is it not true that the pretender pays well? Is it not also true that dead men are paid nothing?\n\nYou talk until the shadows lengthen. The Golden ships were hired to land a king, not to die for one. By evening the navarch is wondering aloud whether the wind is not, perhaps, about to change.",
+    "choices": [
+      {
+        "label": "Leave him a reason to sail, and row back ashore.",
+        "goto": "e3_adalgar_sails",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_adalgar_command": {
+    "text": "Grimwald reads the green seal twice, and spits, and puts his men under your orders. You do not fight on the beach. You burn signal fires on every headland for ten miles, so the ships can see that whatever beach they choose there will be men on it, and you march Grimwald's two hundred back and forth along the dunes all day like a host of thousands.\n\nThe boats come in twice and turn back twice. On the third morning the ships are standing out to sea. A rider is already on the road north to the king, with your name in his letter.",
+    "choices": [
+      {
+        "label": "Stand on the headland and watch them go.",
+        "goto": "e3_adalgar_sails",
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "b_car": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_adalgar_desira": {
+    "text": "The convent is a white box on a rock with a garden of herbs and a view of the ships. Desira of the Longbeards meets you in the garden. She is thirty-five, in gray, and her Westrian is still flawless and still as dry as dust.\n\n'The fleet came,' she says. 'It will fail. I know my brother.' The king's men are looking for her, to hold her against Adalgar; Adalgar's men are looking for her, to crown beside him. She has been very busy, she says, being nowhere.",
+    "art": "em_des",
+    "choices": [
+      {
+        "label": "'Come with me. I can hide you where neither looks.'",
+        "goto": "e3_adalgar_shelter",
+        "when": {
+          "all": [
+            "des_free"
+          ]
+        }
+      },
+      {
+        "label": "'Marry me, and end your brother's war.'",
+        "goto": "e3_adalgar_vow",
+        "when": {
+          "all": [
+            "des_trust"
+          ],
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        }
+      },
+      {
+        "label": "Leave her to the convent, and go down to the beach.",
+        "goto": "e3_adalgar_shore"
+      }
+    ]
+  },
+  "e3_adalgar_shelter": {
+    "text": "You take her out of the convent at night in a fisherman's cloak, down a goat path to a village whose headman owes Grimwald nothing and you a great deal by morning. She rides behind you without a word, and only once, on the cliff path, looks back at the ships.\n\n'He was a beautiful boy,' she says. 'He is a foolish man. Tell no one where I am.' You never do. When the king's men come to the convent, the abbess tells them truthfully that Desira is not there.",
+    "choices": [
+      {
+        "label": "Ride back to the coast alone before dawn.",
+        "goto": "e3_adalgar_sails",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_adalgar_vow": {
+    "text": "She looks at you for a long moment, the way she once looked at the king's court from the high table: as a problem in a language she has learned late, and learned well.\n\n'Marry you,' she says. 'I have been married to a king. I would like, this time, to be married to a man.' A pause. 'If I marry a Westrian lord, my brother has no queen to crown and no cause to sell. He will go home. You understand what you are doing? The king will not thank you.'",
+    "choices": [
+      {
+        "label": "Take her hands, here among the herbs.",
+        "goto": "sk_rite_wed",
+        "when": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "sp_des": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "sk_ret": {
+              "set": 13
+            }
+          }
+        }
+      },
+      {
+        "label": "Let go of her hands. Go back down to the shore.",
+        "goto": "e3_adalgar_shore"
+      }
+    ]
+  },
+  "e3_adalgar_sails": {
+    "text": "On the fourth day the Golden ships take in their anchors and go south and east, the way they came, with Adalgar aboard. He will live, the fishermen say, and drink in Theopolis, and tell the Golden court how close it was. It was not close.\n\nGrimwald holds a feast on the beach that goes on until the fires burn down, and the Longbeards sing songs about the old kings that nobody translates for you.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "des_free"
+          ]
+        },
+        "text": "Somewhere above the harbor, Desira is watching her brother's sails go. You do not need to see her to know it."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride north over the mountains for the winter.",
+        "goto": "e3_winter_y3"
+      }
+    ]
+  }
+}

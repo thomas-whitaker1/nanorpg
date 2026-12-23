@@ -1,0 +1,523 @@
+{
+  "sk_ch1": {
+    "text": "The eighth year and the ninth go by the way years do when nobody is crowned and nobody important dies. The Sahren rise and are put down and rise again. The Longbeard kingdom gets Westrian counts, who learn to drink its wine and mispronounce its saints. The emperor builds: a bridge over the Rhenus, a palace at Angelsheim, a second school.\n\nIn the monasteries the monks write it all down, in the small clean hand Aelfwin is teaching the whole realm, and get half of it wrong.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "w_pavane_peace"
+          ]
+        },
+        "text": "In Pavane they still talk about the spring the gates opened without a sack. The chronicles give the credit to the emperor. The Longbeards know better."
+      },
+      {
+        "if": {
+          "none": [
+            "w_pavane_peace"
+          ]
+        },
+        "text": "In Pavane they still show visitors the breach in the wall where the ladders went up, and the church where the women hid."
+      }
+    ],
+    "art": "ob_scroll",
+    "choices": [
+      {
+        "label": "Read on.",
+        "goto": "sk_ch1_b"
+      }
+    ]
+  },
+  "sk_ch1_b": {
+    "text": "News comes north in letters, and some of it is about people you knew. At Hollin, Reginar has rebuilt the mill-race in stone, and sends you the account of it in a hand so small you read it by candle.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "des_free"
+          ]
+        },
+        "text": "Desira of the Longbeards keeps a small court in a convent near Pavane. Travelers say she is dry, clever, and not unhappy, and that she asks after the lord who saw her out of Aquenna with her head up."
+      },
+      {
+        "if": {
+          "all": [
+            "des_shamed"
+          ]
+        },
+        "text": "Desira of the Longbeards has taken the veil. They say she does not speak of Aquenna at all, and when someone mentions the court she leaves the room."
+      },
+      {
+        "if": {
+          "all": [
+            "des_trust"
+          ]
+        },
+        "text": "Twice in these years a Longbeard merchant brings you a letter with no name on it, in a hand you know. You burn both, after reading them."
+      },
+      {
+        "if": {
+          "all": [
+            "wid_parley"
+          ]
+        },
+        "text": "Somewhere in the forest beyond the Alra, Widrun's people tell a story about a Westrian who once came to them under a truce branch and kept his word."
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "You read the gospel at Hollin on feast days now, in your father's chapel, while the priest from Merle says the mass, and the tenants are not sure whether to call you lord or father. They settle on both."
+      },
+      {
+        "if": {},
+        "text": "Where did you spend those two years?"
+      }
+    ],
+    "choices": [
+      {
+        "label": "In the Sahren war, which never quite ends.",
+        "goto": "e2_entry",
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "era": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Following Adalgar's flight east, for the emperor.",
+        "goto": "e2_entry",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "era": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "At Hollin, building the new mill.",
+        "goto": "e2_entry",
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "era": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "sk_ch2": {
+    "text": "Three years, and the Thornpass grows into a song. By the fourteenth year every harper in Westria knows it and every child can sing the part where the horn sounds too late. The emperor does not go to Andalor again. He goes to Sahrland, every summer, and comes back quieter every autumn.\n\nThe twin princes grow. One of them dies. The other, Ludwin, is crowned king of Aquilon at the age of three, in a crown made small for him, and cries through the whole mass.",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "rot_debt"
+          ]
+        },
+        "text": "Rothar lies under a cairn in the Thornpass, and the Song makes him braver and stupider than he was. You do not correct it."
+      },
+      {
+        "if": {
+          "all": [
+            "rot_debt"
+          ]
+        },
+        "text": "Rothar is alive and margrave of the Spanish march, and furious that the Song is about the men who died. 'Nobody sings about the ones who lived,' he writes to you. 'Write me a song.'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "Read what the letters say.",
+        "goto": "sk_ch2_b"
+      }
+    ]
+  },
+  "sk_ch2_b": {
+    "text": "At home the years are fuller. The new wheel turns; Reginar's daughter marries the smith's son from Merle, and you stand godfather to their first child before you have learned to hold one.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "sp_imma"
+          ]
+        },
+        "text": "Imma runs Hollin as if she had been born to it, and quarrels with her brother by letter, and you learn to love her the slow way."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_hrod"
+          ]
+        },
+        "text": "Hrodwyn teaches the children of Hollin to ride bareback, and the priest at Merle preaches against it, and loses."
+      },
+      {
+        "if": {
+          "all": [
+            "ezr_partner"
+          ]
+        },
+        "text": "Ezra's caravans come back from Arlesse heavier than they left, and some of the weight is yours. In his letters he writes more about the cities than the profit."
+      },
+      {
+        "if": {
+          "all": [
+            "o_settler"
+          ]
+        },
+        "text": "Your clearing on the frontier has a palisade, a church and forty families, half of them Sahren, who call it by a name you cannot pronounce."
+      },
+      {
+        "if": {
+          "all": [
+            "alf_letter"
+          ]
+        },
+        "text": "Aelfwin's letter against forced baptism is still in your chest at Hollin, folded small. You take it out sometimes and read it again."
+      },
+      {
+        "if": {},
+        "text": "Where did you spend those three years? The chronicles will say you were somewhere; the years will say what it made of you."
+      }
+    ],
+    "choices": [
+      {
+        "label": "At little Ludwin's crowning in Aquilon.",
+        "goto": "e3_entry",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "era": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "At the school, over the new books from the Old City.",
+        "goto": "e3_entry",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "era": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "With the Sahren missions, on the far side of the font.",
+        "goto": "e3_entry",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "era": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "sk_ch3": {
+    "text": "Six years: a long chapter, and a dark one. Queen Fastrine dies in the twenty-seventh year, and the court mourns her as much as it must and not one day more. A synod at Franconofurd argues about images. The old Pontiff Adrianus dies in the Old City and the emperor weeps for him openly. A new Pontiff, Leontius, is elected, whom nobody likes.\n\nThe Avar gold comes west in wagons for two years, and the emperor gives most of it away.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "fas_agent"
+          ]
+        },
+        "text": "You did her secret work, and you are not sure, at her funeral, whether you are sorry. You light a candle anyway."
+      },
+      {
+        "if": {
+          "none": [
+            "fas_agent"
+          ]
+        },
+        "text": "At her funeral the court is very well behaved, and nobody says the word 'cup'."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Read on, into the dark years.",
+        "goto": "sk_ch3_b"
+      }
+    ]
+  },
+  "sk_ch3_b": {
+    "text": "And the people you knew go on without you. At Hollin, Reginar's son keeps the tallies now, and the old man checks every notch of them with his thumb.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "hun_informed"
+          ]
+        },
+        "text": "Hunald is at Prumia, tonsured, and writes to no one. Fardo the Longbeard, who informed with you, is made abbot of Saint Dunis. You hear he sleeps badly."
+      },
+      {
+        "if": {
+          "all": [
+            "hun_spared"
+          ]
+        },
+        "text": "Hunald is at Prumia, alive because you begged for him. He sends you, once, a tafl piece carved from bone, and no letter."
+      },
+      {
+        "if": {
+          "all": [
+            "hun_plot"
+          ]
+        },
+        "text": "Some nights you wake and remember swearing yourself to the plot, and lie still until it goes away."
+      },
+      {
+        "if": {
+          "all": [
+            "alf_heir"
+          ]
+        },
+        "text": "You keep the Palace School now, in Aelfwin's name, and his nicknames for you come back to you in his letters from Turonne."
+      },
+      {
+        "if": {
+          "all": [
+            "ber_east"
+          ]
+        },
+        "text": "Berthild writes from Theopolis twice a year, long ironic letters about the Golden court, and never once says she is unhappy."
+      },
+      {
+        "if": {
+          "all": [
+            "wid_godson"
+          ]
+        },
+        "text": "Your godson Widrun lives quietly beyond the Alba under his new name and keeps the terms of the font, which surprises everyone but you."
+      },
+      {
+        "if": {
+          "all": [
+            "wid_dead"
+          ]
+        },
+        "text": "Widrun is dead, killed fighting rather than come to the font. The Sahren sing about him now, the way Westrians sing about the Thornpass."
+      },
+      {
+        "if": {
+          "none": [
+            "lud_guardian"
+          ],
+          "vars": {
+            "rank": {
+              "gte": 3
+            },
+            "b_lud": {
+              "lt": 2
+            }
+          }
+        },
+        "text": "In Aquilon the boy-king keeps a book, they say, of the great men who write to him and the great men who do not. Abbot Bennet keeps it for him. Your name is in the second half."
+      },
+      {
+        "if": {},
+        "text": "Where did you spend those six years?"
+      }
+    ],
+    "choices": [
+      {
+        "label": "At the synod, arguing about images.",
+        "goto": "e4_entry",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "era": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Counting the Avar tribute as it came west.",
+        "goto": "e4_entry",
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "era": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "In the Old City, at the new Pontiff's election.",
+        "goto": "e4_entry",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "era": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "sk_ch4": {
+    "text": "Three years after the crowning, and the empire has learned to call itself one. The clerks write 'Imperator' in every charter now and have stopped blotting it. Barcina is taken and held. The Danes come and go along the Fris coast like weather. In Theopolis the Basilissa falls, and the Golden court sends no more proposals.\n\nThe emperor is past sixty. He has given up hunting in the rain, and pretends it was his idea.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "o_keeper"
+          ]
+        },
+        "text": "Bahlul the elephant winters at Lippeham in a stable of his own, with you for his keeper and a chaplain who has given up trying to bless him."
+      },
+      {
+        "if": {
+          "all": [
+            "leo_shield"
+          ]
+        },
+        "text": "The Pontiff writes to you every Easter, signing himself your debtor. You have kept every letter."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Read the last of the news.",
+        "goto": "sk_ch4_b"
+      }
+    ]
+  },
+  "sk_ch4_b": {
+    "text": "Some news comes late. At Hollin the third mill wheel of your lifetime goes in, and Reginar, past sixty, insists on standing in the race to see it seated.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "kal_asset"
+          ]
+        },
+        "text": "Kallinos writes from Theopolis under a false name, and what he tells you about the Golden court is worth more than any embassy."
+      },
+      {
+        "if": {
+          "all": [
+            "kal_owner"
+          ]
+        },
+        "text": "Kallinos's gold sits in your strongroom, and every so often a Golden merchant calls to remind you that it is there."
+      },
+      {
+        "if": {
+          "all": [
+            "alf_heir"
+          ]
+        },
+        "text": "Master Aelfwin is dead at Turonne, and you kept his school as he asked. His last letter called you Tobias, and you could not read the end of it for a while."
+      },
+      {
+        "if": {
+          "none": [
+            "alf_heir"
+          ]
+        },
+        "text": "Master Aelfwin is dead at Turonne. They say he died correcting a psalter, and left it half done, which would have annoyed him."
+      },
+      {
+        "if": {
+          "none": [
+            "lud_guardian"
+          ],
+          "vars": {
+            "rank": {
+              "gte": 3
+            },
+            "b_lud": {
+              "lt": 2
+            }
+          }
+        },
+        "text": "Ludwin writes from Aquilon to every great man of his father's court. You have not answered his letters. Ennard says the king keeps the unanswered ones in a chest of their own, and reads them in Lent."
+      },
+      {
+        "if": {},
+        "text": "Where did you spend those three years?"
+      }
+    ],
+    "choices": [
+      {
+        "label": "On the Spanish march, holding what was taken.",
+        "goto": "e5_entry",
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "era": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "At the Golden peace talks, which went nowhere.",
+        "goto": "e5_entry",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "era": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Overseeing the copying of the laws.",
+        "goto": "e5_entry",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "era": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  }
+}

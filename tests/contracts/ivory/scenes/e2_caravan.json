@@ -1,0 +1,143 @@
+{
+  "e2_caravan": {
+    "text": "Ezra's wagons leave Aquenna for the south on the morning the host leaves for the Teeth, and nobody watches them go. Eleven wagons of Fris wool and Mose glass, twenty mules, six drivers who between them speak five languages and agree in none, and Ezra at the front on his gray mule with a book.\n\n'Arlesse,' he says, when he sees you. 'Eighteen days and three languages either way. Are you coming, {lord}, or only seeing us off?'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ezr_partner"
+          ]
+        },
+        "text": "You have money in Ezra's ventures. One of the eleven wagons is, in a manner of speaking, yours, and the driver salutes it when you pass."
+      },
+      {
+        "if": {
+          "all": [
+            "bg_market"
+          ]
+        },
+        "text": "You were raised in a counting-house. You find yourself checking the axle-grease and counting the mules before you have said good morning."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Put money into the wagons, and see them off.",
+        "goto": "e2_caravan_stake"
+      },
+      {
+        "label": "Ride beside Ezra, all the way to Arlesse.",
+        "goto": "e2_caravan_road",
+        "if": {
+          "vars": {
+            "b_ezr": {
+              "gte": 1
+            }
+          }
+        },
+        "locked": "Ride with Ezra -- but he does not know you well enough."
+      },
+      {
+        "label": "Ride guard on the last wagon, sword across your knees.",
+        "goto": "e2_caravan_guard"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_winter_y2"
+      ],
+      "reads": {
+        "vars": [
+          "b_ezr"
+        ]
+      }
+    }
+  },
+  "e2_caravan_stake": {
+    "text": "Ezra writes your share into the ledger in front of you, in Latin and in Hebrew, so that a clerk of either kind can check it. 'The roads are bad,' he says, 'and the sea is worse, and every toll-reeve between here and Arlesse has heard of me. If it all goes to the bottom of the Middle Sea, I will write you a very fine letter of apology.'\n\nIt does not go to the bottom. In the autumn a letter comes, in his hand, with a little map of the road drawn at the foot of it, and your share inside.",
+    "choices": [
+      {
+        "label": "Keep the map, and put the share back on the road.",
+        "goto": "e2_winter_y2",
+        "effect": {
+          "flags": {
+            "ezr_partner": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_caravan_road": {
+    "text": "The road goes south through the summer: the Mosella, the Arar, the great brown Rhodanus. Ezra measures it in days and in languages. At every river he tells you what the old empire called it, and what the old empire got wrong.\n\nOn the fifth evening he says, 'Tomorrow is the Sabbath. The caravan rests. The mules approve.' On the sixth he stops the wagons in a meadow with the sun still a hand above the hills, lights two lamps in the lee of a wagon, says the blessing, and the drivers who do not keep the day sit with him anyway, because the bread is better.",
+    "choices": [
+      {
+        "label": "Sit with them, and keep the day too.",
+        "goto": "e2_caravan_reeve"
+      },
+      {
+        "label": "Ride on alone to look at the road ahead.",
+        "goto": "e2_caravan_reeve"
+      }
+    ]
+  },
+  "e2_caravan_reeve": {
+    "text": "At the toll-bridge outside Arlesse, the toll-reeve, a man named Bodo with a fur collar in July, stops the first wagon and does not let it pass. He has a new toll, he says. It applies to Jews. He says the word as if it tasted of something.\n\nEzra sits on his mule and waits, very still. 'The toll-reeve at Arlesse does not like my face,' he says to you in Latin, quietly. 'It is the only face I have.'",
+    "choices": [
+      {
+        "label": "Tell Bodo who you are, and whose road this is.",
+        "goto": "e2_caravan_arlesse"
+      },
+      {
+        "label": "Ask Bodo to show you the toll written in the king's law.",
+        "goto": "e2_caravan_arlesse"
+      }
+    ]
+  },
+  "e2_caravan_arlesse": {
+    "text": "Bodo finds that the new toll does not apply after all.\n\nOn the quay a ship is in from the south, and Ezra goes down to meet it. A young woman comes off it in a borrowed cloak. Ezra speaks to her in Fris, gently, and gives her a purse and a letter for the north.\n\n'Gerlind,' he says, coming back. 'A fisherman's daughter, from the Fris coast. Taken by Dene, sold at Qordessa. She is going home now. That is all you need to know about her.'",
+    "art": "pl_e2_arlesse",
+    "choices": [
+      {
+        "label": "'Then I will not ask more. Thank you for telling me.'",
+        "goto": "e2_winter_y2",
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "b_ezr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_caravan_guard": {
+    "text": "The road south is safe until it is not. On the Rhodanus, in a gorge where the track runs between the river and a cliff, six men on foot step out of the willows with spears and want the last wagon.\n\nYou are on the last wagon. You get down off it with your sword, and say, in Westrian, that they are welcome to try. Two of them do. The others decide, after watching, that there are softer wagons on softer roads, and melt back into the willows.\n\nEzra rides back down the line, looks at the two men in the road, and at you, and says nothing for a long time.",
+    "choices": [
+      {
+        "label": "Ride the last wagon all the way to Arlesse.",
+        "goto": "e2_winter_y2",
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "end_e4_steps": {
+    "text": "On the Steps of the Fisherman\n\n[STUB] end_e4_steps: you died shielding the Pontiff in the riot."
+  },
+  "end_e4_patrician": {
+    "text": "Patrician of the Golden City\n\n[STUB] end_e4_patrician: you defected east with Kallinos.",
+    "art": "pl_theopolis"
+  },
+  "end_e4_wisdom": {
+    "text": "The House of Wisdom\n\n[STUB] end_e4_wisdom: you stayed in the Round City among the translators.",
+    "art": "pl_round_city"
+  }
+}

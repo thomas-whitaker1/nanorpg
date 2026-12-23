@@ -1,0 +1,101 @@
+{
+  "e5_deathbed": {
+    "text": "[STUB] e5_deathbed: the emperor dying in winter in the palace at Aquenna; everyone with his favor is summoned. At the bedside he offers to release your oath: 'I release you. From all of it. Go home to your mill.' The pause (p_paused) earns VOICES' line.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_paused"
+          ],
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "text": "'Hollin,' he says. 'You paused, once. I liked you for it.'"
+      }
+    ],
+    "art": "ev_deathbed",
+    "choices": [
+      {
+        "label": "Put your hands between his, and let him release you.",
+        "goto": "e5_exit",
+        "effect": {
+          "flags": {
+            "oath_released": true
+          },
+          "items": {
+            "add": [
+              "wax tablets"
+            ]
+          }
+        },
+        "when": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Keep it, lord. I swore for life.'",
+        "goto": "e5_exit",
+        "effect": {
+          "items": {
+            "add": [
+              "wax tablets"
+            ]
+          }
+        },
+        "when": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hear the bell from the hall below.",
+        "goto": "e5_exit",
+        "when": {
+          "vars": {
+            "b_car": {
+              "lt": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep vigil in the Octagon, as the night before your oath.",
+        "goto": "e5_exit",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "b_car": {
+              "lt": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_exit"
+      ],
+      "reads": {
+        "vars": [
+          "b_car"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "e1_fair": {
+    "text": "The fair at Saint Dunis fills the abbey meadows for a mile: booths and banners, horse lines, a hundred cookfires, a bear. You hear Westrian and Latin and Fris and Greek and three tongues you cannot name before you have walked from your horse to the first stall.\n\nThe abbey takes a penny on every bale. The monks walk the rows with tally sticks, looking holy and counting.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e1_mf1_fair"
+          ]
+        },
+        "text": "You asked the king's leave to come, and the clerk wrote it down with a smirk. Here, it seems, it is known: a lord the king lets go to a fair is a lord worth talking to."
+      }
+    ],
+    "art": "pl_fair",
+    "choices": [
+      {
+        "label": "Find the silk stall everyone is talking about.",
+        "goto": "e1_fair_silk"
+      },
+      {
+        "label": "Look for the merchant from Arlesse who reads.",
+        "goto": "e1_fair_ezra"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_winter_y1"
+      ],
+      "reads": {
+        "flags": [
+          "e1_mf1_fair"
+        ],
+        "vars": [
+          "lore"
+        ]
+      }
+    }
+  },
+  "e1_fair_silk": {
+    "text": "The silk stall is a dark booth hung with cloth that moves when nobody touches it. The man behind it is from Qordessa, in Andalor, and the cloth, he says, is Parsan, and the Parsans had it from further east than any of them has been.\n\nHe unrolls a bolt for you: dark red, with a pattern of birds in gold thread that catch the light one at a time as he turns it. Nobody at Aquenna has anything like it. It would make a gift for a queen, or a bribe for a chamberlain.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_market"
+          ]
+        },
+        "text": "You were raised in a counting-house. You know exactly what he will take for it, and that he knows you know."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Buy the bolt, and have it wrapped in oilcloth.",
+        "goto": "e1_winter_y1",
+        "effect": {
+          "items": {
+            "add": [
+              "silk bolt"
+            ]
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him where to find the merchant from Arlesse.",
+        "goto": "e1_fair_ezra"
+      }
+    ]
+  },
+  "e1_fair_ezra": {
+    "text": "Ezra of Arlesse has a booth of pepper and wool and, at the back, on a trestle, books: a Greek road-book, a psalter for a bishop, a treatise on the stars in a language he says is Arabic and you must take his word for.\n\n'{Lord},' he says, and smiles as if you were a riddle he had half solved. 'Have you come for pepper, or for the books, or for the fair? Most men come for the fair, and do not know what it is.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ezr_met"
+          ]
+        },
+        "text": "You know Ezra of Arlesse. He saw you coming down the row before you saw him, he admits, and put the road-book out where you would find it: the young man from the Aquenna road who named the rivers back to him. He is pleased you came, and does not trouble to hide it."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'Show me the fair, then. What is it?'",
+        "goto": "e1_fair_walk",
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          }
+        }
+      },
+      {
+        "label": "Ask him where his wagons go when the fair is over.",
+        "goto": "e1_fair_caravan",
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          }
+        }
+      }
+    ]
+  },
+  "e1_fair_walk": {
+    "text": "He takes you down the rows with his hands behind his back, naming. That stall is Fris, the cloth is from Eborac, the dye is from the Rhenus. That man is from Qordessa, his partner from Pavane. The walrus ivory came from beyond the Dene, by way of four ships and three wars.\n\n'Every stall is a road,' he says. 'Learn the roads, {lord}, and you will know what the king will do next year before he does.' At the end of the row he stops and looks at the sky. The sun is low. 'It is Friday. I close at sundown. Walk with me as far as my wagons.'",
+    "choices": [
+      {
+        "label": "Walk with him to his wagons, and listen.",
+        "goto": "e1_winter_y1",
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "b_ezr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him where those wagons will go next.",
+        "goto": "e1_fair_caravan",
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          }
+        }
+      }
+    ]
+  },
+  "e1_fair_caravan": {
+    "text": "When the fair breaks up, Ezra's wagons go south: eighteen days up the river and over the hills to Arlesse, three languages either way. Wool down, pepper and paper and oil back, and a ledger for every partner.\n\n'I take partners,' he says. 'Lords, abbots, one bishop who does not want it known. They put silver in the wagons, and when the wagons come home, they share.' He looks at you steadily. 'I choose my partners as I choose my roads. Slowly.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e1_mf1_fair"
+          ]
+        },
+        "text": "'You asked the king's leave to be here,' he adds. 'I heard. A man who asks leave and is given it is a man whose name holds. That is most of what I need.'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "Put your silver into his wagons south.",
+        "goto": "e1_fair_wagons",
+        "when": {
+          "all": [
+            "e1_mf1_fair"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "ezr_partner": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "b_ezr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Put your silver into his wagons south.",
+        "goto": "e1_fair_wagons",
+        "if": {
+          "vars": {
+            "lore": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "e1_mf1_fair"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "ezr_partner": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "b_ezr": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Put money with Ezra -- but he does not take a partner he cannot place."
+      },
+      {
+        "label": "Walk the fair with him instead, and learn the roads.",
+        "goto": "e1_fair_walk",
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          }
+        }
+      }
+    ]
+  },
+  "e1_fair_wagons": {
+    "text": "On the last morning of the fair his wagons go out by the south road, one behind another, the mules complaining. Ezra walks beside the first with his ledger open on his arm. At the abbey wall he stops and writes your name in it three times: in Latin, in Greek, and in the square letters of his own people, each hand as careful as the last.\n\n'So that whoever opens this book can read you,' he says. Then he points down the road with the pen. 'The Arar first. Eleven days, two languages. Then the Rhodanus, which is faster than the Arar and boasts about it.'",
+    "choices": [
+      {
+        "label": "Ride home to Aquenna for the winter.",
+        "goto": "e1_winter_y1"
+      }
+    ]
+  }
+}

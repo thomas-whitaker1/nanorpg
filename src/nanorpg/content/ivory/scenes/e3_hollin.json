@@ -1,0 +1,278 @@
+{
+  "e3_hollin": {
+    "text": "Hollin in summer. Reginar walks slower now, and his son carries the tally sticks. There is a new hamlet past Merle where the forest used to be, and the mill grinds for three villages. The wheel turns on its race with the sound you fall asleep to everywhere else and only notice here.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e3_hollin_paid"
+          ]
+        },
+        "text": "The stone race runs clean since you reset its sluice. The miller shows it to you anyway, as if you might have forgotten it."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_imma"
+          ]
+        },
+        "text": "Imma and Reginar have stopped quarreling over the mill accounts and begun conspiring over them. Between them the mill has paid for a new roof on the church at Merle, and neither will tell you how."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_hrod"
+          ]
+        },
+        "text": "Hrodwyn still rides the bounds bareback, and now half the boys of Ascwic do too, to their mothers' despair. She has taught the reeve's horse to come to a whistle, and the reeve to come to the same one."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_des"
+          ]
+        },
+        "text": "Desira walks the ford at evening in a plain gray cloak and says Hollin reminds her of nothing at all, which she means as a kindness."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Bring in the harvest and repair the stone race.",
+        "goto": "e3_hollin_race",
+        "when": {
+          "none": [
+            "e3_hollin_paid"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e3_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the summer pass quietly at home.",
+        "goto": "e3_hollin_quiet",
+        "when": {
+          "all": [
+            "e3_hollin_paid"
+          ]
+        }
+      },
+      {
+        "label": "Walk up to your father's grave above the ford.",
+        "goto": "e3_hollin_grave"
+      },
+      {
+        "label": "Leave court forever, and stay at the mill.",
+        "goto": "sk_mill",
+        "effect": {
+          "vars": {
+            "sk_ret": {
+              "set": 25
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_winter_y1",
+        "e3_winter_y2",
+        "e3_winter_y3",
+        "e3_winter_y4",
+        "sk_mill"
+      ],
+      "reads": {
+        "flags": [
+          "e3_hollin_paid"
+        ],
+        "vars": [
+          "e3_yr"
+        ]
+      }
+    }
+  },
+  "e3_hollin_race": {
+    "text": "Reginar's stone race has held, but the spring floods rolled a boulder into the sluice and split the gate, and the wheel has been turning at half speed since. You strip to the waist with the miller and his sons and lever it out, a week of mud and cold water and new oak for the gate, and Reginar on the bank with the tally sticks, saying the work is beneath you and counting every stone.\n\nWhen the sluice goes up the wheel catches with a bang and runs so fast the miller's wife comes out to see what has broken. Nothing has. The harvest comes in behind it, heavy, and the tithe-barn at Ascwic is full for the first time in three years.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_market"
+          ]
+        },
+        "text": "You do the sum on a slate in the evening, the way they taught you at Daventer. Reginar looks over your shoulder and finds no mistake, and is visibly disappointed."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride back to court before the leaves turn.",
+        "goto": "e3_winter_y1",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride back to court before the leaves turn.",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride back to court before the leaves turn.",
+        "goto": "e3_winter_y3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride back to court before the leaves turn.",
+        "goto": "e3_winter_y4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_hollin_quiet": {
+    "text": "Nothing needs you, which is the strangest thing that has happened to you in years. The mill grinds. The ford runs low and clear. Reginar's son has the tallies by heart and reads them to you at supper as a courtesy.\n\nYou sleep late. You fish the race and catch nothing. You walk the bounds of Merle and Ascwic with nobody to impress, and an old woman at Merle gives you an apple and tells you that you look like your father, which you take, after some thought, as a kindness.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "o_settler"
+          ]
+        },
+        "text": "A letter comes from your clearing on the frontier: a new well, a quarrel about a pig, a child named after you by a Sahren family who spell it their own way."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride back to court before the leaves turn.",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride back to court before the leaves turn.",
+        "goto": "e3_winter_y3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride back to court before the leaves turn.",
+        "goto": "e3_winter_y4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_hollin_grave": {
+    "text": "Your father's stone is green with moss on the north side. From here you can see the mill, the ford, the roofs of Hollin and the smoke of Ascwic, and the road going away over the hills toward everything else.\n\nOdo would have found fault with the new hamlet, and with the glazed window, and with you. You find you can hear exactly how he would have said it. It is not an unpleasant thing to hear, at this distance.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_knelt"
+          ]
+        },
+        "text": "You knelt here the morning you left for Aquenna. The grass has long forgotten it. You have not."
+      },
+      {
+        "if": {
+          "items": [
+            "the oliphant"
+          ]
+        },
+        "text": "You brought Rothar's horn up here once, carried from his body, and could not think what to say to either of them."
+      },
+      {
+        "if": {
+          "all": [
+            "rot_debt"
+          ]
+        },
+        "text": "Rothar wrote to you this spring, a whole page in a clerk's hand, about nothing. He lived through the Thornpass and owes you his life, and has never once found a way to say so that did not involve a horse."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Go down, and get the harvest in and the race repaired.",
+        "goto": "e3_hollin_race",
+        "when": {
+          "none": [
+            "e3_hollin_paid"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e3_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go down, and let the rest of the summer pass quietly.",
+        "goto": "e3_hollin_quiet",
+        "when": {
+          "all": [
+            "e3_hollin_paid"
+          ]
+        }
+      },
+      {
+        "label": "Go down, and leave court forever. Stay at the mill.",
+        "goto": "sk_mill",
+        "effect": {
+          "vars": {
+            "sk_ret": {
+              "set": 25
+            }
+          }
+        }
+      }
+    ]
+  }
+}

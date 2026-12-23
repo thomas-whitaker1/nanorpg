@@ -15,7 +15,14 @@ import operator
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from nanorpg.engine.models import Choice, Condition, Effect, Scene
+from nanorpg.engine.models import (
+    Choice,
+    Condition,
+    CountCheck,
+    Effect,
+    Scene,
+    Story,
+)
 
 __all__ = [
     "GameState",
@@ -23,7 +30,10 @@ __all__ = [
     "available_choices",
     "choice_key",
     "commit_choice",
+    "compare",
+    "counted",
     "evaluate",
+    "start_state",
 ]
 
 # Comparison operators, keyed by the names used in condition `vars` blocks.
@@ -55,6 +65,26 @@ class GameState:
     consumed: set[str] = field(default_factory=set)
 
 
+def compare(op: str, actual: float, value: float) -> bool:
+    """Whether ``actual`` passes the comparison ``op`` (one of COMPARE_OPS)."""
+    return _COMPARATORS[op](actual, value)
+
+
+def start_state(story: Story) -> GameState:
+    """A fresh game of ``story``: at its start, holding its declared initial state.
+
+    The single place a new state is built -- the play loop, ``reset`` and the
+    ``--check`` walk all call it -- so a story's ``initial`` block means the same
+    thing everywhere.
+    """
+    return GameState(
+        scene=story.start,
+        flags=set(story.initial.flags),
+        inventory=list(story.initial.items),
+        vars=dict(story.initial.vars),
+    )
+
+
 def choice_key(scene_id: str, index: int) -> str:
     """Stable identifier for a choice, used to record ``once`` consumption."""
     return f"{scene_id}#{index}"
@@ -84,7 +114,18 @@ def evaluate(condition: Condition | None, state: GameState) -> bool:
         actual = state.vars.get(check.name, 0)
         if not _COMPARATORS[check.op](actual, check.value):
             return False
+    if condition.count is not None:
+        total = counted(condition.count, state)
+        if not all(compare(op, total, value) for op, value in condition.count.ops):
+            return False
     return True
+
+
+def counted(check: CountCheck, state: GameState) -> int:
+    """How many of ``check``'s flags are set and items held in ``state``."""
+    return sum(flag in state.flags for flag in check.flags) + sum(
+        item in state.inventory for item in check.items
+    )
 
 
 def apply_effect(effect: Effect | None, state: GameState) -> None:
@@ -116,15 +157,15 @@ def apply_effect(effect: Effect | None, state: GameState) -> None:
 def available_choices(scene: Scene, state: GameState) -> list[tuple[int, Choice]]:
     """Choices currently offered in ``scene``, with their authored indices.
 
-    Filters out choices whose condition fails and one-time choices already
-    consumed. The returned indices are positions in ``scene.choices`` (used as
+    Filters out choices whose ``when`` or ``if`` fails and one-time choices
+    already consumed. The returned indices are positions in ``scene.choices`` (used as
     the stable key for ``once`` and for committing the selection).
     """
     offered: list[tuple[int, Choice]] = []
     for index, choice in enumerate(scene.choices):
         if choice.once and choice_key(scene.id, index) in state.consumed:
             continue
-        if evaluate(choice.condition, state):
+        if evaluate(choice.when, state) and evaluate(choice.condition, state):
             offered.append((index, choice))
     return offered
 

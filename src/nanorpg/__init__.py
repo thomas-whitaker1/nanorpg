@@ -5,4 +5,4 @@ The engine is stdlib-only and content-agnostic: it loads a story directory
 loop. Swapping stories means swapping the content directory, not the code.
 """
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"

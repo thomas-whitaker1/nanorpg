@@ -1,0 +1,201 @@
+{
+  "e3_kallinos": {
+    "text": "The Golden envoy has been at Padrabrunn twenty-six days, and the king has not yet found time to see him. Kallinos the Spatharios bears it beautifully. He has pitched a silk pavilion beside the springs, and he receives you in it with a cup of Westrian beer that he holds as if it might bite.\n\nHe is forty, exact in his dress, with a soldier's back and a voice that has never needed raising. 'Is it not a beautiful morning, {lord}?' he says. 'Is it not, in the West, always about to rain?' He looks into the cup. 'This beer. Is it -- forgive me -- is it meant to be cloudy?'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e3_mf1_hard"
+          ]
+        },
+        "text": "He has heard what you counseled at Lippespring. 'A man who tells a king to be severe,' he murmurs, 'and is thanked for it. How rare. How useful.'"
+      },
+      {
+        "if": {
+          "all": [
+            "w_pavane_peace"
+          ]
+        },
+        "text": "'Pavane opened its gates without a sack, I am told,' he says. 'How civilized. In Theopolis we were quite surprised. Adalgar, our guest, speaks of it often, and sadly.'"
+      },
+      {
+        "if": {
+          "all": [
+            "ada_foe"
+          ],
+          "none": [
+            "sp_imma"
+          ]
+        },
+        "text": "'Your cousin Adalric dined here last night,' he says, though Adalric is no cousin of yours. 'He says you are open enemies. He says it so charmingly. Should I believe him?'"
+      },
+      {
+        "if": {
+          "all": [
+            "ada_foe",
+            "sp_imma"
+          ]
+        },
+        "text": "'Your brother-in-law Adalric dined here last night,' he says. 'He says you are open enemies. He says it so charmingly, for family. Should I believe him?'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "'Tell me plainly what your empress wants.'",
+        "goto": "e3_kallinos_gift"
+      },
+      {
+        "label": "Leave him to his beer, and find the princess.",
+        "goto": "e3_kallinos_ber"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_winter_y1"
+      ],
+      "reads": {
+        "flags": [
+          "car_counsel"
+        ]
+      }
+    }
+  },
+  "e3_kallinos_gift": {
+    "text": "'Plainly? In the West you say everything plainly. Is that why nobody listens?' He sets down the beer with relief and opens a cedar box.\n\nInside lies an ivory diptych, two leaves hinged with silver. On one, the Golden prince on a horse too small for him. On the other, a princess with a crown and no face: the carver left it smooth, for a Western hand to finish. 'Why would I tell you what my empress wants?' Kallinos says. 'Why would you believe me? But there are three of these, and the princess will need only one.'",
+    "art": "ob_diptych",
+    "choices": [
+      {
+        "label": "Go and find Berthild before he does.",
+        "goto": "e3_kallinos_ber"
+      },
+      {
+        "label": "Go up to the hall; the king is ready at last.",
+        "goto": "e3_kallinos_hall"
+      }
+    ]
+  },
+  "e3_kallinos_ber": {
+    "text": "Berthild has taken over the palace orchard and is reading under a pear tree with her shoes off, which at Padrabrunn counts as rebellion. She does not get up.\n\n'They want me to marry a Golden prince I have never seen,' she says. 'I have seen a picture. It was flattering. To him.' She turns a page she has not read. 'My father will not say yes and will not say no. He will let the envoy rot by the springs until God decides. God, in my experience, is slow.' She looks up. 'You could be quicker than God, Hollin. If you wanted. Nobody would ever know.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "b_ber": {
+              "gte": 1
+            }
+          }
+        },
+        "text": "She says it the way she used to pass you an answer under the bench at school: without looking, quite sure you will take it."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'Tell me how, and I will be quicker than God.'",
+        "goto": "e3_kallinos_sunk",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'I will hear the envoy first.' Go up to the hall.",
+        "goto": "e3_kallinos_hall"
+      }
+    ]
+  },
+  "e3_kallinos_hall": {
+    "text": "The king receives the envoy at last in the timber hall above the springs, wearing a plain wool tunic, which is an insult Kallinos visibly admires. Kallinos speaks for a quarter of an hour and says nothing that could ever be repeated against him: the empress, the prince, the one empire, the beauty of a princess he has never seen.\n\nWhen he is done the king sits with his chin on his fist. He does not want to give away a daughter. He does not want to refuse an empire. He turns on his chair and looks for someone to answer for him, and his eye falls on you.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "car_counsel"
+          ]
+        },
+        "text": "You once told the king a truth he did not want to hear. He is waiting to see whether you will do it again."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Answer for the West, and make every answer soft.",
+        "goto": "e3_kallinos_ivory",
+        "effect": {
+          "items": {
+            "add": [
+              "ivory diptych"
+            ]
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Speak for the match. Let her go east.",
+        "goto": "e3_kallinos_east",
+        "effect": {
+          "flags": {
+            "ber_east": true,
+            "ber_lover": false
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Tell him plainly he will not give her up, and should say so.",
+        "goto": "e3_winter_y1",
+        "when": {
+          "all": [
+            "car_counsel"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_kallinos_ivory": {
+    "text": "You answer for the West, and every answer is soft. The king is honored. The princess is young. The roads are long, the seas are wide, and there is so much to discuss. By the end of the afternoon nothing has been agreed and everyone feels that a great deal has been.\n\nThat night Kallinos sends his chamberlain to your tent with the cedar box. One leaf of the diptych has the prince on his small horse. On the other, where the face was smooth, the carver has been busy: Berthild, unmistakably, the long jaw and the mocking mouth, done from a description. The note says: 'For the friend who smoothed the way. Is that not what friends are for?'",
+    "choices": [
+      {
+        "label": "Ride south to Aquenna with the ivory in your pack.",
+        "goto": "e3_winter_y1"
+      }
+    ]
+  },
+  "e3_kallinos_east": {
+    "text": "You speak for the match: the sea, the city, a crown older than any in the West, and a daughter of this house on the other empire's throne. The king listens with his eyes shut. When he opens them he looks old.\n\n'Yes,' he says. 'Take her, then.' Kallinos bows so low his scent reaches the back of the hall.\n\nBerthild sends you a note that evening, in her best hand. 'You have sent me to the sea. I have always wanted to see the sea. I have not yet decided whether to forgive you, and I shall have years to decide it in.'",
+    "choices": [
+      {
+        "label": "Ride south to Aquenna, with her note in your sleeve.",
+        "goto": "e3_winter_y1"
+      }
+    ]
+  },
+  "e3_kallinos_sunk": {
+    "text": "It takes a week and no lie at all. You only say true things in the right ears. To the king, at the baths: the empress does not want a daughter, she wants a hostage. To the bishops: the Golden church still argues about images. To Berthild: be very pious at the audience, and ask Kallinos about the climate.\n\nShe asks him about the climate for half an hour. The king, who never wanted to let her go, seizes on the hostage like a dog on a bone. The betrothal stands, on paper, and dies in every other way.\n\nKallinos finds you at the springs before he leaves. 'Well played,' he says. 'Was it? Who can say?'",
+    "choices": [
+      {
+        "label": "Ride south to Aquenna, and do not look smug.",
+        "goto": "e3_winter_y1"
+      }
+    ]
+  }
+}

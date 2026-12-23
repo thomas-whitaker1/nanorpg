@@ -141,6 +141,13 @@ def test_wrong_version_is_refused() -> None:
         parse_recording({"version": 99, "start": "gate", "ending": "end"})
 
 
+@pytest.mark.parametrize("version", [True, float(RECORD_VERSION), str(RECORD_VERSION)])
+def test_version_must_be_the_exact_int(version: object) -> None:
+    # `true == 1` and `1.0 == 1`; a version tag is a contract, not a number.
+    with pytest.raises(ReplayError, match="unsupported recording version"):
+        parse_recording({"version": version, "start": "gate", "ending": "end"})
+
+
 def test_recording_must_be_an_object() -> None:
     with pytest.raises(ReplayError, match="recording must be an object"):
         parse_recording([1, 2, 3])
@@ -188,6 +195,19 @@ def test_choice_must_be_a_whole_non_negative_index() -> None:
                     "steps": [{"scene": "gate", "choice": bad}],
                 }
             )
+
+
+@pytest.mark.parametrize("bad", [float("nan"), float("inf"), -float("inf")])
+def test_non_finite_choice_is_refused_not_a_traceback(bad: float) -> None:
+    with pytest.raises(ReplayError, match="finite number"):
+        parse_recording(
+            {
+                "version": RECORD_VERSION,
+                "start": "gate",
+                "ending": "end",
+                "steps": [{"scene": "gate", "choice": bad}],
+            }
+        )
 
 
 def test_non_ascii_label_is_refused() -> None:
@@ -328,6 +348,19 @@ def test_replay_reports_arriving_somewhere_else() -> None:
     assert "recording ends in scene 'end'" in problem
     assert "play ended in scene 'away'" in problem
     assert game.state.scene == "away"
+
+
+def test_replay_refuses_a_recording_of_a_different_start() -> None:
+    # The step would line up by accident; the start mismatch is the result.
+    recording = Recording(
+        start="elsewhere", ending="away", steps=(Step("gate", 2, "Walk away"),)
+    )
+    replayer, game = replay(recording)
+    assert replayer.outcome() == (
+        "the recording starts in scene 'elsewhere', "
+        "but the story starts in scene 'gate'"
+    )
+    assert game.state.scene == "gate"  # nothing was walked
 
 
 def test_replay_stops_at_the_first_divergence() -> None:

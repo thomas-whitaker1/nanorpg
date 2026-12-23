@@ -1,0 +1,180 @@
+{
+  "e2_hearth": {
+    "text": "Winter at Hollin. Snow on the ford stones, smoke in the rafters, the tally sticks bundled on the table. The tenants have saved their quarrels for you all year.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e2_hearth_paid"
+          ]
+        },
+        "text": "A quiet winter. The quarrels are small, the snow is deep, and nobody from court can reach you, which you find you do not mind."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_imma"
+          ]
+        },
+        "text": "Imma sits beside you at the manor court and says nothing, and afterward tells you exactly who lied."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_hrod"
+          ]
+        },
+        "text": "Hrodwyn's people keep their own fire at the end of the hall. At midwinter they sing, and your tenants have started to join in."
+      },
+      {
+        "if": {
+          "vars": {
+            "rank": {
+              "gte": 1
+            }
+          }
+        },
+        "text": "Reginar's daughter announces you at the hall door as '{title}', very grandly, and the dogs bark at the noise."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Hold your manor court by custom and good sense.",
+        "goto": "e2_mf2",
+        "when": {
+          "none": [
+            "e2_hearth_paid"
+          ],
+          "vars": {
+            "e2_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_hearth_paid": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hold your manor court by custom and good sense.",
+        "goto": "e2_exit",
+        "when": {
+          "none": [
+            "e2_hearth_paid"
+          ],
+          "vars": {
+            "e2_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_hearth_paid": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hold your manor court by the written law.",
+        "goto": "e2_mf2",
+        "when": {
+          "none": [
+            "e2_hearth_paid"
+          ],
+          "vars": {
+            "e2_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_hearth_paid": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hold your manor court by the written law.",
+        "goto": "e2_exit",
+        "when": {
+          "none": [
+            "e2_hearth_paid"
+          ],
+          "vars": {
+            "e2_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_hearth_paid": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit by the fire and let the winter pass.",
+        "goto": "e2_exit",
+        "when": {
+          "all": [
+            "e2_hearth_paid"
+          ]
+        }
+      },
+      {
+        "label": "Leave court forever, and stay at the mill.",
+        "goto": "sk_mill",
+        "effect": {
+          "vars": {
+            "sk_ret": {
+              "set": 24
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_mf2",
+        "e2_exit",
+        "sk_mill"
+      ],
+      "reads": {
+        "flags": [
+          "e2_hearth_paid"
+        ],
+        "vars": [
+          "e2_yr"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "e5_elephant_mend": {
+    "text": "Hassan meets you at the barn door and does not stand aside. 'Last summer you sent a boy with a purse,' he says. 'The purse was very good. He did not eat it.'\n\nBehind him, in the dim barn, Bahlul turns his great head toward your voice and lifts his trunk to smell you, the way he did the first time, as if nothing had happened. Elephants, they say, never forget. Hassan says that is a lie the Parsans tell; it is only that they forgive very slowly, and all at once.",
+    "choices": [
+      {
+        "label": "Go in to him, and stay the summer.",
+        "goto": "e5_elephant_summer",
+        "effect": {
+          "flags": {
+            "e5_bah_cool": false
+          },
+          "vars": {
+            "e5_bah": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go in to him, and bring the court to see you do it.",
+        "goto": "e5_winter_y2",
+        "effect": {
+          "flags": {
+            "e5_bah_used": true,
+            "e5_bah_cool": false
+          },
+          "vars": {
+            "e5_bah": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave another purse with Hassan, and go.",
+        "goto": "e5_winter_y2",
+        "effect": {
+          "flags": {
+            "e5_bah_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_winter_y2"
+      ],
+      "row": "e5_elephant_b1",
+      "assume": {
+        "all": [
+          "e5_bah_cool"
+        ],
+        "none": [
+          "e5_bah_shut"
+        ]
+      }
+    }
+  },
+  "e5_elephant_b1": {
+    "text": "Lippeham is a royal farm on the Lupia, in the middle of Sahrland, with a long barn built for one animal and a meadow that slopes down to the river. Bahlul is standing in the shade of the barn with one hind foot resting, the way a tired horse stands. He is gray all over now, gray on gray, and the edges of his ears are torn like old sails.\n\nHis groom Hassan came with him out of the Round City and has never gone home. 'He wants water, shade, apples, and Ezra's voice,' Hassan says. 'We have three of those.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "o_keeper"
+          ]
+        },
+        "text": "You are Keeper of the Elephant. Lippeham is your charge, and the barn, and Hassan's wages, and the bills for apples, which are larger than you expected."
+      },
+      {
+        "if": {
+          "all": [
+            "ezr_east"
+          ]
+        },
+        "text": "You traveled with Ezra to the Round City and walked home beside this animal over the mountains. He still knows you. The trunk goes to your left pocket, where you kept the dates on the road, every time."
+      }
+    ],
+    "art": "ob_elephant",
+    "choices": [
+      {
+        "label": "Spend the season at Lippeham, carrying Bahlul's water.",
+        "goto": "e5_winter_y1",
+        "effect": {
+          "vars": {
+            "e5_bah": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Show Bahlul off to the court, and take the credit.",
+        "goto": "e5_winter_y1",
+        "effect": {
+          "flags": {
+            "e5_bah_used": true
+          },
+          "vars": {
+            "e5_bah": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave Bahlul to his grooms this year.",
+        "goto": "e5_winter_y1",
+        "effect": {
+          "flags": {
+            "e5_bah_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk him down to the river in the evening.",
+        "goto": "e5_elephant_river"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_winter_y1"
+      ],
+      "assume": {
+        "none": [
+          "e5_bah_cool",
+          "e5_bah_shut"
+        ],
+        "vars": {
+          "e5_bah": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e5_elephant_peak": {
+    "text": "You come to Lippeham in the heat of the forty-third summer and find Bahlul lying down in the middle of the day, which he never does. He has not eaten for two days. His breath is loud in the barn, slow and wet, like bellows with a hole in them. Hassan has not slept.",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "e5_mf2_bah"
+          ]
+        },
+        "text": "On the road outside, the emperor's riders are waiting. The host is marching to the Fris coast, and the emperor wants his elephant there, so the Dene can see what an emperor is."
+      },
+      {
+        "if": {
+          "all": [
+            "e5_mf2_bah"
+          ]
+        },
+        "text": "On the road outside, the emperor's riders are waiting with the order you asked for at the Mayfield: the elephant stays at Lippeham. They have come only to see him, and to tell the emperor what they saw."
+      },
+      {
+        "if": {
+          "all": [
+            "ezr_east"
+          ]
+        },
+        "text": "You traveled with Ezra to the Round City, and Bahlul has not forgotten the road. When you kneel in the straw beside him, the trunk comes up and lies across your shoulders, the way it did in the desert when the wind blew sand."
+      },
+      {
+        "if": {
+          "all": [
+            "e5_bah_used"
+          ]
+        },
+        "text": "Hassan looks at you, and at the riders, and says nothing. It was you who walked Bahlul through Aquenna for the court to stare at. The riders know your name for it."
+      }
+    ],
+    "art": "em_bah",
+    "choices": [
+      {
+        "label": "Nurse him through the winter at Lippeham.",
+        "goto": "e5_elephant_nurse",
+        "if": {
+          "none": [
+            "e5_bah_used"
+          ]
+        },
+        "locked": "Nurse him through the winter -- but you made him a show."
+      },
+      {
+        "label": "Find him a warmer stable, and leave it there.",
+        "goto": "e5_elephant_stable"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_winter_y2"
+      ],
+      "reads": {
+        "flags": [
+          "e5_bah_used"
+        ]
+      },
+      "row": "e5_elephant_b1",
+      "assume": {
+        "none": [
+          "e5_bah_cool",
+          "e5_bah_shut",
+          "e5_bah_peaked"
+        ],
+        "vars": {
+          "e5_bah": {
+            "gte": 1
+          }
+        }
+      }
+    }
+  },
+  "e5_elephant_river": {
+    "text": "You walk him down to the Lupia in the evening, Hassan on one side and you on the other, though he could go without either of you and knows it. Half of Lippeham comes to the bank to watch.\n\nHe wades in to the shoulder and stands there, perfectly still, while the brown water goes round him. Then he fills his trunk and gives himself a long, slow shower, and the children on the bank shriek, and he does it again, for them, you would swear it. Hassan says something in Arabic that you do not need translated.",
+    "paragraphs": [],
+    "choices": [
+      {
+        "label": "Walk him down to the river every evening of the summer.",
+        "goto": "e5_winter_y1",
+        "effect": {
+          "vars": {
+            "e5_bah": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bring the court to the riverbank to see him bathe.",
+        "goto": "e5_winter_y1",
+        "effect": {
+          "flags": {
+            "e5_bah_used": true
+          },
+          "vars": {
+            "e5_bah": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to Hassan and the river, and ride home.",
+        "goto": "e5_winter_y1",
+        "effect": {
+          "flags": {
+            "e5_bah_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_elephant_nurse": {
+    "text": "You send the emperor's riders back with a letter under your own seal: the elephant is sick, and the Keeper of the Elephant will answer for him. Then you stay.\n\nAll summer and into the autumn you sleep in the barn on a pallet by his head, with a brazier going and Hassan snoring on the other side. You learn to pack his cracked feet with goose-grease and to warm his water. At the first frost he lies down one night and you think it is the end, and you sit with your hand on his trunk until morning; and in the morning, slowly, all at once, he gets up.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e5_mf2_bah"
+          ]
+        },
+        "text": "The emperor had already left him to you at the Mayfield. Now you have to keep your word to a man who does not forgive a dead elephant."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Write to the emperor that his elephant lives.",
+        "goto": "e5_winter_y2",
+        "effect": {
+          "flags": {
+            "bah_saved": true,
+            "e5_bah_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_elephant_stable": {
+    "text": "You have the barn's north wall boarded double and a stove built in the corner, and you buy every apple in the Lupia valley and leave orders for the winter. It is a good stable. It is the best stable in Sahrland.\n\nAnd it is empty by midsummer, because the emperor sends for his elephant to march to the coast, and you let him go. Bahlul walks out of the gate behind the emperor's riders, swaying, with Hassan at his ear, and does not look back, because elephants do not. You stand in the new stable a long time afterward.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e5_mf2_bah"
+          ]
+        },
+        "text": "Then the emperor's riders turn around at the gate without him, because you asked at the Mayfield that he stay, and the emperor said yes. Bahlul stays in his new stable, and eats the apples, and you are almost ashamed how glad you are."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride after the host.",
+        "goto": "e5_winter_y2",
+        "effect": {
+          "flags": {
+            "e5_bah_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_elephant_summer": {
+    "text": "You stay. Hassan gives you the stool by the barn door without a word, which from Hassan is a speech, and in the mornings you carry water up from the Lupia with him, two buckets each, until your shoulders know the path.\n\nBahlul takes the apples from your hand the way he used to, one at a time, considering each. In the long evenings he stands in the river and you sit on the bank, and Hassan tells you the names of the stars in Arabic, and you tell him the Westrian ones, and neither of you believes the other.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e5_mf2_bah"
+          ]
+        },
+        "text": "When the host goes north to the coast, it goes without him. The emperor's riders come to the gate at midsummer only to look at him, and to write down that the elephant is well, and to ride on."
+      },
+      {
+        "if": {
+          "none": [
+            "e5_mf2_bah"
+          ]
+        },
+        "text": "At midsummer the emperor's riders come for him, and he goes north with the host, swaying, Hassan at his ear. You walk beside him as far as the ford, and stand in the road there until the dust has gone."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride for Aquenna before the frost.",
+        "goto": "e5_winter_y2"
+      }
+    ]
+  }
+}

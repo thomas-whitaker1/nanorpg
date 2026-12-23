@@ -1,6 +1,6 @@
 # Writing for nanorpg
 
-A craft guide. [README.md](../README.md#authoring-a-story) is the authoritative
+A craft guide. [The story format](STORY_FORMAT.md) is the authoritative
 reference for the JSON -- every field, every operator, what is rejected. This
 document assumes you have read it and answers the next question: given that all
 of it is legal, what is any of it *good for*?
@@ -194,6 +194,9 @@ Guidance that has held up across the bundled stories:
   will be wrong the moment you add a second way in.
 - **Inventory holds distinct names, so it cannot count.** Three coins is a
   `var`, not three `"coin"` entries.
+- **Keep numbers human-sized.** A var counts coins or days, not atoms: story
+  numbers must stay within +/-2**52, where whole numbers still add exactly,
+  so `--check` and play always agree.
 - **Do not track what you can derive.** A flag set at one choice, read at one
   gate, and never mentioned again is usually just that gate.
 - **Prefer a few vars that mean something.** `olympiad` runs four, each a
@@ -208,6 +211,11 @@ Guidance that has held up across the bundled stories:
   This is also how the author lint learns those vars are *read* -- by the HUD
   rather than by a condition. A var you neither gate on nor display is
   genuinely doing nothing, and the lint is right to say so.
+- **Say so when flags exclude each other.** A title, a spouse, a side taken:
+  if at most one of a set of flags can ever be set, declare them a group in
+  `meta.json` (`"groups": {"spouse": {"flags": [...]}}`). The lint then
+  *proves* it -- the marriage choice must gate on `"none"` of the other
+  spouses, or clear them -- and the checks stop imagining a player wed twice.
 
 **Soft marks:** not every flag needs to open a door. A soft mark colours scenes
 without ever, by itself, deciding an outcome -- the `heavy-purse` expansion's
@@ -244,6 +252,23 @@ line:
 `locked` text is authored on the choice but only *displayed* if the story
 declares the addon -- writing it is free either way. A consumed `once` choice
 is always hidden, never shown locked: it is done, not barred.
+
+One choice often wants both: hidden outside its season, teased within it. Put
+the season in `when` -- a failing `when` always hides, `locked` or not -- and
+the requirement in `if`:
+
+```json
+{
+  "label": "Petition the council for a seat.",
+  "goto": "y4_council",
+  "when": { "vars": { "year": { "eq": 4 } } },
+  "if": { "vars": { "renown": { "gte": 3 } } },
+  "locked": "The council will not hear someone so little known."
+}
+```
+
+Outside year 4 the player sees nothing; in year 4 without the renown they see
+the dimmed line. A `when` is a real gate to `--check`, exactly like an `if`.
 
 ---
 
@@ -297,39 +322,105 @@ built from:
 > the current scene, the flags set, the inventory held, the vars **that some
 > condition reads**, and the set of consumed `once` choices.
 
-Two exact folds keep that finite, and they are worth authoring toward:
+Exact folds keep that finite, and they are worth authoring toward:
 
 1. **A var no condition ever reads is dropped from the key entirely.** A pure
    flavour score shown in the `status` bar is free, however far it climbs.
-2. **A var that only ever rises is saturated one past its highest threshold.**
-   If the only gates on `charis` are `gte 5` and `lt 5`, then 6 and 600
-   collapse into one state.
+2. **A var that only ever rises is saturated past its highest threshold.** If
+   the only gates on `charis` are `gte 5` and `lt 5`, then 6 and 600 collapse
+   into one state. A var that only ever falls is saturated below its lowest
+   threshold the same way.
+3. **State nothing can read again is forgotten.** A flag, item, `once` choice
+   or var counts only while some scene still reachable from where the player
+   stands has a condition that reads it (a `once` choice reads itself; a var
+   stops counting where a `set` will overwrite it before any read). Chapter
+   flags no later scene mentions, and `once` pickups in rooms the player has
+   left behind for good, stop multiplying states the moment they go out of
+   reach.
 
-The second fold applies only to vars that are **never `set` and never
-incremented by a negative amount**. One decrement anywhere, and that var's
-entire reachable range lives in the key from then on. This is the single
-largest lever you have over check cost, and it has a design answer: make a cost
-a *forgone gain*. The `heavy-purse` temptation reads as expensive -- take the
+The rising fold applies only to vars that are **never `set` and never
+incremented by a negative amount**, and the falling fold only to vars **never
+incremented by a positive amount**. A var that moves both ways keeps its
+entire reachable range in the key while it is live. This is the single largest
+lever you have over check cost, and it has a design answer: make a cost a
+*forgone gain*. The `heavy-purse` temptation reads as expensive -- take the
 fixer's silver and you lose standing with the god -- but nothing decrements
 `charis`; the clean refusals simply grant it and the corrupt path does not.
 
-What multiplies, roughly:
+What multiplies, roughly, *in the region where something can still read it*:
 
 | Feature | Effect on the walk |
 | --- | --- |
-| A flag read by any condition | Doubles the states in its scope |
-| An item read by any condition | Doubles |
-| A `once` choice | Doubles its subtree (consumed is in the key) |
-| A rising, gated var | Bounded: about (highest threshold + 2) values |
-| A var that is `set` or decremented | Its whole reachable range |
+| A flag read by a condition | Doubles the states until no reachable scene reads it |
+| An item read by a condition | The same |
+| A `once` choice | Doubles them until its scene is out of reach |
+| A var that only rises (or only falls), gated | Bounded: the values up to its outermost threshold, plus one |
+| A var that moves both ways | Its whole reachable range |
 | A var nothing gates on | Free |
 
-The default budget is 500000 states; `--max-states` raises it at roughly linear
-cost. When `--check` truncates, its absence-based findings go quiet -- it stops
-being able to promise a choice is dead or a scene is a ghost. If you blow the
-budget, look for: a var you decrement, a var you `set` from several places, a
-long chain of independent `once` pickups, and flags set but read nowhere (the
-lint will name those).
+So scope state to where it matters: a flag a later chapter never reads costs
+nothing once that chapter starts, but one "memory" flag read at the finale
+doubles every state between where it is set and the end.
+
+The default budget is 2000000 states (a few seconds); `--max-states` raises it
+at roughly linear cost -- about 1.5 s and 100-200 MB per million states. When
+`--check` truncates, its absence-based findings go quiet -- it stops being able
+to promise a choice is dead or a scene is a ghost, and its warning says whether
+the walk was still growing when it stopped. If you blow the budget, look for: a
+var that moves both ways, a long chain of independent `once` pickups in a hub
+the player keeps returning to, and flags read late in the story but set early.
+
+### Checking a large story
+
+Some stories are too big for any budget: a dozen bond meters, a year clock and
+a hundred done-flags multiply past what any walk can visit. Such a story says
+`"check": "regions"` in `meta.json`, and `--check` proves it piece by piece
+instead -- at a cost that grows with the number of scenes, not states. Two
+habits make that work:
+
+- **Write scenes that are total on their own.** The lint tries every
+  combination of what a scene's conditions read, and a scene that always
+  offers something needs nothing more. Most do already: a hub has a way on, a
+  router ends its ladder with `gte` (`eq 0 / eq 1 / gte 2`), a mirror pair is
+  `"all": [x]` / `"none": [x]`. A hub of gated ventures is fine as long as some
+  part of it is total -- "a season passes" (`lt 4`) beside "the era ends"
+  (`gte 4`).
+- **Put what depends on how the player arrived in a region.** A venue entered
+  only while it is open, a climax that needs a bond the venture itself
+  raised: declare a `region` on the entry scene, with `exits` (back to the
+  hub) and `reads` (what matters on arrival -- `--validate` names anything
+  missing, with the value to paste). Keep regions small and their reads few:
+  each is walked from every combination of its reads, so six keys is a lot.
+
+Scratch state a region uses only inside needs no declaration if the entry's
+choices set it on the way in (`"flags": {"seen_scout": false}`). Flags that
+exclude each other -- a spouse, a title -- belong in a group, which both
+shrinks a region's arrivals and makes impossible states impossible.
+
+Reachability -- every ending can be reached, no choice is dead -- is then
+proved by routes the engine replays. The checker finds most itself, and
+`--check --witness-out witnesses.json` (the MCP `generate_witnesses`) searches
+the game for most of the rest and saves them; for what is left (a deep ending
+behind a long chain of conditions), play there once with `play_path` or
+`--record` and keep the route as a witness. One witness per
+ending is a good habit anyway: it is the shortest proof the ending still
+works after every later edit.
+
+Several authors writing one story can work to a skeleton: one stub scene per
+planned region, one choice per outcome it promises. `--check --against
+SKELETON` then says exactly where a finished region does more, or less, than
+its stub. When the plan really changes, change the stub first -- the contract
+is the coordination point, not the finished scene.
+
+While you write one region, check it alone: `--check --region ID` (its entry
+scene's id) proves just that region -- its declaration, its walk from every
+arrival, and with `--against` its stub -- in well under a second, however large
+the rest of the story is.
+
+When a region reports a soft-lock from an arrival play cannot produce, do not
+loosen the scene: say why it cannot happen. Add the missing gate to the way in
+and copy it into the region's `assume`, or declare the group. Every `assume` is
+proved at every way in, so it can never hide a real soft-lock.
 
 ---
 
@@ -345,6 +436,25 @@ lint will name those).
   `scenes/`. Prefix them by act or region (`a2_gymnasion`, `purse_dice`).
 - **Split `scenes/` by act, not by size.** All files merge into one map, so the
   split is purely for you.
+- **Let a scene remember instead of forking it.** When the only difference
+  between two versions of a scene is a line of reaction, keep one scene and
+  put the reaction in a conditional paragraph (`paragraphs`). Fork the scene
+  only when the *choices* differ too. Write each paragraph to read well
+  whichever of its neighbours also shows -- several can hold at once, in the
+  order written -- and pair a reaction with its absence (`all` / `none` on the
+  same flag) when silence would read as a gap. Paragraphs never change what
+  the player can do, so `--check` ignores them; the lint still catches a name
+  in one that nothing sets.
+- **Name the player with a term, not a fork.** When a word changes with state
+  -- a title, a rank, what the village calls you -- declare it once in
+  `meta.json`'s `terms` and write `{title}` wherever it appears. Order the
+  cases most specific first (the first that holds wins) and make `else` the
+  word for a player who has earned nothing yet. Read a line aloud with every
+  case in it: "Welcome back, {title}" must work for "Your Majesty" and for
+  "stranger" alike, so keep terms to nouns and phrases that slot in anywhere.
+  A term is inserted exactly as written, never capitalised for you: if one
+  must open a sentence, declare a capitalised twin (`Title` beside `title`)
+  rather than starting the sentence with the lower-case one.
 
 ---
 
@@ -364,6 +474,12 @@ scene id is added; an existing one is patched (overlay choices appended,
   error. Reusing a base id by reference is free and usually right.
 - **Feed the base's economy rather than inventing one.** The strongest packs
   add a new payoff for state the base already tracks.
+- **Patch with only what you add.** A patch scene carries just its new
+  choices; give it `"text": ""` to keep the base's text (empty text is not
+  applied) and leave out `art`. Your choices land after the base's: patching a
+  scene that has four choices puts yours at index 4. Paragraphs work the same
+  way: a patch's paragraphs follow the base's, so a pack can make a base scene
+  react to the pack's own state.
 - **Check the merge, not just the pack**: `--story BASE --with PACK --check`. A
   pack sound alone can still strand a player once grafted onto a base scene.
 

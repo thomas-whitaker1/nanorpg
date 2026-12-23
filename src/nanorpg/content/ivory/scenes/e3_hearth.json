@@ -1,0 +1,411 @@
+{
+  "e3_hearth": {
+    "text": "Winter at Hollin. The hall has a second hearth now, and a glazed window your father would have called a vanity. The quarrels on the benches are the same quarrels, brought by the sons of the men who brought them first.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "text": "You rode home from Reginsburg in the snow, eleven days, and the court did not notice you go."
+      },
+      {
+        "if": {
+          "all": [
+            "e3_hearth_paid"
+          ]
+        },
+        "text": "Another winter by your own fire. The court is a long way off, and its letters arrive a week late and read better for it."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_imma"
+          ]
+        },
+        "text": "Imma no longer waits until afterward. When a man lies at the manor court she coughs, once, very politely, and the whole hall has learned what the cough means."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_hrod"
+          ]
+        },
+        "text": "At midwinter Hrodwyn's people and yours sing at the same fire now, and nobody can say any longer which songs came from which side of the river. The priest from Merle pretends not to hear the old words."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_des"
+          ]
+        },
+        "text": "Desira hears the tenants' quarrels from a stool by the fire, in three languages, and corrects your Latin when you give judgment."
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "You read the gospel in your father's chapel at midwinter, and the tenants, who have known you since you were small, try not to smile."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Hear the quarrel that has waited for you since harvest.",
+        "goto": "e3_hearth_case",
+        "when": {
+          "none": [
+            "e3_hearth_paid"
+          ]
+        }
+      },
+      {
+        "label": "Sit by the fire and let the winter pass.",
+        "goto": "e3_hearth_fire",
+        "when": {
+          "all": [
+            "e3_hearth_paid"
+          ]
+        }
+      },
+      {
+        "label": "Read Reginar's accounts by the new hearth.",
+        "goto": "e3_hearth_accounts"
+      },
+      {
+        "label": "Leave court forever, and stay at the mill.",
+        "goto": "sk_mill",
+        "effect": {
+          "vars": {
+            "sk_ret": {
+              "set": 26
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf2",
+        "e3_mf3",
+        "e3_mf4",
+        "e3_exit",
+        "sk_mill"
+      ],
+      "reads": {
+        "flags": [
+          "e3_hearth_paid"
+        ],
+        "vars": [
+          "e3_yr"
+        ]
+      }
+    }
+  },
+  "e3_hearth_case": {
+    "text": "At the Ascwic wake the miller's boy struck the smith's son with a stool and broke his arm, and the arm has set crooked. The smith wants the boy's hand. The miller wants the smith's son whipped for what he said first. Both families fill the benches, and Reginar has put the two fathers at opposite ends of the hall, which has not helped.\n\nBy custom it is settled with oxen, a feast and both fathers drunk together before Candlemas. By the written law there is a fixed price for a broken arm, in silver, the same in every county of the kingdom, and nothing more to say.",
+    "choices": [
+      {
+        "label": "Judge by custom: oxen, a feast, and both fathers drunk.",
+        "goto": "e3_mf2",
+        "when": {
+          "none": [
+            "e3_hearth_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hearth_paid": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Judge by custom: oxen, a feast, and both fathers drunk.",
+        "goto": "e3_mf3",
+        "when": {
+          "none": [
+            "e3_hearth_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hearth_paid": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Judge by custom: oxen, a feast, and both fathers drunk.",
+        "goto": "e3_mf4",
+        "when": {
+          "none": [
+            "e3_hearth_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hearth_paid": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Judge by custom: oxen, a feast, and both fathers drunk.",
+        "goto": "e3_exit",
+        "when": {
+          "none": [
+            "e3_hearth_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hearth_paid": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Judge by the written law, and read them the price.",
+        "goto": "e3_mf2",
+        "when": {
+          "none": [
+            "e3_hearth_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hearth_paid": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Judge by the written law, and read them the price.",
+        "goto": "e3_mf3",
+        "when": {
+          "none": [
+            "e3_hearth_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hearth_paid": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Judge by the written law, and read them the price.",
+        "goto": "e3_mf4",
+        "when": {
+          "none": [
+            "e3_hearth_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hearth_paid": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Judge by the written law, and read them the price.",
+        "goto": "e3_exit",
+        "when": {
+          "none": [
+            "e3_hearth_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hearth_paid": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_hearth_fire": {
+    "text": "You let the winter pass. The snow comes down over the ford and stays. The mill freezes and Reginar's son breaks the ice on the race every morning, from duty, though there is no grain to grind.\n\nIn the evenings the hall fills up with whoever is cold, which is everyone, and somebody tells the story of the year your father fell through the ice after a goose, and everybody laughs at the same places they always laugh, and you find you have been waiting for those places all year.",
+    "choices": [
+      {
+        "label": "Ride back to the court when the roads open.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride back to the court when the roads open.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride back to the court when the roads open.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_hearth_accounts": {
+    "text": "Reginar brings the accounts in a chest, as he has every winter since you were eighteen, and reads them to you by the new hearth, line by line, so slowly that you understand it is the reading he enjoys and not the figures.\n\nThe mill, the ford-toll, the tithe, the new hamlet's first rents. A cow lost in the floods and a calf found. At the bottom, in a different ink, the steward's own line: Hollin is in good order, {lord}. Better than your father left it. I have written it so that you cannot argue.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ezr_partner"
+          ]
+        },
+        "text": "There is a page from Ezra's house among them: your share of his ventures, in a hand smaller than anyone's, with a note in the margin about the width of the Rhodanus."
+      },
+      {
+        "if": {
+          "items": [
+            "the oliphant"
+          ]
+        },
+        "text": "Rothar's horn hangs over the new hearth on two iron pegs. Reginar has it polished every Easter and will not let anyone blow it."
+      },
+      {
+        "if": {
+          "items": [
+            "cloak thread"
+          ]
+        },
+        "text": "The thread of Saint Corvin's cloak is in its little box in your father's chapel. The tenants touch the box for luck on their way to the benches."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Thank him, and go back to the hall.",
+        "goto": "e3_hearth"
+      }
+    ]
+  }
+}

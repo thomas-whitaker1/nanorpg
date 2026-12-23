@@ -1,0 +1,201 @@
+{
+  "e1_watch": {
+    "text": "Sigiburg is a timber fort on a hill above the Rura, with the Sahren beechwoods on the far bank and a ford below. The host has gone south to Pavane. What is left here is a few hundred men, a frontier of burned farms, and the knowledge that the woods are full of men who remember the pillar.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e1_mf2_sahr"
+          ]
+        },
+        "text": "You spoke at the Mayfield for finishing this war first. The king took you at your word, in his way: the watch on the Rura is yours to command."
+      },
+      {
+        "if": {
+          "all": [
+            "wid_parley"
+          ]
+        },
+        "text": "You have met Widrun's people under a truce branch before. The old soldiers at the fort know it, and do not know what to make of it."
+      }
+    ],
+    "art": "hr_sahren",
+    "choices": [
+      {
+        "label": "Go down to the ford, where the raids come.",
+        "goto": "e1_watch_ford"
+      },
+      {
+        "label": "Ride out along the burned farms first.",
+        "goto": "e1_watch_village"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_winter_y2"
+      ],
+      "reads": {
+        "flags": [
+          "e1_mf2_sahr"
+        ],
+        "vars": [
+          "guile",
+          "lore"
+        ]
+      }
+    }
+  },
+  "e1_watch_village": {
+    "text": "The farms along the Rura have been burned by both sides, by turns, for three summers. The Westrian settlers who were given the land live in the ruins of the Sahren farmers who were driven off it, and the Sahren farmers live in the woods and come back at night. In every village the barley is standing, half of it trampled, and nobody dares go into the fields to cut it.\n\nA woman at Odwin's Well holds up a child to show you how thin it is. She does not say which side she is on. The child is not on any side.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_market"
+          ]
+        },
+        "text": "You can reckon it in your head the way they taught you at Daventer: grain, carts, days. It can be done. It cannot be done cheaply."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Spend your own silver to feed the villages till harvest.",
+        "goto": "e1_winter_y2",
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride on to the ford. That is where the war is.",
+        "goto": "e1_watch_ford"
+      }
+    ]
+  },
+  "e1_watch_ford": {
+    "text": "They come at the ford on the third night, without a moon: thirty or forty men wading silently with their shields over their heads. A sentry's shout, then torches, then the noise. You are in the water up to your thighs before you know you have left the bank.\n\nIt is short and confused and cold. In the morning there are four bodies in the shallows, two of them yours. And on the far bank, at the edge of the beechwood, a tall man is standing quite still with a green branch of ash held up over his head.",
+    "choices": [
+      {
+        "label": "Hold the ford, and send the branch away unanswered.",
+        "goto": "e1_winter_y2",
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Wade across to the branch, alone.",
+        "goto": "e1_watch_branch"
+      }
+    ]
+  },
+  "e1_watch_branch": {
+    "text": "He is older than you expected, gray at the temples, in a leather coat sewn with iron rings. He looks at your mail with interest.\n\n'Your iron shirt is heavy,' he says. 'Ours are lighter. We are still alive.' Then: 'I am Widrun. Speak under the branch, Westrian. Under the branch even liars are men.'\n\nHe wants one thing. The barley is ripe on both banks, and nobody can reap it while the other side has spears. A truce, for the harvest. Both peoples cut their own fields. After that, he says, we can go back to killing each other properly.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "wid_parley"
+          ]
+        },
+        "text": "'You have spoken under the branch before,' he says. 'I was told. I wanted to see your face.'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "Bargain with him for a harvest truce.",
+        "goto": "e1_watch_truce",
+        "when": {
+          "vars": {
+            "guile": {
+              "gte": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Give him the truce on your own word, as commander.",
+        "goto": "e1_watch_harvest",
+        "when": {
+          "all": [
+            "e1_mf2_sahr"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "wid_parley": true
+          },
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Refuse him, and wade back to hold the ford.",
+        "goto": "e1_winter_y2",
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bargain with him for a harvest truce.",
+        "goto": "e1_watch_truce",
+        "if": {
+          "vars": {
+            "lore": {
+              "gte": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "guile": {
+              "lt": 1
+            }
+          }
+        },
+        "locked": "Parley under a truce branch -- but you would be fooled."
+      }
+    ]
+  },
+  "e1_watch_truce": {
+    "text": "He asks for hostages; you ask for hostages. 'Hostages,' he says. 'Always hostages. You count our children like sheep.' So you give none and take none, and that frightens both of you more than any number of children would.\n\nIt takes until noon. You agree a line -- the river, the old boundary stone, the burned mill -- and a time: from the new moon to the next. He holds out his hand under the branch. It is hard and dry and very warm.\n\n'If you lie,' he says, 'I will know your face.'",
+    "choices": [
+      {
+        "label": "Clasp his hand on it, under the branch.",
+        "goto": "e1_watch_harvest",
+        "effect": {
+          "flags": {
+            "wid_parley": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_watch_harvest": {
+    "text": "For one month the Rura valley is the strangest place in the kingdom. Westrian settlers reap the barley on the near bank, and on the far bank, in plain sight, Sahren families come out of the woods and reap theirs. Children wave across the water and are slapped for it. Nobody raids. Nobody burns anything.\n\nOn the last evening a Sahren boy wades halfway across the ford and leaves a loaf of black bread on the boundary stone, and runs. It is still warm when you pick it up.",
+    "choices": [
+      {
+        "label": "Ride for Haristal with the loaf in your saddlebag.",
+        "goto": "e1_winter_y2"
+      }
+    ]
+  }
+}

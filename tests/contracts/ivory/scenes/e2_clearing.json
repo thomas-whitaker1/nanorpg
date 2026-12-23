@@ -1,0 +1,84 @@
+{
+  "e2_clearing": {
+    "text": "[STUB] e2_clearing: a clearing on the Sahren frontier; Hrodwyn the chieftainess; land for settlers.",
+    "art": "pl_forest",
+    "choices": [
+      {
+        "label": "Take the clearing and settle your own tenants.",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "flags": {
+            "o_settler": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hold the clearing against raiders.",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Take the clearing, on Hrodwyn's terms.",
+        "goto": "sk_rite_wed",
+        "when": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "o_settler": true,
+            "sp_hrod": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "sk_ret": {
+              "set": 12
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_winter_y1",
+        "sk_rite_wed"
+      ],
+      "reads": {
+        "flags": [
+          "p_cleric",
+          "sp_ber",
+          "sp_des",
+          "sp_hrod",
+          "sp_imma"
+        ]
+      }
+    }
+  },
+  "e2_clearing_wed": {
+    "text": "[STUB] e2_clearing_wed: married to Hrodwyn at the edge of the clearing; her people and yours at one fire.",
+    "choices": [
+      {
+        "label": "Ride back to court with your wife.",
+        "goto": "e2_winter_y1"
+      }
+    ]
+  }
+}

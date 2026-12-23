@@ -1,0 +1,221 @@
+{
+  "e3_farewell": {
+    "text": "Master Aelfwin is packing his books, which means he is taking each one down, opening it, reading a page, arguing with it, and putting it back. The crates stand empty around him. He is fifty-three, and thinner.\n\n'I am going home,' he says, without looking up. 'Not to Eborac. To Saint Mardo, at Turonne. Home is where one's books are.' He holds out a psalter. 'Pack that, Tobias. No -- that one. I have not finished being angry with it.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "alf_letter"
+          ]
+        },
+        "text": "You kept his letter against forced baptism, and never showed it to anyone. He knows it. He has never mentioned it again, which is how you know he thinks about it."
+      },
+      {
+        "if": {
+          "all": [
+            "alf_used"
+          ]
+        },
+        "text": "You have used Aelfwin's friendship to advance yourself. He is polite about it, which is worse than if he sulked."
+      }
+    ],
+    "art": "em_alf",
+    "choices": [
+      {
+        "label": "Take the psalter, and start on the crates.",
+        "goto": "e3_farewell_books"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf4"
+      ],
+      "reads": {
+        "flags": [
+          "alf_used"
+        ],
+        "vars": [
+          "b_alf",
+          "lore"
+        ]
+      }
+    }
+  },
+  "e3_farewell_books": {
+    "text": "It takes three days. Every book has a history, and he tells you all of them: the Pliny he bought from a drunk monk at Pavane, the Augustine he copied himself in a winter when the ink froze, the gospel book from Eborac with a burn on the cover from the night the library caught fire.\n\nIn the evenings he works on his last admonition to the king, the great one on the schools. 'Every count must keep a school,' he reads aloud. 'Every count must therefore learn to read.' He looks up. 'Imagine their faces.'",
+    "choices": [
+      {
+        "label": "Laugh with him, and hand him the next book.",
+        "goto": "e3_farewell_lesson"
+      },
+      {
+        "label": "Ask him which book he would save from a fire.",
+        "goto": "e3_farewell_fire"
+      }
+    ]
+  },
+  "e3_farewell_lesson": {
+    "text": "On the last morning he teaches. The palace school is full: princes' sons, counts' sons, three girls who are supposed not to be there, a Sahren boy with a baptismal name he has not grown into. Aelfwin takes them through a psalm, letter by letter. 'A small clean hand. Every letter separate. Like honest men.'\n\nHalfway through he hands you the slate and the chalk and sits down at the back, among the boys, with his arms folded, and waits to see what you will do.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_cloister"
+          ]
+        },
+        "text": "You learned your letters this way at Stavel, by candle, from monks who had learned them this way from someone else. It is strange to be at the front of the room."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Teach the psalm as he taught it to you.",
+        "goto": "e3_farewell_road"
+      },
+      {
+        "label": "Give the chalk back to him: 'Finish it, Master.'",
+        "goto": "e3_farewell_road"
+      }
+    ]
+  },
+  "e3_farewell_road": {
+    "text": "The mule cart stands in the palace yard in the frost, loaded with crates and one old man wrapped in two cloaks. Half the school is at the gate. Aelfwin looks at them, and at the Octagon, and at you, and for once he is not precise at all.\n\n'Who will keep the school?' he says. 'Do not look modest, Tobias. It does not suit you.' He holds out the key to the book-press on its leather thong, and waits, as he waited at the back of the room, to see what you will do.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "alf_used"
+          ]
+        },
+        "text": "But his hand stops halfway. You have used Aelfwin's friendship to advance yourself, and he remembers it now. 'To a friend,' he says quietly. 'Not to a client. I am sorry.'"
+      },
+      {
+        "if": {
+          "none": [
+            "alf_used"
+          ],
+          "vars": {
+            "lore": {
+              "gte": 4
+            },
+            "b_alf": {
+              "lt": 3
+            }
+          }
+        },
+        "text": "But he hesitates. He knows your mind; he is less sure of your heart, and the school is his heart."
+      },
+      {
+        "if": {
+          "none": [
+            "alf_used"
+          ],
+          "vars": {
+            "lore": {
+              "lt": 4
+            }
+          }
+        },
+        "text": "But he looks at your hands, and you both know what he is thinking: a master of the school must read Greek, and correct the bishops, and you cannot yet."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Take the key from his hand. Keep his school.",
+        "goto": "e3_farewell_heir",
+        "if": {
+          "none": [
+            "alf_used"
+          ],
+          "vars": {
+            "b_alf": {
+              "gte": 3
+            },
+            "lore": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Accept the school -- but he would not give it to you."
+      },
+      {
+        "label": "Climb up beside him, and ride to Turonne.",
+        "goto": "e3_farewell_turonne"
+      },
+      {
+        "label": "Ask instead for his books, and his blessing.",
+        "goto": "e3_farewell_blessing"
+      }
+    ]
+  },
+  "e3_farewell_heir": {
+    "text": "The key is warm from his hand. 'There,' he says. 'Now you are the one who does not sleep.' He names you before the whole school, in Latin and then, for the princes, in plain Westrian: master of the Palace School, his heir.\n\nThen he climbs back into the cart, and the mules lean into the frost, and he does not look back, because, he says from under the cloaks, he has never once seen it do any good. The boys at the gate look at you. You look at the boys.",
+    "choices": [
+      {
+        "label": "Go in and finish the psalm.",
+        "goto": "e3_mf4",
+        "effect": {
+          "flags": {
+            "alf_heir": true,
+            "o_master": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_farewell_turonne": {
+    "text": "It is three weeks to Turonne by mule cart in winter. He complains about the mules, the cold and your Latin, and is happier than you have ever seen him.\n\nSaint Mardo is a great quiet abbey on the river, its cloister full of snow. You winter there, reading to him in the evenings. 'Turonne is very quiet,' he says, at the end of the first week. 'I had forgotten how much I dislike quiet.' In the spring he walks you to the gate and blesses you, and does not mention the school at all.",
+    "art": "pl_abbey",
+    "choices": [
+      {
+        "label": "Ride north to the Mayfield in the spring.",
+        "goto": "e3_mf4",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_farewell_blessing": {
+    "text": "He gives you the Pliny, the Augustine with the frozen ink, and a little Boethius with his own notes in every margin, quarreling with the author on every page. Then he puts his hand on your head in the frosty yard, in front of everyone, and blesses you in the old words, and in Westrian, and then in his own northern tongue, which you do not know.\n\n'That last part,' he says, 'was a joke. You will work it out.' The cart goes out through the gate. The school goes to someone else.",
+    "choices": [
+      {
+        "label": "Carry the books home, and begin on the Boethius.",
+        "goto": "e3_mf4",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_farewell_fire": {
+    "text": "He does not have to think, which annoys him; he likes to be seen thinking. He holds up the gospel book from Eborac, burn and all.\n\n'This one. I have done it once already. I carried it out of the library with my sleeve alight, and left a Virgil behind that was older and finer and, God forgive me, more interesting.' He turns the burn to the light. 'One saves the book that cannot be copied, Tobias. That Virgil lives in four other libraries. This hand lives nowhere else.' He puts it in the crate himself. 'Remember that when the fire is yours.'",
+    "choices": [
+      {
+        "label": "Hand him the next book.",
+        "goto": "e3_farewell_lesson"
+      }
+    ]
+  }
+}

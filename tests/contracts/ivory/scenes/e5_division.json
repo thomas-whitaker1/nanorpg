@@ -1,0 +1,112 @@
+{
+  "e5_division": {
+    "text": "[STUB] e5_division: the council on the Division; Hunald's name is not in it.",
+    "art": "pl_hall",
+    "choices": [
+      {
+        "label": "Keep Hunald's hope of a crown alive.",
+        "goto": "e5_mf2",
+        "effect": {
+          "flags": {
+            "hun_hope": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "if": {
+          "none": [
+            "hun_used"
+          ],
+          "vars": {
+            "b_hun": {
+              "gte": 3
+            }
+          }
+        },
+        "when": {
+          "all": [
+            "hun_spared"
+          ]
+        },
+        "locked": "Keep Hunald's hope alive -- but he no longer trusts you."
+      },
+      {
+        "label": "Speak for Hunald in the open.",
+        "goto": "e5_mf2",
+        "effect": {
+          "flags": {
+            "e5_cloud": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Speak for Ludwin's share.",
+        "goto": "e5_mf2",
+        "if": {
+          "vars": {
+            "b_lud": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "b_lud": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Speak for Ludwin -- but he would not thank you."
+      },
+      {
+        "label": "Say nothing, and count the votes.",
+        "goto": "e5_mf2",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2"
+      ],
+      "reads": {
+        "flags": [
+          "hun_spared",
+          "hun_used"
+        ],
+        "vars": [
+          "b_hun",
+          "b_lud"
+        ]
+      }
+    }
+  }
+}

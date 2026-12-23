@@ -1,0 +1,255 @@
+{
+  "e2_revolt": {
+    "text": "The host is barely over the Teeth when Sahrland goes up behind it. Widrun is back from Danmark, where he wintered with King Gudfrith's people, and the forts along the Rhenus burn one a night, as regular as lamps being lit.\n\nAt the ford of the Lippa the garrison holds forty Sahren hostages, sons of the chiefs who swore at Padrabrunn, and the garrison's captain has started to say aloud that a broken oath should cost something.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "wid_parley"
+          ]
+        },
+        "text": "You have met Widrun's people under a truce branch. Someone has remembered it: a peeled hazel wand is left one morning on the gatepost of the camp where you sleep, and nobody saw who left it."
+      }
+    ],
+    "art": "em_wid",
+    "choices": [
+      {
+        "label": "Ride with the hunt into the forest after Widrun.",
+        "goto": "e2_revolt_hunt"
+      },
+      {
+        "label": "Take command of the march, as you asked to.",
+        "goto": "e2_revolt_command",
+        "when": {
+          "all": [
+            "e2_mf2_stay"
+          ]
+        }
+      },
+      {
+        "label": "Go down to the hostages' camp at the Lippa ford.",
+        "goto": "e2_revolt_camp"
+      },
+      {
+        "label": "Ride into the forest alone, under a truce branch.",
+        "goto": "e2_revolt_parley",
+        "if": {
+          "vars": {
+            "guile": {
+              "gte": 2
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "wid_parley"
+          ]
+        },
+        "locked": "Parley with Widrun -- but he would see through you."
+      },
+      {
+        "label": "Answer the hazel wand. Go and find him.",
+        "goto": "e2_revolt_again",
+        "when": {
+          "all": [
+            "wid_parley"
+          ]
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_winter_y2",
+        "end_e2_wolf"
+      ],
+      "reads": {
+        "flags": [
+          "e2_mf2_stay",
+          "wid_parley"
+        ],
+        "vars": [
+          "guile"
+        ]
+      }
+    }
+  },
+  "e2_revolt_hunt": {
+    "text": "Three weeks in the forest. You find the places he has been: a fort's gate hanging by one hinge, a burned barn, a ring of stones still warm. You never find the place he is. The Sahren villages you pass are empty of men and full of women who have never heard of anyone called Widrun.\n\nAt the end of it the captain of the hunt wants to burn one of the villages, to teach the rest. The women stand in the doorways and watch you decide.",
+    "choices": [
+      {
+        "label": "Give the order, and stay to watch it burn.",
+        "goto": "e2_revolt_burned",
+        "effect": {
+          "flags": {
+            "e2_burned": true
+          }
+        }
+      },
+      {
+        "label": "Leave it standing, and ride home empty-handed.",
+        "goto": "e2_winter_y2",
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_revolt_command": {
+    "text": "You asked to hold Sahrland, and the king gave it to you, and now it is burning. You have three hundred men, two good captains and a map that is mostly lies.\n\nYou do not chase Widrun. You march from fort to fort along the Rhenus, relieving each one and leaving it stronger, until the burnings stop because there is nothing left within his reach to burn. In the autumn a letter comes from beyond the Teeth in the king's clerk's hand, with three words added at the bottom in a scrawl you have never seen: 'Good. Well done.'",
+    "choices": [
+      {
+        "label": "Keep the king's letter, and hold the march till winter.",
+        "goto": "e2_winter_y2",
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "b_car": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_revolt_camp": {
+    "text": "The hostages' camp is a pen of wattle on the riverbank with a roof at one end. Forty young men sit in it, the youngest fourteen, the eldest twenty, sons of chiefs, wearing the white baptism shirts they were given at Padrabrunn because they have nothing else.\n\nThe captain is building a gallows by the ford, slowly, so they can watch. 'Their fathers broke the oath,' he says. 'Someone pays for an oath.'",
+    "choices": [
+      {
+        "label": "Sit down in the pen with them, and stay there.",
+        "goto": "e2_revolt_hold"
+      },
+      {
+        "label": "Tell the captain you will answer for every one of them.",
+        "goto": "e2_revolt_hold"
+      }
+    ]
+  },
+  "e2_revolt_hold": {
+    "text": "You stay all summer. You sleep at the gate of the pen. You eat what they eat, and make the captain feed them, and when a boy called Aldo takes the camp fever you sit up with him through two nights until it breaks.\n\nThe gallows is finished in August. Nobody is ever hanged on it. In the autumn, when the rising has burned itself out, the hostages go home to their fathers, all forty, and Aldo looks back at you once from the ford.",
+    "choices": [
+      {
+        "label": "Pull the gallows down when the last of them has gone.",
+        "goto": "e2_winter_y2",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_revolt_parley": {
+    "text": "You cut a hazel wand, peel it white, and ride into the forest alone holding it up like a fool, for a day and a half. On the second evening a man steps out of the trees in front of your horse, and then six more behind it.\n\nWidrun is older than his legend: gray in the beard, a scar across one wrist, small eyes that miss nothing. He looks at your mail. 'You ride into the forest in iron,' he says. 'The forest was here before iron. It will be here after.' Then he sits down under an oak, and points to the ground across from him. 'Speak under the branch, Westrian. Under the branch even liars are men.'",
+    "choices": [
+      {
+        "label": "Sit, and speak plainly, and ask for nothing.",
+        "goto": "e2_revolt_plain",
+        "effect": {
+          "flags": {
+            "wid_parley": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit, and warn him what the king will do if he goes on.",
+        "goto": "e2_winter_y2",
+        "effect": {
+          "flags": {
+            "wid_parley": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_revolt_again": {
+    "text": "You follow the hazel wands. Someone has left one every mile along a deer track, and you find the last at the edge of a clearing where Widrun sits on a fallen oak, eating an apple, as if he were waiting for a friend late to supper.\n\n'You again,' he says. 'You talk to us under the branch. Your people do not like that. Mine do not like it either.' He nods at your belt. 'Under my branch, a guest leaves his iron at the edge of the trees.'",
+    "choices": [
+      {
+        "label": "Unbuckle your sword, and leave it at the edge of the trees.",
+        "goto": "e2_revolt_fire"
+      },
+      {
+        "label": "Keep your sword, and talk to him across the clearing.",
+        "goto": "e2_revolt_spare"
+      }
+    ]
+  },
+  "e2_revolt_fire": {
+    "text": "He takes you to his fire, which is a long way into the forest, and gives you mead and black bread, and his men stop pretending not to stare. A woman sings something that has the sound of a very old story. Nobody translates it.\n\nLate, Widrun says: 'I swore on the pillar never to kneel. The pillar is ash. Is my oath ash?' He looks at you over the fire. 'You swore to your king. Tell me truly, Westrian, as one oath-bound man to another. Is he worth it?'",
+    "choices": [
+      {
+        "label": "Tell him the truth, whatever it costs you.",
+        "goto": "e2_revolt_choice"
+      },
+      {
+        "label": "Tell him that is not his to ask. Speak of the hostages.",
+        "goto": "e2_revolt_spare"
+      }
+    ]
+  },
+  "e2_revolt_choice": {
+    "text": "You tell him. It takes a long time. When you have finished he is quiet, and so is the fire.\n\n'Stay,' he says at last. 'Not as a hostage. As a man of this fire. We need someone who knows how your king thinks. You would be cursed in every church from here to the Old City, and the gods of the hill would watch you for a long time before they trusted you.' He shrugs. 'So do I. That is how it begins.'\n\nIn the morning there is a horse saddled for you, facing either way.",
+    "choices": [
+      {
+        "label": "Ask him only to spare the hostages, and ride home.",
+        "goto": "e2_revolt_spare"
+      },
+      {
+        "label": "Stay at his fire, and go over to the old gods.",
+        "goto": "end_e2_wolf"
+      }
+    ]
+  },
+  "e2_revolt_spare": {
+    "text": "You ask for one thing: that the Westrian hostages Widrun took from the burned forts -- a dozen soldiers and a priest -- be sent back alive, and you will see that the forty at the Lippa ford go home in their turn.\n\nWidrun thinks about it for the length of an apple. 'Hostages,' he says. 'Your people trade in them the way mine trade in salt.' He throws the core into the trees. 'Yes. Because you asked under the branch. Not because your king would.'\n\nThe soldiers and the priest walk out of the forest a week later, thin, and alive.",
+    "choices": [
+      {
+        "label": "Bring them home, and say nothing of where you have been.",
+        "goto": "e2_winter_y2",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_revolt_burned": {
+    "text": "The thatch is wet, so it burns badly and takes all afternoon. The women carry out what they can and stand in the road with it. Nobody screams. An old man sits down on a quern and watches his own roof go. The captain is pleased. Nine days later the next fort on the Rhenus burns, on the usual night, as if you had taught nobody anything.",
+    "choices": [
+      {
+        "label": "Ride home. The smoke is in your cloak until Christmas.",
+        "goto": "e2_winter_y2"
+      }
+    ]
+  },
+  "e2_revolt_plain": {
+    "text": "You tell him who you are and why you came, and that you want nothing from him today. It does not take long.\n\nWidrun listens with his hands on his knees, and nods slowly, as if you had told him the price of a cow. 'Plain words. Good. Then here are mine.' He raps the oak behind him with his knuckles. 'In a gale the oak bends, and stands up again, and is still an oak. Your spear bends once, and it is firewood.' He gets up, and his men get up with him. 'Go home through the trees, Westrian. Nobody will stop you.'",
+    "choices": [
+      {
+        "label": "Ride home through the trees.",
+        "goto": "e2_winter_y2"
+      }
+    ]
+  }
+}

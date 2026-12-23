@@ -1,0 +1,198 @@
+{
+  "e2_font": {
+    "text": "The largest of the springs at Padrabrunn has been walled in stone and given steps, and a bishop stands on the bottom one to his knees in water that smokes in the cold morning. The Sahren come down to him in a long line between two files of spearmen.\n\nOn the bank above, among the Sahren women who came in under truce, a tall woman in a blue cloak with a silver torque at her throat watches every face that goes into the water. Someone says her name: Hrodwyn.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "wid_parley"
+          ]
+        },
+        "text": "You have met Widrun's people under a truce branch. One of the older men in the line knows your face, and looks at you, and looks away."
+      }
+    ],
+    "art": "ev_font",
+    "choices": [
+      {
+        "label": "Walk down along the line.",
+        "goto": "e2_font_line"
+      },
+      {
+        "label": "Climb up to where Hrodwyn is standing.",
+        "goto": "e2_font_hrod"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_winter_y1"
+      ],
+      "reads": {
+        "flags": [
+          "e2_mf1_plea",
+          "e2_mf1_sponsor"
+        ],
+        "vars": [
+          "faith"
+        ]
+      }
+    }
+  },
+  "e2_font_line": {
+    "text": "Halfway down the line there is one family you cannot stop looking at. A broad man with a burned hand, Folcmar Ebbing; his wife Ota; two daughters, the younger perhaps six; and an old woman, his mother, holding a little wooden horse carved white, the horse of the Sahren, in both hands against her chest.\n\nA spearman tells her to put it down before the water. She does not seem to hear. Folcmar says something low to her in their tongue. The line moves up one step.\n\nHrodwyn has seen it too. She has gone very still.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "You are in holy orders. The bishop's chaplain has already beckoned to you twice to come and hold the chrism."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Step forward as the Ebbings' sponsor, as you pledged.",
+        "goto": "e2_font_sponsor",
+        "when": {
+          "all": [
+            "e2_mf1_sponsor"
+          ]
+        }
+      },
+      {
+        "label": "Slow the line, so no one goes under a spear.",
+        "goto": "e2_font_slow",
+        "when": {
+          "all": [
+            "e2_mf1_plea"
+          ]
+        }
+      },
+      {
+        "label": "Slow the line, on your standing with the bishops.",
+        "goto": "e2_font_slow",
+        "if": {
+          "vars": {
+            "faith": {
+              "gte": 2
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "e2_mf1_plea"
+          ]
+        },
+        "locked": "Slow the line -- but the bishops do not know you."
+      },
+      {
+        "label": "Go and sit with the families on the grass.",
+        "goto": "e2_font_after"
+      },
+      {
+        "label": "Refuse to stand at the water, and tell the bishops why.",
+        "goto": "e2_font_refuse"
+      }
+    ]
+  },
+  "e2_font_sponsor": {
+    "text": "You go down to the Ebbings and tell them, through a Sahren boy who has some Westrian, that you are to stand with them. Folcmar looks at you for a long time. Then he tells you their names, one by one, and makes you say each back until you have it right.\n\nAt the water the old woman will not let go of the horse. You do not take it from her. You stand between her and the spearman, and she takes it with her to the water held high above her head, and brings it back dry. The bishop pretends not to see. So do you.",
+    "choices": [
+      {
+        "label": "Say each of their names to the bishop, correctly.",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "flags": {
+            "ebb_known": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_font_slow": {
+    "text": "You walk down to the spearmen and tell them, pleasantly, that the bishop wishes the line to come to him freely, as the Lord came to John. The sergeant does not believe you. He also does not want to be the man who argued with you about it in front of the bishop.\n\nThe spears go up. The line slows. People stop at the edge, and talk to each other, and some of them go in and some of them sit down on the bank and will not, and for this one morning nobody makes them.\n\nHrodwyn, on the bank, looks at you for the first time.",
+    "choices": [
+      {
+        "label": "Keep the spears up until the last of the line.",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_font_after": {
+    "text": "In the afternoon the baptized sit on the grass in their wet white shirts, which they were given at the water and will be made to wear for a week. Nobody brings them food. You send for bread and sit down among them.\n\nThe old woman Ebbing is there, the white horse in her lap. She does not speak Westrian. Through her granddaughter she tells you the horse's name, and its mother's name, and the name of the hill it came from, and the names of the gods who live there, slowly, as if she were afraid of forgetting them by morning.",
+    "choices": [
+      {
+        "label": "Learn the names, and write them down that night.",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "flags": {
+            "ebb_known": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Listen, and keep the names in your head instead.",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "flags": {
+            "ebb_known": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_font_refuse": {
+    "text": "The bishop's chaplain comes up the bank to fetch you, and you tell him no. Then, since he does not understand, you go down to the water and tell the bishop, in front of the line.\n\nYou say that a man may be made to stand in water, but not to believe; that the spears are not the Gospel; that you will not hold anyone under. You say it plainly, and not loudly, and every spearman on the bank hears it.\n\nThe bishop thanks you for your counsel. By evening the king has heard it too, and so has everyone who wants to be standing near him.",
+    "choices": [
+      {
+        "label": "Walk back up the bank, past the whole line.",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "flags": {
+            "e2_cloud": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_font_hrod": {
+    "text": "Hrodwyn does not look at you when you come up beside her. She is perhaps thirty, gray-eyed, with an old burn on the back of one hand, and the women round her step back to give her room without being asked.\n\n'A Westrian lord,' she says, in good Westrian. 'Have you come to watch, like me? Or to help?' She nods down at the water, smoking in the cold. 'In my grandmother's time we came to these springs to give thanks. Now we come to be counted.'",
+    "choices": [
+      {
+        "label": "Go down to the line without answering.",
+        "goto": "e2_font_line"
+      },
+      {
+        "label": "'To see it done decently, if it must be done.'",
+        "goto": "e2_font_line"
+      }
+    ]
+  }
+}

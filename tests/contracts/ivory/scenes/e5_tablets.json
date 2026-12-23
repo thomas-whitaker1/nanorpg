@@ -1,0 +1,981 @@
+{
+  "e5_tablets_mend": {
+    "text": "[STUB] e5_tablets_mend: you refused the emperor last time; a chance to mend it.",
+    "choices": [
+      {
+        "label": "Make it up to the emperor; ask nothing.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_cool": false
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to the emperor; ask nothing.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_cool": false
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to the emperor, and let it carry you.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_used": true,
+            "e5_car_cool": false
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to the emperor, and let it carry you.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_used": true,
+            "e5_car_cool": false
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Turn away from the emperor for good.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_shut": true
+          },
+          "vars": {
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Turn away from the emperor for good.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf3",
+        "e5_deathbed"
+      ],
+      "reads": {
+        "vars": [
+          "e5_yr"
+        ]
+      },
+      "row": "e5_tablets_b1",
+      "assume": {
+        "all": [
+          "e5_car_cool"
+        ],
+        "none": [
+          "e5_car_shut"
+        ]
+      }
+    }
+  },
+  "e5_tablets_b1": {
+    "text": "[STUB] e5_tablets_b1: the emperor, rung 1 -- the old emperor and his tablets.",
+    "art": "ob_tablets",
+    "choices": [
+      {
+        "label": "Sit up with the emperor; ask nothing.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit up with the emperor; ask nothing.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit up with the emperor; ask nothing.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the emperor's favor carry you upward.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_used": true
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the emperor's favor carry you upward.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_used": true
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the emperor's favor carry you upward.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_used": true
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep to your own bed when he sends.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep to your own bed when he sends.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep to your own bed when he sends.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2",
+        "e5_mf3",
+        "e5_deathbed"
+      ],
+      "reads": {
+        "vars": [
+          "e5_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e5_car_cool",
+          "e5_car_shut"
+        ],
+        "vars": {
+          "b_car": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e5_tablets_b2": {
+    "text": "[STUB] e5_tablets_b2: the emperor, rung 2 -- the old emperor and his tablets.",
+    "choices": [
+      {
+        "label": "Sit up with the emperor; ask nothing.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit up with the emperor; ask nothing.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the emperor's favor carry you upward.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_used": true
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the emperor's favor carry you upward.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_used": true
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep to your own bed when he sends.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep to your own bed when he sends.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2",
+        "e5_mf3"
+      ],
+      "reads": {
+        "vars": [
+          "e5_yr"
+        ]
+      },
+      "row": "e5_tablets_b1",
+      "assume": {
+        "none": [
+          "e5_car_cool",
+          "e5_car_shut"
+        ],
+        "vars": {
+          "b_car": {
+            "eq": 2
+          }
+        }
+      }
+    }
+  },
+  "e5_tablets_peak": {
+    "text": "[STUB] e5_tablets_peak: the peak with the emperor -- the old emperor and his tablets.",
+    "art": "em_car",
+    "choices": [
+      {
+        "label": "Teach him his letters.",
+        "goto": "e5_mf2",
+        "effect": {
+          "flags": {
+            "car_letters": true,
+            "e5_car_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "if": {
+          "none": [
+            "car_used"
+          ]
+        },
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          },
+          "none": [
+            "car_letters"
+          ]
+        },
+        "locked": "Teach him his letters -- but you used his favor to rise."
+      },
+      {
+        "label": "Show him the letters again: the big one, the A.",
+        "goto": "e5_mf2",
+        "effect": {
+          "flags": {
+            "car_letters": true,
+            "e5_car_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "if": {
+          "none": [
+            "car_used"
+          ]
+        },
+        "when": {
+          "all": [
+            "car_letters"
+          ],
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "locked": "Show him the letters again -- but you used his favor to rise."
+      },
+      {
+        "label": "Teach him his letters.",
+        "goto": "e5_mf3",
+        "effect": {
+          "flags": {
+            "car_letters": true,
+            "e5_car_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "if": {
+          "none": [
+            "car_used"
+          ]
+        },
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          },
+          "none": [
+            "car_letters"
+          ]
+        },
+        "locked": "Teach him his letters -- but you used his favor to rise."
+      },
+      {
+        "label": "Show him the letters again: the big one, the A.",
+        "goto": "e5_mf3",
+        "effect": {
+          "flags": {
+            "car_letters": true,
+            "e5_car_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "if": {
+          "none": [
+            "car_used"
+          ]
+        },
+        "when": {
+          "all": [
+            "car_letters"
+          ],
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "locked": "Show him the letters again -- but you used his favor to rise."
+      },
+      {
+        "label": "Teach him his letters.",
+        "goto": "e5_deathbed",
+        "effect": {
+          "flags": {
+            "car_letters": true,
+            "e5_car_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        },
+        "if": {
+          "none": [
+            "car_used"
+          ]
+        },
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          },
+          "none": [
+            "car_letters"
+          ]
+        },
+        "locked": "Teach him his letters -- but you used his favor to rise."
+      },
+      {
+        "label": "Show him the letters again: the big one, the A.",
+        "goto": "e5_deathbed",
+        "effect": {
+          "flags": {
+            "car_letters": true,
+            "e5_car_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        },
+        "if": {
+          "none": [
+            "car_used"
+          ]
+        },
+        "when": {
+          "all": [
+            "car_letters"
+          ],
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "locked": "Show him the letters again -- but you used his favor to rise."
+      },
+      {
+        "label": "Keep his secret, and nothing more.",
+        "goto": "e5_mf2",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep his secret, and nothing more.",
+        "goto": "e5_mf3",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep his secret, and nothing more.",
+        "goto": "e5_deathbed",
+        "when": {
+          "vars": {
+            "e5_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e5_car_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf2",
+        "e5_mf3",
+        "e5_deathbed"
+      ],
+      "reads": {
+        "flags": [
+          "car_letters",
+          "car_used"
+        ],
+        "vars": [
+          "e5_yr"
+        ]
+      },
+      "row": "e5_tablets_b1",
+      "assume": {
+        "none": [
+          "e5_car_cool",
+          "e5_car_shut",
+          "e5_car_peaked"
+        ],
+        "vars": {
+          "b_car": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e5_tablets_y2": {
+    "text": "[STUB] e5_tablets_y2: year 2 with the emperor, after the peak.",
+    "choices": [
+      {
+        "label": "Spend the season with the emperor, as old friends do.",
+        "goto": "e5_mf3",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season near the emperor, on your own affairs.",
+        "goto": "e5_mf3",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf3"
+      ],
+      "row": "e5_tablets_b1",
+      "assume": {
+        "all": [
+          "e5_car_peaked"
+        ],
+        "none": [
+          "e5_car_shut"
+        ]
+      }
+    }
+  },
+  "e5_tablets_y3": {
+    "text": "[STUB] e5_tablets_y3: year 3 with the emperor, after the peak.",
+    "choices": [
+      {
+        "label": "Spend the season with the emperor, as old friends do.",
+        "goto": "e5_deathbed",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stay by him through the long nights.",
+        "goto": "e5_deathbed",
+        "when": {
+          "all": [
+            "e5_mf3_car"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season near the emperor, on your own affairs.",
+        "goto": "e5_deathbed",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_deathbed"
+      ],
+      "reads": {
+        "flags": [
+          "e5_mf3_car"
+        ]
+      },
+      "row": "e5_tablets_b1",
+      "assume": {
+        "all": [
+          "e5_car_peaked"
+        ],
+        "none": [
+          "e5_car_shut"
+        ]
+      }
+    }
+  }
+}

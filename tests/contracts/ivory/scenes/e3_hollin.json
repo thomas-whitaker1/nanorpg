@@ -1,0 +1,207 @@
+{
+  "e3_hollin": {
+    "text": "Hollin in summer. Reginar walks slower now, and his son carries the tally sticks. There is a new hamlet past Merle where the forest used to be, and the mill grinds for three villages.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e3_hollin_paid"
+          ]
+        },
+        "text": "A slow summer. You fish the race with Reginar's son and catch nothing, and nobody at Hollin thinks that matters."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_imma"
+          ]
+        },
+        "text": "Imma has the mill accounts by heart and has found two mistakes in Reginar's hand, which he forgives her, nearly."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_hrod"
+          ]
+        },
+        "text": "Hrodwyn rides the bounds with you bareback. The tenants of Ascwic come out to stare, and then to ask her about their horses."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_des"
+          ]
+        },
+        "text": "Desira walks the ford at evening in a plain gray cloak and says Hollin reminds her of nothing at all, which she means as a kindness."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Bring in the harvest and mend the mill-race.",
+        "goto": "e3_winter_y1",
+        "when": {
+          "none": [
+            "e3_hollin_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bring in the harvest and mend the mill-race.",
+        "goto": "e3_winter_y2",
+        "when": {
+          "none": [
+            "e3_hollin_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bring in the harvest and mend the mill-race.",
+        "goto": "e3_winter_y3",
+        "when": {
+          "none": [
+            "e3_hollin_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bring in the harvest and mend the mill-race.",
+        "goto": "e3_winter_y4",
+        "when": {
+          "none": [
+            "e3_hollin_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the summer pass quietly at home.",
+        "goto": "e3_winter_y2",
+        "when": {
+          "all": [
+            "e3_hollin_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the summer pass quietly at home.",
+        "goto": "e3_winter_y3",
+        "when": {
+          "all": [
+            "e3_hollin_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the summer pass quietly at home.",
+        "goto": "e3_winter_y4",
+        "when": {
+          "all": [
+            "e3_hollin_paid"
+          ],
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave court forever, and stay at the mill.",
+        "goto": "sk_mill",
+        "effect": {
+          "vars": {
+            "sk_ret": {
+              "set": 25
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_winter_y1",
+        "e3_winter_y2",
+        "e3_winter_y3",
+        "e3_winter_y4",
+        "sk_mill"
+      ],
+      "reads": {
+        "flags": [
+          "e3_hollin_paid"
+        ],
+        "vars": [
+          "e3_yr"
+        ]
+      }
+    }
+  }
+}

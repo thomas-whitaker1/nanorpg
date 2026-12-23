@@ -1,0 +1,240 @@
+{
+  "e4_proposal": {
+    "text": "In the first snow of the thirty-fifth winter, Kallinos the spatharios rides up to the palace at Aquenna with twelve men in Golden armor and a letter he will give to no one but the emperor.\n\nEveryone knows what is in it before the seal is broken. The Basilissa Ireneia, who rules the other empire alone, offers the emperor of the Westrians her hand. Two empires, one bed. The court can talk of nothing else.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "kal_asset"
+          ]
+        },
+        "text": "Kallinos works for you. He catches your eye across the courtyard, and then very carefully does not catch it again."
+      },
+      {
+        "if": {
+          "all": [
+            "kal_owner"
+          ]
+        },
+        "text": "You take Kallinos's gold. He greets you with exactly the same warmth as everyone else, which is how you know he has not forgotten it."
+      }
+    ],
+    "art": "hr_golden",
+    "choices": [
+      {
+        "label": "Go into the hall to hear it read.",
+        "goto": "e4_proposal_hall"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_exit",
+        "end_e4_patrician"
+      ],
+      "reads": {
+        "flags": [
+          "kal_asset",
+          "kal_owner"
+        ],
+        "vars": [
+          "e4_kal",
+          "guile"
+        ]
+      }
+    }
+  },
+  "e4_proposal_hall": {
+    "text": "Kallinos reads the letter himself, in Greek and then in Latin, with the whole court packed into the hall and the emperor on his chair with his chin on his fist.\n\nIt is a beautiful letter. It says nothing about the son the Basilissa blinded to keep her throne. When it is done the emperor says nothing for a long time. Then he laughs, once. 'I have buried two wives and put away a third,' he says. 'She wants to be the fourth. She should ask them how they liked it.' Nobody knows whether to laugh with him.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ada_foe"
+          ]
+        },
+        "text": "Adalric, beside the chair, is already composing his answer. He sees you looking, and smiles at you the way one wolf smiles at another over a carcass."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Watch the emperor's face, not the envoy's.",
+        "goto": "e4_proposal_council"
+      },
+      {
+        "label": "Watch Kallinos, who is watching everyone.",
+        "goto": "e4_proposal_council"
+      }
+    ]
+  },
+  "e4_proposal_council": {
+    "text": "That night the emperor keeps a dozen of his people back in the small hall, with the fire and the doors shut. 'Well?' he says. 'Two empires. Tell me.'\n\nArchbishops talk about schism. Counts talk about the Golden fleet. Adalric talks about the dowry. The emperor listens to all of it with his eyes half shut, and then they open, and he is looking at you.",
+    "choices": [
+      {
+        "label": "'Take her, lord. One empire is better than two.'",
+        "goto": "e4_proposal_take",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Let it die quietly. She will not live to be your wife.'",
+        "goto": "e4_proposal_let",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Say nothing tonight, and go and find Kallinos.",
+        "goto": "e4_proposal_night"
+      }
+    ]
+  },
+  "e4_proposal_night": {
+    "text": "Kallinos's rooms are lit like a church. He is drinking Westrian beer by choice, which tells you how his evening has gone.\n\n'Is the emperor going to say yes?' he asks. 'Is he going to say no? Would he say either faster if a friend of his were to find, let us say, a chest on his floor?' The chest is there, open. It is full. 'Gold is so vulgar,' Kallinos says. 'Shall I leave it on the table anyway?'",
+    "choices": [
+      {
+        "label": "Take the Golden gold, and hope no one sees.",
+        "goto": "e4_proposal_caught",
+        "effect": {
+          "flags": {
+            "e4_cloud": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Close the lid, and leave the gold where it lies.",
+        "goto": "e4_proposal_fall"
+      }
+    ]
+  },
+  "e4_proposal_caught": {
+    "text": "Someone sees. Someone always does: a servant, a chaplain, Adalric's man in the stable who counts the horses. By Epiphany it is a story the whole court knows, how many pounds and which night.\n\nThe emperor does not send for you. That is the worst of it. Men who have eaten at your table find somewhere else to sit, and the clerks drawing up the year's honors pass your name without writing anything next to it.",
+    "choices": [
+      {
+        "label": "Carry it into the spring, and the reckoning.",
+        "goto": "e4_exit"
+      }
+    ]
+  },
+  "e4_proposal_fall": {
+    "text": "The news comes in the dead of winter, by a rider who has killed three horses: in Theopolis the Basilissa has been put off her throne by her own treasurer and sent to an island to spin wool. The marriage is a dead letter. So is the man who carried it.\n\nYou find Kallinos packing. Not his silver: his books. 'My empress has fallen,' he says, without turning around. 'Do I look like a man who falls with empresses? Do not answer. I am deciding which way to fall.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "kal_asset"
+          ]
+        },
+        "text": "He already works for you. 'At least,' he says, 'one of my masters is still standing. Do try to stay that way.'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "Take ship east with him, and his new masters.",
+        "goto": "end_e4_patrician",
+        "when": {
+          "all": [
+            "kal_owner"
+          ]
+        }
+      },
+      {
+        "label": "Take ship east with Kallinos, as his friend.",
+        "goto": "end_e4_patrician",
+        "if": {
+          "vars": {
+            "e4_kal": {
+              "gte": 2
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "kal_owner"
+          ]
+        },
+        "locked": "Go east with Kallinos -- but he hardly knows you."
+      },
+      {
+        "label": "Turn him now, while his empress falls.",
+        "goto": "e4_proposal_turned",
+        "if": {
+          "vars": {
+            "guile": {
+              "gte": 5
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "kal_asset",
+            "kal_owner"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "kal_asset": true,
+            "kal_owner": false
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Turn Kallinos -- but he is still the better player."
+      },
+      {
+        "label": "Leave him to his books, and tell the emperor it is over.",
+        "goto": "e4_exit",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e4_proposal_turned": {
+    "text": "'Work for me,' you say, 'and you will not have to fall at all.'\n\nHe stops packing. He looks at you for a long moment with his head on one side, the way he looks at Westrian beer. 'What a charming idea,' he says. 'What does it pay, in the West?' And then, before you can answer: 'No. Do not tell me. I accept. I have always wanted to be underpaid by someone I respect.' He unpacks one book, and puts it back on the shelf.",
+    "choices": [
+      {
+        "label": "Shake his hand on it, and go back to the hall.",
+        "goto": "e4_exit"
+      }
+    ]
+  },
+  "e4_proposal_take": {
+    "text": "He likes it. You can see him like it: an old man crowned in a church, offered the other half of the world in a letter. 'One empire,' he says slowly, as if he were counting it.\n\nThen his eyes go to the empty chair beside his own. 'Send to her for terms,' he says. 'Long terms. Let them take the winter to get there, and the spring to come back.' Adalric opens his mouth; the emperor lifts one finger, and Adalric shuts it.",
+    "choices": [
+      {
+        "label": "Bow, and leave him to the fire.",
+        "goto": "e4_exit"
+      }
+    ]
+  },
+  "e4_proposal_let": {
+    "text": "'She will not live,' the emperor repeats. 'You say it like a man who knows something.' He watches you, and you hold his eye, and say nothing more.\n\nThen he grunts. 'Empresses live forever. So do old men. I am counting on it.' But he sends no answer to Theopolis that night, nor the next, and when Kallinos asks after it, the chamberlain tells him the emperor has gone hunting.",
+    "choices": [
+      {
+        "label": "Bow, and leave him to the fire.",
+        "goto": "e4_exit"
+      }
+    ]
+  }
+}

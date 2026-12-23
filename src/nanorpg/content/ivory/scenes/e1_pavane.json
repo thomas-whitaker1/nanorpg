@@ -1,0 +1,383 @@
+{
+  "e1_pavane": {
+    "text": "Pavane sits in its marshes like a heron in a pond: one leg of stone bridge over the Ticinus, the rest of it walls and towers and reeds. King Desmar has shut the gates and filled the granaries, and he means to wait you out.\n\nThe host digs in around it as the leaves turn. The king's tent goes up on the only dry hill. Everyone else gets the mud.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "des_free"
+          ]
+        },
+        "text": "On the third night an arrow comes over the river wall into your lines, with a letter wound around the shaft. It is addressed, in a clean Westrian hand, to Hollin."
+      }
+    ],
+    "art": "pl_pavane",
+    "choices": [
+      {
+        "label": "Attend the king's tent with his staff.",
+        "goto": "e1_pavane_staff",
+        "when": {
+          "all": [
+            "e1_mf2_pope"
+          ]
+        }
+      },
+      {
+        "label": "Take your men down to the river lines.",
+        "goto": "e1_pavane_camp"
+      },
+      {
+        "label": "Join the ladder companies under the north wall.",
+        "goto": "e1_pavane_ladders"
+      },
+      {
+        "label": "Unwind the letter from the arrow and read it.",
+        "goto": "e1_pavane_letter",
+        "when": {
+          "all": [
+            "des_free"
+          ]
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_mf3",
+        "end_e1_fever"
+      ],
+      "reads": {
+        "flags": [
+          "des_free",
+          "e1_mf2_pope"
+        ],
+        "vars": [
+          "court",
+          "e1_des",
+          "lore"
+        ]
+      }
+    }
+  },
+  "e1_pavane_staff": {
+    "text": "You spoke for the Old City at the Mayfield, and the king remembers it: you are given a stool at the end of his table and the work nobody else wants. You count. Wagons, oxen, arrows, bread. Men.\n\nAdalric has the stool at the other end. He counts nothing and is in every room the king enters. By December your tallies of the men have begun to go one way only, and you have begun to understand why nobody wanted the work.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_excuse"
+          ]
+        },
+        "text": "'Hollin,' the king says, the first morning, without looking up. 'Your steward writes a good letter. Let us see if you write a good tally.'"
+      },
+      {
+        "if": {
+          "all": [
+            "p_ledger"
+          ]
+        },
+        "text": "You read every line before you sign it. Reginar would approve. The quartermasters do not."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Take the true count to Adalric first.",
+        "goto": "e1_pavane_adalric"
+      }
+    ]
+  },
+  "e1_pavane_council": {
+    "text": "The council meets at night in the king's tent, with a brazier and a map of the walls weighted with stones. Adalric speaks first. The camp, he says, is in good heart; a little sickness by the river, as there always is in winter; the men are singing.\n\nThe king looks at you. He has seen your tallies on the table, upside down from where he sits, and he cannot read them, and everyone in the tent knows it.\n\n'Do not tell me what Adalric thinks,' he says. 'Tell me what you saw.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "He asks you, and not the counts beside you, and the counts notice."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'The river camp is dying, lord. A hundred men a week.'",
+        "goto": "e1_pavane_council_after",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "b_car": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask leave to go down to the ladder companies instead.",
+        "goto": "e1_pavane_ladders"
+      }
+    ]
+  },
+  "e1_pavane_ladders": {
+    "text": "The ladder companies winter under the north wall in huts of wattle and turf, out of bowshot. All winter they build: ladders of green ash, mantlets of hurdles, a covered ram that the defenders set fire to twice. Every few days someone on the wall drops a stone on someone careless. The work is cold and slow, and the city watches every rung you cut.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_warband"
+          ]
+        },
+        "text": "The old hands in the huts know a warband man when they see one, and give you the end of the bench nearest the fire."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Dig in with them for the winter.",
+        "goto": "e1_pavane_huts"
+      }
+    ]
+  },
+  "e1_pavane_storm": {
+    "text": "The breach is a slope of broken stone with a wall of shields at the top of it. You go up it in the gray light with a hundred others, and the noise is beyond anything you have heard, and the stones roll under your feet like a riverbed.\n\nYou remember three things afterward. A Longbeard boy with a spear too long for him. A woman on a roof, throwing tiles. And the moment the shield wall at the top gives way, all at once, like ice.\n\nThe city does not open its gates that day. But it has seen the breach held, and in the siege lines everyone knows it will not be long now.",
+    "choices": [
+      {
+        "label": "Come down off the breach alive, and sleep.",
+        "goto": "e1_mf3",
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_pavane_camp": {
+    "text": "Your men are given a stretch of the river lines where the ground is never quite water and never quite earth. The fever comes in with the November fogs. First Wido, the smith's son from Ascwic, who carried your shield on the road; then two of the Merle men; then the whole river camp stops counting out loud.\n\nThe order from the king's hill is plain and nailed to a post: no company leaves the line. The hills to the north are dry and clean and two hours' march away. You can see them on a clear morning.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_promise"
+          ]
+        },
+        "text": "You promised Reginar at the ford that you would come back with the land still yours. You did not think, then, about the men."
+      }
+    ],
+    "choices": [
+      {
+        "label": "March your sick men out to the hills, without leave.",
+        "goto": "e1_pavane_march"
+      },
+      {
+        "label": "Hold the line as ordered, and nurse them yourself.",
+        "goto": "e1_pavane_order"
+      }
+    ]
+  },
+  "e1_pavane_march": {
+    "text": "You go at night, with the sick in carts and the well carrying the half-well, and nobody stops you because nobody believes anyone would do it. By dawn you are in the dry hills, among pines, with a clean stream and the smell of resin.\n\nOne more of yours dies in the first week, and a dozen from the companies that followed you out. After that nobody does.\n\nA rider comes up from the king's hill in the second week with a sealed letter. It is short. You have left the line without leave; when the siege is done, you will answer for it before the king and the whole court.",
+    "choices": [
+      {
+        "label": "Bring them into the spring alive, and answer for it.",
+        "goto": "e1_pavane_answer",
+        "effect": {
+          "flags": {
+            "e1_cloud": true
+          },
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_pavane_order": {
+    "text": "At Christmas the order changes, but only for some. The king's marshal rides down the river lines with a list: every lord with a banner is to move up to the hill camp, out of the bad air. The companies stay where they are. Someone has to hold the line.\n\nYour men watch you read it. Nobody says anything. One of them is still feverish, and laughs, because he thinks it is a joke.",
+    "choices": [
+      {
+        "label": "Go up to the hill camp, as you are ordered.",
+        "goto": "e1_pavane_storm"
+      },
+      {
+        "label": "Refuse. Your place is here with your men.",
+        "goto": "e1_pavane_order2"
+      }
+    ]
+  },
+  "e1_pavane_order2": {
+    "text": "In January the fever finds you too. You know it first as a cold that will not leave your hands, then as a heat behind your eyes.\n\nRothar comes down himself, in the end, with a spare horse and the king's ring on a cord to show he means it. He stands in the door of your hut with the fog behind him and does not come in.\n\n'This is the second time of asking,' he says. 'There is no third. Get on the horse, Hollin. Nobody will sing about you if you die in a ditch.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "b_rot": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "He says it lightly. His hand on the doorpost is white at the knuckles."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Get on the horse. Let him take you up the hill.",
+        "goto": "e1_pavane_storm"
+      },
+      {
+        "label": "Refuse him again. The fever may take you.",
+        "goto": "end_e1_fever"
+      }
+    ]
+  },
+  "e1_pavane_letter": {
+    "text": "The letter is from Desira.\n\nShe writes that she is inside the walls, in her father's house, and that the granaries are not as full as he says. She writes that her father will not open the gates to a man who put his daughter aside, and that the lords around him would, if they could open them without being cut down in the street.\n\n'You stood with me once when it cost you,' she writes. 'I ask it again. Come to the water gate below the bridge at moonrise. Come alone. Burn this.'",
+    "choices": [
+      {
+        "label": "Burn it, and go down to the water gate at moonrise.",
+        "goto": "e1_pavane_postern"
+      },
+      {
+        "label": "Burn it, and go back to your own lines.",
+        "goto": "e1_pavane_camp"
+      }
+    ]
+  },
+  "e1_pavane_postern": {
+    "text": "The water gate is a black arch over black water. A rope is let down, and then a lantern, and then Desira herself, wrapped in a servant's cloak, who sits on the steps above the river as if it were a throne.\n\n'You came,' she says. 'Good. Here is what the lords of Pavane want: their lives, their lands, no sack. My father to a monastery and not to a block. In return, the gates, at Easter.' She looks at you without much hope. 'It will need a man the king will listen to. Are you one?'",
+    "choices": [
+      {
+        "label": "Carry her terms to the king, by your wits.",
+        "goto": "e1_pavane_nights",
+        "if": {
+          "vars": {
+            "e1_des": {
+              "gte": 1
+            },
+            "lore": {
+              "gte": 1
+            }
+          }
+        },
+        "locked": "Carry her terms -- but you would be outwitted at the table."
+      },
+      {
+        "label": "Carry her terms, on your standing at court.",
+        "goto": "e1_pavane_nights",
+        "if": {
+          "vars": {
+            "e1_des": {
+              "gte": 1
+            },
+            "court": {
+              "gte": 2
+            }
+          }
+        },
+        "locked": "Carry her terms -- but no one at court would back you."
+      },
+      {
+        "label": "'I am not that man. Not yet.' Go back to your lines.",
+        "goto": "e1_pavane_camp"
+      }
+    ]
+  },
+  "e1_pavane_terms": {
+    "text": "Adalric hears of it before you are halfway up the hill, and rides ahead to explain that he has been treating with the Longbeard lords all along.\n\nThe king hears him out. Then he sends for you, and has you say Desira's terms over to him twice, word for word, as you carried them from the water gate.\n\n'Easter,' he says at last. 'No sack. The old man goes to a monastery.' He looks at you. 'She chose her go-between well. Tell her so.'",
+    "choices": [
+      {
+        "label": "Take the king's word back to the water gate.",
+        "goto": "e1_mf3",
+        "effect": {
+          "flags": {
+            "w_pavane_peace": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_pavane_adalric": {
+    "text": "Adalric reads your tally by the brazier in his own tent, which is warmer than yours and has a carpet. He reads it twice. Then he takes up a pen and, very neatly, changes a seven to a one.\n\n'The king does not like bad news in winter,' he says pleasantly. 'He gets restless. Restless kings storm walls too early, and then where are we? In the marsh, dead.' He holds the tally out to you. 'Sign it, Hollin. It is kinder. Everyone will thank you in the spring.'",
+    "choices": [
+      {
+        "label": "Take the tally back, and scrape his one off it.",
+        "goto": "e1_pavane_council"
+      },
+      {
+        "label": "Leave him his tally. Ask for the ladder companies.",
+        "goto": "e1_pavane_ladders"
+      }
+    ]
+  },
+  "e1_pavane_huts": {
+    "text": "Christmas in the huts is a pot of beans, a skin of Longbeard wine someone stole, and a chaplain who says mass on an upturned ladder. At midnight the bells of Pavane ring across the marsh for the same feast, and both sides stop shooting to listen.\n\nIn March the sappers bring down a length of the curtain wall by the river gate, and the word goes round the huts at dusk: first light, the breach, every man who can stand.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_promise"
+          ]
+        },
+        "text": "A letter comes up from Hollin with the bean carts, in Reginar's hand. The wheel is turning, it says. He has kept it turning. He hopes you are keeping warm, which you are not."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Stand to at the breach before dawn.",
+        "goto": "e1_pavane_storm"
+      }
+    ]
+  },
+  "e1_pavane_nights": {
+    "text": "You go back to the water gate three more nights, each time with a little more of the king's mind and a little less of your own. Desira bargains like a merchant and talks like a queen: the lords' lands, a monastery with a garden for her father, safe-conduct for her brother's men to leave the city by the east road.\n\nOn the last night, with the terms agreed, she sits a while longer on the wet steps. 'In Pavane we have a word for what was done to me,' she says. 'In Westrian you have only \"annulment\". It is a poor word.' Then she goes up the rope.",
+    "choices": [
+      {
+        "label": "Take the terms to the king's tent at dawn.",
+        "goto": "e1_pavane_terms"
+      }
+    ]
+  },
+  "e1_pavane_council_after": {
+    "text": "For a while nobody in the tent says anything. Then the king puts both fists on the map, over the river lines, and sends the counts out -- all of them, Adalric with the rest. When they have gone he calls the marshal back alone.\n\n'The river camp goes up to the hills by morning,' he says. 'Every company. Any man who cannot walk goes in the carts.' He does not thank you. He looks at your tallies for a long time instead.\n\nOutside, Adalric is waiting by the horse lines. He does not look at you as you pass.",
+    "choices": [
+      {
+        "label": "Go down to the river camp with the order.",
+        "goto": "e1_mf3"
+      }
+    ]
+  },
+  "e1_pavane_answer": {
+    "text": "In the spring you bring them down out of the hills, every man who went up and some who were carried, and ride to the king's hill to answer for it.\n\nCarlomar hears you in front of his counts. He is angry the way weather is angry. He calls it desertion. If every lord with a cough took his men to the hills, he says, he would be besieging Pavane alone, and you will kneel for it at the Mayfield with the whole host watching. Then his eyes go past you to the men at your back, and he counts them, and says nothing more.",
+    "choices": [
+      {
+        "label": "Go back to your men and wait for the Mayfield.",
+        "goto": "e1_mf3"
+      }
+    ]
+  }
+}

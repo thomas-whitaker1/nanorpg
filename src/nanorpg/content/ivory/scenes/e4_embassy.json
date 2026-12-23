@@ -1,0 +1,597 @@
+{
+  "e4_embassy_mend": {
+    "text": "Kallinos receives you in the garden of the embassy house, under an awning, with a cup of Westrian beer he holds as far from his face as his arm allows.\n\n'You declined my table last time,' he says. 'Was it the beer? Is it ever not the beer? I have asked my empress to send a better cook. She has sent a better spy. Which of the two would you prefer to dine with tonight?' He smiles. 'Do sit. Or do you mean to decline again, and should I have the chair taken away?'",
+    "choices": [
+      {
+        "label": "Sit, and drink his beer without a word.",
+        "goto": "e4_winter_y2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_kal_cool": false
+          },
+          "vars": {
+            "e4_kal": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit, and drink his beer without a word.",
+        "goto": "e4_winter_y3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_kal_cool": false
+          },
+          "vars": {
+            "e4_kal": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit, where the whole court can see you do it.",
+        "goto": "e4_winter_y2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_kal_used": true,
+            "e4_kal_cool": false
+          },
+          "vars": {
+            "e4_kal": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit, where the whole court can see you do it.",
+        "goto": "e4_winter_y3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_kal_used": true,
+            "e4_kal_cool": false
+          },
+          "vars": {
+            "e4_kal": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Decline again, and do not come back.",
+        "goto": "e4_winter_y2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_kal_shut": true
+          }
+        }
+      },
+      {
+        "label": "Decline again, and do not come back.",
+        "goto": "e4_winter_y3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_kal_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_winter_y2",
+        "e4_winter_y3"
+      ],
+      "reads": {
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "row": "e4_embassy_b0",
+      "assume": {
+        "all": [
+          "e4_kal_cool"
+        ],
+        "none": [
+          "e4_kal_shut"
+        ]
+      }
+    }
+  },
+  "e4_embassy_b0": {
+    "text": "The Golden embassy has taken a merchant's house below the palace and filled it with things that do not belong in Aquenna: silk on the walls, a silver lamp with nine flames, a cook from Theopolis who weeps over Westrian butter.\n\nKallinos the spatharios wears his years as he wears his silk: beautifully, as if someone had given them to him. 'Will you eat, {lord}?' he says. 'Will you tell me why the West puts butter on everything? Will you let me ask you questions while you do, and answer one in three?'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ber_east"
+          ]
+        },
+        "text": "He brokered the match that took Berthild east. He mentions her once, lightly, to see what your face does."
+      },
+      {
+        "if": {
+          "items": [
+            "ivory diptych"
+          ]
+        },
+        "text": "He knows about the ivory in your chest. Of course he does. 'Do you like it?' he asks. 'Has it made you want to see the city it shows?'"
+      }
+    ],
+    "art": "em_kal",
+    "choices": [
+      {
+        "label": "Eat, and answer his questions with your own.",
+        "goto": "e4_embassy_dinner",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e4_kal": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Eat, and answer his questions with your own.",
+        "goto": "e4_embassy_dinner",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e4_kal": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Eat, and answer his questions with your own.",
+        "goto": "e4_embassy_dinner",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e4_kal": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see you at his table.",
+        "goto": "e4_winter_y1",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_kal_used": true
+          },
+          "vars": {
+            "e4_kal": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see you at his table.",
+        "goto": "e4_winter_y2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_kal_used": true
+          },
+          "vars": {
+            "e4_kal": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see you at his table.",
+        "goto": "e4_winter_y3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_kal_used": true
+          },
+          "vars": {
+            "e4_kal": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Thank him, and keep Kallinos at arm's length.",
+        "goto": "e4_winter_y1",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_kal_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Thank him, and keep Kallinos at arm's length.",
+        "goto": "e4_winter_y2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_kal_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Thank him, and keep Kallinos at arm's length.",
+        "goto": "e4_winter_y3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_kal_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_winter_y1",
+        "e4_winter_y2",
+        "e4_winter_y3"
+      ],
+      "reads": {
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e4_kal_cool",
+          "e4_kal_shut"
+        ],
+        "vars": {
+          "e4_kal": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e4_embassy_b1": {
+    "text": "The second summer, he gives you the good wine and keeps the beer for himself, as a penance, he says, for something he will not name.\n\nHe asks about Barcina, about the Dene, about the king's sleep. You notice that he never asks about the thing he wants to know. You notice, after an hour, that you have told him anyway, in the shape of what you did not say. 'What does my empress want?' he says, when you ask. 'What does anyone on a throne want? To stay on it. Did you need me to tell you that?'",
+    "choices": [
+      {
+        "label": "Drink his good wine, and enjoy the game.",
+        "goto": "e4_winter_y2",
+        "effect": {
+          "vars": {
+            "e4_kal": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let Kallinos's friendship carry you upward.",
+        "goto": "e4_winter_y2",
+        "effect": {
+          "flags": {
+            "e4_kal_used": true
+          },
+          "vars": {
+            "e4_kal": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave before you tell him anything else.",
+        "goto": "e4_winter_y2",
+        "effect": {
+          "flags": {
+            "e4_kal_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_winter_y2"
+      ],
+      "row": "e4_embassy_b0",
+      "assume": {
+        "none": [
+          "e4_kal_cool",
+          "e4_kal_shut"
+        ],
+        "vars": {
+          "e4_kal": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e4_embassy_peak": {
+    "text": "This summer the embassy house is half packed. There are rumors from Theopolis, Kallinos says, of the kind that make a careful man look at his luggage. He gives you dinner alone, on the terrace, with the nine-flamed lamp.\n\n'My empress is a remarkable woman,' he says. 'She has blinded her own son to keep a throne. She will not keep it long. I have served her for thirty years.' He turns the cup. 'Do you know what becomes of a fallen empress's servants? Neither do I. I mean to stay ignorant.'",
+    "art": "em_kal",
+    "choices": [
+      {
+        "label": "'No. You look like a man looking for a new one.'",
+        "goto": "e4_embassy_offer"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_winter_y3"
+      ],
+      "reads": {
+        "flags": [
+          "e4_kal_used"
+        ],
+        "vars": [
+          "guile"
+        ]
+      },
+      "row": "e4_embassy_b0",
+      "assume": {
+        "none": [
+          "e4_kal_cool",
+          "e4_kal_shut",
+          "e4_kal_peaked"
+        ],
+        "vars": {
+          "e4_kal": {
+            "gte": 1
+          }
+        }
+      }
+    }
+  },
+  "e4_embassy_offer": {
+    "text": "He laughs, delighted. 'Then let us be honest, which neither of us enjoys. There is gold in that chest, for a Westrian friend who would tell me things. Or there is the other way round, which is more interesting: a Golden friend who would tell you things.' He spreads his hands. 'Work for you? What a charming idea. What does it pay, in the West? Beer?'\n\nThe lamp's nine flames lean in the wind off the hills. He waits, quite still, for you to see which way he has left the door open.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e4_kal_used"
+          ]
+        },
+        "text": "You have used his table to rise at court. He knows exactly what that makes you, and it is not a man he would serve."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Turn him: let the old fox work for you.",
+        "goto": "e4_winter_y3",
+        "if": {
+          "none": [
+            "e4_kal_used"
+          ],
+          "vars": {
+            "guile": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "kal_asset": true,
+            "kal_owner": false,
+            "e4_kal_peaked": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Turn him -- but he would never trust you that far."
+      },
+      {
+        "label": "Open the chest, and take his gold.",
+        "goto": "e4_winter_y3",
+        "effect": {
+          "flags": {
+            "kal_owner": true,
+            "kal_asset": false,
+            "e4_kal_peaked": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Refuse both, politely, and finish your wine.",
+        "goto": "e4_winter_y3",
+        "effect": {
+          "flags": {
+            "e4_kal_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e4_embassy_dinner": {
+    "text": "The cook sends in eels, then a hare in a sauce of plums, then a dish of Westrian butter on a silver plate, set in the middle of the table like a captured standard. Kallinos asks how many men Carlomar can raise in a month. You ask how many ships the Golden fleet lost to the storms this year. He asks whether Ludwin really prays as much as they say. You ask whether his empress sleeps at night.\n\nBoth of you eat the butter. Neither of you answers anything, and he is delighted with you.",
+    "choices": [
+      {
+        "label": "Walk home through the dark.",
+        "goto": "e4_winter_y1",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk home through the dark.",
+        "goto": "e4_winter_y2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk home through the dark.",
+        "goto": "e4_winter_y3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "e3_tassilan": {
+    "text": "Duke Tassilan of Baiaria comes into the hall at Angelsheim dressed like a duke, in red with gold at his throat, and bows to the king exactly as low as a cousin should and no lower. He is fifty, handsome, and very calm. Behind him come his own Baiarian lords, who will testify against him, and do not look at him.\n\nThe king watches him all the way up the hall. 'Tassilan swore,' he says to nobody, quite loudly. 'I swore. Only one of us remembered.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e3_mf3_jury"
+          ]
+        },
+        "text": "You asked for a seat on the jury at the Mayfield, and you have one: a bench among the counts and bishops, close enough to see the duke's hands."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Listen while the charges are read.",
+        "goto": "e3_tassilan_charges"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_winter_y3"
+      ],
+      "reads": {
+        "flags": [
+          "e3_mf3_jury"
+        ]
+      }
+    }
+  },
+  "e3_tassilan_charges": {
+    "text": "A clerk reads them out for an hour. That the duke made secret league with the Avri, the king's enemies. That he swore fealty and broke it. And, oldest and heaviest, that twenty-five years ago, in King Pepric's war in Aquilon, he left the host in the field without leave -- harisliz, desertion -- which the law punishes with death.\n\nTwenty-five years. Nobody in the hall was a judge then. The Baiarian lords stand up one by one and swear to all of it, in the same words, as if they had learned them from the same page.",
+    "choices": [
+      {
+        "label": "Ask to see the charges in the clerk's own hand.",
+        "goto": "e3_tassilan_parchment"
+      },
+      {
+        "label": "Find out who taught the Baiarians their words.",
+        "goto": "e3_tassilan_writer"
+      },
+      {
+        "label": "Take your seat among the judges.",
+        "goto": "e3_tassilan_jury",
+        "when": {
+          "all": [
+            "e3_mf3_jury"
+          ]
+        }
+      }
+    ]
+  },
+  "e3_tassilan_parchment": {
+    "text": "The clerk lets you see them in the evening, by a window. The new charges are on new parchment. The old one, the desertion, is on a leaf of old parchment that has been scraped and written over, and in the slanting light you can see the ghost of the first writing underneath: a list of horses, from some forgotten muster, in a different hand.\n\nThe charge is true, perhaps. The page is newer than it pretends. You copy both, the ghost and the charge, into your own book, and say nothing to anyone yet.",
+    "choices": [
+      {
+        "label": "Close the book, and wait for the verdict.",
+        "goto": "e3_tassilan_shorn",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_tassilan_writer": {
+    "text": "You buy a Baiarian squire a great deal of wine, and he tells you. The lords learned their words at Reginsburg in the spring, in the house of Count Gerolt, the old queen's brother, who has been promised the governing of Baiaria when the duke is gone, and who had the charges written out fair for them so they would not stumble.\n\nIt is not a crime to help a witness remember. It is very useful to know who did. You put the squire to bed, and the name away somewhere safe.",
+    "choices": [
+      {
+        "label": "Keep Gerolt's name, and go back to the hall.",
+        "goto": "e3_tassilan_shorn",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_tassilan_jury": {
+    "text": "The judges sit late in a side room with the shutters closed: counts, bishops, and you. Tassilan is brought in once, at his own asking, to speak for himself. He does not deny anything. He says he was a young man in the Aquilon war, and homesick, and wrong; that he swore to the king and to the Avri both because Baiaria lies between them and he was trying to keep it alive; that he has sons.\n\nThen he is taken out, and the bishop at the head of the table asks each of you, one by one, for your voice.",
+    "choices": [
+      {
+        "label": "Hear the other judges first.",
+        "goto": "e3_tassilan_vote"
+      }
+    ]
+  },
+  "e3_tassilan_vote": {
+    "text": "Count after count says it: guilty. A bishop says it with tears in his eyes. The old law is death, and everybody in the room knows the king will not have to use it; the vote is the thing he wants, and a man condemned can be shown mercy, and a man acquitted cannot.\n\nThe bishop looks at you. The room waits. You can hear the river through the shutters.",
+    "choices": [
+      {
+        "label": "'Guilty.' Give the king his verdict.",
+        "goto": "e3_tassilan_shorn",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Not guilty.' And let the king know it was you.",
+        "goto": "e3_tassilan_shorn",
+        "effect": {
+          "flags": {
+            "e3_cloud": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_tassilan_shorn": {
+    "text": "The sentence is death, and the king, having had it, gives it back. Tassilan asks only to be spared the shame of being shorn in front of the Westrians, and the king grants that too. They cut his hair in the crown in the chapel at Angelsheim with only monks watching, and send him with his sons to the abbey of Gemeticum, by the western sea. Baiaria goes to Count Gerolt.\n\nYou see the duke once more, at the gate, in a plain brown habit, with the red and gold folded in a bundle under his arm. He nods to you as if you had been at a feast together.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e3_cloud"
+          ]
+        },
+        "text": "Two voices in the side room said not guilty. The king knows whose. Men find somewhere else to stand when you pass."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride away from Angelsheim for the winter.",
+        "goto": "e3_winter_y3"
+      }
+    ]
+  }
+}

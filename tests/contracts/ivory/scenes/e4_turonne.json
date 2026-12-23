@@ -1,0 +1,1518 @@
+{
+  "e4_turonne_mend": {
+    "text": "Aelfwin is in the cloister walk at Saint Mardo with a rug over his knees and a psalter he is not reading. He sees you at the far end and goes on not reading it until you are close enough to hear him sniff.\n\n'Tobias,' he says. 'Last time you left me to the monks. The monks were delighted. They have never had anyone to correct before.' He shuts the book. 'I am told it is a sin to sulk at my age. I find it is one of the few I can still manage.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "He is very thin this year. The rug does not hide it, and he does not try to make it."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'Then sulk at me, Master. I have earned it.'",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_alf_cool": false
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Then sulk at me, Master. I have earned it.'",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_alf_cool": false
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to him, and ask for his letters after.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true,
+            "e4_alf_cool": false
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to him, and ask for his letters after.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true,
+            "e4_alf_cool": false
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to his sulk, and do not come back.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_alf_shut": true
+          },
+          "vars": {
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to his sulk, and do not come back.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_alf_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf3",
+        "e4_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "row": "e4_turonne_b0",
+      "assume": {
+        "all": [
+          "e4_alf_cool"
+        ],
+        "none": [
+          "e4_alf_shut"
+        ]
+      }
+    }
+  },
+  "e4_turonne_b0": {
+    "text": "Turonne is a gray town on a gray river, and the abbey of Saint Mardo sits in the middle of it like a hen on eggs. Aelfwin has a room over the scriptorium so that he can hear the pens.\n\n'You,' he says, peering. 'One of Carlomar's men. I taught half of you to spell and the other half to pretend. Sit.' He hands you a book. 'Read to me. My eyes have gone over to the enemy. Slowly; I want to hear every mistake.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "He is dying. Everyone at Saint Mardo knows it, and he has forbidden them to say so in Latin, where it would sound true."
+      }
+    ],
+    "art": "pl_abbey",
+    "choices": [
+      {
+        "label": "Read to him, and let him find the mistakes.",
+        "goto": "e4_turonne_mistakes",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Read to him, and let him find the mistakes.",
+        "goto": "e4_turonne_mistakes",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Read to him, and let him find the mistakes.",
+        "goto": "e4_turonne_mistakes",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask the old man for letters to the great.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask the old man for letters to the great.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask the old man for letters to the great.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to the monks of Saint Mardo.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to the monks of Saint Mardo.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to the monks of Saint Mardo.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf2",
+        "e4_mf3",
+        "e4_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e4_alf_cool",
+          "e4_alf_shut"
+        ],
+        "vars": {
+          "b_alf": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e4_turonne_b1": {
+    "text": "He is writing letters to everyone he ever taught. There is a basket of them on the floor, sealed, waiting for a rider. 'My letters go everywhere,' he says, 'and come back with nothing in them. Your counts write me that they are well. I know they are well. I want to know whether they are reading.'\n\nHe makes you read him three answers aloud and marks the spelling on a wax slate. 'Fifteen years since I told every count to keep a school,' he says. 'I still imagine their faces. I do it nightly. It is my one vice.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "alf_letter"
+          ]
+        },
+        "text": "Near the bottom of the basket is a letter to Carlomar, about the font. You kept Aelfwin's letter against forced baptism, once. He sees you see it and says nothing."
+      },
+      {
+        "if": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "His hand shakes now. He makes the monks hold the slate."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Read him the answers, and the spelling too.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Read him the answers, and the spelling too.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Read him the answers, and the spelling too.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him to write to the great on your behalf.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him to write to the great on your behalf.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him to write to the great on your behalf.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave the letters to his monks, and ride home.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave the letters to his monks, and ride home.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave the letters to his monks, and ride home.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf2",
+        "e4_mf3",
+        "e4_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "row": "e4_turonne_b0",
+      "assume": {
+        "none": [
+          "e4_alf_cool",
+          "e4_alf_shut"
+        ],
+        "vars": {
+          "b_alf": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e4_turonne_b2": {
+    "text": "You find Aelfwin in his room over the scriptorium at Saint Mardo, wrapped in two blankets, with the pens scratching away below him.\n\n'The monks here whisper,' he says. 'All day, like mice in a psalter. I have asked them to shout, and they look at me as if I were the devil.' The window is open on the river and the room is cold, because he likes to hear the boats.\n\nHe tells you about Eborac: the school by the minster, the north wind, the boy he was. He has never told anyone. Halfway through he stops. 'I am jealous of all of you,' he says. 'Every pupil I had went off and loved something else more. A king, a woman, a war. I loved a school. It is not much to hold on a cold night.'",
+    "choices": [
+      {
+        "label": "'It held me, Master. It still does.'",
+        "goto": "e4_turonne_held",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'It held me, Master. It still does.'",
+        "goto": "e4_turonne_held",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him for a letter to the king, for your sake.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him for a letter to the king, for your sake.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Close the window, and leave him to the river.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Close the window, and leave him to the river.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf2",
+        "e4_mf3"
+      ],
+      "reads": {
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "row": "e4_turonne_b0",
+      "assume": {
+        "none": [
+          "e4_alf_cool",
+          "e4_alf_shut"
+        ],
+        "vars": {
+          "b_alf": {
+            "eq": 2
+          }
+        }
+      }
+    }
+  },
+  "e4_turonne_peak": {
+    "text": "He sends for you. The rider finds you at Aquenna and says only: the master asks.\n\nAelfwin is sitting up in bed with three pillows, a psalter and a list. The list is of every book in the Palace School, with what is wrong with each of them in the margin.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "alf_heir"
+          ]
+        },
+        "text": "'The school,' he says. 'It is yours. I named you, and I have not changed my mind, though I have tried, for the exercise. But a school should go with its list: every fault in every book. Sit, and let me finish.'"
+      },
+      {
+        "if": {
+          "none": [
+            "alf_heir"
+          ]
+        },
+        "text": "'The school,' he says. 'The man who keeps it now was not my choice. He was the court's, and he keeps it the way a goose keeps a library. I mean to mend that before I go. I have been making up my mind for a month. Sit, and let me finish.'"
+      }
+    ],
+    "art": "em_alf",
+    "choices": [
+      {
+        "label": "Sit on the end of the bed, and let him finish.",
+        "goto": "e4_turonne_ask"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf2",
+        "e4_mf3",
+        "e4_exit",
+        "sk_rite_orders"
+      ],
+      "reads": {
+        "flags": [
+          "alf_heir",
+          "alf_used",
+          "p_cleric",
+          "sp_ber",
+          "sp_des",
+          "sp_hrod",
+          "sp_imma"
+        ],
+        "vars": [
+          "e4_yr",
+          "lore"
+        ]
+      },
+      "row": "e4_turonne_b0",
+      "assume": {
+        "none": [
+          "e4_alf_cool",
+          "e4_alf_shut",
+          "e4_alf_peaked"
+        ],
+        "vars": {
+          "b_alf": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e4_turonne_y2": {
+    "text": "The court is in the Old City, and Aelfwin is furious not to be there. 'They will crown him in a church,' he says, 'and nobody will write it down properly. They will get the Latin wrong. They will put it in the wrong year.'\n\nHe makes you promise to find out exactly what the Pontiff said, word for word. Then he falls asleep in the middle of a sentence, and wakes up and finishes it, and does not notice he has been away.",
+    "choices": [
+      {
+        "label": "Stay through the winter, and keep his slate.",
+        "goto": "e4_mf3",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Pray for him in Saint Mardo, and go home.",
+        "goto": "e4_mf3",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf3"
+      ],
+      "row": "e4_turonne_b0",
+      "assume": {
+        "all": [
+          "e4_alf_peaked"
+        ],
+        "none": [
+          "e4_alf_shut"
+        ]
+      }
+    }
+  },
+  "e4_turonne_y3": {
+    "text": "He is dying, and he has made the monks let you in, and they stand in the door unhappy about it. The room smells of wax and river damp. He cannot hold a book now, so you hold it.\n\nNear the end he opens his eyes and finds you. 'Tobias,' he says. His hand finds your sleeve. 'You noticed the angel, in the end. I saw you.' He does not say anything else. Toward morning the pens downstairs begin again.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "alf_heir"
+          ]
+        },
+        "text": "You are his heir. The list of books is on the table by the bed, with your name written at the top in the small clean hand."
+      }
+    ],
+    "art": "pl_abbey",
+    "choices": [
+      {
+        "label": "Finish the book he was reading, aloud, to the end.",
+        "goto": "e4_exit",
+        "effect": {
+          "flags": {
+            "alf_deathbed": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel with the monks, and say the office for him.",
+        "goto": "e4_exit",
+        "effect": {
+          "flags": {
+            "alf_deathbed": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_exit"
+      ],
+      "row": "e4_turonne_b0",
+      "assume": {
+        "all": [
+          "e4_alf_peaked"
+        ],
+        "none": [
+          "e4_alf_shut"
+        ]
+      }
+    }
+  },
+  "e4_turonne_vows": {
+    "text": "You come out of the abbey church at Saint Mardo a deacon, with the stole across your shoulder and Aelfwin waiting in the cold porch in a chair the monks carried down for him, because he would not miss it.\n\n'Deacon,' he says, trying the word. 'At last. I had begun to think I would have to ordain you myself, and I am not allowed. I am glad it was here.' He is pleased with himself all the way back up the stairs.",
+    "choices": [
+      {
+        "label": "Ride back to court in orders.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride back to court in orders.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride back to court in orders.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e4_turonne_ask": {
+    "text": "He talks for an hour: about the school, and the corrected Bible that is not finished, and the small clean hand that every scriptorium in Westria now writes and nobody thanks him for. Then he looks at you over the list for a long time.\n\n'A master names an heir,' he says. 'A friend, never a client. I would rather the school died than went to a man who wanted it for what it would get him.' He waits. 'So. What do you want of an old man, Tobias? Ask it plainly.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "alf_heir"
+          ]
+        },
+        "text": "He named you his heir years ago. He looks at the list as if checking you are still on it."
+      },
+      {
+        "if": {
+          "all": [
+            "alf_used"
+          ]
+        },
+        "text": "You have used Aelfwin's friendship to advance yourself. He will not say so. He will not need to."
+      },
+      {
+        "if": {
+          "vars": {
+            "lore": {
+              "lt": 4
+            }
+          }
+        },
+        "text": "He does not say what you both know: that your Latin is not yet a master's, and the school would eat you."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'The school, Master. Give it to me, and I will keep it.'",
+        "goto": "e4_mf2",
+        "if": {
+          "none": [
+            "alf_used"
+          ],
+          "vars": {
+            "lore": {
+              "gte": 4
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "alf_heir"
+          ],
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_heir": true,
+            "o_master": true,
+            "e4_alf_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Ask for the school -- but he would not name you now."
+      },
+      {
+        "label": "'The school, Master. Give it to me, and I will keep it.'",
+        "goto": "e4_mf3",
+        "if": {
+          "none": [
+            "alf_used"
+          ],
+          "vars": {
+            "lore": {
+              "gte": 4
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "alf_heir"
+          ],
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_heir": true,
+            "o_master": true,
+            "e4_alf_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Ask for the school -- but he would not name you now."
+      },
+      {
+        "label": "'The school, Master. Give it to me, and I will keep it.'",
+        "goto": "e4_exit",
+        "if": {
+          "none": [
+            "alf_used"
+          ],
+          "vars": {
+            "lore": {
+              "gte": 4
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "alf_heir"
+          ],
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_heir": true,
+            "o_master": true,
+            "e4_alf_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Ask for the school -- but he would not name you now."
+      },
+      {
+        "label": "Kneel for the blessing of the heir he named.",
+        "goto": "e4_mf2",
+        "when": {
+          "all": [
+            "alf_heir"
+          ],
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_alf_peaked": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel for the blessing of the heir he named.",
+        "goto": "e4_mf3",
+        "when": {
+          "all": [
+            "alf_heir"
+          ],
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_alf_peaked": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel for the blessing of the heir he named.",
+        "goto": "e4_exit",
+        "when": {
+          "all": [
+            "alf_heir"
+          ],
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_alf_peaked": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Nothing. Let me read to you through the winter.'",
+        "goto": "e4_turonne_winter",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_alf_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Nothing. Let me read to you through the winter.'",
+        "goto": "e4_turonne_winter",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_alf_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Nothing. Let me read to you through the winter.'",
+        "goto": "e4_turonne_winter",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_alf_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him to present you for holy orders.",
+        "goto": "sk_rite_orders",
+        "when": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e4_alf_peaked": true
+          },
+          "vars": {
+            "sk_ret": {
+              "set": 6
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e4_turonne_mistakes": {
+    "text": "You read him Pliny, the second book, on the stars, slowly, and he stops you three times. A copyist has written seven for seventy. Another has dropped a whole line about the moon, so that the moon now does something impossible. The third mistake is yours: a long vowel read short. Each time he lifts one finger, and each time he is happier.\n\n'Three,' he says at the end, as pleased as a boy with a bird's nest. 'Come back. There will be more.'",
+    "choices": [
+      {
+        "label": "Leave him the book, and ride back to court.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him the book, and ride back to court.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him the book, and ride back to court.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e4_turonne_held": {
+    "text": "Aelfwin looks at you for a long moment, and then out at the river. 'That,' he says, 'is the kindest lie anyone has told me this winter.' Then, more quietly: 'No. I take it back. You read too well for it to be a lie. I taught you that much.'\n\nHe pulls the blankets up to his chin and makes you read the psalter aloud until the bell for vespers. He corrects you only twice, and gently, which he has never done in his life.",
+    "choices": [
+      {
+        "label": "Ride back to court in the morning.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride back to court in the morning.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e4_turonne_winter": {
+    "text": "So you stay. The monks give you a cell under his, and every morning you climb the stair with whatever book he has chosen and read until his eyes close. He finds mistakes in all of them: in Augustine, in Jerome, and best of all in a psalter he corrected himself thirty years ago, which delights him for a week.\n\nSome days he sleeps through the reading and wakes to correct a word you said an hour before. By the end of the winter you can hear an error coming before you reach it.",
+    "choices": [
+      {
+        "label": "Ride back to court when he lets you go.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride back to court when he lets you go.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride back to court when he lets you go.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        }
+      }
+    ]
+  }
+}

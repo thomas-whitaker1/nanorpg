@@ -1,0 +1,96 @@
+{
+  "e4_oath": {
+    "text": "[STUB] e4_oath: the general oath; the rolls; every free man over twelve.",
+    "choices": [
+      {
+        "label": "Ride as missus to take the county oaths.",
+        "goto": "e4_exit",
+        "if": {
+          "vars": {
+            "lore": {
+              "gte": 4
+            }
+          }
+        },
+        "when": {
+          "none": [
+            "e4_mf3_oath"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "o_missus": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Take the oaths as missus -- but you are not lettered enough."
+      },
+      {
+        "label": "Ride as missus to take the county oaths.",
+        "goto": "e4_exit",
+        "when": {
+          "all": [
+            "e4_mf3_oath"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "o_missus": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Swear, and drink to it.",
+        "goto": "e4_exit",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Seal your county's roll with your father's seal.",
+        "goto": "e4_exit",
+        "when": {
+          "items": [
+            "seal of hollin"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_exit"
+      ],
+      "reads": {
+        "flags": [
+          "e4_mf3_oath"
+        ],
+        "items": [
+          "seal of hollin"
+        ],
+        "vars": [
+          "lore"
+        ]
+      }
+    }
+  }
+}

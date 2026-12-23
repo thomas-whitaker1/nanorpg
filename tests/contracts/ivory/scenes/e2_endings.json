@@ -1,0 +1,13 @@
+{
+  "end_e2_rearguard": {
+    "text": "The Song of the Thornpass\n\n[STUB] end_e2_rearguard: you died in the rearguard; the Song is sung of you too.",
+    "art": "ev_thornpass"
+  },
+  "end_e2_qordessa": {
+    "text": "The Westrian of Qordessa\n\n[STUB] end_e2_qordessa: captured, sold south, ransomed by Ezra's network -- and you stayed, a translator in Qordessa.",
+    "art": "pl_teeth"
+  },
+  "end_e2_wolf": {
+    "text": "The Wolf of the Old Gods\n\n[STUB] end_e2_wolf: you went over to Widrun and the old gods."
+  }
+}

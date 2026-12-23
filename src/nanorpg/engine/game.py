@@ -28,12 +28,13 @@ from nanorpg.engine.extensions import (
 )
 from nanorpg.engine.input import prompt
 from nanorpg.engine.models import Story
+from nanorpg.engine.prose import presented
 from nanorpg.engine.renderer import Renderer
 from nanorpg.engine.save import DEFAULT_SAVE_FILE
 from nanorpg.engine.state import (
-    GameState,
     available_choices,
     commit_choice,
+    start_state,
 )
 
 __all__ = ["Game"]
@@ -77,7 +78,7 @@ class Game:
             self._command_hint = "a command"
         else:
             self._command_hint = ""
-        self.state = GameState(scene=story.start)
+        self.state = start_state(story)
         self._notice: str | None = None
 
     def run(self) -> None:
@@ -85,7 +86,10 @@ class Game:
         while True:
             scene = self.story.scenes[self.state.scene]
             art = self.story.art.get(scene.art) if scene.art is not None else None
-            choices = available_choices(scene, self.state)
+            # The scene as the player reads it here: paragraphs and terms
+            # resolved. Its choices are the scene's own, labels filled in.
+            shown = presented(scene, self.state, self.story.terms)
+            choices = available_choices(shown, self.state)
 
             notice, self._notice = self._notice, None
             header = [
@@ -94,11 +98,11 @@ class Game:
             notes = [
                 note
                 for addon in self.addons
-                for note in addon.choice_notes(scene, self.state)
+                for note in addon.choice_notes(shown, self.state)
             ]
             self.renderer.render_scene(
                 self.story.title,
-                scene,
+                shown,
                 art,
                 choices,
                 locked=notes,

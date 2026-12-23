@@ -1,0 +1,1063 @@
+{
+  "e4_prumia_mend": {
+    "text": "[STUB] e4_prumia_mend: you refused Hunald last time; a chance to mend it.",
+    "choices": [
+      {
+        "label": "Make it up to Hunald; ask nothing.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_cool": false
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to Hunald; ask nothing.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_cool": false
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to Hunald, and let it carry you.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true,
+            "e4_hun_cool": false
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to Hunald, and let it carry you.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true,
+            "e4_hun_cool": false
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Turn away from Hunald for good.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_shut": true
+          },
+          "vars": {
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Turn away from Hunald for good.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf3",
+        "e4_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "row": "e4_prumia_b0",
+      "assume": {
+        "all": [
+          "e4_hun_cool"
+        ],
+        "none": [
+          "e4_hun_shut"
+        ]
+      }
+    }
+  },
+  "e4_prumia_b0": {
+    "text": "[STUB] e4_prumia_b0: Hunald, rung 0 -- Hunald tonsured at Prumia.",
+    "art": "pl_abbey",
+    "choices": [
+      {
+        "label": "Spend the season with Hunald; ask nothing.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season with Hunald; ask nothing.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season with Hunald; ask nothing.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see you with the emperor's son.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see you with the emperor's son.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see you with the emperor's son.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Hunald at arm's length.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Hunald at arm's length.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Hunald at arm's length.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf2",
+        "e4_mf3",
+        "e4_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e4_hun_cool",
+          "e4_hun_shut"
+        ],
+        "vars": {
+          "b_hun": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e4_prumia_b1": {
+    "text": "[STUB] e4_prumia_b1: Hunald, rung 1 -- Hunald tonsured at Prumia.",
+    "choices": [
+      {
+        "label": "Spend the season with Hunald; ask nothing.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season with Hunald; ask nothing.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season with Hunald; ask nothing.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the prince's friendship carry you upward.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the prince's friendship carry you upward.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the prince's friendship carry you upward.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Hunald at arm's length.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Hunald at arm's length.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Hunald at arm's length.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf2",
+        "e4_mf3",
+        "e4_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "row": "e4_prumia_b0",
+      "assume": {
+        "none": [
+          "e4_hun_cool",
+          "e4_hun_shut"
+        ],
+        "vars": {
+          "b_hun": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e4_prumia_b2": {
+    "text": "[STUB] e4_prumia_b2: Hunald, rung 2 -- Hunald tonsured at Prumia.",
+    "choices": [
+      {
+        "label": "Spend the season with Hunald; ask nothing.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season with Hunald; ask nothing.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the prince's friendship carry you upward.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the prince's friendship carry you upward.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Hunald at arm's length.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Hunald at arm's length.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf2",
+        "e4_mf3"
+      ],
+      "reads": {
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "row": "e4_prumia_b0",
+      "assume": {
+        "none": [
+          "e4_hun_cool",
+          "e4_hun_shut"
+        ],
+        "vars": {
+          "b_hun": {
+            "eq": 2
+          }
+        }
+      }
+    }
+  },
+  "e4_prumia_peak": {
+    "text": "[STUB] e4_prumia_peak: the peak with Hunald -- Hunald tonsured at Prumia.",
+    "art": "pl_abbey",
+    "choices": [
+      {
+        "label": "Carry his letters out of Prumia.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_peaked": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Carry his letters out of Prumia.",
+        "goto": "e4_mf3",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_peaked": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Carry his letters out of Prumia.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hun_peaked": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Burn his letters, and tell him you did.",
+        "goto": "e4_mf2",
+        "effect": {
+          "flags": {
+            "e4_hun_peaked": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Burn his letters, and tell him you did.",
+        "goto": "e4_mf3",
+        "effect": {
+          "flags": {
+            "e4_hun_peaked": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Burn his letters, and tell him you did.",
+        "goto": "e4_exit",
+        "effect": {
+          "flags": {
+            "e4_hun_peaked": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        },
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf2",
+        "e4_mf3",
+        "e4_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "row": "e4_prumia_b0",
+      "assume": {
+        "none": [
+          "e4_hun_cool",
+          "e4_hun_shut",
+          "e4_hun_peaked"
+        ],
+        "vars": {
+          "b_hun": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e4_prumia_y2": {
+    "text": "[STUB] e4_prumia_y2: year 2 with Hunald, after the peak.",
+    "choices": [
+      {
+        "label": "Spend the season with Hunald, as old friends do.",
+        "goto": "e4_mf3",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season near Hunald, on your own affairs.",
+        "goto": "e4_mf3",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf3"
+      ],
+      "row": "e4_prumia_b0",
+      "assume": {
+        "all": [
+          "e4_hun_peaked"
+        ],
+        "none": [
+          "e4_hun_shut"
+        ]
+      }
+    }
+  },
+  "e4_prumia_y3": {
+    "text": "[STUB] e4_prumia_y3: year 3 with Hunald, after the peak.",
+    "choices": [
+      {
+        "label": "Spend the season with Hunald, as old friends do.",
+        "goto": "e4_exit",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season near Hunald, on your own affairs.",
+        "goto": "e4_exit",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_exit"
+      ],
+      "row": "e4_prumia_b0",
+      "assume": {
+        "all": [
+          "e4_hun_peaked"
+        ],
+        "none": [
+          "e4_hun_shut"
+        ]
+      }
+    }
+  }
+}

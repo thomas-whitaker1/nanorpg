@@ -9,5 +9,9 @@
       "vars": ["insight", "standing"],
       "items": true
     }
+  ],
+  "refrains": [
+    "We the People of the States of New-Hampshire, Massachusetts",
+    "not to win a vote but to keep a good man from despairing of the whole"
   ]
 }

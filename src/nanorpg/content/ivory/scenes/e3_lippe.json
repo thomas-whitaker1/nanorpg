@@ -1,0 +1,330 @@
+{
+  "e3_lippe": {
+    "text": "Below the Suentel hills the Wisura spreads out over gravel, and for ten miles either way this is the only place a horse can cross it. Whoever holds the ford holds the road home. There is a burned toll-house on the near bank and a log chapel on the far one, and between them, in the shallows, the leavings of an army that came down the hill much faster than it went up: a shield, a saddle, a banner pole snapped in two.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "text": "It is a month since the rout. Men are still coming down out of the hills in ones and twos, without horses, some without boots, and behind them, never quite seen, the Sahren who are following."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "Three summers since the rout, and the hills have not changed their minds. The clans who would not follow Widrun to the font have gone up into the Suentel, and this spring they caught a foraging party in the same ravine as before."
+      },
+      {
+        "if": {
+          "items": [
+            "the oliphant"
+          ]
+        },
+        "text": "Rothar's ivory horn hangs at your saddle, carried from his body. Men at the ford look at it, and then away. Nobody asks you to blow it."
+      }
+    ],
+    "art": "pl_forest",
+    "choices": [
+      {
+        "label": "Take a place in the line at the water.",
+        "goto": "e3_lippe_ford"
+      },
+      {
+        "label": "Find the officers who came down alive.",
+        "goto": "e3_lippe_survivors"
+      },
+      {
+        "label": "Go to the wounded in the log chapel.",
+        "goto": "e3_lippe_wounded"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_winter_y1",
+        "e3_winter_y2"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      }
+    }
+  },
+  "e3_lippe_ford": {
+    "text": "Forty men hold the ford, and a captain with his arm in a sling who is glad to see anyone at all. You stand in the water to your knees with a borrowed shield while the stragglers splash across behind you.\n\nAt dusk the Sahren come down to the far bank, not many, and look at the line, and do not like it. One of them shouts something across the water that makes the men who understand Sahren laugh, grimly. Then they wait, as you are waiting, for the dark. Somewhere upstream a horse that has lost its rider is calling and calling.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_warband"
+          ]
+        },
+        "text": "The warband taught you this: a ford is held by the men who do not step back first. Nothing else about it is complicated."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Hold the line until the last man is over.",
+        "goto": "e3_winter_y1",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_lippe_seen": true
+          },
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hold the line until the last man is over.",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_lippe_seen": true
+          },
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Pull the wounded from the shallows, and go.",
+        "goto": "e3_lippe_abbey",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_lippe_survivors": {
+    "text": "The officers who came down alive are sitting in the toll-house with a jug, telling each other what happened until it sounds like something that could not have been helped.\n\nNobody gave the order, it seems. Everybody had it. They were meant to wait for the horse, and did not wait; they went up the ravine at the trot, singing, and the hills closed over them. When you ask who said 'go', four men look at the jug at the same moment.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ada_foe"
+          ]
+        },
+        "text": "One of them asks, with a sidelong look, whether you have come to find something to use against Adalric. You and Adalric are open enemies; the whole host knows it. You say no. He does not believe you."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Keep asking, until somebody answers.",
+        "goto": "e3_lippe_order",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave the questions. Take a shield down to the water.",
+        "goto": "e3_winter_y1",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_lippe_seen": true
+          },
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave the questions. Take a shield down to the water.",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_lippe_seen": true
+          },
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_lippe_wounded": {
+    "text": "The log chapel has a floor of straw and a roof of sky where the thatch has burned. The wounded lie in rows under it, and one priest, who is not a physician and says so to everyone, goes up and down with water.\n\nThere is a monastery a day downriver, he says, with an infirmarian who knows his work and a barge to fetch the hurt. Nobody has sent for it. Nobody has had time. A boy with a broken leg asks you, very politely, whether he is going to die, and whether, if he is, someone will tell the captain it was not his fault.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "The priest sees your stole and nearly weeps. 'A deacon,' he says. 'Thank God. Hold the cup for me.'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "Fetch the barge and take them downriver yourself.",
+        "goto": "e3_lippe_abbey",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask the boy whose fault it was, then.",
+        "goto": "e3_lippe_order",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_lippe_abbey": {
+    "text": "The barge is flat and slow and smells of fish. You pole it yourself half the night, with twenty men laid out in the bottom on straw and the priest going between them with the water-skin.\n\nThe brothers at Hamala are waiting on the landing with torches, because a fisherman ran ahead to tell them. The infirmarian is an old Sahren convert with enormous hands who swears at the wounded in two languages and saves most of them. When the last man is carried up, he looks at your blistered palms and puts salve on them too, without asking, as if you were simply the twenty-first.",
+    "choices": [
+      {
+        "label": "Ride home for the winter with your hands bound.",
+        "goto": "e3_winter_y1",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_lippe_seen": true
+          }
+        }
+      },
+      {
+        "label": "Ride home for the winter with your hands bound.",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_lippe_seen": true
+          }
+        }
+      }
+    ]
+  },
+  "e3_lippe_order": {
+    "text": "It takes two days of questions, a jug, and a dead clerk's satchel fished out of the river. The answer is not treachery. It is worse than treachery, and more ordinary.\n\nSomebody rode ahead into the ravine without waiting for the horse, so as to have the victory without sharing it. The order is in the satchel, in his own hand, under his own seal, and it is very confident. Nobody wants to know this, which is what makes it worth knowing.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "text": "Two of them, in fact: palace counts, both dead in the hills now, with families at court who are already composing the songs."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "This spring's foragers went up the same ravine for the same reason, under a captain who lived. You know his name now. So, by the evening, does he."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride home with the satchel, and say nothing yet.",
+        "goto": "e3_winter_y1",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_lippe_seen": true
+          }
+        }
+      },
+      {
+        "label": "Ride home with the satchel, and say nothing yet.",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_lippe_seen": true
+          }
+        }
+      }
+    ]
+  }
+}

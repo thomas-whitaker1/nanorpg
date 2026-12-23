@@ -1,0 +1,661 @@
+{
+  "e1_counting_mend": {
+    "text": "Ezra rises when you come in, and bows, and calls you {lord}, as he did on the first day, as if there had been no days since. Yosef is sent upstairs. The map is rolled up before you can see it.\n\n'In the street, {lord},' he says pleasantly, 'it is safer for us both to be strangers. I had thought we were in the street.' He does not sit down, so neither can you.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "His Aquenna house is by the river gate, with the door painted blue so that his carters can find it in the dark."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'We are not. Unroll the map, Ezra. Please.'",
+        "goto": "e1_exit",
+        "effect": {
+          "flags": {
+            "e1_ezr_cool": false,
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make amends with a service the court will notice.",
+        "goto": "e1_exit",
+        "effect": {
+          "flags": {
+            "ezr_used": true,
+            "e1_ezr_cool": false,
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bow back, and leave him to his street.",
+        "goto": "e1_exit",
+        "effect": {
+          "flags": {
+            "e1_ezr_shut": true,
+            "ezr_met": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_exit"
+      ],
+      "row": "e1_counting_b0",
+      "assume": {
+        "all": [
+          "e1_ezr_cool"
+        ],
+        "none": [
+          "e1_ezr_shut"
+        ]
+      }
+    }
+  },
+  "e1_counting_b0": {
+    "text": "Ezra of Arlesse is at his table under the window with a ledger, a pair of scales and a map held flat by four inkwells. A boy of eight sits on a stool at his elbow copying letters onto a slate, his tongue between his teeth.\n\n'{Lord},' Ezra says, rising. 'Sit, if you can find a place that is not paper. Yosef, the stool.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "text": "He has taken a narrow house at Haristal for the winter, between a cooper's and the river stairs, because the court is here and the court must eat pepper."
+      },
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "His Aquenna house is by the river gate, with the door painted blue so that his carters can find it in the dark."
+      },
+      {
+        "if": {
+          "all": [
+            "ezr_partner"
+          ]
+        },
+        "text": "Your money is in his ventures, and he keeps a page of the ledger for you. He shows it to you without being asked, every line, as a man shows a guest the well before the wine."
+      }
+    ],
+    "art": "pl_counting",
+    "choices": [
+      {
+        "label": "Ask him about the map.",
+        "goto": "e1_counting_map"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_mf3",
+        "e1_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e1_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e1_ezr_cool",
+          "e1_ezr_shut"
+        ],
+        "vars": {
+          "b_ezr": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e1_counting_b1": {
+    "text": "It is Friday, and the short afternoon is half gone. Ezra has the ledger open and his sleeves rolled, and he waves you to the stool without stopping.\n\nHe is writing a letter of credit: a single sheet, folded small, that will travel to Arlesse in a carter's boot and be worth a wagonload of wool when it gets there. He hands it to you to read.",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "bg_market"
+          ]
+        },
+        "text": "You read it carefully. 'Upside down, {lord},' he says gently. 'It is a common mistake. Among children.'"
+      },
+      {
+        "if": {
+          "all": [
+            "bg_market"
+          ]
+        },
+        "text": "You read it the right way up, and quickly: the sum, the house, the day it falls due. Daventer taught you that much. Ezra watches you do it, and then sets a fingertip under one word beside the seal, in letters that are not Latin. 'And this, {lord}?' You do not know it. 'No,' he says, pleased. 'That is the point of it.'"
+      },
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "text": "He has taken a narrow house at Haristal for the winter, between a cooper's and the river stairs, because the court is here and the court must eat pepper."
+      },
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "His Aquenna house is by the river gate, with the door painted blue so that his carters can find it in the dark."
+      },
+      {
+        "if": {
+          "all": [
+            "ezr_partner"
+          ]
+        },
+        "text": "Your money is in his ventures, and he keeps a page of the ledger for you. He shows it to you without being asked, every line, as a man shows a guest the well before the wine."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Hand the letter back, and ask him how it works.",
+        "goto": "e1_counting_credit",
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_mf3",
+        "e1_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e1_yr"
+        ]
+      },
+      "row": "e1_counting_b0",
+      "assume": {
+        "none": [
+          "e1_ezr_cool",
+          "e1_ezr_shut"
+        ],
+        "vars": {
+          "b_ezr": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e1_counting_b2": {
+    "text": "There is a boy at Ezra's table this time who is not Yosef: older, thin, with a fresh-healed rope scar on each wrist, eating soup as if someone might take it away.\n\n'Gerwin,' Ezra says. 'A miller's son from the Mosella. Raiders took him from his father's weir two summers ago and sold him at Sliesby, the Dene market town where captives are bought and sold. Now he is going home.'\n\nHe says nothing about how. On the table is a letter in a hand you do not know, with a seal you have never seen, and he turns it face down.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "His Aquenna house is by the river gate, with the door painted blue so that his carters can find it in the dark."
+      },
+      {
+        "if": {
+          "all": [
+            "ezr_partner"
+          ]
+        },
+        "text": "Your money is in his ventures, and he keeps a page of the ledger for you. He shows it to you without being asked, every line, as a man shows a guest the well before the wine."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ask him, quietly, how Gerwin came to be here.",
+        "goto": "e1_counting_boy"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_exit"
+      ],
+      "row": "e1_counting_b0",
+      "assume": {
+        "none": [
+          "e1_ezr_cool",
+          "e1_ezr_shut"
+        ],
+        "vars": {
+          "b_ezr": {
+            "eq": 2
+          }
+        }
+      }
+    }
+  },
+  "e1_counting_map": {
+    "text": "It is a map of the roads from Arlesse to Aquenna, drawn by Ezra himself, and it is wrong in nine places by his own count, which he will name for you. He measures every road in days and in languages: eighteen days from Arlesse to Saint Dunis, and three tongues either way.\n\n'The road-books put Haristal on the wrong bank,' he says. 'I have stood on the right one. I have written to the road-books. They do not reply.' Yosef snorts into his slate, and is sent for water.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_market"
+          ]
+        },
+        "text": "You learned to weigh coin at Daventer, and he sees it at once in how you look at his scales. 'A Daventer man,' he says. 'They taught you the coins and not the roads. Everyone makes that mistake.'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "'Teach me the roads, then. I will come back.'",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Teach me the roads, then. I will come back.'",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Carry his petition to the chamberlain, and be seen to.",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_used": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "wealth": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Carry his petition to the chamberlain, and be seen to.",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_used": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Thank him, and take your questions to the school.",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_ezr_cool": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Thank him, and take your questions to the school.",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_ezr_cool": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_counting_credit": {
+    "text": "He shows you: whose name, whose seal, which house in Arlesse will honor it and why, and the one word in Greek that a thief would not know to copy. It is not money, he says. It is a promise that has learned to travel.\n\nWhile there is still light in the window he closes the ledger, lights two lamps on the shelf, and says a short blessing over them in Hebrew, quietly, as if you were not there. Then he looks up and remembers you are. 'There is bread, my friend,' he says. 'Stay, if you like.'",
+    "choices": [
+      {
+        "label": "Stay for the bread, and ask nothing more tonight.",
+        "goto": "e1_counting_bread",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stay for the bread, and ask nothing more tonight.",
+        "goto": "e1_counting_bread",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Come back on Sunday for a letter in your own name.",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_used": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "wealth": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Come back on Sunday for a letter in your own name.",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ezr_used": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make your excuses. You have kept him long enough.",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_ezr_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make your excuses. You have kept him long enough.",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_ezr_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_counting_boy": {
+    "text": "For a long time Ezra does not answer. Then: 'There are men in Sliesby, and in Qordessa, who sell what they have stolen. If you pay them, they will sell it to you instead. I pay them. With silver the crown would call smuggled, through houses the crown would call thieves. I despise every one of them.'\n\nHe watches you. 'Now you know something that could hang me, my friend. I find I do not mind. It is a strange feeling.'\n\nGerwin has fallen asleep over the soup.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_ledger"
+          ]
+        },
+        "text": "You think of the ledger Reginar unrolled at Hollin, and every debt in it you learned by heart. This is a different kind of ledger."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'Then nobody else will. Let him sleep.'",
+        "goto": "e1_exit",
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Offer your name to his house, for the crown's eyes.",
+        "goto": "e1_exit",
+        "effect": {
+          "flags": {
+            "ezr_used": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "b_ezr": {
+              "inc": 1
+            },
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave. This is more than you want to carry.",
+        "goto": "e1_exit",
+        "effect": {
+          "flags": {
+            "e1_ezr_cool": true,
+            "ezr_met": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_counting_bread": {
+    "text": "Yosef fills his father's cup with both hands, spilling only a little. Ezra says the blessing over the wine and drinks, and the cup goes down the table to his two old carters, who know the words as well as he does, and then to the boy. Yosef pours you a cup of your own and spills none of it. Then water from a jug over the hands, and the blessing over two loaves. Ezra breaks the bread and gives you the first piece after his own.\n\nNobody speaks of ledgers. 'At Arlesse my wife lights her lamps half an hour after mine,' Ezra says. 'In winter the south keeps its light longer. I have timed it.' Yosef says that cannot be true. They argue it happily until the lamps burn low.",
+    "choices": [
+      {
+        "label": "Go home through the dark streets.",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go home through the dark streets.",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        }
+      }
+    ]
+  }
+}

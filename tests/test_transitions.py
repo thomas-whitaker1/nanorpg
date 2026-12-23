@@ -198,7 +198,7 @@ def test_help_command_shows_command_list_without_moving() -> None:
     game, output = play_capturing(make_story(), ["help", "quit"])
     assert "Commands:" in output
     # Base commands lead; the undo addon's `back` trails, before the core quit.
-    assert "reset / save / load / help / back / quit" in output
+    assert "reset / save / load / inventory / help / back / quit" in output
     assert game.state.scene == "clearing"  # help does not change scene
 
 

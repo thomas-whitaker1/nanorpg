@@ -1,0 +1,56 @@
+{
+  "gate": {
+    "text": "The fair is open for three days.",
+    "choices": [
+      {"label": "Go to the lists", "goto": "lists", "if": {"none": ["lists_shut"]}},
+      {"label": "Visit the shrine", "goto": "shrine", "effect": {"vars": {"ret": {"set": 1}}}},
+      {"label": "Rest a day", "goto": "gate", "if": {"vars": {"day": {"lt": 3}}}, "effect": {"vars": {"day": {"inc": 1}}}},
+      {"label": "Leave the fair", "goto": "road", "if": {"vars": {"day": {"gte": 3}}}}
+    ]
+  },
+  "lists": {
+    "text": "Lances, sand and a herald with a loud voice.",
+    "region": {
+      "exits": ["gate"],
+      "reads": {"vars": ["wins"], "flags": ["t_squire"]},
+      "assume": {"none": ["lists_shut"]}
+    },
+    "choices": [
+      {"label": "Ride against a farmer", "goto": "joust", "if": {"vars": {"wins": {"eq": 0}}}},
+      {"label": "Ride against a knight", "goto": "joust", "if": {"vars": {"wins": {"gte": 1}}}}
+    ]
+  },
+  "joust": {
+    "text": "The lances meet.",
+    "choices": [
+      {"label": "Win", "goto": "herald", "effect": {"vars": {"wins": {"inc": 1}}}},
+      {"label": "Fall", "goto": "gate", "effect": {"flags": {"lists_shut": true}}}
+    ]
+  },
+  "herald": {
+    "text": "The herald calls your name.",
+    "choices": [
+      {"label": "Kneel to be knighted", "goto": "gate", "if": {"all": ["t_squire"], "vars": {"wins": {"gte": 2}}}, "effect": {"flags": {"t_squire": false, "t_knight": true}}},
+      {"label": "Bow and go", "goto": "gate", "once": true},
+      {"label": "Wave", "goto": "gate", "if": {"vars": {"wins": {"gte": 1}}}}
+    ]
+  },
+  "shrine": {
+    "text": "Candles, and an old priest.",
+    "region": {"exits": ["gate", "road"], "reads": {"vars": ["ret"]}, "assume": {"vars": {"ret": {"gte": 1}}}},
+    "choices": [
+      {"label": "Pray", "goto": "gate", "if": {"vars": {"ret": {"eq": 1}}}},
+      {"label": "Pray for the road", "goto": "road", "if": {"vars": {"ret": {"eq": 2}}}}
+    ]
+  },
+  "road": {
+    "text": "The road home.",
+    "choices": [
+      {"label": "Ride home a knight", "goto": "home_knight", "if": {"all": ["t_knight"]}},
+      {"label": "Walk home a squire", "goto": "home_squire", "if": {"all": ["t_squire"]}},
+      {"label": "Stop at the shrine", "goto": "shrine", "once": true, "effect": {"vars": {"ret": {"set": 2}}}}
+    ]
+  },
+  "home_knight": {"text": "Sir, at last. THE END."},
+  "home_squire": {"text": "Another year. THE END."}
+}

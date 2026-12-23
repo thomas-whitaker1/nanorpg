@@ -1,0 +1,234 @@
+{
+  "e2_yard_b0": {
+    "text": "The yard at Padrabrunn is a square of trampled mud behind the horse lines, and Rothar owns it. He has been back from the Brezh March a month and has fought everyone in the camp twice. He is broader than you remember, with a white scar through one eyebrow that he explains three different ways.\n\nHe sees you at the rail. 'You. The mill. Hollin.' A practice sword sails at your head, hilt first. 'Can you fight, Hollin, or do you only grind?'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_warband"
+          ]
+        },
+        "text": "You were raised in a warband. You catch the sword without looking at it, and he notices."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Catch the sword and climb the rail.",
+        "goto": "e2_yard_b0_bout"
+      },
+      {
+        "label": "'I grind. Show me how a margrave does it.'",
+        "goto": "e2_yard_b0_bout"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_winter_y1"
+      ],
+      "assume": {
+        "vars": {
+          "b_rot": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e2_yard_b1": {
+    "text": "Rothar is in the yard at Padrabrunn, louder than ever, and he waves the practice sword at you before you reach the rail. 'There he is! The one man in this camp who has ever touched me. Once. By luck.'\n\nYou spar until the horses complain about the noise. Afterward he sits on the trough with his boots in the water and talks about Andalor: the Emir's offer, the cities beyond the Teeth, gold roofs, women who sing from balconies. He has never been south of the Teeth in his life.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "rot_used"
+          ]
+        },
+        "text": "You have used Rothar's friendship to advance yourself. He has not said anything about it. He has a way of not saying it that is louder than his voice."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Pull your boots off and put your feet in the trough too.",
+        "goto": "e2_yard_b1_wine"
+      },
+      {
+        "label": "Let him talk, and watch his hands while he does.",
+        "goto": "e2_yard_b1_wine"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_winter_y1"
+      ],
+      "row": "e2_yard_b0",
+      "assume": {
+        "vars": {
+          "b_rot": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e2_yard_peak": {
+    "text": "Past midnight the camp is asleep, and the springs steam in the dark. You find Rothar sitting on the stone lip of the biggest one in his shirt, the ivory horn across his knees, not drinking. He does not look around.\n\n'Little brother,' he says. 'Sit. You are the only man here who will not tell anyone he saw me awake.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "rot_used"
+          ]
+        },
+        "text": "You have used Rothar's friendship to advance yourself, and it sits between you like a third man. Tonight he moves over for you anyway."
+      }
+    ],
+    "art": "em_rot",
+    "choices": [
+      {
+        "label": "Sit down beside him, and wait.",
+        "goto": "e2_yard_peak_dream"
+      },
+      {
+        "label": "'Can you not sleep, either?'",
+        "goto": "e2_yard_peak_dream"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_winter_y1"
+      ],
+      "row": "e2_yard_b0",
+      "assume": {
+        "vars": {
+          "b_rot": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e2_yard_b0_bout": {
+    "text": "He fights the way he talks: loudly, all at once, enjoying himself. He puts you in the mud three times. The fourth time you see the shoulder drop before the blow and step inside it, and the wooden edge stops a finger from his ear.\n\nThe yard goes quiet. Rothar looks at the sword, and at you, and roars with laughter. 'The miller's boy has teeth!' He wipes his face with his sleeve. 'Again?'",
+    "choices": [
+      {
+        "label": "'Again. And do not go easy on me this time.'",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Again -- here, where the whole camp can watch.'",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hand back the sword. You have better uses for a summer.",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_yard_b1_wine": {
+    "text": "By dark there is a wineskin, and by the bottom of it Rothar has told you how he means to be remembered. Not as a margrave. As a name in a song -- one the harpers cannot leave out without the whole hall shouting at them.\n\n'Let them sing about me,' he says. 'Loudly, and often, and long after I am dead, so I cannot complain about the verses.' He holds out the skin. 'You will be in it too, if you stand close enough. Will you?'",
+    "choices": [
+      {
+        "label": "'I will stand close. Keep the song.'",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Let your name carry me a little way, then.'",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hand back the skin. Songs are for men with nothing else.",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_yard_peak_dream": {
+    "text": "For a long time he only turns the horn in his hands. Then he tells you.\n\nHe has had the same dream since he was a boy. A valley between two walls of trees. Wagons behind him. The walls coming closer as he rides, and the sky a thin gray strip, and the horn on his hip, and he does not blow it. 'There is a pass,' he says. 'It gets narrower. That is all. That is the whole dream.'\n\nHe laughs, too loud, and the steam takes it. 'Do not look at me like that. I am not afraid. I am never afraid.'",
+    "choices": [
+      {
+        "label": "'Then I will be at your back, in any pass.'",
+        "goto": "e2_yard_dream_back",
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Tell no one what he said, and watch him from now on.",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_yard_dream_back": {
+    "text": "Rothar laughs, the big laugh, loud enough to wake the horse lines. 'At my back! The miller's boy will guard my back!' He slaps the water so it splashes you, and goes on laughing until it is not funny, and then a little longer.\n\nYou walk back to the tents together. At his own tent flap he stops with the horn under his arm, and does not look at you. 'What you said by the spring,' he says. 'Once more. I was not listening.'\n\nYou say it once more. He nods, and goes in.",
+    "choices": [
+      {
+        "label": "Ride back to Aquenna with the court.",
+        "goto": "e2_winter_y1"
+      }
+    ]
+  }
+}

@@ -52,7 +52,19 @@ def write_linear_story(root: Path) -> str:
 def test_every_tool_function_is_registered() -> None:
     # Registration is a loop over TOOLS rather than a stack of decorators, so a
     # tool cannot be written and then silently left unregistered -- assert it.
-    assert set(registered()) == {tool.__name__ for tool in tools.TOOLS}
+    assert set(registered()) == {spec.fn.__name__ for spec in tools.TOOLS}
+
+
+def test_each_tool_advertises_its_behavior_hints() -> None:
+    advertised = registered()
+    for spec in tools.TOOLS:
+        hints = advertised[spec.fn.__name__].annotations
+        assert hints is not None
+        assert hints.title == spec.title
+        assert hints.read_only_hint is spec.read_only
+        assert hints.destructive_hint is spec.destructive
+        assert hints.idempotent_hint is spec.idempotent
+        assert hints.open_world_hint is False
 
 
 def test_the_server_identifies_itself_with_the_package_version() -> None:
@@ -64,56 +76,62 @@ def test_the_server_identifies_itself_with_the_package_version() -> None:
 
 def test_each_tool_carries_its_docstring_as_the_description() -> None:
     advertised = registered()
-    for tool in tools.TOOLS:
-        assert tool.__doc__ is not None
-        first_line = tool.__doc__.strip().splitlines()[0]
-        description = advertised[tool.__name__].description
+    for spec in tools.TOOLS:
+        assert spec.fn.__doc__ is not None
+        first_line = spec.fn.__doc__.strip().splitlines()[0]
+        description = advertised[spec.fn.__name__].description
         assert description is not None
         assert description.startswith(first_line)
 
 
-def test_schemas_are_derived_from_the_type_hints() -> None:
+def test_schemas_are_derived_from_the_annotated_type_hints() -> None:
     schema = registered()["check_story"].input_schema
+    props = schema["properties"]
 
-    # `path` is required and `overlays`/`max_states` are not, purely because of
-    # how the function is annotated. Nothing here writes JSON Schema by hand.
+    # Required-ness, enums, bounds and descriptions all come from the
+    # annotations. Nothing here writes JSON Schema by hand.
     assert schema["required"] == ["path"]
-    assert schema["properties"]["path"]["type"] == "string"
-    assert schema["properties"]["max_states"]["type"] == "integer"
+    assert props["depth"]["enum"] == ["quick", "full"]
+    assert props["max_states"]["minimum"] == 1
+    for name in ("path", "depth", "overlays", "max_states"):
+        assert props[name]["description"], name
 
 
-def test_the_bundle_tool_takes_an_object_not_a_path() -> None:
-    schema = registered()["validate_bundle"].input_schema
-    assert schema["required"] == ["bundle"]
-    assert schema["properties"]["bundle"]["type"] == "object"
+def test_every_parameter_of_every_tool_is_described() -> None:
+    # A small model reads the schema, not the source: an undescribed argument
+    # is one it has to guess at.
+    for name, tool in registered().items():
+        for param, prop in tool.input_schema["properties"].items():
+            assert prop.get("description"), f"{name}.{param}"
 
 
 def test_a_tool_call_round_trips_through_the_server(tmp_path: Path) -> None:
     result = asyncio.run(
         server.build_server().call_tool(
-            "validate_story", {"path": write_linear_story(tmp_path)}
+            "check_story", {"path": write_linear_story(tmp_path)}
         )
     )
 
     assert result.is_error is False
-    assert result.structured_content == {"ok": True, "unreachable": []}
+    assert result.structured_content is not None
+    assert result.structured_content["verdict"] == "clean"
 
 
-def test_a_content_error_comes_back_as_a_result_not_a_protocol_error(
+def test_a_bad_path_comes_back_as_a_result_not_a_protocol_error(
     tmp_path: Path,
 ) -> None:
     result = asyncio.run(
         server.build_server().call_tool(
-            "validate_story", {"path": str(tmp_path / "absent")}
+            "check_story", {"path": str(tmp_path / "absent")}
         )
     )
 
-    # A malformed story is an ordinary answer for an authoring tool. Surfacing it
-    # as a protocol error would cost the agent the engine's message.
+    # An unusable argument is an ordinary answer for an authoring tool, with a
+    # next step; a protocol error would cost the agent both.
     assert result.is_error is False
     assert result.structured_content is not None
     assert result.structured_content["ok"] is False
-    assert "not a story directory" in result.structured_content["error"]
+    assert "nothing exists at" in result.structured_content["error"]
 
 
 def test_every_resource_is_registered_with_its_metadata() -> None:
@@ -139,10 +157,14 @@ def test_a_resource_read_round_trips_through_the_server() -> None:
     assert contents[0].content == resources.schema_reference()
 
 
-def test_the_instructions_point_an_agent_at_the_schema_first() -> None:
-    # The resources only prevent anything if an agent knows to read them before
-    # writing, and the instructions block is the one thing it always sees.
-    assert "nanorpg://schema" in server.INSTRUCTIONS
+def test_the_instructions_lay_out_the_workflow_by_tool_name() -> None:
+    # The instructions block is the one thing an agent always sees; it must name
+    # real tools, in the order they are used.
+    text = server.INSTRUCTIONS
+    order = [text.index(name) for name in ("new_story", "write_scene", "check_story")]
+    assert order == sorted(order)
+    assert "get_reference" in text
+    assert text.isascii()
 
 
 def test_main_serves_over_stdio(monkeypatch: Any) -> None:
@@ -156,3 +178,41 @@ def test_main_serves_over_stdio(monkeypatch: Any) -> None:
     server.main()
 
     assert transports == ["stdio"]
+
+
+def test_a_stub_region_round_trips_exactly_through_the_server(tmp_path: Path) -> None:
+    # A slice author copies a skeleton stub's region declaration: read_scene
+    # gives it, write_scene takes it back through schema validation unchanged.
+    root = write_linear_story(tmp_path)
+    region = {
+        "exits": ["b"],
+        "reads": {"flags": ["shut"], "items": ["key"], "vars": ["bond"]},
+        "assume": {
+            "none": ["shut"],
+            "any": ["x", "y"],
+            "vars": {"bond": {"gte": 0, "lte": 2}},
+            "count": {"flags": ["x", "y"], "gte": 1},
+        },
+        "row": "a",
+    }
+    scene = {
+        "text": "A hall.",
+        "region": region,
+        "choices": [
+            {"label": "on", "goto": "b", "if": {"vars": {"bond": {"lte": 2}}}},
+            {"label": "off", "goto": "b", "if": {"vars": {"bond": {"gt": 2}}}},
+        ],
+    }
+    built = server.build_server()
+    asyncio.run(
+        built.call_tool("write_scene", {"path": root, "scene_id": "a", **scene})
+    )
+    read = asyncio.run(built.call_tool("read_scene", {"path": root, "scene_id": "a"}))
+    assert read.structured_content is not None
+    copied = read.structured_content["scene"]
+    assert copied["region"] == region
+    asyncio.run(
+        built.call_tool("write_scene", {"path": root, "scene_id": "a", **copied})
+    )
+    on_disk = json.loads((Path(root) / "scenes" / "s.json").read_text("utf-8"))
+    assert on_disk["a"]["region"] == region

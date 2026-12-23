@@ -1,0 +1,153 @@
+{
+  "e4_scriptorium": {
+    "text": "Ennard the Small arrives at Hollin on a mule with two baskets of books and no luggage at all. He is the size of a twelve-year-old and the age of a grandfather, and he is delighted with everything: the ford, the mill, the geese, the light.\n\n'The light,' he says. 'Look at it. North and east, off the water. You could copy the gospels by that light, {lord}. You could copy them twice.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_cloister"
+          ]
+        },
+        "text": "You learned your letters by candle among the monks of Stavel. The smell of his baskets, gall and oak and calfskin, is the smell of being seven years old."
+      }
+    ],
+    "art": "pl_school",
+    "choices": [
+      {
+        "label": "Show him the loft over the mill.",
+        "goto": "e4_scriptorium_loft"
+      },
+      {
+        "label": "Ask him what a scriptorium costs.",
+        "goto": "e4_scriptorium_loft"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_winter_y1"
+      ]
+    }
+  },
+  "e4_scriptorium_loft": {
+    "text": "The loft over the mill has two windows on the river, a floor that hums when the wheel turns, and forty years of flour in the rafters. Ennard walks it end to end, measuring with his feet.\n\n'Six desks,' he says. 'Slanted, so. Glass in the windows, if you can get it; oiled linen if you cannot. A fire, but far from the parchment.' Reginar's son, who keeps the tallies now, writes it down and goes pale. A single gospel book, Ennard explains kindly, is two hundred calves.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "o_master"
+          ]
+        },
+        "text": "You are master of the Palace School, and Ennard knows it. He keeps calling you Master and then apologizing, and then doing it again."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Tell Reginar's son to start buying calves.",
+        "goto": "e4_scriptorium_hand"
+      }
+    ]
+  },
+  "e4_scriptorium_hand": {
+    "text": "By August the loft has six desks and four scribes and a smell of ink that gets into the flour, so that the bread of Hollin tastes faintly of oak-gall all year.\n\nEnnard has laid out the gospel book: the quires ruled, the first letters drawn in red, a page of the small clean hand to copy from. 'Every letter separate,' he says, 'like honest men. Aelfwin's hand. Now the question is whose hand finishes it.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "alf_heir"
+          ]
+        },
+        "text": "Aelfwin named you his heir. Ennard knows that too, and has left the first desk empty, under the better window."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Sit at the first desk, and copy it yourself.",
+        "goto": "e4_scriptorium_own",
+        "effect": {
+          "items": {
+            "add": [
+              "gospel book"
+            ]
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bring the best scribes from Turonne to finish it.",
+        "goto": "e4_scriptorium_hired",
+        "effect": {
+          "items": {
+            "add": [
+              "gospel book"
+            ]
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Give the loft and the book to the monks.",
+        "goto": "e4_scriptorium_gift",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e4_scriptorium_own": {
+    "text": "You copy it yourself. It takes the rest of the summer and most of your patience. Your Latin is excellent, Ennard says, if one does not read it aloud, and your hand is honest and slightly drunk.\n\nOn the last page you make a mistake, and scrape it out with the knife, and write it again, and it is the best line in the book. Ennard binds it in boards and calf, and holds it up to the north light, and says nothing, which is the highest praise he has.",
+    "choices": [
+      {
+        "label": "Ride back to court for the winter.",
+        "goto": "e4_winter_y1"
+      }
+    ]
+  },
+  "e4_scriptorium_hired": {
+    "text": "You send to Turonne, and Saint Mardo sends you two of the best hands in Westria, at the terms of a master mason. They finish the book by Michaelmas. It is perfect.\n\nBy Advent three abbeys have written asking to borrow it, and two counts asking to buy it, and Reginar's son, who went pale at the calves, has worked out that the loft will pay for itself in copies by the time his own son keeps the tallies.",
+    "choices": [
+      {
+        "label": "Ride back to court for the winter.",
+        "goto": "e4_winter_y1"
+      }
+    ]
+  },
+  "e4_scriptorium_gift": {
+    "text": "You give it away: the loft, the desks, the half-made book, and Ennard's two baskets, which he hands over with a sigh like a man giving up a dog.\n\nThe monks come for it with two carts and a great deal of singing. They will finish the book in their own time, which is God's time, which is slow. In the spring they write that they pray for you at every office, and that they have spelled your name right.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "o_abbey"
+          ]
+        },
+        "text": "It is your own abbey, the one you founded. The abbot writes that the brothers have put your desk where the founder's chair would be, and refuse to sit at it."
+      },
+      {
+        "if": {
+          "none": [
+            "o_abbey"
+          ]
+        },
+        "text": "The abbey is Prumia's daughter house on the hill above Merle, which has twelve monks, one book, and a great deal of time."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride back to court for the winter.",
+        "goto": "e4_winter_y1"
+      }
+    ]
+  }
+}

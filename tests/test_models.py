@@ -57,6 +57,15 @@ def test_number_field_rejects_booleans() -> None:
         Condition.from_dict({"vars": {"gold": {"eq": True}}})
 
 
+def test_number_fields_reject_values_a_float_cannot_hold() -> None:
+    # json.loads yields these from `NaN` and from a 400-digit literal; either
+    # would crash arithmetic or formatting much later, in play.
+    with pytest.raises(ContentError, match=r"effect var 'g' must be a finite"):
+        Effect.from_dict({"vars": {"g": {"set": int("9" * 400)}}})
+    with pytest.raises(ContentError, match=r"condition var 'g' must be a finite"):
+        Condition.from_dict({"vars": {"g": {"gte": float("nan")}}})
+
+
 def test_flag_value_must_be_boolean() -> None:
     with pytest.raises(ContentError, match=r"must be true or false"):
         Effect.from_dict({"flags": {"lit": "yes"}})
@@ -70,6 +79,17 @@ def test_choice_requires_label_and_goto() -> None:
 def test_scene_requires_text() -> None:
     with pytest.raises(ContentError, match=r"missing required field 'text'"):
         Scene.from_dict("room", {"choices": []})
+
+
+def test_every_bad_field_of_a_scene_is_reported_together() -> None:
+    raw = {"text": 5, "art": 6, "choices": "nope"}
+    with pytest.raises(ContentError) as excinfo:
+        Scene.from_dict("room", raw)
+    assert [p.message for p in excinfo.value.problems] == [
+        "scene 'room' 'text' must be a string (got 5)",
+        "scene 'room' 'art' must be a string (got 6)",
+        "scene 'room' 'choices' must be a list (got 'nope')",
+    ]
 
 
 def test_scene_choices_must_be_a_list() -> None:

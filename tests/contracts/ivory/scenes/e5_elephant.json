@@ -1,0 +1,189 @@
+{
+  "e5_elephant_mend": {
+    "text": "[STUB] e5_elephant_mend: you refused Bahlul last time; a chance to mend it.",
+    "choices": [
+      {
+        "label": "Make it up to Bahlul; ask nothing.",
+        "goto": "e5_winter_y2",
+        "effect": {
+          "flags": {
+            "e5_bah_cool": false
+          },
+          "vars": {
+            "e5_bah": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to Bahlul, and let it carry you.",
+        "goto": "e5_winter_y2",
+        "effect": {
+          "flags": {
+            "e5_bah_used": true,
+            "e5_bah_cool": false
+          },
+          "vars": {
+            "e5_bah": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Turn away from Bahlul for good.",
+        "goto": "e5_winter_y2",
+        "effect": {
+          "flags": {
+            "e5_bah_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_winter_y2"
+      ],
+      "row": "e5_elephant_b1",
+      "assume": {
+        "all": [
+          "e5_bah_cool"
+        ],
+        "none": [
+          "e5_bah_shut"
+        ]
+      }
+    }
+  },
+  "e5_elephant_b1": {
+    "text": "[STUB] e5_elephant_b1: Bahlul, rung 1 -- Bahlul the elephant in his last years.",
+    "choices": [
+      {
+        "label": "Spend the season with Bahlul, and ask nothing of him.",
+        "goto": "e5_winter_y1",
+        "effect": {
+          "vars": {
+            "e5_bah": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Show Bahlul off to the court, and take the credit.",
+        "goto": "e5_winter_y1",
+        "effect": {
+          "flags": {
+            "e5_bah_used": true
+          },
+          "vars": {
+            "e5_bah": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave Bahlul to his grooms this year.",
+        "goto": "e5_winter_y1",
+        "effect": {
+          "flags": {
+            "e5_bah_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_winter_y1"
+      ],
+      "assume": {
+        "none": [
+          "e5_bah_cool",
+          "e5_bah_shut"
+        ],
+        "vars": {
+          "e5_bah": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e5_elephant_peak": {
+    "text": "[STUB] e5_elephant_peak: the peak with Bahlul -- Bahlul the elephant in his last years.",
+    "art": "em_bah",
+    "choices": [
+      {
+        "label": "Nurse him through the winter at Lippeham.",
+        "goto": "e5_winter_y2",
+        "effect": {
+          "flags": {
+            "bah_saved": true,
+            "e5_bah_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        },
+        "if": {
+          "none": [
+            "e5_bah_used"
+          ]
+        },
+        "locked": "Nurse him through the winter -- but you made him a show."
+      },
+      {
+        "label": "Find him a warmer stable, and leave it there.",
+        "goto": "e5_winter_y2",
+        "effect": {
+          "flags": {
+            "e5_bah_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_winter_y2"
+      ],
+      "reads": {
+        "flags": [
+          "e5_bah_used"
+        ]
+      },
+      "row": "e5_elephant_b1",
+      "assume": {
+        "none": [
+          "e5_bah_cool",
+          "e5_bah_shut",
+          "e5_bah_peaked"
+        ],
+        "vars": {
+          "e5_bah": {
+            "gte": 1
+          }
+        }
+      }
+    }
+  }
+}

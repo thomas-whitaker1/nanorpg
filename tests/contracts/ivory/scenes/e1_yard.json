@@ -1,0 +1,703 @@
+{
+  "e1_yard_mend": {
+    "text": "[STUB] e1_yard_mend: you refused Rothar last time; a chance to mend it.",
+    "choices": [
+      {
+        "label": "Make it up to Rothar; ask nothing.",
+        "goto": "e1_winter_y2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_rot_cool": false
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to Rothar; ask nothing.",
+        "goto": "e1_winter_y3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_rot_cool": false
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to Rothar, and let it carry you.",
+        "goto": "e1_winter_y2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true,
+            "e1_rot_cool": false
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to Rothar, and let it carry you.",
+        "goto": "e1_winter_y3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true,
+            "e1_rot_cool": false
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Turn away from Rothar for good.",
+        "goto": "e1_winter_y2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_rot_shut": true
+          }
+        }
+      },
+      {
+        "label": "Turn away from Rothar for good.",
+        "goto": "e1_winter_y3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_rot_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_winter_y2",
+        "e1_winter_y3"
+      ],
+      "reads": {
+        "vars": [
+          "e1_yr"
+        ]
+      },
+      "row": "e1_yard_b0",
+      "assume": {
+        "all": [
+          "e1_rot_cool"
+        ],
+        "none": [
+          "e1_rot_shut"
+        ]
+      }
+    }
+  },
+  "e1_yard_b0": {
+    "text": "[STUB] e1_yard_b0: Rothar, rung 0 -- Rothar's practice yard behind the stables.",
+    "art": "em_rot",
+    "choices": [
+      {
+        "label": "Spend the season with Rothar; ask nothing.",
+        "goto": "e1_winter_y1",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season with Rothar; ask nothing.",
+        "goto": "e1_winter_y2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season with Rothar; ask nothing.",
+        "goto": "e1_winter_y3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spar with Rothar where the court can see.",
+        "goto": "e1_winter_y1",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spar with Rothar where the court can see.",
+        "goto": "e1_winter_y2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spar with Rothar where the court can see.",
+        "goto": "e1_winter_y3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Rothar at arm's length.",
+        "goto": "e1_winter_y1",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_rot_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Rothar at arm's length.",
+        "goto": "e1_winter_y2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_rot_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Rothar at arm's length.",
+        "goto": "e1_winter_y3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_rot_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_winter_y1",
+        "e1_winter_y2",
+        "e1_winter_y3"
+      ],
+      "reads": {
+        "vars": [
+          "e1_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e1_rot_cool",
+          "e1_rot_shut"
+        ],
+        "vars": {
+          "b_rot": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e1_yard_b1": {
+    "text": "[STUB] e1_yard_b1: Rothar, rung 1 -- Rothar's practice yard behind the stables.",
+    "choices": [
+      {
+        "label": "Spend the season with Rothar; ask nothing.",
+        "goto": "e1_winter_y1",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season with Rothar; ask nothing.",
+        "goto": "e1_winter_y2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season with Rothar; ask nothing.",
+        "goto": "e1_winter_y3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let Rothar's name carry you upward.",
+        "goto": "e1_winter_y1",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let Rothar's name carry you upward.",
+        "goto": "e1_winter_y2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let Rothar's name carry you upward.",
+        "goto": "e1_winter_y3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Rothar at arm's length.",
+        "goto": "e1_winter_y1",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_rot_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Rothar at arm's length.",
+        "goto": "e1_winter_y2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_rot_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Rothar at arm's length.",
+        "goto": "e1_winter_y3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_rot_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_winter_y1",
+        "e1_winter_y2",
+        "e1_winter_y3"
+      ],
+      "reads": {
+        "vars": [
+          "e1_yr"
+        ]
+      },
+      "row": "e1_yard_b0",
+      "assume": {
+        "none": [
+          "e1_rot_cool",
+          "e1_rot_shut"
+        ],
+        "vars": {
+          "b_rot": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e1_yard_b2": {
+    "text": "[STUB] e1_yard_b2: Rothar, rung 2 -- Rothar's practice yard behind the stables.",
+    "choices": [
+      {
+        "label": "Spend the season with Rothar; ask nothing.",
+        "goto": "e1_winter_y2",
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let Rothar's name carry you upward.",
+        "goto": "e1_winter_y2",
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Rothar at arm's length.",
+        "goto": "e1_winter_y2",
+        "effect": {
+          "flags": {
+            "e1_rot_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_winter_y2"
+      ],
+      "row": "e1_yard_b0",
+      "assume": {
+        "none": [
+          "e1_rot_cool",
+          "e1_rot_shut"
+        ],
+        "vars": {
+          "b_rot": {
+            "eq": 2
+          }
+        }
+      }
+    }
+  },
+  "e1_yard_peak": {
+    "text": "[STUB] e1_yard_peak: the peak with Rothar -- Rothar's practice yard behind the stables.",
+    "art": "em_rot",
+    "choices": [
+      {
+        "label": "'Little brother,' he says. Take the name, and the sword.",
+        "goto": "e1_winter_y3",
+        "effect": {
+          "flags": {
+            "e1_rot_peaked": true
+          },
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Laugh, and ask him to train your men instead.",
+        "goto": "e1_winter_y3",
+        "effect": {
+          "flags": {
+            "e1_rot_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_winter_y3"
+      ],
+      "row": "e1_yard_b0",
+      "assume": {
+        "none": [
+          "e1_rot_cool",
+          "e1_rot_shut",
+          "e1_rot_peaked"
+        ],
+        "vars": {
+          "b_rot": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  }
+}

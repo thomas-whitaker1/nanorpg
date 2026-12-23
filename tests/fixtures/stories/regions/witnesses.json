@@ -1,0 +1,7 @@
+{
+  "nanorpg_witnesses": 1,
+  "routes": {
+    "home_knight": [0, 0, 0, 1, 0, 1, 0, 0, 2, 2, 2, 3, 0],
+    "home_squire": [2, 2, 2, 3, 1]
+  }
+}

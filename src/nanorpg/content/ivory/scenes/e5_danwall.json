@@ -1,0 +1,180 @@
+{
+  "e5_danwall": {
+    "text": "King Gudfrith of the Dene has built a wall across his country, and has invited the emperor to send men to look at it. The emperor sends you, with two counts and a bishop, and tells you to look hard.\n\nYou ride north through Sahrland for nine days. The wall comes up out of the marsh like the back of something sleeping, green with new turf, a gate in the middle with a tower over it, and Dene spears along the top catching the sun.",
+    "art": "ev_danwall",
+    "choices": [
+      {
+        "label": "Ride the length of the wall with their engineer.",
+        "goto": "e5_danwall_wall"
+      },
+      {
+        "label": "Go down into Sliesby while the envoys feast.",
+        "goto": "e5_danwall_sliesby"
+      },
+      {
+        "label": "Go straight to Gudfrith's hall with the envoys.",
+        "goto": "e5_danwall_hall"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_winter_y1",
+        "end_e5_jarl"
+      ],
+      "reads": {
+        "vars": [
+          "guile"
+        ]
+      }
+    }
+  },
+  "e5_danwall_count": {
+    "text": "You count. It is what you are good at, and nobody at a feast looks twice at a man who drinks slowly.\n\nShips in the harbor at Sliesby: a hundred and ten, and keels for forty more on the slips. Men at the wall: three hundred, on a rota you work out from the changing of the watch. Smiths: more than in all of Westria east of the Rhenus. You come home with it all in your head, and the emperor's clerks write it down for three days, and the emperor reads none of it and asks you one question: 'Will he come?' 'Yes, lord,' you say. 'Not this year.'",
+    "choices": [
+      {
+        "label": "Ride home with your numbers.",
+        "goto": "e5_winter_y1"
+      }
+    ]
+  },
+  "e5_danwall_words": {
+    "text": "You give him the emperor's words exactly, standing, in front of his whole hall: that the Fris coast is the emperor's, and the Fris are the emperor's people, and that the emperor is old but not so old that he has forgotten the way north.\n\nGudfrith hears it out with his chin on his fist. Then he laughs, not unkindly, and raises his cup to you. 'Tell your emperor I heard him,' he says. 'Tell him I have a wall now, and he has a church. We will see which keeps out more weather.' He sends you home with a gift for the emperor: a white falcon, which bites everyone.",
+    "choices": [
+      {
+        "label": "Carry the falcon home to Aquenna.",
+        "goto": "e5_winter_y1"
+      }
+    ]
+  },
+  "e5_danwall_night": {
+    "text": "When the envoys have gone to bed, drunk, Gudfrith sends for you alone. He is sitting by his own hearth in his shirt, a big gray man with a farmer's hands, turning a gold arm-ring over and over.\n\n'Your emperor is old,' he says. 'His sons will divide him like a carcass. In ten years Westria will be three kingdoms fighting over the bones. I would rather have you here, where the bones are not.' He holds out the ring. 'A jarl's ring, a farm on the Sli, forty men. Your emperor will say your name once at a Mayfield and then never again. Think.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e5_mf1_plea"
+          ]
+        },
+        "text": "He knows you spoke against the emperor's edict at Theodonvil. Everyone in the north knows it. 'A man who says no to his lord,' he says, 'is a man I can talk to.'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "Accept Gudfrith's ring, and do not go home.",
+        "goto": "end_e5_jarl",
+        "if": {
+          "vars": {
+            "guile": {
+              "gte": 5
+            }
+          }
+        },
+        "locked": "Accept Gudfrith's ring -- but he would see you coming."
+      },
+      {
+        "label": "Refuse him, and give him the emperor's words.",
+        "goto": "e5_danwall_words",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Refuse him, and count his men on the way out.",
+        "goto": "e5_danwall_count",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_danwall_hall": {
+    "text": "Gudfrith's hall at Sliesby is longer than the emperor's and lower, roofed with turf, with a fire down the middle you could roast an ox on, and they do. The Dene sit on benches along the walls, their swords hung up behind them, and look at the emperor's envoys the way men look at weather coming.\n\nThe king is not what you expected: gray, broad, courteous, with a dry way of talking. 'Your emperor builds churches with eight sides,' he says. 'I build a wall with one. Mine is more useful. Eat.'",
+    "choices": [
+      {
+        "label": "Stand, and give him the emperor's words.",
+        "goto": "e5_danwall_words",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Eat, drink slowly, and count his men.",
+        "goto": "e5_danwall_count",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stay by the fire when the envoys go to bed.",
+        "goto": "e5_danwall_night"
+      }
+    ]
+  },
+  "e5_danwall_sliesby": {
+    "text": "Sliesby is a town of wooden streets on a fjord, built for trade and nothing else: amber, furs, walrus ivory, Fris cloth, Westrian swords that are not supposed to be sold north. There is a slave market on the strand, where people taken in raids are sold south and east.\n\nAt the end of the strand a quiet man in a Westrian cloak is paying out silver to a Dene, coin by coin, for a girl of about twelve. Her name is Eda. She was taken off a terp near Dorstad in the spring, and the quiet man is Ezra's agent, and she is going home on the next ship south.",
+    "paragraphs": [
+      {
+        "if": {
+          "any": [
+            "ezr_partner",
+            "ezr_charter"
+          ]
+        },
+        "text": "The agent knows your face. He nods to you, very slightly, as one partner in a long venture nods to another, and goes on counting coins."
+      }
+    ],
+    "choices": [
+      {
+        "label": "See the girl aboard. Then count the ships.",
+        "goto": "e5_danwall_count",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go up to the king's hall.",
+        "goto": "e5_danwall_hall"
+      }
+    ]
+  },
+  "e5_danwall_wall": {
+    "text": "The Danwall runs across the neck of Danmark from marsh to sea: an earth bank twice the height of a man, a ditch in front, a timber palisade on top, and one gate, where the road north goes through. A Dene engineer called Toki walks you along it, very proud. 'Sixty years it will stand,' he says. 'Six hundred.'\n\nFrom the top you can see the whole of the country it was built to keep out: Sahrland, flat and green, all the way south to the emperor.",
+    "choices": [
+      {
+        "label": "Count the men on the wall, and the watches.",
+        "goto": "e5_danwall_count",
+        "effect": {
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go on to the king's hall at Sliesby.",
+        "goto": "e5_danwall_hall"
+      }
+    ]
+  }
+}

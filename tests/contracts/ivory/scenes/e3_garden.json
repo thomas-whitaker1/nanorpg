@@ -1,0 +1,1362 @@
+{
+  "e3_garden_mend": {
+    "text": "[STUB] e3_garden_mend: you refused Berthild last time; a chance to mend it.",
+    "choices": [
+      {
+        "label": "Make it up to Berthild; ask nothing.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": false
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to Berthild; ask nothing.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": false
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to Berthild; ask nothing.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": false
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to Berthild, and let it carry you.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true,
+            "e3_ber_cool": false
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to Berthild, and let it carry you.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true,
+            "e3_ber_cool": false
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to Berthild, and let it carry you.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true,
+            "e3_ber_cool": false
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Turn away from Berthild for good.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_shut": true
+          },
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Turn away from Berthild for good.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_shut": true
+          },
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Turn away from Berthild for good.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf3",
+        "e3_mf4",
+        "e3_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "row": "e3_garden_b0",
+      "assume": {
+        "all": [
+          "e3_ber_cool"
+        ],
+        "none": [
+          "e3_ber_shut"
+        ]
+      }
+    }
+  },
+  "e3_garden_b0": {
+    "text": "[STUB] e3_garden_b0: Berthild, rung 0 -- Berthild's walled garden; she is twenty-four.",
+    "art": "pl_garden",
+    "choices": [
+      {
+        "label": "Spend the season with Berthild; ask nothing.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season with Berthild; ask nothing.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season with Berthild; ask nothing.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season with Berthild; ask nothing.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see the princess smile at you.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see the princess smile at you.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see the princess smile at you.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the court see the princess smile at you.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild at arm's length.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild at arm's length.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild at arm's length.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild at arm's length.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf2",
+        "e3_mf3",
+        "e3_mf4",
+        "e3_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e3_ber_cool",
+          "e3_ber_shut"
+        ],
+        "vars": {
+          "b_ber": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e3_garden_b1": {
+    "text": "[STUB] e3_garden_b1: Berthild, rung 1 -- Berthild's walled garden; she is twenty-four.",
+    "choices": [
+      {
+        "label": "Spend the season with Berthild; ask nothing.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season with Berthild; ask nothing.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season with Berthild; ask nothing.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season with Berthild; ask nothing.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the princess's favor carry you upward.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the princess's favor carry you upward.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the princess's favor carry you upward.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the princess's favor carry you upward.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild at arm's length.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild at arm's length.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild at arm's length.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild at arm's length.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf2",
+        "e3_mf3",
+        "e3_mf4",
+        "e3_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "row": "e3_garden_b0",
+      "assume": {
+        "none": [
+          "e3_ber_cool",
+          "e3_ber_shut"
+        ],
+        "vars": {
+          "b_ber": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e3_garden_b2": {
+    "text": "[STUB] e3_garden_b2: Berthild, rung 2 -- Berthild's walled garden; she is twenty-four.",
+    "choices": [
+      {
+        "label": "Spend the season with Berthild; ask nothing.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season with Berthild; ask nothing.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season with Berthild; ask nothing.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the princess's favor carry you upward.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the princess's favor carry you upward.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the princess's favor carry you upward.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild at arm's length.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild at arm's length.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Berthild at arm's length.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf2",
+        "e3_mf3",
+        "e3_mf4"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "row": "e3_garden_b0",
+      "assume": {
+        "none": [
+          "e3_ber_cool",
+          "e3_ber_shut"
+        ],
+        "vars": {
+          "b_ber": {
+            "eq": 2
+          }
+        }
+      }
+    }
+  },
+  "e3_garden_peak": {
+    "text": "[STUB] e3_garden_peak: the peak with Berthild -- Berthild's walled garden; she is twenty-four.",
+    "art": "em_ber",
+    "choices": [
+      {
+        "label": "Tell her to go east, and be free of her father.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_east": true,
+            "ber_lover": false,
+            "e3_ber_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Tell her to go east, and be free of her father.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_east": true,
+            "ber_lover": false,
+            "e3_ber_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Tell her to go east, and be free of her father.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_east": true,
+            "ber_lover": false,
+            "e3_ber_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Promise her there is another way.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Promise her there is another way.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Promise her there is another way.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf3",
+        "e3_mf4",
+        "e3_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "row": "e3_garden_b0",
+      "assume": {
+        "none": [
+          "e3_ber_cool",
+          "e3_ber_shut",
+          "e3_ber_peaked"
+        ],
+        "vars": {
+          "b_ber": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e3_garden_y3": {
+    "text": "[STUB] e3_garden_y3: year 3 with Berthild, after the peak.",
+    "choices": [
+      {
+        "label": "Spend the season with Berthild, as old friends do.",
+        "goto": "e3_mf4",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season near Berthild, on your own affairs.",
+        "goto": "e3_mf4",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf4"
+      ],
+      "row": "e3_garden_b0",
+      "assume": {
+        "all": [
+          "e3_ber_peaked"
+        ],
+        "none": [
+          "e3_ber_shut"
+        ]
+      }
+    }
+  },
+  "e3_garden_y4": {
+    "text": "[STUB] e3_garden_y4: year 4 with Berthild, after the peak.",
+    "choices": [
+      {
+        "label": "Spend the season with Berthild, as old friends do.",
+        "goto": "e3_exit",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season near Berthild, on your own affairs.",
+        "goto": "e3_exit",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_exit"
+      ],
+      "row": "e3_garden_b0",
+      "assume": {
+        "all": [
+          "e3_ber_peaked"
+        ],
+        "none": [
+          "e3_ber_shut"
+        ]
+      }
+    }
+  }
+}

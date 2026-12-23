@@ -1,0 +1,687 @@
+{
+  "e3_school_mend": {
+    "text": "[STUB] e3_school_mend: you refused Aelfwin last time; a chance to mend it.",
+    "choices": [
+      {
+        "label": "Make it up to Aelfwin; ask nothing.",
+        "goto": "e3_mf3",
+        "effect": {
+          "flags": {
+            "e3_alf_cool": false
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to Aelfwin, and let it carry you.",
+        "goto": "e3_mf3",
+        "effect": {
+          "flags": {
+            "alf_used": true,
+            "e3_alf_cool": false
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Turn away from Aelfwin for good.",
+        "goto": "e3_mf3",
+        "effect": {
+          "flags": {
+            "e3_alf_shut": true
+          },
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf3"
+      ],
+      "row": "e3_school_b0",
+      "assume": {
+        "all": [
+          "e3_alf_cool"
+        ],
+        "none": [
+          "e3_alf_shut"
+        ]
+      }
+    }
+  },
+  "e3_school_b0": {
+    "text": "[STUB] e3_school_b0: Aelfwin, rung 0 -- the school in its great years; the admonition on letters.",
+    "art": "em_alf",
+    "choices": [
+      {
+        "label": "Spend the season at Aelfwin's benches; ask nothing.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season at Aelfwin's benches; ask nothing.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make sure the court sees Aelfwin's new pupil.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make sure the court sees Aelfwin's new pupil.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Aelfwin at arm's length.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Aelfwin at arm's length.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf2",
+        "e3_mf3"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e3_alf_cool",
+          "e3_alf_shut"
+        ],
+        "vars": {
+          "b_alf": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e3_school_b1": {
+    "text": "[STUB] e3_school_b1: Aelfwin, rung 1 -- the school in its great years; the admonition on letters.",
+    "choices": [
+      {
+        "label": "Spend the season at Aelfwin's benches; ask nothing.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season at Aelfwin's benches; ask nothing.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let Aelfwin's good word carry you upward.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let Aelfwin's good word carry you upward.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Aelfwin at arm's length.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Aelfwin at arm's length.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf2",
+        "e3_mf3"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "row": "e3_school_b0",
+      "assume": {
+        "none": [
+          "e3_alf_cool",
+          "e3_alf_shut"
+        ],
+        "vars": {
+          "b_alf": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e3_school_b2": {
+    "text": "[STUB] e3_school_b2: Aelfwin, rung 2 -- the school in its great years; the admonition on letters.",
+    "choices": [
+      {
+        "label": "Spend the season at Aelfwin's benches; ask nothing.",
+        "goto": "e3_mf2",
+        "effect": {
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let Aelfwin's good word carry you upward.",
+        "goto": "e3_mf2",
+        "effect": {
+          "flags": {
+            "alf_used": true
+          },
+          "vars": {
+            "b_alf": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep Aelfwin at arm's length.",
+        "goto": "e3_mf2",
+        "effect": {
+          "flags": {
+            "e3_alf_cool": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf2"
+      ],
+      "row": "e3_school_b0",
+      "assume": {
+        "none": [
+          "e3_alf_cool",
+          "e3_alf_shut"
+        ],
+        "vars": {
+          "b_alf": {
+            "eq": 2
+          }
+        }
+      }
+    }
+  },
+  "e3_school_peak": {
+    "text": "[STUB] e3_school_peak: the peak with Aelfwin -- the school in its great years; the admonition on letters.",
+    "art": "em_alf",
+    "choices": [
+      {
+        "label": "Take his admonition on the schools to the counts.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_alf_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Take his admonition on the schools to the counts.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_alf_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him to present you for holy orders.",
+        "goto": "sk_rite_orders",
+        "when": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "e3_alf_peaked": true
+          },
+          "vars": {
+            "sk_ret": {
+              "set": 4
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf2",
+        "e3_mf3",
+        "sk_rite_orders"
+      ],
+      "reads": {
+        "flags": [
+          "p_cleric",
+          "sp_ber",
+          "sp_des",
+          "sp_hrod",
+          "sp_imma"
+        ],
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "row": "e3_school_b0",
+      "assume": {
+        "none": [
+          "e3_alf_cool",
+          "e3_alf_shut",
+          "e3_alf_peaked"
+        ],
+        "vars": {
+          "b_alf": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e3_school_y2": {
+    "text": "[STUB] e3_school_y2: year 2 with Aelfwin, after the peak.",
+    "choices": [
+      {
+        "label": "Spend the season with Aelfwin, as old friends do.",
+        "goto": "e3_mf3",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season near Aelfwin, on your own affairs.",
+        "goto": "e3_mf3",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf3"
+      ],
+      "row": "e3_school_b0",
+      "assume": {
+        "all": [
+          "e3_alf_peaked"
+        ],
+        "none": [
+          "e3_alf_shut"
+        ]
+      }
+    }
+  },
+  "e3_school_vows": {
+    "text": "[STUB] e3_school_vows: ordained from the school.",
+    "choices": [
+      {
+        "label": "Go back to the school, a priest.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go back to the school, a priest.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  }
+}

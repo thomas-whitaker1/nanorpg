@@ -1,0 +1,71 @@
+{
+  "e5_cult": {
+    "text": "[STUB] e5_cult: pilgrims at your relics; a miracle reported; a shrine, or a fraud.",
+    "art": "ob_relic",
+    "choices": [
+      {
+        "label": "Make it a shrine.",
+        "goto": "e5_mf3",
+        "if": {
+          "vars": {
+            "faith": {
+              "gte": 5
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "o_shrine": true
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Make it a shrine -- but no bishop would bless it."
+      },
+      {
+        "label": "Sell pilgrim tokens at the gate.",
+        "goto": "e5_mf3",
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Write down the miracles, and what you doubt.",
+        "goto": "e5_mf3",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e5_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_mf3"
+      ],
+      "reads": {
+        "vars": [
+          "faith"
+        ]
+      }
+    }
+  }
+}

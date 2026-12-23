@@ -1,0 +1,78 @@
+{
+  "end_e2_rearguard": {
+    "text": "The Song of the Thornpass\n\nThey make the Song that winter, and they make it badly at first, the way songs are made: too many verses, the wrong names, an Andalori king who was never there. It gets better every time it is sung. By spring it is sung in every hall from the Brezh March to the Rhenus.\n\nRothar is in it, and the horn, and Egard with his chalk, and Anshelm. And you are in it -- not by your name, which will not fit the meter, but by your river: Hollin, who stood at the narrows when the stones came down, and did not move.\n\nAt Hollin, Reginar has the mill stopped for a day, as it was stopped for your father. The miller's children carry the crooked banner of the mill-wheel over the ford to the church, and the priest says your name, which the Song does not. Then the wheel turns again, because it must.\n\nCarlomar sends a horse, a good one, to settle your father's debt and yours. Nobody at Hollin can bear to ride it. It grows old in the paddock by the ford, fat and unridden, and the children feed it apples and call it Hollin.",
+    "paragraphs": [
+      {
+        "if": {
+          "any": [
+            "sp_imma",
+            "sp_hrod"
+          ]
+        },
+        "text": "{wife} wears gray for a year, and sees to it that at Hollin, at least, the Song is sung correctly."
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "Hildeward says the office for the dead himself, for a deacon of his chapel who died with a sword in his hand, and does not say what he thinks of it."
+      }
+    ],
+    "art": "ev_thornpass"
+  },
+  "end_e2_qordessa": {
+    "text": "The Westrian of Qordessa\n\nYou were taken at the Thornpass and sold south, and you spent a season in a storeroom behind the cloth market waiting to be worth something to someone. That is all of it you ever tell, and you tell it rarely.\n\nWhen Ezra's people paid for you, you found you did not want to go home. Qordessa had a river, and a bridge the old emperors built, and a mosque with a forest of striped arches, and libraries, and a market where you heard nine languages before noon. You had begun one of them in the storeroom. You wanted the others.\n\nSo you stayed. Hasdai found you work copying contracts, then translating them; then letters between merchants of three faiths; then, one remarkable year, a letter from the Emir to a Westrian count, which you translated rather more politely than it was written.\n\nOnce a year a letter comes up through Ezra's people from Hollin, in Reginar's careful hand, about the mill and the ford and the weather. You answer in Westrian, which you speak now with an accent, and sign it with the name the city gave you, and then cross that out and sign the old one.",
+    "paragraphs": [
+      {
+        "if": {
+          "any": [
+            "sp_imma",
+            "sp_hrod"
+          ]
+        },
+        "text": "{wife} writes too, for a few years, and then stops, and you do not blame her for either."
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "The Christians of the city are glad of a deacon who reads the gospel in their own old Latin, and you read it for them every Sunday in a church with a horseshoe arch."
+      }
+    ],
+    "art": "pl_teeth"
+  },
+  "end_e2_wolf": {
+    "text": "The Wolf of the Old Gods\n\nThe Westrians call you a traitor for a year, and then a wolf, and then, as such things go, a story to frighten their sons. You learn to answer to all three.\n\nThe Sahren call you nothing for a long time. You eat at Widrun's fire and keep your mouth shut and learn the tongue from the children, who think your accent is the funniest thing in the forest. You stand with them when the king's men come back over the Rhenus, and you tell Widrun where they will go, because you know how the king thinks, and you are right more often than not.\n\nIn your third spring the old woman of the hill takes you up to the grove at dawn and says the names over you, slowly, the way you would say them to a child. You do not understand all of them. You understand enough.\n\nYou never see Hollin again. Once, years later, a Westrian prisoner tells you the mill has a new wheel. You give him a horse and send him home, and ask him to say that the miller's lord is well, and that the river was the last thing he forgot.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "sp_hrod"
+          ]
+        },
+        "text": "Hrodwyn comes to Widrun's fire before the first snow, with her spears and her cattle. 'Both, or neither,' she says. 'Neither, then.' And she sits down beside you."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_imma"
+          ]
+        },
+        "text": "Imma has the marriage annulled within the year, which her brother arranges, and which you do not contest."
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "You kept the Gospel you carried as a deacon. You read it sometimes, by the fire, and nobody at that fire tells you not to."
+      }
+    ],
+    "art": "hr_sahren"
+  }
+}

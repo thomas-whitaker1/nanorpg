@@ -1,0 +1,103 @@
+{
+  "e4_east": {
+    "text": "[STUB] e4_east: the embassy east with Ezra: Arlesse, the sea, the Round City and its House of Wisdom; the Caliph's gifts; the long walk home with the elephant. Long: it eats winter 1 and year 2.",
+    "art": "mp_east",
+    "choices": [
+      {
+        "label": "Bring home the Caliph's water-clock and his answer.",
+        "goto": "e4_mf3",
+        "effect": {
+          "flags": {
+            "ezr_east": true,
+            "o_keeper": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Bring home the books of the House of Wisdom.",
+        "goto": "e4_mf3",
+        "effect": {
+          "flags": {
+            "ezr_east": true,
+            "o_keeper": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk home beside Ezra and the elephant.",
+        "goto": "e4_mf3",
+        "effect": {
+          "flags": {
+            "ezr_east": true,
+            "o_keeper": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "b_ezr": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 2
+            }
+          }
+        },
+        "if": {
+          "none": [
+            "ezr_used"
+          ]
+        },
+        "locked": "Walk home beside Ezra -- but you used his friendship to rise."
+      },
+      {
+        "label": "Stay in the Round City among the translators.",
+        "goto": "end_e4_wisdom",
+        "if": {
+          "vars": {
+            "lore": {
+              "gte": 4
+            }
+          }
+        },
+        "locked": "Stay among the translators -- but your Arabic is a child's."
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf3",
+        "end_e4_wisdom"
+      ],
+      "reads": {
+        "flags": [
+          "ezr_used"
+        ],
+        "vars": [
+          "lore"
+        ]
+      }
+    }
+  }
+}

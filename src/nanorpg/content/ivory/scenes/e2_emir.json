@@ -1,0 +1,129 @@
+{
+  "e2_emir": {
+    "text": "Sulaim receives the king's lords in a striped tent pitched below the palace at Padrabrunn, because, his steward explains, the Emir does not care for timber halls. Inside it is cool and smells of cedar. Carpets. Brass lamps. A hooded falcon on a perch, perfectly still.\n\nThe Emir is a lean man of fifty with a short gray beard and the falconer's glove still on his left hand. Beside the king's chair, a little behind it, stands Ezra of Arlesse, who will put every word of this into Latin, and every word of the Latin back.",
+    "paragraphs": [
+      {
+        "if": {
+          "items": [
+            "silk bolt"
+          ]
+        },
+        "text": "Sulaim's coat is the same eastern silk as the bolt you bought at the fair. You find yourself wondering, absurdly, which of you paid less."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Find a place near Ezra, where you can hear both tongues.",
+        "goto": "e2_emir_offer"
+      },
+      {
+        "label": "Find a place near the door, where you can see the tent.",
+        "goto": "e2_emir_offer"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_winter_y1"
+      ],
+      "reads": {
+        "vars": [
+          "lore"
+        ]
+      }
+    }
+  },
+  "e2_emir_offer": {
+    "text": "The Emir speaks softly and at length. Ezra's Latin comes after him like a shadow, a sentence behind.\n\nZaraqos, Sulaim says, groans under a tyrant in Qordessa. Its gates would open to a Christian king who came as a friend. Its walls are strong, its orchards rich, its people tired. He offers hostages, his own son among them. He offers the city.\n\nThe king's face does not change, but his hand on the chair arm has closed. Around the tent the counts are already dividing the orchards.",
+    "choices": [
+      {
+        "label": "Follow the Arabic under Ezra's Latin, word by word.",
+        "goto": "e2_emir_arabic",
+        "if": {
+          "vars": {
+            "lore": {
+              "gte": 2
+            }
+          }
+        },
+        "locked": "Follow the Arabic -- but you have no letters for it."
+      },
+      {
+        "label": "Rise, and answer the Emir in the king's name.",
+        "goto": "e2_emir_flatter"
+      },
+      {
+        "label": "Watch the Emir's men while he talks.",
+        "goto": "e2_emir_watch"
+      }
+    ]
+  },
+  "e2_emir_arabic": {
+    "text": "You have a little Arabic from Ezra's maps, and a great deal of attention. You hear the place where Sulaim says the gates 'may' open, and Ezra's Latin says 'would'; and Ezra hears you hear it, and meets your eye for half a breath.\n\nAfterward, outside, he walks with you a little way. 'A translator chooses,' he says. 'He chose a hopeful word, and I gave the king the word he chose. You will notice I did not improve it.' He looks at you with something like approval. 'Come to my tent tonight. I have a grammar you should not be able to read yet.'",
+    "choices": [
+      {
+        "label": "Go to his tent that night, and read it anyway.",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "b_ezr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_emir_flatter": {
+    "text": "You stand, which no one expected, and thank the Emir in the king's name for his friendship, his hostages and his city, in a Latin so ornate that Ezra has to stop twice to find Arabic for it. You compare Sulaim to Solomon, which he seems to enjoy, and Zaraqos to Jerusalem, which he seems to enjoy less.\n\nThe king lets you finish. Then he says, 'Yes,' which is the whole of his reply, and the audience is over. That evening three counts and a bishop ask you to dine.",
+    "choices": [
+      {
+        "label": "Dine with all of them, one after another.",
+        "goto": "e2_winter_y1",
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_emir_watch": {
+    "text": "You watch the Emir's men instead of the Emir. Most of them watch him back, with the faces of men who would follow him anywhere.\n\nOne does not. He stands by the tent pole in a plain brown coat, with a city's seal on a cord round his neck, not Sulaim's. While the Emir offers Zaraqos, this man looks at the floor. When the Emir offers his son as hostage, the man closes his eyes.\n\nThat night you find out his name, and whose seal it is: the governor of Zaraqos, who has not offered anybody anything.",
+    "choices": [
+      {
+        "label": "Keep what you saw, and see who else noticed.",
+        "goto": "e2_emir_noticed",
+        "effect": {
+          "flags": {
+            "ezr_met": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_emir_noticed": {
+    "text": "At the king's supper the talk is all orchards and oranges. Only one man at the long table is not dividing Zaraqos: Egard the seneschal, who keeps the king's lists and counts the king's wagons, and sits with his cup untouched.\n\nOnce, while a count is laughing at his own joke, Egard looks across the table at you and touches two fingers to his own throat, where a seal on a cord would hang. He holds your eye for a breath. Then he goes back to his bread, and neither of you says a word.",
+    "choices": [
+      {
+        "label": "Ride back to Aquenna with the court.",
+        "goto": "e2_winter_y1"
+      }
+    ]
+  }
+}

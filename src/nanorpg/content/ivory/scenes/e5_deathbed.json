@@ -1,0 +1,336 @@
+{
+  "e5_deathbed": {
+    "text": "Winter of the forty-seventh year. The emperor came home from the autumn hunt with a fever, and in January it goes to his chest. He stops eating. He sends away the physicians, whom he has always despised, and lies in a small room over the baths, where he can hear the springs.\n\nThe palace goes quiet the way a house does when everyone in it is listening. Ludwin has gone home to Aquilon, as his father told him to. The great men wait in the hall below in their furs, not saying what they are waiting for.",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "t_chamberlain"
+          ],
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "text": "Near midnight on the fourth day the chamberlain comes down the stair with a candle and a short list, and reads it out. Your name is on it."
+      },
+      {
+        "if": {
+          "none": [
+            "t_chamberlain"
+          ],
+          "vars": {
+            "b_car": {
+              "lt": 1
+            }
+          }
+        },
+        "text": "Near midnight on the fourth day the chamberlain comes down the stair with a candle and a short list, and reads it out. Your name is not on it. Nobody looks at you, which is a kindness."
+      },
+      {
+        "if": {
+          "all": [
+            "t_chamberlain"
+          ],
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "text": "Near midnight on the fourth day the list comes to you, because you are the chamberlain and it is your office. You carry it down the stair yourself, with the candle, and read it out to the hall name by name. Your own is on it, near the end, in a clerk's hand. You read that one out too, and nobody smiles."
+      },
+      {
+        "if": {
+          "all": [
+            "t_chamberlain"
+          ],
+          "vars": {
+            "b_car": {
+              "lt": 1
+            }
+          }
+        },
+        "text": "Near midnight on the fourth day the list comes to you, because you are the chamberlain and it is your office. You carry it down the stair yourself, with the candle, and read it out to the hall name by name. Your own is not on it. You read the others in a steady voice, every one, and give the candle to a page, and stay below. It is your office to read the list. Nobody ever said it was your office to be on it."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Go up the stair.",
+        "goto": "e5_deathbed_stair",
+        "when": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stay below with the men who were not called.",
+        "goto": "e5_deathbed_hall",
+        "when": {
+          "vars": {
+            "b_car": {
+              "lt": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_exit"
+      ],
+      "reads": {
+        "vars": [
+          "b_car"
+        ]
+      }
+    }
+  },
+  "e5_deathbed_stair": {
+    "text": "The stair is narrow and smells of tallow. At the top, in a room no bigger than your mill house, they have put the emperor of the West in a plain bed under the window, where he can hear the springs.\n\nThere are perhaps a dozen of you. Hildeward with the oil, and a boy with the candle. Two of the emperor's daughters, very straight, on stools. Ennard the Small in the corner, writing nothing. The rest are old men like you, who have known him longer than they have known their wives.",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "t_chamberlain"
+          ]
+        },
+        "text": "One by one the chamberlain sends them to the bedside, and one by one they come away with their faces shut."
+      },
+      {
+        "if": {
+          "all": [
+            "t_chamberlain"
+          ]
+        },
+        "text": "It is your office to send them to the bedside, and you do it with a touch on the arm, one by one, as you have done everything in this palace for years. They come away with their faces shut. You send yourself last."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_ber"
+          ]
+        },
+        "text": "One of the daughters is Berthild. She does not look at you. Her hand, on her knee, opens once and closes."
+      },
+      {
+        "if": {
+          "all": [
+            "ber_lover"
+          ],
+          "none": [
+            "sp_ber"
+          ]
+        },
+        "text": "One of the daughters is Berthild. She looks at you once across the candle, and then at her father, and does not look away from him again."
+      },
+      {
+        "if": {
+          "all": [
+            "lud_guardian"
+          ]
+        },
+        "text": "Ludwin's last letter is in your sleeve: tell me everything, and tell me whether he asked for me. You are his guardian. You will have to answer it."
+      },
+      {
+        "if": {
+          "all": [
+            "o_chronicler"
+          ]
+        },
+        "text": "Ennard catches your eye and lifts his empty hands an inch from the wax: not this. Whatever happens in this room is not going in the Life."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Go to him when your turn comes.",
+        "goto": "e5_deathbed_bed"
+      }
+    ]
+  },
+  "e5_deathbed_bed": {
+    "text": "He is smaller. That is the first thing. The big hands lie on the coverlet like tools someone has put down. His wax tablets are under his pillow, where they have always been; you can see the corner of the frame.\n\nHe knows you at once. He holds out his hands, palms together, the way he did in the Octagon when you were eighteen, and waits until you put yours between them. They are cold now.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_paused"
+          ]
+        },
+        "text": "'Hollin,' he says. 'You paused, once. I liked you for it.'"
+      },
+      {
+        "if": {
+          "all": [
+            "car_counsel"
+          ]
+        },
+        "text": "'You told me a truth once that I did not want to hear,' he says. 'I wanted to hang you. I did not. It was the best thing I did that year.'"
+      },
+      {
+        "if": {
+          "all": [
+            "car_used"
+          ]
+        },
+        "text": "You have used Carlomar's friendship to advance yourself, and he knows it. 'You climbed on me,' he says, without heat. 'Everyone did. I am a big man; I was made to be climbed on. You at least sat up with me after.'"
+      },
+      {
+        "if": {
+          "all": [
+            "rot_debt"
+          ]
+        },
+        "text": "Then, out of nowhere: 'The night of the Thornpass I listened for a horn. All night. Some nights I still do.' His eyes find you. 'Rothar lived through the Thornpass, and owes you his life. So I owe you a little, too. I never paid it. Count it paid.'"
+      },
+      {
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "His thumb moves on the back of your hand. 'Old friend,' he says, as if he were trying the words out, and finds he likes them."
+      },
+      {
+        "if": {
+          "vars": {
+            "b_car": {
+              "gte": 1
+            }
+          }
+        },
+        "text": "'Forty-two years,' he says. 'I release you. From all of it. Go home to your mill.'"
+      }
+    ],
+    "art": "ev_deathbed",
+    "choices": [
+      {
+        "label": "Put your hands between his, and let him release you.",
+        "goto": "e5_deathbed_free",
+        "effect": {
+          "flags": {
+            "oath_released": true
+          },
+          "items": {
+            "add": [
+              "wax tablets"
+            ]
+          }
+        }
+      },
+      {
+        "label": "'Keep it, lord. I swore for life.'",
+        "goto": "e5_deathbed_kept",
+        "effect": {
+          "items": {
+            "add": [
+              "wax tablets"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "e5_deathbed_free": {
+    "text": "His hands open, and yours come out of them. It is nothing: an old man unclasping his fingers. You feel it in your chest like a rope cut somewhere far off.\n\n'Good,' he says. Then he fumbles under the pillow and brings out the tablets -- two leaves of beech in a cracked frame, the wax gone gray with thirty years of smoothing -- and pushes them at you. 'Take these. Nobody else knows what they are. Burn them, or keep them, but do not let the monks have them.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "car_letters"
+          ]
+        },
+        "text": "Before he lets you take them he holds out his hand for the stylus, and on the gray wax, very slowly, in the big square letters you taught him, he writes your name: not Hollin, not your title. Your own name, which almost no one uses."
+      },
+      {
+        "if": {},
+        "text": "You sit with him that night, and the next, and the one after."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Stay with him until the end.",
+        "goto": "e5_exit"
+      }
+    ]
+  },
+  "e5_deathbed_kept": {
+    "text": "You do not take your hands away. He looks at you for a long time, with the pale eyes that have frightened half of Westria.\n\n'Then keep it,' he says at last. 'Somebody should.' His fingers tighten once on yours, hard, the old grip, and let go. Then he fumbles under the pillow and brings out the tablets -- two leaves of beech in a cracked frame, the wax gone gray with thirty years of smoothing -- and pushes them at you. 'Take these. Nobody else knows what they are. Do not let the monks have them.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "car_letters"
+          ]
+        },
+        "text": "Before he lets you take them he holds out his hand for the stylus, and on the gray wax, very slowly, in the big square letters you taught him, he writes your name: not Hollin, not your title. Your own name, which almost no one uses."
+      },
+      {
+        "if": {},
+        "text": "You sit with him that night, and the next, and the one after."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Stay with him until the end.",
+        "goto": "e5_exit"
+      }
+    ]
+  },
+  "e5_deathbed_hall": {
+    "text": "So you wait below with the others who were not called: counts and abbots in their furs, a Fris envoy, a bishop who keeps falling asleep. Servants bring bread and nobody eats it. Every time a door opens upstairs the whole hall looks up, and every time it is only a boy with a basin.\n\nIt goes on for three nights. You find you are remembering things you have not thought of in thirty years: the steam on the baths, the smell of the Octagon on the morning of your oath, the hard hot hands.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e5_mf3_car"
+          ]
+        },
+        "text": "You stayed at Aquenna all this last year to be near him, and he never once sent for you. You find you do not regret it."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Hear the bell from the hall below.",
+        "goto": "e5_exit"
+      },
+      {
+        "label": "Keep vigil in the Octagon, as the night before your oath.",
+        "goto": "e5_deathbed_vigil",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e5_deathbed_vigil": {
+    "text": "You cross the frozen court to the Octagon and kneel on the floor where you knelt at eighteen, the night before your oath. The cloak of Saint Corvin is in its chest under the altar. The dome goes up into the dark.\n\nNobody comes in this time with a lamp and an armful of books; Aelfwin is dead, and most of the others. You pray for the emperor, and then, because you are alone, for the boy who knelt here and did not know what he was promising. Near dawn on the third night the great bell begins over your head.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_paused"
+          ]
+        },
+        "text": "You remember the breath you took before the end of the oath, and how he waited for you. You wonder whether he remembers it. You will never know."
+      }
+    ],
+    "art": "pl_octagon",
+    "choices": [
+      {
+        "label": "Get up off your knees.",
+        "goto": "e5_exit"
+      }
+    ]
+  }
+}

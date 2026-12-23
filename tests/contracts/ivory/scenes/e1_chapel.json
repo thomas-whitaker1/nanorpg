@@ -1,0 +1,124 @@
+{
+  "e1_chapel": {
+    "text": "[STUB] e1_chapel: winter vigils in the Octagon; Saint Corvin's cloak; the chaplain's library; a call.",
+    "art": "pl_octagon",
+    "choices": [
+      {
+        "label": "Keep the vigils through the long nights.",
+        "goto": "e1_mf2",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask for a thread of Saint Corvin's cloak.",
+        "goto": "e1_mf2",
+        "if": {
+          "vars": {
+            "faith": {
+              "gte": 1
+            }
+          }
+        },
+        "effect": {
+          "items": {
+            "add": [
+              "cloak thread"
+            ]
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Ask for a thread of the Cloak -- but you are not known here."
+      },
+      {
+        "label": "Read in the chaplain's library.",
+        "goto": "e1_mf2",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Kneel, and ask to be made a priest.",
+        "goto": "sk_rite_orders",
+        "when": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "sk_ret": {
+              "set": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_mf2",
+        "sk_rite_orders"
+      ],
+      "reads": {
+        "flags": [
+          "p_cleric",
+          "sp_ber",
+          "sp_des",
+          "sp_hrod",
+          "sp_imma"
+        ],
+        "vars": [
+          "faith"
+        ]
+      }
+    }
+  },
+  "e1_chapel_vows": {
+    "text": "[STUB] e1_chapel_vows: newly ordained, in the Octagon at dawn: serve in the world, or leave it.",
+    "choices": [
+      {
+        "label": "Go back into the world, a priest.",
+        "goto": "e1_mf2",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave the world, and go to Saint Mardo.",
+        "goto": "end_e1_cloister"
+      }
+    ]
+  }
+}

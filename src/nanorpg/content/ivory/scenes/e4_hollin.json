@@ -1,0 +1,212 @@
+{
+  "e4_hollin": {
+    "text": "Hollin in summer. Reginar sits in the sun by the mill-race, correcting his son, who keeps the tallies now and calls you {lord} without thinking. The mill grinds. The barley does what barley does.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "text": "Reginar is nearly seventy, and says he means to die by the race with a tally-stick in his hand, to save the priest the walk."
+      },
+      {
+        "if": {
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "Reginar is past seventy now. He falls asleep in the middle of correcting his son, and wakes up still correcting him."
+      },
+      {
+        "if": {
+          "all": [
+            "e4_hollin_paid"
+          ]
+        },
+        "text": "You let the summer go by at home. Reginar tells you the same stories about your father he told you at eighteen, and you let him."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_imma"
+          ]
+        },
+        "text": "Imma walks the mill-race with a stick she says is for the dogs. She knows the name of every child in Merle, and which of their fathers owes the mill a day's work."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_hrod"
+          ]
+        },
+        "text": "Hrodwyn's knees have given up riding bareback. She rides the bounds on a broad gray mare instead, and the tenants of Ascwic still come out, now to ask about their grandchildren's ponies."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_des"
+          ]
+        },
+        "text": "Desira walks the ford at evening in the same gray cloak, mended now at the hem. Hollin, she says, still reminds her of nothing at all; she has begun to say it fondly."
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "The old priest at Hollin, who baptized you, makes you read the gospel at Sunday mass, and listens to your Latin with his eyes shut, as if it hurt."
+      },
+      {
+        "if": {
+          "all": [
+            "o_keeper"
+          ]
+        },
+        "text": "A letter comes from Aquenna every week about the elephant: what he ate, what he would not eat, how the bishops stare. You read them aloud at supper. The tenants of Merle ask for them by name."
+      },
+      {
+        "if": {
+          "items": [
+            "gospel book"
+          ]
+        },
+        "text": "Up in the mill loft the scriptorium works with its windows open to the river. You can hear the wheel under the pens all afternoon, and at noon Reginar climbs the ladder to look at the gospel book, and comes down again without a word, which from Reginar is praise."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Bring in the harvest, and check the stone race for cracks.",
+        "goto": "e4_winter_y1",
+        "when": {
+          "none": [
+            "e4_hollin_paid"
+          ],
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bring in the harvest, and check the stone race for cracks.",
+        "goto": "e4_winter_y2",
+        "when": {
+          "none": [
+            "e4_hollin_paid"
+          ],
+          "vars": {
+            "e4_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bring in the harvest, and check the stone race for cracks.",
+        "goto": "e4_winter_y3",
+        "when": {
+          "none": [
+            "e4_hollin_paid"
+          ],
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_hollin_paid": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the summer pass quietly at home.",
+        "goto": "e4_winter_y2",
+        "when": {
+          "all": [
+            "e4_hollin_paid"
+          ],
+          "vars": {
+            "e4_yr": {
+              "lte": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the summer pass quietly at home.",
+        "goto": "e4_winter_y3",
+        "when": {
+          "all": [
+            "e4_hollin_paid"
+          ],
+          "vars": {
+            "e4_yr": {
+              "gte": 3
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave court forever, and stay at the mill.",
+        "goto": "sk_mill",
+        "effect": {
+          "vars": {
+            "sk_ret": {
+              "set": 27
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_winter_y1",
+        "e4_winter_y2",
+        "e4_winter_y3",
+        "sk_mill"
+      ],
+      "reads": {
+        "flags": [
+          "e4_hollin_paid"
+        ],
+        "vars": [
+          "e4_yr"
+        ]
+      }
+    }
+  }
+}

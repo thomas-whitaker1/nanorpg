@@ -1,0 +1,476 @@
+{
+  "e4_tablets_mend": {
+    "text": "[STUB] e4_tablets_mend: you refused the emperor last time; a chance to mend it.",
+    "choices": [
+      {
+        "label": "Make it up to the emperor; ask nothing.",
+        "goto": "e4_exit",
+        "effect": {
+          "flags": {
+            "e4_car_cool": false
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to the emperor, and let it carry you.",
+        "goto": "e4_exit",
+        "effect": {
+          "flags": {
+            "car_used": true,
+            "e4_car_cool": false
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Turn away from the emperor for good.",
+        "goto": "e4_exit",
+        "effect": {
+          "flags": {
+            "e4_car_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_exit"
+      ],
+      "row": "e4_tablets_b1",
+      "assume": {
+        "all": [
+          "e4_car_cool"
+        ],
+        "none": [
+          "e4_car_shut"
+        ]
+      }
+    }
+  },
+  "e4_tablets_b1": {
+    "text": "[STUB] e4_tablets_b1: the emperor, rung 1 -- the emperor's wax tablets under his pillow.",
+    "art": "ob_tablets",
+    "choices": [
+      {
+        "label": "Sit up with the emperor; ask nothing.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit up with the emperor; ask nothing.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the emperor's favor carry you upward.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_used": true
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the emperor's favor carry you upward.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "car_used": true
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep to your own bed when he sends.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_car_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep to your own bed when he sends.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_car_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf2",
+        "e4_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e4_car_cool",
+          "e4_car_shut"
+        ],
+        "vars": {
+          "b_car": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e4_tablets_b2": {
+    "text": "[STUB] e4_tablets_b2: the emperor, rung 2 -- the emperor's wax tablets under his pillow.",
+    "choices": [
+      {
+        "label": "Sit up with the emperor; ask nothing.",
+        "goto": "e4_mf2",
+        "effect": {
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let the emperor's favor carry you upward.",
+        "goto": "e4_mf2",
+        "effect": {
+          "flags": {
+            "car_used": true
+          },
+          "vars": {
+            "b_car": {
+              "inc": 1
+            },
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep to your own bed when he sends.",
+        "goto": "e4_mf2",
+        "effect": {
+          "flags": {
+            "e4_car_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf2"
+      ],
+      "row": "e4_tablets_b1",
+      "assume": {
+        "none": [
+          "e4_car_cool",
+          "e4_car_shut"
+        ],
+        "vars": {
+          "b_car": {
+            "eq": 2
+          }
+        }
+      }
+    }
+  },
+  "e4_tablets_peak": {
+    "text": "[STUB] e4_tablets_peak: the peak with the emperor -- the emperor's wax tablets under his pillow.",
+    "art": "em_car",
+    "choices": [
+      {
+        "label": "Teach him his letters.",
+        "goto": "e4_mf2",
+        "effect": {
+          "flags": {
+            "car_letters": true,
+            "e4_car_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "if": {
+          "none": [
+            "car_used"
+          ]
+        },
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "locked": "Teach him his letters -- but you used his favor to rise."
+      },
+      {
+        "label": "Teach him his letters.",
+        "goto": "e4_exit",
+        "effect": {
+          "flags": {
+            "car_letters": true,
+            "e4_car_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        },
+        "if": {
+          "none": [
+            "car_used"
+          ]
+        },
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "locked": "Teach him his letters -- but you used his favor to rise."
+      },
+      {
+        "label": "Keep his secret, and nothing more.",
+        "goto": "e4_mf2",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_car_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e4_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep his secret, and nothing more.",
+        "goto": "e4_exit",
+        "when": {
+          "vars": {
+            "e4_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e4_car_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_mf2",
+        "e4_exit"
+      ],
+      "reads": {
+        "flags": [
+          "car_used"
+        ],
+        "vars": [
+          "e4_yr"
+        ]
+      },
+      "row": "e4_tablets_b1",
+      "assume": {
+        "none": [
+          "e4_car_cool",
+          "e4_car_shut",
+          "e4_car_peaked"
+        ],
+        "vars": {
+          "b_car": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e4_tablets_y3": {
+    "text": "[STUB] e4_tablets_y3: year 3 with the emperor, after the peak.",
+    "choices": [
+      {
+        "label": "Spend the season with the emperor, as old friends do.",
+        "goto": "e4_exit",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Spend the season near the emperor, on your own affairs.",
+        "goto": "e4_exit",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e4_exit"
+      ],
+      "row": "e4_tablets_b1",
+      "assume": {
+        "all": [
+          "e4_car_peaked"
+        ],
+        "none": [
+          "e4_car_shut"
+        ]
+      }
+    }
+  }
+}

@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+import math
+
+import pytest
+
 from nanorpg.engine.analysis import (
     DEFAULT_CHECKS,
     Check,
@@ -12,7 +16,7 @@ from nanorpg.engine.analysis import (
     format_findings,
     format_report,
 )
-from nanorpg.engine.analysis.walk import _var_abstraction
+from nanorpg.engine.analysis.walk import _var_abstraction, _VarSpace
 from nanorpg.engine.models import (
     Choice,
     Condition,
@@ -183,6 +187,8 @@ def test_truncation_marks_results_incomplete() -> None:
             "end": Scene("end", "END"),
         }
     )
+    with pytest.raises(ValueError, match="max_states must be at least 1"):
+        analyze_story(story, max_states=0)
     report = analyze_story(story, max_states=10)
     assert report.truncated
     assert report.ok  # truncation suppresses the no-ending error
@@ -230,7 +236,30 @@ def test_var_abstraction_classifies_vars() -> None:
     assert "m" in abstraction.ceiling
     assert "d" not in abstraction.ceiling
     assert "s" not in abstraction.ceiling
-    assert abstraction.ceiling["m"] == 3  # max threshold (2) + 1
+    assert abstraction.ceiling["m"] == 2  # its highest threshold
+
+
+@pytest.mark.parametrize("big", [1e17, 2.0**53, 10**17])
+def test_a_huge_threshold_still_saturates_to_infinity(big: float) -> None:
+    # The saturation fold once clamped a rising var to threshold + 1, which
+    # for a float of 2**53 or more *is* the threshold -- so two incs of 1e17
+    # were stored as 1e17 and a `gt 1e17` gate never opened. Content numbers
+    # that large are now refused at parse time; the fold is still held to
+    # infinity, here, directly.
+    rise = Effect(var_ops=(VarOp("x", "inc", big),))
+    gate = Condition(var_checks=(VarCheck("x", "gt", big),))
+    story = make_story(
+        {
+            "a": Scene("a", "A", (Choice("x", "a", effect=rise, condition=gate),)),
+        }
+    )
+    abstraction = _var_abstraction(story)
+    assert abstraction.ceiling == {"x": big}
+    space = _VarSpace(abstraction)
+    above = space.vectors[space.intern([big + big])]
+    at = space.vectors[space.intern([big])]
+    assert above == (math.inf,)
+    assert at == (big,)  # `gt` tells the threshold apart: it stays exact
 
 
 def test_custom_check_is_composed_in_over_the_shared_walk() -> None:
@@ -253,6 +282,40 @@ def test_custom_check_is_composed_in_over_the_shared_walk() -> None:
     report = analyze_story(story, checks=[*DEFAULT_CHECKS, check])
     assert any("'end' is a lone room" in w for w in report.warnings)
     assert report.ok  # the added check is a warning, not an error
+
+
+def test_findings_carry_their_check_name_and_location() -> None:
+    # A dead choice into a ghost scene, and a soft-lock: each finding names the
+    # check that raised it and the spot it concerns.
+    story = make_story(
+        {
+            "a": Scene(
+                "a",
+                "A",
+                (
+                    Choice("open", "b"),
+                    Choice("barred", "c", condition=_needs_flag("x")),
+                ),
+            ),
+            "b": Scene("b", "B", (Choice("stuck", "a", condition=_needs_flag("y")),)),
+            "c": Scene("c", "C"),
+        }
+    )
+    located = {(f.code, f.scene, f.choice) for f in analyze_story(story).findings}
+    assert {
+        ("softlock", "b", None),
+        ("dead-choice", "a", 1),
+        ("ghost-scene", "c", None),
+    } <= located
+
+
+def test_a_check_may_name_its_own_code() -> None:
+    def coded(story: Story, walk: WalkResult) -> list[Finding]:
+        return [Finding(Severity.WARNING, "hi", code="my-own-code")]
+
+    story = make_story({"a": Scene("a", "A")})
+    report = analyze_story(story, checks=[Check("named", coded)])
+    assert [f.code for f in report.findings] == ["my-own-code"]
 
 
 def test_format_findings_is_empty_when_there_is_nothing_to_say() -> None:

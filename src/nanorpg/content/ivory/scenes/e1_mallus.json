@@ -1,0 +1,159 @@
+{
+  "e1_mallus": {
+    "text": "The count of Haristal has the gout, and the king, who likes to see what his young men are made of, sends you to sit in his chair at the winter court. The hall is a barn with a fire in it. The suitors stand along the walls in wet cloaks: a stolen pig, a boundary, a debt.\n\nAnd a killing at a ford.",
+    "art": "pl_hall",
+    "choices": [
+      {
+        "label": "Call the killing first.",
+        "goto": "e1_mallus_case"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_mf3"
+      ],
+      "reads": {
+        "vars": [
+          "lore"
+        ]
+      }
+    }
+  },
+  "e1_mallus_case": {
+    "text": "Bovo kept the ferry at the ford of Tilf, down the Mose. Ratbod, a free farmer with a big farm and many cousins, says the ferryman overcharged him, struck him with the pole, and fell on his own knife in the struggle. Bovo's widow, Gisla, says Ratbod came back at night with two of those cousins.\n\nRatbod has twelve kinsmen ready to swear he is a truthful man. Gisla has three small children and a pole with blood on it. The clerk has a copy of the Ripuarian law, which nobody in the hall but him can read.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_ledger"
+          ]
+        },
+        "text": "You ask the clerk for every page that touches the case and read them all, slowly, while the hall shuffles. Reginar would be proud of you. The hall is not."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Go and hear the widow at her lodging first.",
+        "goto": "e1_mallus_widow"
+      },
+      {
+        "label": "Adjourn till morning, and go to bed on it.",
+        "goto": "e1_mallus_night"
+      }
+    ]
+  },
+  "e1_mallus_widow": {
+    "text": "Gisla is lodged in a loft over a tanner's, with the children asleep in the straw. She does not ask for Ratbod's neck. She asks for the price of a free man's life, the whole of it, the way the old law sets it: two hundred shillings, enough to keep the ferry and the children. Under the custom, she says, Ratbod's cousins will swear, and the elders will haggle, and she will get a cow.\n\n'My husband kept a ford,' she says. 'You keep a ford, I am told. You know what it is worth.'\n\nThat night a man knocks at your lodging, twice. You do not open the door.",
+    "choices": [
+      {
+        "label": "Go to the hall in the morning and give judgment.",
+        "goto": "e1_mallus_judge"
+      }
+    ]
+  },
+  "e1_mallus_night": {
+    "text": "The knock comes after midnight. It is Ratbod's brother, Ratger, very respectful, very wet, with a leather purse that he sets on your table and does not open.\n\nA fight between free men, he says. A ferry pole, a knife, a misfortune. Call it that, and the price is halved, and the widow is no worse off than the custom would leave her. The purse is for your trouble. It is a long ride from Hollin, and judging is thirsty work.\n\nHe has left the door open behind him, for you to show him out of it.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_market"
+          ]
+        },
+        "text": "You can tell the weight of the purse from across the table. They taught you that at Daventer, along with what it means when a man does not open one."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Keep the purse, and say nothing.",
+        "goto": "e1_mallus_bought"
+      },
+      {
+        "label": "Show him out of the open door.",
+        "goto": "e1_mallus_judge"
+      }
+    ]
+  },
+  "e1_mallus_bought": {
+    "text": "In the morning you find that it was a fight between free men, a misfortune; you halve the price; Ratbod's twelve cousins swear, and Gisla gets her cow. She looks at you once as she goes out. It is the look you would give a ford that drowned someone.\n\nRatger is not a careful man. A week later he tells the story in an alehouse at Liudic, with your name in it and the size of the purse, and by Candlemas the clerks at Haristal are telling it too.",
+    "choices": [
+      {
+        "label": "Hold your head up, and let them talk.",
+        "goto": "e1_mf3",
+        "effect": {
+          "flags": {
+            "e1_cloud": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_mallus_judge": {
+    "text": "The hall is fuller than yesterday. Word has gone round that the young lord from Hollin is judging the ford killing, and the suitors along the walls have come to see which way he jumps.\n\nThe elders are ready with the custom: Ratbod's oath-helpers swear, the families haggle, a price is fixed, and the court keeps its third. The clerk is ready with the book: the law as written sets a free man's life at two hundred shillings, and no number of cousins changes it.",
+    "paragraphs": [
+      {
+        "if": {
+          "items": [
+            "seal of hollin"
+          ]
+        },
+        "text": "Whatever you decide, you will seal it with your father's seal. You turn the mill-wheel over in your fingers while they wait."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Judge by the custom, and let the elders fix the price.",
+        "goto": "e1_mf3",
+        "effect": {
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Judge by the written law, and read it out yourself.",
+        "goto": "e1_mallus_read",
+        "if": {
+          "vars": {
+            "lore": {
+              "gte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Judge by the written law -- but you cannot read it."
+      }
+    ]
+  },
+  "e1_mallus_read": {
+    "text": "You take the book from the clerk and read the law out yourself, slowly, in Latin and then in Westrian, so that nobody can say afterward that the clerk put words in your mouth. Two hundred shillings for a free man's life. Not a cow. Not half.\n\nRatbod's twelve cousins stand along the wall and do not swear, because there is nothing left for an oath to do. Ratbod watches you the whole time you are reading, and his face does not change at all, which is worse than if it had. Gisla looks at no one.",
+    "choices": [
+      {
+        "label": "Close the book, and ride for the Mayfield.",
+        "goto": "e1_mf3"
+      }
+    ]
+  }
+}

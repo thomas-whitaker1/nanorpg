@@ -1,0 +1,523 @@
+{
+  "e2_cloister_mend": {
+    "text": "No letter came from Brixa all summer. Then, in the first snow, one does: three lines.\n\n'You did not answer. I have been not-answered by a king, so I know how it is done, and you did it adequately. I write once more because the nuns say I must practice forgiveness, and I need a subject.'\n\nThe rest of the page is blank. She has left you room to answer, and folded it so the blank side shows.",
+    "choices": [
+      {
+        "label": "Write back, and say you were wrong.",
+        "goto": "e2_exit",
+        "effect": {
+          "flags": {
+            "e2_des_cool": false
+          },
+          "vars": {
+            "e2_des": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make your peace, and let it be known at court.",
+        "goto": "e2_exit",
+        "effect": {
+          "flags": {
+            "e2_des_used": true,
+            "e2_des_cool": false
+          },
+          "vars": {
+            "e2_des": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let this one go unanswered too, for good.",
+        "goto": "e2_exit",
+        "effect": {
+          "flags": {
+            "e2_des_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_exit"
+      ],
+      "row": "e2_cloister_b0",
+      "assume": {
+        "all": [
+          "e2_des_cool"
+        ],
+        "none": [
+          "e2_des_shut"
+        ]
+      }
+    }
+  },
+  "e2_cloister_b0": {
+    "text": "The letter comes with the bishop's post, between a tithe dispute and a complaint about eels, in a hand so upright it looks ruled. It is addressed to you by your river's name, spelled correctly, which the court rarely manages.\n\nIt is from Desira, who was queen for a year, and is now a guest of the convent of Saint Iliane at Brixa in the Longbeard hills. You had heard she writes to half the court. You had not thought she would write to you.",
+    "art": "em_des",
+    "choices": [
+      {
+        "label": "Break the seal at once.",
+        "goto": "e2_cloister_b0_letter"
+      },
+      {
+        "label": "Take it somewhere quiet before you open it.",
+        "goto": "e2_cloister_b0_letter"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_mf2",
+        "e2_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e2_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e2_des_cool",
+          "e2_des_shut"
+        ],
+        "vars": {
+          "e2_des": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e2_cloister_b1": {
+    "text": "Another letter from Brixa, in the ruled-looking hand. This one is longer, and drier, and funnier, as if she had decided you could be trusted with jokes.\n\nThe abbess has forbidden her a horse. The novices are afraid of her. Her brother Adalgar writes from Theopolis, where the Golden court keeps him like a spare boot: 'His Greek is improving,' she writes. 'His judgment is not.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "des_free"
+          ]
+        },
+        "text": "You helped Desira leave Aquenna with her dignity. She does not mention it. She writes as if to a man she does not need to remind."
+      },
+      {
+        "if": {
+          "all": [
+            "des_trust"
+          ]
+        },
+        "text": "Desira has trusted you with her brother's cause before. This letter does not ask again; it assumes, and talks of other things."
+      },
+      {
+        "if": {
+          "all": [
+            "w_pavane_peace"
+          ]
+        },
+        "text": "Pavane opened its gates without a sack. She says so once, plainly, in the middle of a paragraph about bees, and then goes back to the bees."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Read it again by the window.",
+        "goto": "e2_cloister_b1_reply"
+      },
+      {
+        "label": "Read it once, and reach for a pen.",
+        "goto": "e2_cloister_b1_reply"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_mf2",
+        "e2_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e2_yr"
+        ]
+      },
+      "row": "e2_cloister_b0",
+      "assume": {
+        "none": [
+          "e2_des_cool",
+          "e2_des_shut"
+        ],
+        "vars": {
+          "e2_des": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e2_cloister_peak": {
+    "text": "This letter does not come with the bishop's post. It comes in the saddlebag of a Longbeard horse-coper who asks for you by name at the stable door, will not give it to your steward, and leaves the moment it is in your hand.\n\nInside, a second letter, sealed, addressed in Greek. And a short note in the ruled hand.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "e2_des_used"
+          ]
+        },
+        "text": "You let her name open doors for you, and she knows it; the note is shorter than her letters used to be."
+      }
+    ],
+    "art": "em_des",
+    "choices": [
+      {
+        "label": "Read her note.",
+        "goto": "e2_cloister_peak_ask"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_exit"
+      ],
+      "reads": {
+        "flags": [
+          "e2_des_used"
+        ]
+      },
+      "row": "e2_cloister_b0",
+      "assume": {
+        "none": [
+          "e2_des_cool",
+          "e2_des_shut",
+          "e2_des_peaked"
+        ],
+        "vars": {
+          "e2_des": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e2_cloister_b0_letter": {
+    "text": "'To the lord of Hollin, greeting,' it begins, and goes on in a Westrian more correct than any you have heard spoken.\n\nShe asks for nothing. She asks after the queen's health, and the new glass in the chapel, and whether your river freezes in winter, since in Pavane the river never does and the nuns here will not tell her anything they think might cheer her. 'The cloister is quiet,' she writes. 'I have learned to like quiet. That is the worst thing they have done to me.'",
+    "choices": [
+      {
+        "label": "Write back about your river, and ask nothing.",
+        "goto": "e2_mf2",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e2_des": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Write back about your river, and ask nothing.",
+        "goto": "e2_exit",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e2_des": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Answer, and let the court know you were written to.",
+        "goto": "e2_mf2",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_des_used": true
+          },
+          "vars": {
+            "e2_des": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Answer, and let the court know you were written to.",
+        "goto": "e2_exit",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_des_used": true
+          },
+          "vars": {
+            "e2_des": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Put the letter in the fire. A put-aside queen is trouble.",
+        "goto": "e2_mf2",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_des_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Put the letter in the fire. A put-aside queen is trouble.",
+        "goto": "e2_exit",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_des_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_cloister_b1_reply": {
+    "text": "At the bottom, after the bees and her brother and the abbess's opinions of horses, a single line on its own: 'In Pavane we have a word for what you are to me. In Westrian you have only \"correspondent\". It is a poor word.'\n\nShe does not say what the word is. The ink is very black there, as if she pressed hard, or went over it twice.",
+    "choices": [
+      {
+        "label": "Write her four pages, and ask for nothing.",
+        "goto": "e2_mf2",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e2_des": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Write her four pages, and ask for nothing.",
+        "goto": "e2_exit",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e2_des": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let her name open Longbeard doors for you.",
+        "goto": "e2_mf2",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_des_used": true
+          },
+          "vars": {
+            "e2_des": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let her name open Longbeard doors for you.",
+        "goto": "e2_exit",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_des_used": true
+          },
+          "vars": {
+            "e2_des": {
+              "inc": 1
+            },
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave it unanswered. You have a career to think of.",
+        "goto": "e2_mf2",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_des_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave it unanswered. You have a career to think of.",
+        "goto": "e2_exit",
+        "when": {
+          "vars": {
+            "e2_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e2_des_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_cloister_peak_ask": {
+    "text": "'I trust you, {lord}. I am out of practice. Be patient with me.\n\n'Will you carry a letter? To a merchant of Arlesse who sails for Theopolis in the spring, and from him to my brother. Do not open it; you would understand too little of it, and enough to hang. If it is found on you, say you were carrying it for a woman who once was queen, and let them laugh. Westrians always laugh at a queen who has stopped being one. It costs them nothing, and it will not cost you much.'",
+    "choices": [
+      {
+        "label": "Carry her brother's letter south, unread.",
+        "goto": "e2_exit",
+        "if": {
+          "none": [
+            "e2_des_used"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "des_trust": true,
+            "e2_des_peaked": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        },
+        "locked": "Carry her letters -- but you used her name to rise."
+      },
+      {
+        "label": "Answer her kindly, and send the sealed letter back.",
+        "goto": "e2_exit",
+        "effect": {
+          "flags": {
+            "e2_des_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  }
+}

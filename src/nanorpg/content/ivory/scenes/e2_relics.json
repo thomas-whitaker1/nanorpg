@@ -1,0 +1,190 @@
+{
+  "e2_relics": {
+    "text": "The winter market at Aquenna is all frost and smoke and pig. In the middle of it, on a trestle draped with purple that has been purple a long time, a peddler from the Old City is selling saints.\n\nHe has a box of brass and horn, and in it, on red silk, the small brown bones of Morin's martyrs: soldiers of the old empire who would not sacrifice to the old gods, five hundred years ago, and died for it. Three abbots are already standing at the trestle, not looking at each other.",
+    "paragraphs": [
+      {
+        "if": {
+          "items": [
+            "cloak thread"
+          ]
+        },
+        "text": "You carry a thread of Saint Corvin's cloak. Under your shirt it seems, absurdly, to have gone cold."
+      }
+    ],
+    "art": "ob_relic",
+    "choices": [
+      {
+        "label": "Push in among the abbots.",
+        "goto": "e2_relics_peddler"
+      },
+      {
+        "label": "Watch the peddler's hands from across the stall.",
+        "goto": "e2_relics_peddler"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e2_mf2"
+      ],
+      "reads": {
+        "vars": [
+          "faith"
+        ]
+      }
+    }
+  },
+  "e2_relics_peddler": {
+    "text": "The peddler is called Deusdona, which means God-gives, and he says so before anyone asks. He has a letter with a bishop's seal attesting the bones, and another letter attesting the first. He tells the story of each bone: this from the right hand of Saint Morin's standard-bearer, this from a centurion who sang as he died.\n\nThe abbot of Prumia offers a pound of silver. The abbot of Saint Dunis offers two. Deusdona sighs as if money pained him, and looks at you. 'And you, {lord}?'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "You are in holy orders, and he has noticed your tonsure; he lowers his voice for you as for a colleague."
+      },
+      {
+        "if": {
+          "all": [
+            "bg_cloister"
+          ]
+        },
+        "text": "You were raised in a cloister. You have seen relics come and go before, and some of them went quietly in the night."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ask to hold one of the bones, and test it.",
+        "goto": "e2_relics_test"
+      },
+      {
+        "label": "Outbid the abbots, and believe in what you buy.",
+        "goto": "e2_relics_faith",
+        "if": {
+          "vars": {
+            "faith": {
+              "gte": 2
+            }
+          }
+        },
+        "locked": "Buy the bones -- but no abbot would take your word."
+      },
+      {
+        "label": "Outbid the abbots, and keep your doubts to yourself.",
+        "goto": "e2_relics_doubt"
+      },
+      {
+        "label": "Buy them cheap, and sell them on to the highest abbot.",
+        "goto": "e2_relics_sale"
+      }
+    ]
+  },
+  "e2_relics_test": {
+    "text": "You ask for a bone, and for a candle, and Deusdona, who cannot refuse in front of three abbots, gives you both. You turn it in the light the way Aelfwin turns a page.\n\nIt is a bone, and it is old. It is also, unless Morin's legion marched on four feet, the shoulder of a pig. The next one is a sheep. The abbot of Prumia leans over, looks, and says a word that is not in any psalter.\n\nDeusdona is gone by evening, with his purple and both his letters.",
+    "choices": [
+      {
+        "label": "Write down what you found, and send it to every abbot.",
+        "goto": "e2_relics_letters",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_relics_faith": {
+    "text": "You pay what he asks, and the abbots fall back with the faces of men who will remember you. Deusdona wraps the box in its purple and gives it to you with both hands, as if it were heavy.\n\nThat night you open it alone. The bones are small and brown, and you do not know whose they are, and you find you do not need to. You pray in front of them until the candle gutters. In the morning the chaplain of the Octagon comes to look, and kneels too, and the bishop's seal on the letter is real, whatever else is.",
+    "choices": [
+      {
+        "label": "Keep the bones in your chapel at Hollin.",
+        "goto": "e2_mf2",
+        "effect": {
+          "items": {
+            "add": [
+              "saints bones"
+            ]
+          },
+          "vars": {
+            "faith": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_relics_doubt": {
+    "text": "You pay. The abbots fall back. Deusdona wraps the box in purple and gives it to you with a little bow that says he knows exactly what you have bought, and that you know too, and that this is a thing two men of the world can leave unsaid.\n\nYou leave it unsaid. A box of martyrs is a box of martyrs. An abbot might want it one day. A bishop might. Somebody, at the right moment, might want it very much.",
+    "choices": [
+      {
+        "label": "Lock the box in your chest, and wait for the moment.",
+        "goto": "e2_mf2",
+        "effect": {
+          "items": {
+            "add": [
+              "saints bones"
+            ]
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_relics_sale": {
+    "text": "You draw Deusdona aside behind the stall and tell him quietly what you think his saints are. He looks at you with new interest. A price is agreed that is a quarter of what the abbots were offering, and the box goes under your cloak.\n\nThe next morning you sell it to the abbot of Saint Dunis for three pounds of silver and a promise of prayers for your father. He weeps when he holds it.",
+    "choices": [
+      {
+        "label": "Take the silver, and ride for Hollin before Lent.",
+        "goto": "e2_relics_out"
+      }
+    ]
+  },
+  "e2_relics_out": {
+    "text": "It comes out at Candlemas, as these things do. Deusdona is caught at Turonne selling the same martyrs of Saint Morin to the abbot of Saint Mardo, and tells everyone who sold them before him, and what for.\n\nThe abbot of Saint Dunis does not ask for his silver back. He sends you a letter saying he will go on praying for your father, since your father has done nothing to deserve otherwise. The letter is read aloud at the king's table, by someone who thought it funny.",
+    "choices": [
+      {
+        "label": "Keep the silver, and your head down.",
+        "goto": "e2_mf2",
+        "effect": {
+          "flags": {
+            "e2_cloud": true
+          },
+          "vars": {
+            "wealth": {
+              "inc": 1
+            },
+            "e2_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e2_relics_letters": {
+    "text": "You write it plainly: one pig, one sheep, and a seal nobody will vouch for. A clerk copies it eleven times and grumbles about the parchment, and the letters go out with the bishops' post.\n\nBy Lent two answers have come back. The abbot of Prumia thanks you in four lines, and says his monks now call any doubtful relic 'a shoulder'. The abbot of Saint Dunis, who offered two pounds at the stall in front of everyone, writes that a man who meddles in holy things should look to his soul, and to his barns, which stand very close to the abbey's woods.",
+    "choices": [
+      {
+        "label": "Put the letters away, and go to the Mayfield.",
+        "goto": "e2_mf2"
+      }
+    ]
+  }
+}

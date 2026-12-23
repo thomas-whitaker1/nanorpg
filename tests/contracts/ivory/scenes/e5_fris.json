@@ -1,0 +1,147 @@
+{
+  "e5_fris": {
+    "text": "[STUB] e5_fris: the Fris coast burning; the host and the elephant; Rothar if he lives.",
+    "art": "ev_fris",
+    "choices": [
+      {
+        "label": "Hold the coast against the landing.",
+        "goto": "e5_winter_y2",
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Hold the dunes with Rothar beside you.",
+        "goto": "e5_winter_y2",
+        "when": {
+          "all": [
+            "rot_debt"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Answer for Bahlul staying behind.",
+        "goto": "e5_winter_y2",
+        "when": {
+          "all": [
+            "e5_mf2_bah"
+          ]
+        },
+        "effect": {
+          "flags": {
+            "bah_saved": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Board the Danish ship and take it.",
+        "goto": "e5_winter_y2",
+        "when": {
+          "all": [
+            "e5_mf2_ships"
+          ],
+          "vars": {
+            "arms": {
+              "gte": 5
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "wealth": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Board the Danish ship, though your men are green.",
+        "goto": "end_e5_saltsea",
+        "when": {
+          "all": [
+            "e5_mf2_ships"
+          ],
+          "vars": {
+            "arms": {
+              "lt": 5
+            }
+          }
+        }
+      },
+      {
+        "label": "Sound the oliphant on the dunes.",
+        "goto": "e5_winter_y2",
+        "when": {
+          "items": [
+            "the oliphant"
+          ]
+        },
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            },
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Lead the fisher families inland before the landing.",
+        "goto": "e5_winter_y2",
+        "effect": {
+          "vars": {
+            "faith": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e5_winter_y2",
+        "end_e5_saltsea"
+      ],
+      "reads": {
+        "flags": [
+          "e5_mf2_bah",
+          "e5_mf2_ships",
+          "rot_debt"
+        ],
+        "items": [
+          "the oliphant"
+        ],
+        "vars": [
+          "arms"
+        ]
+      }
+    }
+  }
+}

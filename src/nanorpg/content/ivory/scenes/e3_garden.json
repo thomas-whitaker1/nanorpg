@@ -1,0 +1,2498 @@
+{
+  "e3_garden_mend": {
+    "text": "Berthild sees you at the gate and does not stop walking. She makes a full circuit of the wall before she comes back to where you stand, and then she makes you wait while she examines the frost on the stones.\n\n'Hollin,' she says to the frost. 'You kept me at arm's length. It was very elegantly done. I have been practicing it on Engilbert; he has not noticed.' She straightens. 'I am merciless to courtiers. You know that. I am trying to decide which one you are.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "text": "Her mother is dying in the rooms above the garden. Berthild walks out here because she cannot sit up there one more hour, and comes back in with her face arranged."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "The new queen is five years younger than Berthild. They are exquisitely polite to each other, at a distance of two rooms."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "text": "The Golden match is broken -- the empress found a better bargain, and the king was not sorry. Berthild is thirty and unmarried, and her father likes it that way."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "text": "Reginsburg has no garden, only the river wall above the Danuvius: gray water, ice at the edges, barges. She walks it every afternoon as if it had lilies."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'I was a fool, lady. Walk with me.'",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": false
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'I was a fool, lady. Walk with me.'",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": false
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'I was a fool, lady. Walk with me.'",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": false
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up, and walk her in to supper on your arm.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true,
+            "e3_ber_cool": false
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up, and walk her in to supper on your arm.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true,
+            "e3_ber_cool": false
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up, and walk her in to supper on your arm.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true,
+            "e3_ber_cool": false
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave her to the frost. You will not come back.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_shut": true
+          },
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave her to the frost. You will not come back.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_shut": true
+          },
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave her to the frost. You will not come back.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf3",
+        "e3_mf4",
+        "e3_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "row": "e3_garden_b0",
+      "assume": {
+        "all": [
+          "e3_ber_cool"
+        ],
+        "none": [
+          "e3_ber_shut"
+        ]
+      }
+    }
+  },
+  "e3_garden_b0": {
+    "text": "Berthild walks in the cold in a fur cloak, with a book she is not reading. She is her father's daughter all through: the pale eyes, the long stride, the habit of being obeyed.\n\nShe falls into step beside you without asking. 'A garden is a kingdom with a wall around it,' she says. 'I am queen of the lilies, when I have any. Dead ones make very loyal subjects.'",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "t_vassal"
+          ]
+        },
+        "text": "Then she looks at you sideways. 'Hollin,' she says. 'Or must I say {title} now? How very grand of you.'"
+      },
+      {
+        "if": {
+          "all": [
+            "t_vassal"
+          ]
+        },
+        "text": "Then she looks at you sideways. 'Still plain Hollin,' she says. 'My father hands out counties like sweets at Easter, and not one has stuck to you. I find that very nearly admirable.'"
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "text": "She is twenty-four. Her mother is dying in the rooms above the garden; she walks out here because she cannot sit up there one more hour, and comes back in with her face arranged."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "She is twenty-seven. The new queen is five years younger than she is, and they are exquisitely polite to each other, at a distance of two rooms."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "text": "The Golden match is broken -- the empress found a better bargain, and the king was not sorry. Berthild is thirty and unmarried, and her father likes it that way."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "text": "She is thirty-four. Reginsburg has no garden, only the river wall above the Danuvius: gray water, ice at the edges, barges. She walks it every afternoon as if it had lilies."
+      },
+      {
+        "if": {
+          "all": [
+            "des_free"
+          ]
+        },
+        "text": "'You helped Desira leave Aquenna with her dignity,' she says. 'I was fourteen. I watched from the gallery. I have liked you ever since, against my better judgment.'"
+      },
+      {
+        "if": {
+          "items": [
+            "ivory diptych"
+          ]
+        },
+        "text": "She has heard about your ivory from Kallinos. 'They sent one like it to Theopolis with my portrait,' she says. 'The portrait was flattering. To him.'"
+      }
+    ],
+    "art": "pl_garden",
+    "choices": [
+      {
+        "label": "Walk with her, and let her talk.",
+        "goto": "e3_garden_talk",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk with her, and let her talk.",
+        "goto": "e3_garden_talk",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk with her, and let her talk.",
+        "goto": "e3_garden_talk",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk with her, and let her talk.",
+        "goto": "e3_garden_talk",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk with her where the court can see.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk with her where the court can see.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk with her where the court can see.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk with her where the court can see.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bow, and leave her to her lilies.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bow, and leave her to her lilies.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bow, and leave her to her lilies.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Bow, and leave her to her lilies.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf2",
+        "e3_mf3",
+        "e3_mf4",
+        "e3_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e3_ber_cool",
+          "e3_ber_shut"
+        ],
+        "vars": {
+          "b_ber": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e3_garden_b1": {
+    "text": "She is waiting for you this time, on the bench by the wall, with a sheaf of parchment on her knee and an expression of deep suffering. 'Engilbert writes me verses,' she says. 'Terrible verses. He calls himself Homer. Nobody else does.' She shuffles the sheets. 'I keep them all. Do not ask me why; I have asked myself and I will not answer.' She is kind to the gardener's boy who brings the brazier, and savage about every courtier who passes the gate, and quotes Virgil at both.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "text": "Her mother is dying in the rooms above the garden. Berthild walks out here because she cannot sit up there one more hour, and comes back in with her face arranged."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "The new queen is five years younger than Berthild. They are exquisitely polite to each other, at a distance of two rooms."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "text": "The Golden match is broken -- the empress found a better bargain, and the king was not sorry. Berthild is thirty and unmarried, and her father likes it that way."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "text": "Reginsburg has no garden, only the river wall above the Danuvius: gray water, ice at the edges, barges. She walks it every afternoon as if it had lilies."
+      },
+      {
+        "if": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "text": "When she laughs she puts a hand on your arm and leaves it there a moment too long, and you both look at the lilies."
+      },
+      {
+        "if": {
+          "any": [
+            "sp_imma",
+            "sp_hrod"
+          ]
+        },
+        "text": "She asks after {wife}, and listens to the answer properly, and you are both careful in a way you were never careful at the slate."
+      },
+      {
+        "if": {
+          "all": [
+            "sp_des"
+          ]
+        },
+        "text": "She asks after Desira, who was her father's queen when Berthild was a girl, and finds the whole arrangement wonderfully funny."
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "'A deacon in my garden,' she says. 'The bishops would be delighted. I am trying to be.'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "'Read me the worst one.'",
+        "goto": "e3_garden_verses"
+      },
+      {
+        "label": "Sit on the bench, and stay till the light goes.",
+        "goto": "e3_garden_bench",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit on the bench, and stay till the light goes.",
+        "goto": "e3_garden_bench",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit on the bench, and stay till the light goes.",
+        "goto": "e3_garden_bench",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit on the bench, and stay till the light goes.",
+        "goto": "e3_garden_bench",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask her to say a word for you to her father.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask her to say a word for you to her father.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask her to say a word for you to her father.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask her to say a word for you to her father.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'I have work, lady. Good day.'",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'I have work, lady. Good day.'",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'I have work, lady. Good day.'",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'I have work, lady. Good day.'",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf2",
+        "e3_mf3",
+        "e3_mf4",
+        "e3_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "row": "e3_garden_b0",
+      "assume": {
+        "none": [
+          "e3_ber_cool",
+          "e3_ber_shut"
+        ],
+        "vars": {
+          "b_ber": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e3_garden_b2": {
+    "text": "It is too cold to walk. She has the gardener's boy build up the brazier in the little summerhouse at the end of the wall and sits close to it with her hands out, and for once she is not quoting anybody.\n\n'My father keeps his daughters the way he keeps his relics,' she says. 'Close, and under glass. He will not marry us off and he will not let us go. He loves us; he says so. He loves his relics too.' She looks at the coals. 'I want a life of my own choosing, Hollin. I do not even know what I would choose. I have never been allowed to practice.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "text": "Her mother is dying in the rooms above the garden. Berthild walks out here because she cannot sit up there one more hour, and comes back in with her face arranged."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "The new queen is five years younger than Berthild. They are exquisitely polite to each other, at a distance of two rooms."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "text": "The Golden match is broken -- the empress found a better bargain, and the king was not sorry. Berthild is thirty and unmarried, and her father likes it that way."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "text": "Reginsburg has no garden, only the river wall above the Danuvius: gray water, ice at the edges, barges. She walks it every afternoon as if it had lilies."
+      },
+      {
+        "if": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "text": "She does not look at you when she says it. That is how you know she is talking to you."
+      },
+      {
+        "if": {
+          "any": [
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "p_cleric"
+          ]
+        },
+        "text": "She says it to you because you are safe to say it to, and you both know why you are safe."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'Practice now. What would you choose?'",
+        "goto": "e3_garden_choose"
+      },
+      {
+        "label": "Sit with her by the coals, and say nothing wise.",
+        "goto": "e3_garden_coals",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit with her by the coals, and say nothing wise.",
+        "goto": "e3_garden_coals",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit with her by the coals, and say nothing wise.",
+        "goto": "e3_garden_coals",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Promise to speak to her father, and be seen to.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Promise to speak to her father, and be seen to.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Promise to speak to her father, and be seen to.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'You are a princess. You are luckier than most.'",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'You are a princess. You are luckier than most.'",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'You are a princess. You are luckier than most.'",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf2",
+        "e3_mf3",
+        "e3_mf4"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "row": "e3_garden_b0",
+      "assume": {
+        "none": [
+          "e3_ber_cool",
+          "e3_ber_shut"
+        ],
+        "vars": {
+          "b_ber": {
+            "eq": 2
+          }
+        }
+      }
+    }
+  },
+  "e3_garden_peak": {
+    "text": "She is waiting at the gate, which she has never done, in the plain cloak she wears when she does not want to be looked at.\n\n'They have asked again,' she says. 'Theopolis. The empress would have me yet, with a fleet of linen and a bishop to bless it. My father has said he will think. That means he will let me decide, and then blame me.' She takes your sleeve. 'So I am asking you, because you are the only one who will not tell me what is good for me. Tell me to go. Or tell me there is another way.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "The old match is broken, but Kallinos still writes: the empress has nephews, and a long memory for useful princesses."
+      }
+    ],
+    "art": "em_ber",
+    "choices": [
+      {
+        "label": "'Go east. Be free of him.'",
+        "goto": "e3_garden_east"
+      },
+      {
+        "label": "'There is another way. I swear it.'",
+        "goto": "e3_garden_promise"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf3",
+        "e3_mf4",
+        "e3_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "row": "e3_garden_b0",
+      "assume": {
+        "none": [
+          "e3_ber_cool",
+          "e3_ber_shut",
+          "e3_ber_peaked"
+        ],
+        "vars": {
+          "b_ber": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e3_garden_y3": {
+    "text": "Berthild has a lute this winter, which she plays badly and on purpose, to annoy Engilbert, who plays it well. She is thirty, and has stopped pretending to read in the garden; she reads in the garden.\n\n'Another way,' she says, when you sit down. 'I am still looking for it. So are you, I hope. Aelfwin is going to Turonne and says I may have his Greek grammar if I promise not to learn from it. Sit. Tell me something true about the court. Everyone else tells me lies, and the lies are getting dull.'",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "text": "Her hand finds yours under the cloak on the cold bench, and stays there, and neither of you says anything about it."
+      },
+      {
+        "if": {
+          "any": [
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "p_cleric"
+          ]
+        },
+        "text": "She keeps a little more distance than she used to, and fills it with talk, and you are grateful to her for both."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Tell her the truth all winter, a little at a time.",
+        "goto": "e3_mf4",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Come when you can; read Aelfwin's Greek when you cannot.",
+        "goto": "e3_mf4",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_mf4"
+      ],
+      "row": "e3_garden_b0",
+      "assume": {
+        "all": [
+          "e3_ber_peaked"
+        ],
+        "none": [
+          "e3_ber_shut"
+        ]
+      }
+    }
+  },
+  "e3_garden_y4": {
+    "text": "At Reginsburg she walks the river wall instead of a garden, with the Danuvius going by below, gray and enormous and in no hurry.\n\n'Hunald is up to something,' she says, without preamble. 'He smiles at the queen. Nobody smiles at the queen.' She pulls her cloak tighter. 'I am not asking you what. I am telling you to be careful what you are near when it happens. I have only the one friend who tells me the truth. I should not like to visit him in a monastery.'",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "text": "She kisses you at the end of the wall, where the watchman cannot see, and then walks on as if she had only stopped to look at a barge."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Walk the wall with her every afternoon till spring.",
+        "goto": "e3_exit",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk with her when you can; watch Hunald when you cannot.",
+        "goto": "e3_exit",
+        "effect": {
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_exit"
+      ],
+      "row": "e3_garden_b0",
+      "assume": {
+        "all": [
+          "e3_ber_peaked"
+        ],
+        "none": [
+          "e3_ber_shut"
+        ]
+      }
+    }
+  },
+  "e3_garden_verses": {
+    "text": "She reads it standing, with gestures. It is about her eyes, which Engilbert compares to the sea, the sky, two sapphires, and a pair of matched hawks, in that order and in one sentence. The gardener's boy, who is meant to be raking, has stopped raking.\n\nBy the hawks she cannot go on. She sits down on the frozen bench and laughs until she has to wipe her eyes on her sleeve, which no princess does, and you laugh with her, and for a while neither of you is anything at all but two people who used to fight over a slate.\n\n'There,' she says. 'Now you have seen me ugly. We are friends.'",
+    "choices": [
+      {
+        "label": "Ask for the one about her hands. Stay the winter.",
+        "goto": "e3_garden_hands",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask for the one about her hands. Stay the winter.",
+        "goto": "e3_garden_hands",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask for the one about her hands. Stay the winter.",
+        "goto": "e3_garden_hands",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask for the one about her hands. Stay the winter.",
+        "goto": "e3_garden_hands",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Tell the court the princess laughed at your wit.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Tell the court the princess laughed at your wit.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Tell the court the princess laughed at your wit.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Tell the court the princess laughed at your wit.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave her laughing, and keep your distance after.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave her laughing, and keep your distance after.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave her laughing, and keep your distance after.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave her laughing, and keep your distance after.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_garden_choose": {
+    "text": "She thinks about it seriously, the way she used to think about a disputation before she demolished you.\n\n'A school,' she says. 'Girls in it. Greek. Aelfwin thinks Greek is dangerous; I would teach it anyway, out of spite. A garden with real lilies and no wall. Letters from people who want nothing from me.' She stops. 'Kella has a garden. I asked. The abbess is my aunt and very deaf.' She laughs at herself. 'There. My kingdom: a deaf aunt and some lilies. Do not tell anyone. They would think me modest, and I could not bear it.'",
+    "choices": [
+      {
+        "label": "'It is a good kingdom.' Stay with her till spring.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'It is a good kingdom.' Stay with her till spring.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'It is a good kingdom.' Stay with her till spring.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Carry her wish to her father, with your name on it.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Carry her wish to her father, with your name on it.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Carry her wish to her father, with your name on it.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_used": true
+          },
+          "vars": {
+            "b_ber": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Kella is a convent, lady. Be careful what you ask.'",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Kella is a convent, lady. Be careful what you ask.'",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Kella is a convent, lady. Be careful what you ask.'",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_cool": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_garden_east": {
+    "text": "'Go,' you say. 'Theopolis is a city with a sea in it. Nobody there will keep you under glass; they will be too busy poisoning each other. Be an empress's daughter and be free of him.'\n\nShe looks at you for a long time. Then she nods, once, the way her father nods when a thing is settled. 'Free,' she says. 'Yes. That is the word I could not find.'\n\nShe goes in the spring with Kallinos's escort, forty mules of linen and a Greek grammar she has already half memorized. At the gate she leans down from the saddle and gives you the book of Engilbert's verses. 'Keep these. Somebody should suffer them.'",
+    "choices": [
+      {
+        "label": "Watch the road east until the mules are gone.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_east": true,
+            "ber_lover": false,
+            "e3_ber_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Watch the road east until the mules are gone.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_east": true,
+            "ber_lover": false,
+            "e3_ber_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Watch the road east until the mules are gone.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "ber_east": true,
+            "ber_lover": false,
+            "e3_ber_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_garden_promise": {
+    "text": "'There is another way,' you say, though you do not yet know what it is.\n\nShe looks at you the way she used to look across the slate when you were both young and she was winning. 'Say it again,' she says. 'Slowly. So that I can hold you to it.'",
+    "paragraphs": [
+      {
+        "if": {
+          "none": [
+            "p_cleric",
+            "sp_imma",
+            "sp_hrod",
+            "sp_des",
+            "sp_ber"
+          ]
+        },
+        "text": "So you say it again, and she kisses you, quickly and hard, the way she used to take a piece off the board. 'Kiss me, then, and stop quoting,' she says, though you were not quoting, and you do. Then she steps back. 'My father must never know. Say it back to me.'"
+      },
+      {
+        "if": {
+          "any": [
+            "sp_imma",
+            "sp_hrod"
+          ]
+        },
+        "text": "So you say it again. She takes your hand, turns it over as if to read it, and gives it back. 'You have {wife},' she says, 'and I would not want you if you were the kind of man who forgot it. Another way, then. Not you. Help me find it.'"
+      },
+      {
+        "if": {
+          "all": [
+            "sp_des"
+          ]
+        },
+        "text": "So you say it again. She takes your hand and gives it back. 'You are married to my father's old queen,' she says, 'and I would not want you if you were the kind of man who forgot it. Another way, then. Not you. Help me find it.'"
+      },
+      {
+        "if": {
+          "all": [
+            "p_cleric"
+          ]
+        },
+        "text": "So you say it again. She looks at your stole and laughs, not unkindly. 'A man in holy orders, promising a princess another way. Very well. You pray for it, and I will do the rest.'"
+      }
+    ],
+    "choices": [
+      {
+        "label": "Walk back with her to the gate, the long way.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk back with her to the gate, the long way.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            },
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk back with her to the gate, the long way.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_ber_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_garden_talk": {
+    "text": "She talks the length of the wall and back. About the portrait a painter made of her for the Golden court, in which she has somebody else's nose and a look of patience she has never once worn. About the lilies, which she plants every autumn and the frost kills every winter, and which she will plant again, because somebody has to argue with the frost. About her mother, last, and not for long.\n\nAt the end she stops. 'You let me talk,' she says. 'Nobody does that. They wait for me to finish.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "text": "The queen is dying in the rooms above, and Berthild never once looks up at the windows. That is how you know."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "The queen is dead. Berthild speaks of her as if she were in the next room, and you do not correct her."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Walk her back the way you came.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk her back the way you came.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk her back the way you came.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk her back the way you came.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_garden_bench": {
+    "text": "You sit on the bench by the wall while the light goes out of the garden: off the beds first, then the path, then the top of the wall, until there is nothing but a gray sky and her breath smoking beside you. The gardener's boy comes for the brazier, looks at the two of you, and goes away without it.\n\nWhen it is quite dark she says, 'This is the only hour when nobody can see what my face is doing.' A while later: 'Thank you for not looking.'",
+    "choices": [
+      {
+        "label": "Walk her in to the lamps.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk her in to the lamps.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk her in to the lamps.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk her in to the lamps.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_garden_coals": {
+    "text": "You sit with her by the coals and say nothing at all. Several wise things occur to you -- about fathers, about patience, about the uses of a good marriage -- and you let each one go by like a cart on the road. The coals settle. She feeds them a twig at a time.\n\nAfter a long while she says, without looking round, 'You did not give me advice. Everyone gives me advice. They line up to do it.' Another twig. 'I had forgotten what quiet was like with somebody in it.'",
+    "choices": [
+      {
+        "label": "Go out into the cold, and leave her the fire.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go out into the cold, and leave her the fire.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Go out into the cold, and leave her the fire.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_garden_hands": {
+    "text": "She finds it near the bottom of the sheaf and reads it badly on purpose, every stress in the wrong place, every rhyme dragged in by the ear. Her hands, according to Engilbert, are lilies, doves, new milk, and twin rivers flowing from the snow of her arms.\n\n'Rivers,' she says. 'Flowing. Like a nosebleed.' She holds her hands up to the gray light -- ink on one finger, a burn from the brazier on the other -- and looks at them as if she had never seen them. 'They are only hands. I am keeping this one with the others.'",
+    "choices": [
+      {
+        "label": "Walk her back through the snow.",
+        "goto": "e3_mf2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk her back through the snow.",
+        "goto": "e3_mf3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk her back through the snow.",
+        "goto": "e3_mf4",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e3_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk her back through the snow.",
+        "goto": "e3_exit",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 4
+            }
+          }
+        }
+      }
+    ]
+  }
+}

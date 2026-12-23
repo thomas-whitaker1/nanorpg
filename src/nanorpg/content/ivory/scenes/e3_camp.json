@@ -1,0 +1,1214 @@
+{
+  "e3_camp_mend": {
+    "text": "Rothar sees you coming from the far end of the horse lines and finds something urgent to do with a hoof. When you reach him he is still doing it.\n\n'Hollin,' he says to the hoof. 'Come to tell me again that I owe you nothing? I remember. I wrote it down. I had a clerk write it down.' He lets the hoof go and straightens, and for a moment he looks less angry than tired. 'Well? I have a march to keep. Say what you came to say.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "b_rot": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "'Little brother,' he says, every second sentence, as if it were your name."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'I came to say I was wrong. Pass the wine.'",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_rot_cool": false
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'I came to say I was wrong. Pass the wine.'",
+        "goto": "e3_winter_y3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_rot_cool": false
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up, and ride in at his side at the review.",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true,
+            "e3_rot_cool": false
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up, and ride in at his side at the review.",
+        "goto": "e3_winter_y3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true,
+            "e3_rot_cool": false
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him with his hoof. You are done with him.",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_rot_shut": true
+          }
+        }
+      },
+      {
+        "label": "Leave him with his hoof. You are done with him.",
+        "goto": "e3_winter_y3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_rot_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_winter_y2",
+        "e3_winter_y3"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "row": "e3_camp_b0",
+      "assume": {
+        "all": [
+          "e3_rot_cool"
+        ],
+        "none": [
+          "e3_rot_shut"
+        ]
+      }
+    }
+  },
+  "e3_camp_b0": {
+    "text": "Rothar keeps his camp the way he keeps his beard: too big, and on purpose. There are harpers in it, and a Zaraqos poet who sings to him in Arabic and will not translate, and more horses than men.\n\nHe is broader than you remember, and he does not get up when you come in. 'Hollin. I owe you my life. I hate owing.' He waves at the horse lines. 'Let me buy you a horse. Any horse. Then we are square, and I can like you again.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "text": "At thirty-four he has brought three hundred horse of the Teeth March north for the Sahren war, and camps them half a mile from everyone else, on principle."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "He is thirty-seven. This summer his horse lines are strung along a river meadow two days short of Attiny, close enough to hear about the font and far enough not to be asked to it."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "He is forty, and this is his own march: dry hills, a river that is mostly stones, and the Teeth blue along the south. Nothing has happened here for a year, and he takes it personally."
+      },
+      {
+        "if": {
+          "all": [
+            "ada_foe"
+          ]
+        },
+        "text": "He has heard that you and Adalric are open enemies, and likes you the better for it. 'He left early,' he says of the Thornpass, and spits, and says no more."
+      },
+      {
+        "if": {
+          "all": [
+            "rot_used"
+          ]
+        },
+        "text": "You have used Rothar's friendship to advance yourself. He never mentions it. That is how you know he has not forgotten."
+      },
+      {
+        "if": {
+          "all": [
+            "bg_warband"
+          ]
+        },
+        "text": "It smells of the warband you grew up in: leather, smoke, horse, men who sleep in their boots. You had forgotten you missed it."
+      }
+    ],
+    "art": "em_rot",
+    "choices": [
+      {
+        "label": "'Keep your horse. Ride with me this summer instead.'",
+        "goto": "e3_winter_y1",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Keep your horse. Ride with me this summer instead.'",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Keep your horse. Ride with me this summer instead.'",
+        "goto": "e3_winter_y3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Take the horse, and spar with him where men can see.",
+        "goto": "e3_winter_y1",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Take the horse, and spar with him where men can see.",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Take the horse, and spar with him where men can see.",
+        "goto": "e3_winter_y3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'You owe me nothing, margrave. Good day.'",
+        "goto": "e3_winter_y1",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_rot_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'You owe me nothing, margrave. Good day.'",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_rot_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'You owe me nothing, margrave. Good day.'",
+        "goto": "e3_winter_y3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_rot_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_winter_y1",
+        "e3_winter_y2",
+        "e3_winter_y3"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e3_rot_cool",
+          "e3_rot_shut"
+        ],
+        "vars": {
+          "b_rot": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e3_camp_b1": {
+    "text": "At night there is always a fire, and at the fire there is always a harper, and sooner or later the harper sings the Song of the Thornpass, because every harper in Westria knows it.\n\nIt is about Egard and Anshelm and the men who died in the beech scrub. Rothar is in the third verse, briefly, riding away. He drinks through it with his eyes on the fire.\n\n'Every harper in Westria has me dead in the third verse,' he says when it is over. 'I have stopped correcting them. The ones who lived have to listen.' He throws the harper a coin anyway. 'The Teeth March is all rocks and Andalori poets. I like the poets. They lie about different things.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "text": "He has brought three hundred horse of the Teeth March north for the Sahren war, and camps them half a mile from everyone else, on principle."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "This summer his horse lines are strung along a river meadow two days short of Attiny, close enough to hear about the font and far enough not to be asked to it."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "This is his own march: dry hills, a river that is mostly stones, and the Teeth blue along the south. Nothing has happened here for a year, and he takes it personally."
+      },
+      {
+        "if": {
+          "all": [
+            "rot_used"
+          ]
+        },
+        "text": "You have used Rothar's friendship to advance yourself. He introduces you to his captains with a flourish anyway, and watches to see whether you will use that too."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Stay the summer, and let him tell it his way.",
+        "goto": "e3_camp_telling",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stay the summer, and let him tell it his way.",
+        "goto": "e3_camp_telling",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stay the summer, and let him tell it his way.",
+        "goto": "e3_camp_telling",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride in at his side when the king reviews the horse.",
+        "goto": "e3_winter_y1",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride in at his side when the king reviews the horse.",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride in at his side when the king reviews the horse.",
+        "goto": "e3_winter_y3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to his poets and his grudge.",
+        "goto": "e3_winter_y1",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_rot_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to his poets and his grudge.",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_rot_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to his poets and his grudge.",
+        "goto": "e3_winter_y3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_rot_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_winter_y1",
+        "e3_winter_y2",
+        "e3_winter_y3"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "row": "e3_camp_b0",
+      "assume": {
+        "none": [
+          "e3_rot_cool",
+          "e3_rot_shut"
+        ],
+        "vars": {
+          "b_rot": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e3_camp_b2": {
+    "text": "You wake in the small hours because he is sitting on the end of your cot, fully dressed, with a cup he has not drunk.\n\n'You know what I dream, little brother?' he says. 'I lived. You saw to that. And I still dream the same thing every night: the pass, and the walls of trees coming in.' He turns the cup. 'It does not know I lived. Nobody told it.'\n\nOutside the horses shift and blow. He laughs, too loudly, the way he laughs at feasts, and goes back to his own cot without another word.",
+    "choices": [
+      {
+        "label": "'Then do not sleep. Talk. I will sit up with you.'",
+        "goto": "e3_camp_night",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Then do not sleep. Talk. I will sit up with you.'",
+        "goto": "e3_camp_night",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Take the command he offers you, and his name with it.",
+        "goto": "e3_winter_y1",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Take the command he offers you, and his name with it.",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "rot_used": true
+          },
+          "vars": {
+            "b_rot": {
+              "inc": 1
+            },
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Every soldier dreams, margrave. Go to bed.'",
+        "goto": "e3_winter_y1",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_rot_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Every soldier dreams, margrave. Go to bed.'",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_rot_cool": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_winter_y1",
+        "e3_winter_y2"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "row": "e3_camp_b0",
+      "assume": {
+        "none": [
+          "e3_rot_cool",
+          "e3_rot_shut"
+        ],
+        "vars": {
+          "b_rot": {
+            "eq": 2
+          }
+        }
+      }
+    }
+  },
+  "e3_camp_peak": {
+    "text": "The king comes to review the march horse, and that night there is a feast in a barn, with the doors open to the stars and a harper from Aquenna.\n\nHe sings the Song of the Thornpass. Of course he does. The barn goes quiet for Egard and Anshelm; at the third verse a few men glance at Rothar, and look away.\n\nAfterward Rothar finds you in the yard, under the stars, with a jug. 'Write me a song, little brother,' he says. 'A short one. With me in it.' He means it as a joke. It is not a joke.",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "ada_foe"
+          ]
+        },
+        "text": "Adalric is at the king's elbow, laughing in the right places. Rothar watches him the way a dog watches a man with a stick."
+      },
+      {
+        "if": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "It is the third summer of his boredom. He has started counting the stones in the river."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Go back in and tell the king whose march it is.",
+        "goto": "e3_camp_credit"
+      },
+      {
+        "label": "Find a candle and a scrap of parchment.",
+        "goto": "e3_camp_song"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_winter_y1",
+        "e3_winter_y2",
+        "e3_winter_y3"
+      ],
+      "reads": {
+        "vars": [
+          "e3_yr"
+        ]
+      },
+      "row": "e3_camp_b0",
+      "assume": {
+        "none": [
+          "e3_rot_cool",
+          "e3_rot_shut",
+          "e3_rot_peaked"
+        ],
+        "vars": {
+          "b_rot": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e3_camp_y2": {
+    "text": "Rothar has the song sewn into the lining of his cloak, or the credit, or both; he tells it differently each time. He is in better temper than you have known him, which in Rothar is louder.\n\n'Widrun is going to the font,' he says. 'In a white shirt. I would have paid to see it.' He offers you the summer: the march horse to drill, a raid to chase if the hillmen oblige, and a poet who has finally agreed to translate one line, which turns out to be about a girl.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "b_rot": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "'Little brother,' he says, every second sentence, as if it were your name."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Drill the march horse with him till the grass is gone.",
+        "goto": "e3_winter_y2",
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Keep his company at night, and your own affairs by day.",
+        "goto": "e3_winter_y2",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_winter_y2"
+      ],
+      "row": "e3_camp_b0",
+      "assume": {
+        "all": [
+          "e3_rot_peaked"
+        ],
+        "none": [
+          "e3_rot_shut"
+        ]
+      }
+    }
+  },
+  "e3_camp_y3": {
+    "text": "Rothar is bored, and a bored Rothar is a natural disaster with a beard. He has raced every horse in the march, fought a bear for a bet, and written to the king four times asking for a war.\n\n'Tassilan,' he says, with longing. 'Golden ships off the Longbeard coast. And I am here, counting stones.' He brightens. 'You are here, though. That is something. Stay. We will think of something to do. I am good at thinking of things to do.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "b_rot": {
+              "gte": 2
+            }
+          }
+        },
+        "text": "He has stopped saying 'little brother' as a joke. Now he only says it when he means it, which is more often."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Ride the bounds of the march with him, end to end.",
+        "goto": "e3_winter_y3",
+        "effect": {
+          "vars": {
+            "arms": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Stay at his fire, and write your letters to court.",
+        "goto": "e3_winter_y3",
+        "effect": {
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e3_winter_y3"
+      ],
+      "row": "e3_camp_b0",
+      "assume": {
+        "all": [
+          "e3_rot_peaked"
+        ],
+        "none": [
+          "e3_rot_shut"
+        ]
+      }
+    }
+  },
+  "e3_camp_credit": {
+    "text": "You go back in. The king is at the high end of the barn with a cup he is not drinking. 'The march holds, lord,' you say, loud enough for the harper. 'Not one raid over the Teeth in a year. I rode with it. Rothar made it.'\n\nThe king looks at you, and then down the barn at Rothar in the doorway, who has gone red to the ears. 'Rothar,' the king says. 'Come and sit by me.'\n\nRothar sits by him all night and is unbearable, and the next morning he gives you the horse anyway, a gray mare with a mouth like silk, and will not hear a word about it.",
+    "choices": [
+      {
+        "label": "Ride back for the winter on Rothar's gray mare.",
+        "goto": "e3_winter_y1",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_rot_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride back for the winter on Rothar's gray mare.",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_rot_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride back for the winter on Rothar's gray mare.",
+        "goto": "e3_winter_y3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_rot_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_camp_song": {
+    "text": "It takes you until dawn and it is not good, but it is short and he is in it. You read it to him in the yard, because he cannot read and will not admit it:\n\nRothar rode the narrow way / where the beech-wood shadows lay; / when the stones came down like rain / Rothar rode it home again.\n\nHe makes you read it three times. Then he takes it, folds it very small, and puts it inside his shirt. By the next feast every harper in his camp has it by heart, and by the one after that it has eleven verses, none of them yours.",
+    "choices": [
+      {
+        "label": "Ride back for the winter, a poet of sorts.",
+        "goto": "e3_winter_y1",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_rot_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride back for the winter, a poet of sorts.",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_rot_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride back for the winter, a poet of sorts.",
+        "goto": "e3_winter_y3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e3_rot_peaked": true
+          },
+          "vars": {
+            "lore": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_camp_telling": {
+    "text": "He tells it to the recruits at the fire, the new boys from the march with their first beards, and he tells it his way. In his way there is no riding away. There is the pass, and the rain, and Egard laughing at the head of the column, and the trees closing in. And there is you. He tells your part three different ways before midnight, each better than the last, and every boy at the fire turns round to look at you.\n\n'Ask him,' Rothar says. 'He will tell you it was nothing. He lies worse than a harper.'",
+    "choices": [
+      {
+        "label": "Ride back to court when the summer ends.",
+        "goto": "e3_winter_y1",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride back to court when the summer ends.",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "eq": 2
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride back to court when the summer ends.",
+        "goto": "e3_winter_y3",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 3
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e3_camp_night": {
+    "text": "So he talks. Not about the pass. About horses, mostly: a gray mare he had at sixteen that bit everyone but him; the price of remounts on the march, which is a scandal; an Andalori stallion he means to steal one day, honorably. About a girl at Aquenna he did not marry. About his father, a little, and then he stops.\n\nToward dawn he falls asleep sitting up, in the middle of a sentence, with his chin on his chest and the cup still full in his hand. You take it from him and drink it yourself.",
+    "choices": [
+      {
+        "label": "Ride back to court when the summer ends.",
+        "goto": "e3_winter_y1",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "lte": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ride back to court when the summer ends.",
+        "goto": "e3_winter_y2",
+        "when": {
+          "vars": {
+            "e3_yr": {
+              "gte": 2
+            }
+          }
+        }
+      }
+    ]
+  }
+}

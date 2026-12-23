@@ -1,0 +1,955 @@
+{
+  "e1_baths_mend": {
+    "text": "Hunald is on his step with the board. He sees you come through the steam and moves the board to the other knee, so that there is no room beside him.\n\n'The step is not mine,' he says. 'But it is not yours either. I thought you had found better company. Everyone does, in the end.' He moves a piece. It is a very good move, made against nobody.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "The court is at Haristal this winter, and the baths are half empty. Nobody thought to bring the king's crooked son along."
+      },
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "He has grown this year, and the crook in his back has grown with him. He sits with his good shoulder to the steam."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Sit on the step below, and wait until he plays you.",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_hun_cool": false
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Sit on the step below, and wait until he plays you.",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_hun_cool": false
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to him at the high table, before everyone.",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true,
+            "e1_hun_cool": false
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Make it up to him at the high table, before everyone.",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true,
+            "e1_hun_cool": false
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to it. He is the king's problem.",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_hun_shut": true
+          },
+          "vars": {
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to it. He is the king's problem.",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_hun_shut": true
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_mf3",
+        "e1_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e1_yr"
+        ]
+      },
+      "row": "e1_baths_b0",
+      "assume": {
+        "all": [
+          "e1_hun_cool"
+        ],
+        "none": [
+          "e1_hun_shut"
+        ]
+      }
+    }
+  },
+  "e1_baths_b0": {
+    "text": "The baths at dawn are all steam and echo. Somewhere in the fog the king is swimming his lengths. On the top step, out of the splash, a crooked boy sits with a tafl board on his knees, setting up the pieces for a game against nobody.\n\nHe looks at you sideways. 'You may sit,' he says. 'The step is not mine. Nothing here is mine.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "The court is at Haristal this winter, and the baths are half empty. Nobody thought to bring the king's crooked son along."
+      },
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "He has grown this year, and the crook in his back has grown with him. He sits with his good shoulder to the steam."
+      }
+    ],
+    "art": "pl_baths",
+    "choices": [
+      {
+        "label": "Sit down on the step beside him.",
+        "goto": "e1_baths_game"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_mf2",
+        "e1_mf3",
+        "e1_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e1_yr"
+        ]
+      },
+      "assume": {
+        "none": [
+          "e1_hun_cool",
+          "e1_hun_shut"
+        ],
+        "vars": {
+          "b_hun": {
+            "eq": 0
+          }
+        }
+      }
+    }
+  },
+  "e1_baths_b1": {
+    "text": "Hunald has the board set up before you reach the step. He has been waiting, and he wants you to know he has not.\n\nYou play. He wins, and wins, and then you see a way through his defenders to the corner, and you hesitate a breath too long before taking it, and he notices.\n\n'You let me win,' he says flatly, the next game. 'Do not do that. I can tell.' His ears are red.",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "The court is at Haristal this winter, and the baths are half empty. Nobody thought to bring the king's crooked son along."
+      },
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "He has grown this year, and the crook in his back has grown with him. He sits with his good shoulder to the steam."
+      }
+    ],
+    "choices": [
+      {
+        "label": "Play the next one to win, and do not hesitate.",
+        "goto": "e1_baths_win"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_mf2",
+        "e1_mf3",
+        "e1_exit"
+      ],
+      "reads": {
+        "vars": [
+          "e1_yr"
+        ]
+      },
+      "row": "e1_baths_b0",
+      "assume": {
+        "none": [
+          "e1_hun_cool",
+          "e1_hun_shut"
+        ],
+        "vars": {
+          "b_hun": {
+            "eq": 1
+          }
+        }
+      }
+    }
+  },
+  "e1_baths_b2": {
+    "text": "Hunald is not playing this morning. The board is shut on his knees and he is turning one of the pieces over and over in his fingers: the king.\n\n'I read a thing I should not have,' he says, without looking up. 'Do not ask.' Then, because you did not: 'It was on my father's table at Christmas. A draft. Who gets what, when he dies. Karlo gets Westria. Karlo is one year old.' He sets the king down on the shut board. 'You will notice who is missing.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "text": "The court is at Haristal this winter, and the baths are half empty. Nobody thought to bring the king's crooked son along."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'Perhaps it was only a draft.'",
+        "goto": "e1_baths_draft"
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_mf3"
+      ],
+      "row": "e1_baths_b0",
+      "assume": {
+        "none": [
+          "e1_hun_cool",
+          "e1_hun_shut"
+        ],
+        "vars": {
+          "b_hun": {
+            "eq": 2
+          }
+        }
+      }
+    }
+  },
+  "e1_baths_peak": {
+    "text": "Hunald sets up the board on the top step, but not for a game. He puts the king in the center, and around it, one by one, the pieces he has named: the baby Karlo, the queen, the chamberlain, Adalric. Then one piece out on the edge, on its own.\n\n'That is me,' he says. 'And this is the gambit I will play on him. One day. Watch.'",
+    "paragraphs": [
+      {
+        "if": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "text": "He has grown this year, and the crook in his back has grown with him. He sits with his good shoulder to the steam."
+      }
+    ],
+    "art": "ob_tafl",
+    "choices": [
+      {
+        "label": "Watch. Let him show you all of it.",
+        "goto": "e1_baths_gambit"
+      },
+      {
+        "label": "'Burn it, Hunald. Whatever it is. Burn it.'",
+        "goto": "e1_exit",
+        "effect": {
+          "flags": {
+            "e1_hun_peaked": true
+          },
+          "vars": {
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ],
+    "region": {
+      "exits": [
+        "e1_exit"
+      ],
+      "row": "e1_baths_b0",
+      "assume": {
+        "none": [
+          "e1_hun_cool",
+          "e1_hun_shut",
+          "e1_hun_peaked"
+        ],
+        "vars": {
+          "b_hun": {
+            "gte": 2
+          }
+        }
+      }
+    }
+  },
+  "e1_baths_game": {
+    "text": "'Do you play?' Hunald asks. 'Everyone says they play. Nobody plays.'\n\nHe sets the king in the middle of the board with his defenders around it, and gives you the attackers, who are twice as many and lose anyway, because he is very good. He plays fast and talks while he does it: about the steam, the abbots who cannot swim, his father, who swims like a horse. 'Have you noticed? Do not tell him.'\n\nAt the end he sweeps the pieces into a bag. 'The king in the center cannot move far,' he says. 'That is the whole game.'",
+    "paragraphs": [
+      {
+        "if": {
+          "all": [
+            "bg_court"
+          ]
+        },
+        "text": "Among the queen's pages you learned to see who sat alone at feasts. You never learned what to do about it."
+      }
+    ],
+    "choices": [
+      {
+        "label": "'Set them up again. I will do better.'",
+        "goto": "e1_mf2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Set them up again. I will do better.'",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Set them up again. I will do better.'",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk him up to breakfast where the court can see.",
+        "goto": "e1_mf2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk him up to breakfast where the court can see.",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Walk him up to breakfast where the court can see.",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to his board, and go listen to the court.",
+        "goto": "e1_mf2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_hun_cool": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to his board, and go listen to the court.",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_hun_cool": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave him to his board, and go listen to the court.",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_hun_cool": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_baths_win": {
+    "text": "It takes you all morning, and the steam has gone off the water by the end of it, and the king has long since climbed out and dressed and gone. But you take his king into the corner, fairly, and Hunald stares at the board as if it had bitten him.\n\nThen he laughs -- a real laugh, surprised out of him -- and the bath-servants look around.\n\n'Again,' he says. 'Tomorrow. You will not do that twice.' For a moment he looks his age, which is to say a boy.",
+    "choices": [
+      {
+        "label": "'Tomorrow, then. Bring the board.'",
+        "goto": "e1_baths_mornings",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Tomorrow, then. Bring the board.'",
+        "goto": "e1_baths_mornings",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "'Tomorrow, then. Bring the board.'",
+        "goto": "e1_baths_mornings",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Tell the hall at breakfast who beat the prince.",
+        "goto": "e1_mf2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Tell the hall at breakfast who beat the prince.",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Tell the hall at breakfast who beat the prince.",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "hun_used": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let him win tomorrow, and the day after, and be gone.",
+        "goto": "e1_mf2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_hun_cool": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let him win tomorrow, and the day after, and be gone.",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_hun_cool": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Let him win tomorrow, and the day after, and be gone.",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        },
+        "effect": {
+          "flags": {
+            "e1_hun_cool": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_baths_draft": {
+    "text": "'Perhaps,' Hunald says. 'Drafts get written over. Sons get written over too.' He opens the board and begins to set the pieces out very neatly, all of them, in their places.\n\n'I have told no one,' he says. 'Not my mother. Not my tutor. I have told you, and you are a miller with a sword.' He looks at you. 'That was either very stupid of me or very clever. I have not decided which.'\n\nAt the far end of the bath the chamberlain is watching you both, the way chamberlains watch everything.",
+    "choices": [
+      {
+        "label": "'It was not stupid. I will not tell anyone.'",
+        "goto": "e1_baths_kept",
+        "effect": {
+          "flags": {
+            "hun_told": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Ask him to take you with him to the high table.",
+        "goto": "e1_mf3",
+        "effect": {
+          "flags": {
+            "hun_used": true,
+            "hun_told": true
+          },
+          "vars": {
+            "b_hun": {
+              "inc": 1
+            },
+            "court": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Get up. This is a secret you are safer not knowing.",
+        "goto": "e1_mf3",
+        "effect": {
+          "flags": {
+            "e1_hun_cool": true,
+            "hun_told": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            },
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_baths_gambit": {
+    "text": "It takes eleven moves. The lone piece on the edge does nothing for nine of them, and the others crowd and quarrel around the king, and then on the tenth move it slides in through a gap they have made themselves, and on the eleventh the king has nowhere to go.\n\nHunald looks up at you with his father's pale eyes. 'Nobody watches the crooked piece,' he says. 'That is the whole gambit.' He sweeps the pieces into the bag, quickly, as the bath-servants come by. 'It is only a game, Hollin. You know that.'",
+    "choices": [
+      {
+        "label": "'Only a game.' Remember every move of it.",
+        "goto": "e1_exit",
+        "effect": {
+          "flags": {
+            "e1_hun_peaked": true
+          },
+          "vars": {
+            "guile": {
+              "inc": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_baths_mornings": {
+    "text": "So it becomes the winter's habit. Every dawn the board is set up on the top step before you come down, and every dawn he pretends he was about to put it away. He wins more than he loses. He talks the whole time: about the abbots, about the steam, about a book on sieges he is not supposed to have read. Twice he takes your king and does not crow. Once you take his, and he laughs so hard he nearly goes into the water.\n\nThe bath-servants learn to bring two cups.",
+    "choices": [
+      {
+        "label": "Leave the steps when the winter breaks.",
+        "goto": "e1_mf2",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "lte": 1
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave the steps when the winter breaks.",
+        "goto": "e1_mf3",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "eq": 2
+            }
+          }
+        },
+        "effect": {
+          "vars": {
+            "e1_yr": {
+              "inc": 1
+            }
+          }
+        }
+      },
+      {
+        "label": "Leave the steps when the winter breaks.",
+        "goto": "e1_exit",
+        "when": {
+          "vars": {
+            "e1_yr": {
+              "gte": 3
+            }
+          }
+        }
+      }
+    ]
+  },
+  "e1_baths_kept": {
+    "text": "Hunald says nothing to that. He finishes setting out the pieces, gives you the king's side, which he never does, and plays the worst game of tafl you have ever seen him play. He leaves a gap a child could see, and looks away while you take it.\n\n'You won,' he says, sweeping the pieces into the bag. 'Fairly.' His ears are red again.\n\n'Fairly,' you agree. Neither of you looks at the chamberlain.",
+    "choices": [
+      {
+        "label": "Ride for the Mayfield in the spring.",
+        "goto": "e1_mf3"
+      }
+    ]
+  }
+}

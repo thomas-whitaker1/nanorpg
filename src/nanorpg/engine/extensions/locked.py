@@ -26,15 +26,18 @@ class LockedHintsAddon(Addon):
     def choice_notes(self, scene: Scene, state: GameState) -> Sequence[str]:
         """Locked-display texts for choices gated out by a failing condition.
 
-        A choice with ``locked`` text whose condition fails (and which is not an
+        A choice with ``locked`` text whose ``if`` fails (and which is not an
         already-consumed one-time choice) is surfaced as a hint. Choices without
-        ``locked`` text are simply omitted when gated out.
+        ``locked`` text are simply omitted when gated out, and so is one whose
+        ``when`` fails: that gate always hides.
         """
         notes: list[str] = []
         for index, choice in enumerate(scene.choices):
             if choice.locked is None:
                 continue
             if choice.once and choice_key(scene.id, index) in state.consumed:
+                continue
+            if not evaluate(choice.when, state):
                 continue
             if not evaluate(choice.condition, state):
                 notes.append(choice.locked)
